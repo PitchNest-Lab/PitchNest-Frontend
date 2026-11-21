@@ -481,7 +481,7 @@ export default function PricingPage() {
                 <div className="mt-5 flex flex-wrap items-baseline gap-x-1.5">
                   <span className="text-4xl font-semibold tracking-tight">{price.amount}</span>
                   {price.approx && (
-                    <span className="text-lg font-semibold text-slate-600 dark:text-zinc-300" title="Value in US dollars at today's exchange rate">
+                    <span className="text-lg font-medium text-slate-400 dark:text-zinc-500" title="Value in US dollars at today's exchange rate">
                       {price.approx}
                     </span>
                   )}

@@ -431,7 +431,7 @@ export default function LandingPage() {
                       {plan.price && plan.priceApprox && (
                         <>
                           {" "}
-                          <span className={cn("font-sans text-sm font-semibold", plan.featured ? "text-white/75" : "text-slate-500 dark:text-zinc-400")}>
+                          <span className={cn("font-sans text-sm font-medium", plan.featured ? "text-white/50" : "text-slate-400 dark:text-zinc-500")}>
                             {plan.priceApprox}
                           </span>
                         </>

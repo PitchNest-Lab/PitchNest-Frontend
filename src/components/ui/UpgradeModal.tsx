@@ -86,9 +86,7 @@ export const UpgradeProvider: React.FC<{ children: React.ReactNode }> = ({ child
   // carries its dollar value.
   const proMonthly = info.catalog.find((item) => item.plan === "pro" && item.term === "monthly");
   const approx = proMonthly?.currency === info.price?.currency ? dollarEquivalent(proMonthly) : "";
-  const priceLabel = info.price
-    ? `${formatMoney(info.price.amount, info.price.currency)}/mo${approx ? ` (${approx})` : ""}`
-    : "";
+  const priceLabel = info.price ? `${formatMoney(info.price.amount, info.price.currency)}/mo` : "";
 
   const showUpgrade = useCallback((r: UpgradeReason = "generic") => {
     setReason(r);
@@ -170,6 +168,7 @@ export const UpgradeProvider: React.FC<{ children: React.ReactNode }> = ({ child
                 >
                   {starting ? <Loader2 size={16} className="animate-spin" /> : null}
                   {starting ? "Starting…" : priceLabel ? `Upgrade — ${priceLabel}` : "Upgrade to Pro"}
+                  {!starting && priceLabel && approx && <span className="font-medium text-white/60">{approx}</span>}
                 </button>
               ) : (
                 /* Billing keys aren't configured, so there is no checkout to
