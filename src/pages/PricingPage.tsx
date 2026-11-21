@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import { Check, Gift, Hammer, Loader2, Minus, Sparkles, Tag, Users, X } from "lucide-react";
+import { Check, Clock, Gift, Hammer, Loader2, Minus, Sparkles, Tag, Users, X } from "lucide-react";
 import { previewDiscount, type DiscountQuote } from "../api/challenges";
 import { cn } from "../lib/utils";
 import { ThemeToggle } from "../components/ThemeToggle";
@@ -9,7 +9,7 @@ import { getPlans, IN_DEVELOPMENT, type Plan } from "../lib/plans";
 import { usePublicPrice } from "../hooks/usePublicPrice";
 import { useAuth } from "../contexts/AuthContext";
 import { useBilling, type BillingMode, type BillingTerm, type PaidPlan } from "../contexts/BillingContext";
-import { currencyName, defaultBillingMode, formatMoney, freeMonthsLabel, hasPaidPlan } from "../lib/billing";
+import { currencyName, defaultBillingMode, dollarEquivalent, formatMoney, freeMonthsLabel, hasPaidPlan } from "../lib/billing";
 import { setPreferredCurrency } from "../lib/currency";
 import { CONTACT_EMAIL } from "../lib/legal";
 
@@ -251,25 +251,28 @@ export default function PricingPage() {
     );
   };
 
+  // `approx` is the dollar value shown right beside a local-currency amount.
   const priceFor = (plan: Plan) => {
-    if (plan.id === "free") return { amount: formatMoney(0, shownCurrency), unit: "/ month", approx: "" };
-    if (plan.id === "enterprise") return { amount: "Custom", unit: "per seat", approx: "" };
+    if (plan.id === "free") return { amount: formatMoney(0, shownCurrency), unit: "/ month", approx: "", was: "" };
+    if (plan.id === "enterprise") return { amount: "Custom", unit: "per seat", approx: "", was: "" };
     const item = sku(CARD_PLAN[plan.id], term);
     if (!item) {
       const pricingLoaded = useAccount ? loaded : publicPrice.loaded;
-      return { amount: pricingLoaded ? "Unavailable" : "Loading…", unit: "", approx: "" };
+      return { amount: pricingLoaded ? "Unavailable" : "Loading…", unit: "", approx: "", was: "" };
     }
     if (CARD_PLAN[plan.id] === discountPlan && codeApplies && quote) {
       return {
         amount: formatMoney(quote.amount, quote.currency),
         unit: `first ${term === "annual" ? "year" : "month"}`,
-        approx: `was ${formatMoney(quote.listAmount, quote.currency)}`,
+        approx: quote.listAmount > 0 ? dollarEquivalent(item, quote.amount / quote.listAmount) : "",
+        was: `was ${formatMoney(quote.listAmount, quote.currency)}`,
       };
     }
     return {
       amount: formatMoney(item.amount, item.currency),
       unit: term === "annual" ? "/ year" : "/ month",
-      approx: item.baseAmount !== undefined && item.baseCurrency ? `≈ ${formatMoney(item.baseAmount, item.baseCurrency)}` : "",
+      approx: dollarEquivalent(item),
+      was: "",
     };
   };
 
@@ -477,8 +480,13 @@ export default function PricingPage() {
 
                 <div className="mt-5 flex flex-wrap items-baseline gap-x-1.5">
                   <span className="text-4xl font-semibold tracking-tight">{price.amount}</span>
+                  {price.approx && (
+                    <span className="text-lg font-semibold text-slate-600 dark:text-zinc-300" title="Value in US dollars at today's exchange rate">
+                      {price.approx}
+                    </span>
+                  )}
                   <span className="text-sm text-slate-500 dark:text-zinc-400">{price.unit}</span>
-                  {price.approx && <span className="text-xs text-slate-400 dark:text-zinc-500">{price.approx}</span>}
+                  {price.was && <span className="text-xs text-slate-400 dark:text-zinc-500">{price.was}</span>}
                 </div>
                 <p className="mt-1 h-5 text-xs font-semibold text-accent-text dark:text-accent">
                   {withCode
@@ -488,14 +496,38 @@ export default function PricingPage() {
 
                 <div className="mt-5">{ctaFor(plan)}</div>
 
-                <ul className="mt-6 flex-1 space-y-3">
-                  {plan.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-2.5 text-sm text-slate-700 dark:text-zinc-300">
-                      <Check size={16} className={cn("mt-0.5 shrink-0", featured ? "text-indigo-600 dark:text-indigo-300" : "text-sky-600/70 dark:text-sky-400/70")} />
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
+                <div className="mt-6 flex-1">
+                  <ul className="space-y-3">
+                    {plan.features.map((feature) => (
+                      <li key={feature} className="flex items-start gap-2.5 text-sm text-slate-700 dark:text-zinc-300">
+                        <Check size={16} className={cn("mt-0.5 shrink-0", featured ? "text-indigo-600 dark:text-indigo-300" : "text-sky-600/70 dark:text-sky-400/70")} />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  {/* Announced, not included yet: a clock, not a tick, and the note under it. */}
+                  {plan.comingSoon && plan.comingSoon.length > 0 && (
+                    <ul className="mt-4 space-y-3 border-t border-dashed border-slate-200 pt-4 dark:border-zinc-700">
+                      {plan.comingSoon.map((item) => (
+                        <li key={item} className="flex items-start gap-2.5 text-sm text-slate-500 dark:text-zinc-400">
+                          <Clock size={16} className="mt-0.5 shrink-0 text-slate-400 dark:text-zinc-500" />
+                          <span>
+                            {item}{" "}
+                            <span className="ml-0.5 whitespace-nowrap rounded-full border border-slate-200 px-1.5 py-0.5 text-[10px] font-semibold text-slate-500 dark:border-zinc-700 dark:text-zinc-400">
+                              Coming soon
+                            </span>
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {plan.note && (
+                    <p className="mt-3 text-[11px] leading-relaxed text-slate-500 dark:text-zinc-400">
+                      <span className="font-bold uppercase tracking-wide text-slate-600 dark:text-zinc-300">{plan.note.label}:</span>{" "}
+                      {plan.note.text}
+                    </p>
+                  )}
+                </div>
 
                 <p className="mt-6 text-[11px] leading-relaxed text-slate-400 dark:text-zinc-500">
                   {plan.id === "free"
@@ -513,7 +545,7 @@ export default function PricingPage() {
 
         {converted && (
           <p className="mx-auto mb-8 max-w-xl text-center text-xs text-slate-500 dark:text-zinc-400">
-            Prices in {currencyName(shownCurrency)} are converted from US dollars at today's exchange rate and rounded up.
+            The ≈ figure beside each price in {currencyName(shownCurrency)} is its value in US dollars at today's exchange rate.
             A plan keeps the amount you subscribed at for as long as it renews.
           </p>
         )}

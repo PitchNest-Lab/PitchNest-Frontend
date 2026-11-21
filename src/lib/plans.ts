@@ -1,6 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import { Sparkles, Rocket, Crown, Building2 } from "lucide-react";
-import { formatMoney } from "./billing";
+import { dollarEquivalent, formatMoney } from "./billing";
 
 /**
  * Single source of truth for the public pricing tiers.
@@ -33,6 +33,11 @@ import { formatMoney } from "./billing";
  * for, so the roadmap now lives in its own clearly-labelled list instead of
  * inside the thing they are being asked to buy.
  *
+ * ONE DELIBERATE EXCEPTION. Pro Founder announces investor access, at the
+ * owner's request. It lives in `comingSoon` and `note`, never in `features`:
+ * every surface shows those items apart from what the plan includes, tagged
+ * "Coming soon" and followed by the note that it is still in development.
+ *
  * The personas row is also corrected rather than enforced. The matrix claimed
  * "2 Personas" on Free and "3" on Founder, but nothing anywhere enforced that —
  * every tier has always received all ten, plus the multi-VC panel that was sold
@@ -49,7 +54,14 @@ export interface Plan {
   headline: string;
   tagline: string;
   price: string;
+  /** "≈ $7.67" beside a local-currency price; empty for dollars. */
+  priceApprox: string;
+  /** What the plan includes today. */
   features: string[];
+  /** Announced, not built: always shown apart from `features` and tagged "Coming soon". */
+  comingSoon?: string[];
+  /** The small print under `comingSoon`. */
+  note?: { label: string; text: string };
   featured: boolean;
   available: boolean;
   cta: { label: string; href: string };
@@ -82,10 +94,6 @@ export const IN_DEVELOPMENT: { label: string; blurb: string }[] = [
     blurb: "Draft a deck from your business details. Uploading and pitching an existing deck already works today.",
   },
   {
-    label: "Direct VC intro pathway",
-    blurb: "Warm introductions to funds matched to your stage and sector.",
-  },
-  {
     label: "Session audio replay",
     blurb: "Rewatch the session with the transcript and reactions in sync.",
   },
@@ -95,7 +103,7 @@ export const IN_DEVELOPMENT: { label: string; blurb: string }[] = [
   },
 ];
 
-const base: Omit<Plan, "price">[] = [
+const base: Omit<Plan, "price" | "priceApprox">[] = [
   {
     id: "free",
     name: "Free",
@@ -140,6 +148,15 @@ const base: Omit<Plan, "price">[] = [
       "Prioritised next steps and room-read feedback on the report",
       "Live market research woven into the panel",
     ],
+    comingSoon: [
+      "Real-investor practice",
+      "Vetted investor referrals",
+      "Scheduled investor pitches",
+    ],
+    note: {
+      label: "Investor access",
+      text: "In development • vetted startups only • subject to investor interest and scheduling",
+    },
     featured: true,
     available: true,
     cta: { label: "Upgrade to Pro Founder", href: "/pricing" },
@@ -196,7 +213,7 @@ export function getPlans(price: {
   amount: number | null;
   currency: string | null;
   days: number | null;
-  catalog?: { plan: string; term: string; amount: number; currency: string }[];
+  catalog?: { plan: string; term: string; amount: number; currency: string; baseAmount?: number; baseCurrency?: string }[];
 }): Plan[] {
   const cat = price?.catalog ?? [];
   const sku = (plan: string, term: string) =>
@@ -212,10 +229,15 @@ export function getPlans(price: {
   const founderAmount = founderMo?.amount ?? null; // Founder (prep)
 
   return base.map((p) => {
-    if (p.id === "pro") return { ...p, price: formatPrice(proAmount, currency, null) };
+    if (p.id === "pro")
+      return { ...p, price: formatPrice(proAmount, currency, null), priceApprox: dollarEquivalent(proMo) };
     if (p.id === "founder")
-      return { ...p, price: formatPrice(founderAmount, founderMo?.currency ?? currency, null) };
-    if (p.id === "enterprise") return { ...p, price: "Custom per seat" };
-    return { ...p, price: `${formatMoney(0, currency ?? "USD")} /mo` };
+      return {
+        ...p,
+        price: formatPrice(founderAmount, founderMo?.currency ?? currency, null),
+        priceApprox: dollarEquivalent(founderMo),
+      };
+    if (p.id === "enterprise") return { ...p, price: "Custom per seat", priceApprox: "" };
+    return { ...p, price: `${formatMoney(0, currency ?? "USD")} /mo`, priceApprox: "" };
   });
 }

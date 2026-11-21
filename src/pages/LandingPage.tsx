@@ -2,7 +2,7 @@ import React, { useEffect, useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight, Users, ShieldCheck, FileText, Target, TrendingUp, ChevronDown, Zap,
-  Phone, Mail, Menu, X, CheckCircle2, Mic, Keyboard, Lightbulb, Lock, MessageCircle, Trophy,
+  Phone, Mail, Menu, X, CheckCircle2, Mic, Keyboard, Lightbulb, Lock, MessageCircle, Trophy, Clock,
 } from 'lucide-react';
 import { motion } from 'motion/react';
 import { cn } from '../lib/utils';
@@ -428,6 +428,14 @@ export default function LandingPage() {
                     </div>
                     <p className={cn("font-display text-2xl font-semibold mb-1", plan.featured ? "text-accent" : "text-slate-900 dark:text-zinc-100")}>
                       {plan.price || (plan.id === "enterprise" ? "Custom" : "—")}
+                      {plan.price && plan.priceApprox && (
+                        <>
+                          {" "}
+                          <span className={cn("font-sans text-sm font-semibold", plan.featured ? "text-white/75" : "text-slate-500 dark:text-zinc-400")}>
+                            {plan.priceApprox}
+                          </span>
+                        </>
+                      )}
                     </p>
                     <p className={cn("text-xs mb-5", plan.featured ? "text-white/60" : "text-slate-500 dark:text-zinc-400")}>{plan.tagline}</p>
                     <ul className={cn("space-y-2 text-[13px] mb-6", plan.featured ? "text-white/80" : "text-slate-600 dark:text-zinc-400")}>
@@ -438,6 +446,24 @@ export default function LandingPage() {
                         </li>
                       ))}
                     </ul>
+                    {/* Announced, not included yet (lib/plans): a clock, not a tick. */}
+                    {plan.comingSoon && plan.comingSoon.length > 0 && (
+                      <div className={cn("-mt-2 mb-6 border-t border-dashed pt-3", plan.featured ? "border-white/20" : "border-slate-200 dark:border-zinc-700")}>
+                        <ul className={cn("space-y-2 text-[13px]", plan.featured ? "text-white/65" : "text-slate-500 dark:text-zinc-400")}>
+                          {plan.comingSoon.map((line) => (
+                            <li key={line} className="flex items-start gap-2">
+                              <Clock size={15} className="mt-0.5 shrink-0 opacity-70" />
+                              <span>{line} <span className="whitespace-nowrap text-[11px] opacity-80">(coming soon)</span></span>
+                            </li>
+                          ))}
+                        </ul>
+                        {plan.note && (
+                          <p className={cn("mt-2.5 text-[10px] leading-relaxed", plan.featured ? "text-white/55" : "text-slate-400 dark:text-zinc-500")}>
+                            <span className="font-bold uppercase tracking-wide">{plan.note.label}:</span> {plan.note.text}
+                          </p>
+                        )}
+                      </div>
+                    )}
                     <div className="mt-auto">
                       {!plan.available ? (
                         <span className="block w-full py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 text-center text-xs font-bold text-slate-400 dark:text-zinc-500 cursor-default">

@@ -2,7 +2,7 @@ import React, { createContext, useCallback, useContext, useMemo, useState } from
 import * as Dialog from "@radix-ui/react-dialog";
 import { Sparkles, Check, X, Loader2 } from "lucide-react";
 import { useBilling } from "../../contexts/BillingContext";
-import { defaultBillingMode, formatMoney } from "../../lib/billing";
+import { defaultBillingMode, dollarEquivalent, formatMoney } from "../../lib/billing";
 import { CONTACT_EMAIL } from "../../lib/legal";
 
 /**
@@ -82,8 +82,13 @@ export const UpgradeProvider: React.FC<{ children: React.ReactNode }> = ({ child
   // No hardcoded fallback amount. If the server catalogue hasn't answered yet,
   // the button drops the price and just says "Upgrade to Pro" — naming a figure
   // the checkout might not match is worse than naming none. The checkout page
-  // states the real amount before any money moves.
-  const priceLabel = info.price ? `${formatMoney(info.price.amount, info.price.currency)}/mo` : "";
+  // states the real amount before any money moves. A local-currency price
+  // carries its dollar value.
+  const proMonthly = info.catalog.find((item) => item.plan === "pro" && item.term === "monthly");
+  const approx = proMonthly?.currency === info.price?.currency ? dollarEquivalent(proMonthly) : "";
+  const priceLabel = info.price
+    ? `${formatMoney(info.price.amount, info.price.currency)}/mo${approx ? ` (${approx})` : ""}`
+    : "";
 
   const showUpgrade = useCallback((r: UpgradeReason = "generic") => {
     setReason(r);
@@ -150,7 +155,6 @@ export const UpgradeProvider: React.FC<{ children: React.ReactNode }> = ({ child
                     // It pays in the currency of the price on the button, on
                     // that price's default renewal option: some currencies
                     // offer manual renewal only.
-                    const proMonthly = info.catalog.find((item) => item.plan === "pro" && item.term === "monthly");
                     const ok = await upgrade({
                       plan: "pro",
                       term: "monthly",

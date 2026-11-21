@@ -48,6 +48,20 @@ export function formatMoney(amount: number, currency: string): string {
   }
 }
 
+/**
+ * "≈ $7.67" beside a local-currency price: the server's dollar value for it
+ * (the dollar price it was converted from, or a fixed price's value at today's
+ * rate). Empty for a dollar price. `share` prices a part of it, such as a
+ * discounted first month.
+ */
+export function dollarEquivalent(
+  item: { baseAmount?: number; baseCurrency?: string } | null | undefined,
+  share = 1,
+): string {
+  if (item?.baseAmount === undefined || !item.baseCurrency) return "";
+  return `≈ ${formatMoney(Math.round(item.baseAmount * share * 100) / 100, item.baseCurrency)}`;
+}
+
 /** "Nigerian Naira" for NGN, in the visitor's language; the code itself if unknown. */
 export function currencyName(currency: string): string {
   try {
