@@ -165,7 +165,7 @@ export default function PricingPage() {
 
   const close = () => {
     if ((window.history.state?.idx ?? 0) > 0) navigate(-1);
-    else navigate(signedIn ? "/home" : "/");
+    else navigate(signedIn ? "/dashboard" : "/");
   };
 
   const startCheckout = async (plan: PaidPlan) => {

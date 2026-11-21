@@ -18,7 +18,6 @@ import {
   UserRound,
   CalendarDays,
   Presentation,
-  Home,
   Landmark,
   Rocket,
   Briefcase,
@@ -78,7 +77,6 @@ function isActivePath(pathname: string, path: string) {
 const PRACTICE_AREA = /^\/(dashboard|setup|archive|replay|report)(\/|$)/;
 
 const PAGE_INFO: Array<{ test: (pathname: string) => boolean; title: string; area: string }> = [
-  { test: (p) => p === '/home', title: 'Home', area: 'Founder ecosystem' },
   { test: (p) => p === '/discover', title: 'Discover', area: 'Founder ecosystem' },
   { test: (p) => p.startsWith('/businesses/'), title: 'Business profile', area: 'Founder ecosystem' },
   { test: (p) => p.startsWith('/founders/'), title: 'Founder', area: 'Founder ecosystem' },
@@ -234,8 +232,8 @@ export default function AppLayout() {
   }, [location.pathname]);
 
   // Keep the founder menu focused on practice, feedback and opportunities.
+  // The practice dashboard is the founder's start page.
   const toolItems: NavItem[] = [
-    { icon: Home, label: 'Home', path: '/home' },
     { icon: LayoutDashboard, label: 'Practice dashboard', path: '/dashboard' },
     { icon: PlusCircle, label: 'Pre-Pitch Room', path: '/setup' },
     { icon: History, label: 'Pitch Replays', path: '/replay' },
@@ -253,7 +251,6 @@ export default function AppLayout() {
 
   // Put the core practice loop and opportunities in the phone tab bar.
   const mobileTabs: NavItem[] = [
-    { icon: Home, label: 'Home', path: '/home' },
     { icon: Mic, label: 'Practice', path: '/dashboard' },
     { icon: PlusCircle, label: 'New pitch', path: '/setup' },
     { icon: Megaphone, label: 'My pitches', path: '/archive' },
@@ -398,7 +395,7 @@ export default function AppLayout() {
         aria-label="Main navigation"
       >
         <div className="flex shrink-0 items-center justify-between px-1">
-          <LogoLink to={signedIn ? '/home' : '/'} showText size="md" />
+          <LogoLink to={signedIn ? '/dashboard' : '/'} showText size="md" />
           <div className="flex items-center gap-1 lg:hidden">
             <ThemeToggle />
             <button

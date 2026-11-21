@@ -72,7 +72,7 @@ export function GoogleOneTap() {
         localStorage.removeItem("pitchnest_startup_name");
         localStorage.removeItem("pitchnest_funding_stage");
         const data = await latest.current.loginWithGoogle(credential);
-        // "/" forwards signed-in founders to /home by itself. A new account
+        // "/" forwards signed-in founders to /dashboard by itself. A new account
         // onboards first, then comes back to this page (lib/returnTo).
         if (data?.redirectTo === "/onboarding") {
           rememberReturnTo(locationPath(window.location));

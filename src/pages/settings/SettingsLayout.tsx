@@ -91,7 +91,7 @@ export default function SettingsLayout() {
     const from = (location.state as { from?: string } | null)?.from;
     if (from) return navigate(from);
     if ((window.history.state?.idx ?? 0) > 0) return navigate(-1);
-    navigate('/home');
+    navigate('/dashboard');
   };
 
   if (!section) {

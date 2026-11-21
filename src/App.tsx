@@ -80,7 +80,6 @@ const ChallengesAdmin = lazyPage(() => import("./pages/staff/ChallengesAdmin"));
 const ChallengeAdmin = lazyPage(() => import("./pages/staff/ChallengeAdmin"));
 const StaffAnalytics = lazyPage(() => import("./pages/staff/AnalyticsPage"));
 const PitchArena = lazyPage(() => import("./pages/PitchArena"));
-const Home = lazyPage(() => import("./pages/Home"));
 const NotFound = lazyPage(() => import("./pages/NotFound"));
 
 function SurfaceGate({ enabled, children, allowChallengeFlow = false }: {
@@ -90,7 +89,8 @@ function SurfaceGate({ enabled, children, allowChallengeFlow = false }: {
 }) {
   const location = useLocation();
   const challengeFlow = allowChallengeFlow && location.state?.surfaceAccess === "opportunity-challenge";
-  return enabled || challengeFlow ? <>{children}</> : <Navigate to="/home" replace />;
+  // "/" sends founders to the practice dashboard and visitors to the landing page.
+  return enabled || challengeFlow ? <>{children}</> : <Navigate to="/" replace />;
 }
 
 export default function App() {
@@ -143,14 +143,6 @@ export default function App() {
                 nested ProtectedRoute. Sharing the layout keeps the sidebar
                 mounted when moving between the two. */}
             <Route element={<AppLayout />}>
-              <Route
-                path="/home"
-                element={
-                  <ErrorBoundary>
-                    <Home />
-                  </ErrorBoundary>
-                }
-              />
               <Route
                 path="/discover"
                 element={
@@ -386,6 +378,9 @@ export default function App() {
 
             {/* Safety Catch: Redirect old /live links to /room */}
             <Route path="/live" element={<Navigate to="/room" replace />} />
+            {/* The Home page is retired: old links and bookmarks go to "/",
+                which picks the dashboard or the landing page. */}
+            <Route path="/home" element={<Navigate to="/" replace />} />
 
             {/* Preserve the bad URL and explain what happened instead of
                 silently redirecting, which looked like a broken link. */}
@@ -414,15 +409,15 @@ function hasStoredFounderSession() {
 
 /**
  * "/" is the marketing landing page for visitors. Signed-in founders go
- * straight to the in-app Home feed. While the session is still being checked
- * the stored copy decides, so returning founders never see the landing page
- * flash; if the session turns out to be invalid, /home simply shows the
- * visitor view.
+ * straight to their practice dashboard. While the session is still being
+ * checked the stored copy decides, so returning founders never see the landing
+ * page flash; if the session turns out to be invalid, the dashboard's
+ * ProtectedRoute sends them to log in.
  */
 function HomeGate() {
   const { user, isLoading } = useAuth();
   const founder = user ? user.accountType !== "organization" : isLoading && hasStoredFounderSession();
-  if (founder) return <Navigate to="/home" replace />;
+  if (founder) return <Navigate to="/dashboard" replace />;
   return <LandingPage />;
 }
 
