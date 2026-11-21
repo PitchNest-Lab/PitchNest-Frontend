@@ -202,7 +202,9 @@ export default function ChallengePage() {
 
   const joined = entry?.joined === true ? (entry as ChallengeEntry) : null;
   const open = challenge.phase === "open";
-  const discount = challenge.discount;
+  // A code shows only while staff have it switched on; their preview of a
+  // challenge that is not public yet also shows an inactive one, marked so.
+  const discount = challenge.discount?.active || challenge.preview ? challenge.discount : null;
   const requiredPlanLabel = challenge.requiredPlan === "prep" ? "Founder" : "Pro Founder";
   const pricingPlan = challenge.requiredPlan === "prep" ? "founder" : "pro";
   const pricingLink = `/pricing?plan=${pricingPlan}${discount?.active ? `&code=${encodeURIComponent(discount.code)}` : ""}`;

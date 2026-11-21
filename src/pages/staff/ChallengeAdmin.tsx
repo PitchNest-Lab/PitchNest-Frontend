@@ -657,8 +657,8 @@ function DiscountTab({ challenge, onChanged }: { challenge: StaffChallenge; onCh
               disabled={busy !== null}
               onClick={() => {
                 const text = code.active
-                  ? `Deactivate ${code.code}? Checkouts with it stop working at once; payments already made are unaffected.`
-                  : `Activate ${code.code}? Founders can pay ${code.percentOff}% less with it. Do this only after a test payment on DEV.`;
+                  ? `Deactivate ${code.code}? Checkouts with it stop working at once, and founders stop seeing it: the Plans page hides its discount code box while no code is active. Payments already made are unaffected.`
+                  : `Activate ${code.code}? Founders can pay ${code.percentOff}% less with it, and the Plans page shows its discount code box. Do this only after a test payment on DEV.`;
                 if (window.confirm(text)) void run("active", () => saveStaffDiscount(authFetch, { active: !code.active }, code.id), code.active ? "Code deactivated." : "Code activated.");
               }}
               className={cn("mt-3 w-full px-4 py-2 text-sm", code.active ? "btn-secondary" : "btn-accent")}
@@ -670,6 +670,7 @@ function DiscountTab({ challenge, onChanged }: { challenge: StaffChallenge; onCh
         <div className="rounded-2xl border border-slate-200 bg-white p-4 text-xs text-slate-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
           <p className="font-bold text-slate-700 dark:text-zinc-200">How codes work</p>
           <ul className="mt-2 list-disc space-y-1 pl-4">
+            <li>Activate and Deactivate switch the code on and off. While any code is active, the Plans page shows a discount code box and the challenge page shows the code; with none active, both are hidden.</li>
             <li>The pricing page shows the discounted price; the server prices and checks the code again at checkout.</li>
             <li>A discounted payment is one-time (manual renewal), so it can never renew at the discounted price.</li>
             <li>Access starts only when Flutterwave confirms the payment. A failed or abandoned checkout frees the code again.</li>

@@ -89,6 +89,8 @@ interface BillingInfo {
   /** The active subscription, else the most recent one; null if none ever. */
   subscription: SubscriptionInfo | null;
   offer: OfferInfo;
+  /** A discount code is switched on (staff tools), so the pricing page shows its code box. */
+  discountCodes: boolean;
 }
 
 const DEFAULT_INFO: BillingInfo = {
@@ -102,6 +104,7 @@ const DEFAULT_INFO: BillingInfo = {
   currencies: [],
   subscription: null,
   offer: { freeMonths: 0, eligible: false },
+  discountCodes: false,
 };
 
 function readOffer(raw: any): OfferInfo {
@@ -187,6 +190,7 @@ export const BillingProvider: React.FC<{ children: React.ReactNode }> = ({ child
               }
             : null,
         offer: readOffer(body.offer),
+        discountCodes: body.discountCodes === true,
       });
     } catch (err) {
       console.warn("billing/plan threw:", err);

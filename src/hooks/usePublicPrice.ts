@@ -41,6 +41,8 @@ export interface PublicPrice {
   billingEnabled: boolean;
   /** Free months a first subscription gets; 0 when there is no offer. */
   freeMonths: number;
+  /** A discount code is switched on (staff tools), so the pricing page shows its code box. */
+  discountCodes: boolean;
   loaded: boolean;
 }
 
@@ -52,6 +54,7 @@ const EMPTY: PublicPrice = {
   currencies: [],
   billingEnabled: false,
   freeMonths: 0,
+  discountCodes: false,
   loaded: false,
 };
 
@@ -91,6 +94,7 @@ export function usePublicPrice(): PublicPrice {
           currencies: readCurrencies(body?.currencies),
           billingEnabled: !!body?.billingEnabled,
           freeMonths: Number.isInteger(body?.offer?.freeMonths) && body.offer.freeMonths > 0 ? body.offer.freeMonths : 0,
+          discountCodes: body?.discountCodes === true,
           loaded: true,
         });
       })

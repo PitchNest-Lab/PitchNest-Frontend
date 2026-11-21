@@ -103,6 +103,9 @@ export default function PricingPage() {
   const shownCurrency = catalog[0]?.currency ?? "USD";
   const converted = catalog.some((item) => item.baseAmount !== undefined);
   const billingEnabled = useAccount ? info.billingEnabled : publicPrice.billingEnabled;
+  // Staff switch codes on and off (Staff → Challenges → Discount); with none on,
+  // there is no code box and a ?code= link is ignored.
+  const codesOn = useAccount ? info.discountCodes : publicPrice.discountCodes;
   // Visitors see the offer as it stands for new subscribers; a signed-in user
   // sees it only while they still qualify.
   const freeMonths = useAccount
@@ -127,7 +130,7 @@ export default function PricingPage() {
   // The server prices the code for THIS account, term and currency; what it
   // says is what checkout charges. The selected plan determines where it applies.
   useEffect(() => {
-    if (!appliedCode || !signedIn || !loaded || !modeSku) {
+    if (!codesOn || !appliedCode || !signedIn || !loaded || !modeSku) {
       setQuote(null);
       return;
     }
@@ -149,7 +152,7 @@ export default function PricingPage() {
     return () => {
       cancelled = true;
     };
-  }, [appliedCode, signedIn, loaded, term, discountPlan, modeSku?.currency, modeSku?.amount, authFetch]);
+  }, [codesOn, appliedCode, signedIn, loaded, term, discountPlan, modeSku?.currency, modeSku?.amount, authFetch]);
 
   const codeApplies = Boolean(quote && quote.plan === discountPlan && quote.term === term && quote.currency === modeSku?.currency);
   const billingModes = codeApplies ? (["manual"] as BillingMode[]) : modeSku?.billingModes ?? ["auto_renew", "manual"];
@@ -317,8 +320,8 @@ export default function PricingPage() {
           </p>
         </div>
 
-        {/* Discount code */}
-        <div className="mx-auto mb-8 max-w-xl rounded-2xl border border-slate-200 bg-white/80 p-4 dark:border-zinc-800 dark:bg-zinc-900/70">
+        {/* Discount code: shown only while staff have a code switched on. */}
+        {codesOn && <div className="mx-auto mb-8 max-w-xl rounded-2xl border border-slate-200 bg-white/80 p-4 dark:border-zinc-800 dark:bg-zinc-900/70">
           <form
             className="flex flex-col gap-2 sm:flex-row sm:items-end"
             onSubmit={(event) => {
@@ -373,7 +376,7 @@ export default function PricingPage() {
           {signedIn && codeError && !checkingCode && (
             <p className="mt-2 text-xs font-semibold text-rose-600 dark:text-rose-400" role="alert">{codeError}</p>
           )}
-        </div>
+        </div>}
 
         {/* Billing period and currency */}
         <div className="mb-10 flex flex-wrap items-center justify-center gap-3">
