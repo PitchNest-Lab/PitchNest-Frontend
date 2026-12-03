@@ -267,8 +267,8 @@ const AIPanelist = ({
 
 const getArchetypeLabel = (archetype: string) => {
   if (archetype?.includes("Angel")) return "Angel investor panel";
-  if (archetype?.includes("Y Combinator")) return "YC partner panel";
-  if (archetype?.includes("Shark")) return "Shark Tank panel";
+  if (archetype?.includes("Y Combinator")) return "Top Accelerator Partner panel (simulated)";
+  if (archetype?.includes("Shark")) return "TV Deal Panel (simulated)";
   if (archetype?.includes("Private Equity")) return "PE diligence panel";
   if (archetype?.includes("Corporate")) return "Corporate VC panel";
   if (archetype?.includes("Family")) return "Family Office panel";
@@ -282,11 +282,11 @@ const PERSONA_ROLE_LABELS: Record<string, { marcus: string; sarah: string; chen:
   "Seed Stage - Venture Capital": { marcus: "Lead Partner", sarah: "Financial Analyst", chen: "Technical Partner" },
   "Angel Investor Group": { marcus: "Lead Angel", sarah: "Angel Investor", chen: "Angel Investor" },
   "Growth Stage - Venture Capital": { marcus: "Lead Partner", sarah: "Growth Analyst", chen: "Ops & Scale Partner" },
-  "Shark Tank Judge": { marcus: "Lead Shark", sarah: "Shark", chen: "Shark" },
+  "Shark Tank Judge": { marcus: "Lead investor", sarah: "Investor", chen: "Investor" },
   "Private Equity": { marcus: "Managing Partner", sarah: "PE Analyst", chen: "Diligence Partner" },
   "Strategic Corporate VC": { marcus: "Lead Partner", sarah: "Strategy Lead", chen: "Integration Partner" },
   "Family Office": { marcus: "Lead Advisor", sarah: "Wealth Advisor", chen: "Values Advisor" },
-  "Y Combinator Partner": { marcus: "Lead Partner", sarah: "Growth Partner", chen: "Product Partner" },
+  "Y Combinator Partner": { marcus: "Lead reviewer", sarah: "User growth reviewer", chen: "Product reviewer" },
   "ESG & Impact Investor": { marcus: "Lead Partner", sarah: "Impact Analyst", chen: "Sustainability Partner" },
   "Demo Presentation": { marcus: "Lead Reviewer", sarah: "UX Reviewer", chen: "Technical Reviewer" },
 };
@@ -731,6 +731,11 @@ export default function LivePitchRoom() {
     }
     return 15 * 60;
   });
+  const [serverTimeUp, setServerTimeUp] = useState(false);
+  const [timerGraceGranted, setTimerGraceGranted] = useState(false);
+  const [timerGraceSecondsLeft, setTimerGraceSecondsLeft] = useState<number | null>(null);
+  const [timerGraceTotalSeconds, setTimerGraceTotalSeconds] = useState(0);
+  const timerGraceEndsAtRef = useRef<number | null>(null);
 
   // Live per-panelist interest (panel mode only), pushed by the server.
   const [panelInterest, setPanelInterest] = useState<Record<string, string>>(
@@ -837,8 +842,9 @@ export default function LivePitchRoom() {
   // as before. This layer only OBSERVES existing conversation state — it never
   // feeds back into the panel, audio, or scoring.
   const [coachingTipsEnabled, setCoachingTipsEnabled] = useState(
-    () =>
-      (typeof window !== "undefined"
+    () => typeof pitchConfig?.tipsEnabled === "boolean"
+      ? pitchConfig.tipsEnabled
+      : (typeof window !== "undefined"
         ? window.localStorage?.getItem("pn_coaching_tips")
         : null) !== "off",
   );
@@ -1034,6 +1040,8 @@ export default function LivePitchRoom() {
   const [verdictMessages, setVerdictMessages] = useState<
     { speaker: string; text: string; verdict: "invest" | "pass" | "maybe" }[]
   >([]);
+  const [verdictPreliminary, setVerdictPreliminary] = useState(false);
+  const [preliminaryVerdictText, setPreliminaryVerdictText] = useState("");
   const verdictCountdownRef = useRef<NodeJS.Timeout | null>(null);
   const verdictMaxTimerRef = useRef<NodeJS.Timeout | null>(null);
   // Time-up safety net: when the clock hits 0 while a panelist is mid-turn we let
@@ -1052,12 +1060,6 @@ export default function LivePitchRoom() {
   }>({
     name: "Founder",
   });
-  const [scores, setScores] = useState<{
-    clarity: number | null;
-    confidence: number | null;
-    marketFit: number | null;
-    readiness: number | null;
-  }>({ clarity: null, confidence: null, marketFit: null, readiness: null });
 
   const [activeMobileTab, setActiveMobileTab] = useState<
     "room" | "panelists" | "vitals"
@@ -1413,6 +1415,11 @@ export default function LivePitchRoom() {
     if (!isPitching || isEvaluatingPitch || isConcluding || verdictPhase)
       return;
     if (timeLeft <= 0) {
+      // The browser clock may reach zero before the server's skew window and
+      // any explicitly granted speech grace have finished. Wait for the server
+      // signal before ending; the bounded fallback below covers old servers or
+      // a lost control message.
+      if (!serverTimeUp) return;
       // Time's up. Don't slam into the verdict phase on top of a panelist who is
       // still mid-turn — that overlapped the closing with an in-flight response
       // (the reported bug). Instead: start the evaluation now, mark the session
@@ -1463,7 +1470,29 @@ export default function LivePitchRoom() {
     }
     const timer = setInterval(() => setTimeLeft((prev) => prev - 1), 1000);
     return () => clearInterval(timer);
-  }, [isPitching, timeLeft, isEvaluatingPitch, isConcluding, verdictPhase]);
+  }, [isPitching, timeLeft, serverTimeUp, isEvaluatingPitch, isConcluding, verdictPhase]);
+
+  useEffect(() => {
+    if (!isPitching || timeLeft > 0 || serverTimeUp || timerGraceGranted) return;
+    const fallback = window.setTimeout(() => setServerTimeUp(true), 12_000);
+    return () => window.clearTimeout(fallback);
+  }, [isPitching, timeLeft, serverTimeUp, timerGraceGranted]);
+
+  useEffect(() => {
+    if (!timerGraceGranted || serverTimeUp) return;
+    const update = () => {
+      const endsAt = timerGraceEndsAtRef.current;
+      if (endsAt !== null) setTimerGraceSecondsLeft(Math.max(0, Math.ceil((endsAt - Date.now()) / 1000)));
+    };
+    update();
+    const interval = window.setInterval(update, 250);
+    const fallbackMs = Math.max(0, (timerGraceEndsAtRef.current ?? Date.now()) - Date.now()) + 8_000;
+    const fallback = window.setTimeout(() => setServerTimeUp(true), fallbackMs);
+    return () => {
+      window.clearInterval(interval);
+      window.clearTimeout(fallback);
+    };
+  }, [timerGraceGranted, serverTimeUp]);
 
   const formatTime = (seconds: number) => {
     const m = Math.floor(seconds / 60);
@@ -1621,6 +1650,9 @@ export default function LivePitchRoom() {
             ...pitchConfig,
             userId: user?.id,
             browserLanguages: Array.from(navigator.languages ?? []).slice(0, 5),
+            // Whether practice hints are on at the start; changes follow as
+            // tips_toggled. The server only records it, it never affects scores.
+            tipsEnabled: coachingTipsEnabled,
           },
           ...(isResumeRef.current
             ? {
@@ -1632,6 +1664,22 @@ export default function LivePitchRoom() {
       sentReadyForSocketRef.current = socket;
     }
   }, [isPitching, isConnected, socket, pitchConfig, user?.id]);
+
+  // Tell the server when the founder turns practice hints on or off mid-session
+  // (the starting value went with client_ready), so hint-aided answers can be
+  // flagged in the report.
+  const lastReportedTipsRef = useRef<boolean | null>(null);
+  useEffect(() => {
+    if (!isPitching || !socket || socket.readyState !== WebSocket.OPEN) return;
+    if (lastReportedTipsRef.current === null) {
+      lastReportedTipsRef.current = coachingTipsEnabled;
+      return;
+    }
+    if (lastReportedTipsRef.current !== coachingTipsEnabled) {
+      socket.send(JSON.stringify({ type: "tips_toggled", enabled: coachingTipsEnabled }));
+      lastReportedTipsRef.current = coachingTipsEnabled;
+    }
+  }, [coachingTipsEnabled, isPitching, socket]);
 
   // ── Raw PCM audio streaming to backend (Azure STT transcribes the user) ───
   useEffect(() => {
@@ -1838,8 +1886,7 @@ export default function LivePitchRoom() {
 
         if (
           sessionLockedRef.current &&
-          data.type !== "report" &&
-          data.type !== "SCORE_UPDATE"
+          data.type !== "report"
         ) {
           return;
         }
@@ -1981,9 +2028,48 @@ export default function LivePitchRoom() {
           return;
         }
 
+        // A grace banner is shown only when the server explicitly reports that
+        // its deadline policy granted one for speech already underway.
+        if (data.type === "time_grace") {
+          const seconds = Number(data.secondsRemaining);
+          if (Number.isInteger(seconds) && seconds > 0 && seconds <= 30) {
+            timerGraceEndsAtRef.current = Date.now() + seconds * 1000;
+            setTimerGraceTotalSeconds(seconds);
+            setTimerGraceSecondsLeft(seconds);
+            setTimerGraceGranted(true);
+            setTimeLeft(0);
+          }
+          return;
+        }
+
+        // The server's `time_up` closes the talking window after any granted
+        // grace. The client then follows its normal end-of-session flow.
+        if (data.type === "time_up") {
+          timerGraceEndsAtRef.current = null;
+          setTimerGraceGranted(false);
+          setTimerGraceSecondsLeft(null);
+          setServerTimeUp(true);
+          setTimeLeft(0);
+          return;
+        }
+
         // ── Handle verdict_message from server ─────────────────────────
 
         if (data.type === "verdict_message" && data.speaker && data.text) {
+          if (data.preliminary === true) {
+            setVerdictPreliminary(true);
+            setPreliminaryVerdictText(String(data.text));
+            setMessages((prev) => [
+              ...prev,
+              {
+                id: nextMessageId("verdict-preliminary"),
+                text: "Preliminary panel reactions: " + String(data.text),
+                type: "ai",
+                speaker: "Panel",
+              },
+            ]);
+            return;
+          }
           const verdictValue: "invest" | "pass" | "maybe" =
             data.verdict === "invest"
               ? "invest"
@@ -2008,6 +2094,7 @@ export default function LivePitchRoom() {
 
         // ── All verdicts done — wait for audio to finish, then end session ─
         if (data.type === "verdict_complete") {
+          if (data.preliminary === true) setVerdictPreliminary(true);
           verdictCompleteReceivedRef.current = true;
           if (activeSourcesRef.current.length === 0) {
             setTimeout(() => {
@@ -2314,10 +2401,6 @@ export default function LivePitchRoom() {
           return;
         }
 
-        if (data.type === "SCORE_UPDATE" && data.scores) {
-          setScores(data.scores);
-        }
-
         if (data.type === "idle_end") {
           setMessages((prev) => [
             ...prev,
@@ -2331,31 +2414,33 @@ export default function LivePitchRoom() {
           setTimeout(() => handleEndSession(), 1500);
         }
 
+        if (data.type === "session_saved") {
+          const savedId = Number(data.sessionId);
+          if (!Number.isSafeInteger(savedId) || savedId <= 0) return;
+          savedSessionIdRef.current = savedId;
+          if (fallbackTimerRef.current) clearTimeout(fallbackTimerRef.current);
+          if (statusIntervalRef.current) clearInterval(statusIntervalRef.current);
+          void attachPendingRecording();
+          navigate(`/report?session=${encodeURIComponent(String(savedId))}`, { replace: true });
+          return;
+        }
+
         if (data.type === "report") {
           if (fallbackTimerRef.current) clearTimeout(fallbackTimerRef.current);
           if (statusIntervalRef.current)
             clearInterval(statusIntervalRef.current);
 
-          savedSessionIdRef.current = data.sessionId || null;
+          const reportSessionId = Number(data.sessionId);
+          const hasSavedSessionId = Number.isSafeInteger(reportSessionId) && reportSessionId > 0;
+          savedSessionIdRef.current = hasSavedSessionId ? reportSessionId : null;
           void attachPendingRecording();
-
-          const finalizeNavigation = () => {
-            const mockSessionDbRow = {
-              id: data.sessionId,
-              business_name: pitchConfig?.businessName || "My Startup",
-              evaluation_report: data.data,
-              created_at: new Date().toISOString(),
-              video_url: "",
-              persistence_failed: data.persisted === false,
-            };
-            navigate(
-              `/report${data.sessionId ? `?session=${data.sessionId}` : ""}`,
-              { state: { session: mockSessionDbRow } },
-            );
-          };
-
-          // Navigate immediately so user sees evaluation results without waiting for video upload
-          finalizeNavigation();
+          if (hasSavedSessionId) {
+            navigate(`/report?session=${encodeURIComponent(String(reportSessionId))}`, { replace: true });
+          } else {
+            // This route state explains the save failure; it never searches for
+            // or opens the user's latest session.
+            navigate("/report", { replace: true, state: { session: { persistence_failed: data.persisted === false } } });
+          }
         }
       } catch (err) {}
     };
@@ -2484,9 +2569,14 @@ export default function LivePitchRoom() {
       clearTimeout(timeUpGraceRef.current);
       timeUpGraceRef.current = null;
     }
+    timerGraceEndsAtRef.current = null;
+    setTimerGraceGranted(false);
+    setTimerGraceSecondsLeft(null);
     setVerdictPhase(true);
     setIsConcluding(false);
     setVerdictMessages([]);
+    setVerdictPreliminary(false);
+    setPreliminaryVerdictText("");
     setVerdictCountdown(45);
     wakeAudio();
 
@@ -2657,7 +2747,7 @@ export default function LivePitchRoom() {
 
     fallbackTimerRef.current = setTimeout(() => {
       if (statusIntervalRef.current) clearInterval(statusIntervalRef.current);
-      navigate("/report");
+      navigate("/dashboard", { replace: true });
     }, 300000);
 
     const stopAndEvaluate = async () => {
@@ -2785,11 +2875,29 @@ export default function LivePitchRoom() {
       <FirstTimeTour
         tourKey="live-room"
         steps={[
-          { title: "You're in the room", body: "Once you start, the panel listens as you pitch. Speak naturally — they'll jump in with questions, just like a real investor meeting." },
-          { title: "Answer tips between questions", body: "After each question, a quick hint shows what to focus on in your answer. Toggle tips off any time for exam mode." },
-          { title: "End when you're done", body: "Hit End Session to wrap up — the panel stops, gives their verdicts, and you get a full scored report." },
+          { title: "You're in the room", body: "Once you start, the simulated panel listens as you pitch. Speak naturally — they'll jump in with questions, for practice." },
+          { title: "Practice hints", body: "When enabled in setup, a short practice hint can appear between Coach or Panel questions. Hints are recorded when shown and never change your score." },
+          { title: "End when you're done", body: "Hit End Session to wrap up. Any live reactions are preliminary; your validated feedback appears in the report." },
         ]}
       />
+      {timerGraceGranted && timerGraceSecondsLeft !== null && (
+        <div className="pointer-events-none absolute left-1/2 top-16 z-90 -translate-x-1/2 rounded-2xl border border-amber-300/40 bg-slate-950/90 px-4 py-3 text-white shadow-xl" role="status" aria-live="assertive">
+          <div className="flex items-center gap-3">
+            <svg className="h-12 w-12 -rotate-90" viewBox="0 0 44 44" aria-hidden="true">
+              <circle cx="22" cy="22" r="18" fill="none" stroke="rgba(255,255,255,0.2)" strokeWidth="3" />
+              <circle
+                cx="22" cy="22" r="18" fill="none" stroke="#fbbf24" strokeWidth="3" strokeLinecap="round"
+                strokeDasharray="113.1"
+                strokeDashoffset={113.1 * (1 - Math.max(0, timerGraceSecondsLeft) / Math.max(1, timerGraceTotalSeconds))}
+              />
+            </svg>
+            <div>
+              <p className="font-semibold">Time’s up — finish your thought</p>
+              <p className="font-mono text-sm text-amber-200">{formatTime(timerGraceSecondsLeft)} remaining</p>
+            </div>
+          </div>
+        </div>
+      )}
       <AnimatePresence>
         {roomState !== "live" && (
           <motion.div
@@ -2960,8 +3068,13 @@ export default function LivePitchRoom() {
             <p className="text-[10px] font-bold text-sky-600 dark:text-sky-400 uppercase mt-1 tracking-wider">
               {pitchConfig.mode === "solo"
                 ? "No interruptions"
-                : pitchConfig.investorArchetype}
+                : getArchetypeLabel(pitchConfig.investorArchetype)}
             </p>
+            {pitchConfig.mode === "panel" && (
+              <p className="text-[9px] text-slate-500 dark:text-zinc-500 mt-1">
+                Simulated practice feedback; no affiliation or endorsement.
+              </p>
+            )}
           </div>
           <div className="flex flex-col gap-2 overflow-y-auto flex-1 pr-2 custom-scrollbar">
             {pitchConfig.mode !== "solo" &&
@@ -3178,25 +3291,24 @@ export default function LivePitchRoom() {
                   )}
                 </button>
               )}
-              <button
-                onClick={toggleTipVisibility}
-                title={
-                  showCoachingTip
-                    ? "Hide the answer hint"
-                    : "Show an answer hint for the current question"
-                }
-                aria-pressed={showCoachingTip}
-                className={cn(
-                  "w-11 h-11 rounded-xl transition-all flex items-center justify-center cursor-pointer",
-                  showCoachingTip
-                    ? "bg-amber-400/30 text-amber-500 ring-2 ring-amber-400/40 hover:bg-amber-400/40"
-                    : coachingTipsEnabled
-                      ? "bg-amber-400/15 text-amber-500 hover:bg-amber-400/25"
-                      : "bg-slate-100 dark:bg-zinc-800 text-slate-400 dark:text-zinc-500 hover:bg-slate-200 dark:hover:bg-zinc-700",
-                )}
-              >
-                <Lightbulb size={20} />
-              </button>
+              {pitchConfig.mode !== "solo" && (
+                <button
+                  onClick={toggleTipVisibility}
+                  title={showCoachingTip ? "Hide practice hints" : "Show a practice hint for the current question"}
+                  aria-label="Practice hints"
+                  aria-pressed={showCoachingTip}
+                  className={cn(
+                    "w-11 h-11 rounded-xl transition-all flex items-center justify-center cursor-pointer",
+                    showCoachingTip
+                      ? "bg-amber-400/30 text-amber-500 ring-2 ring-amber-400/40 hover:bg-amber-400/40"
+                      : coachingTipsEnabled
+                        ? "bg-amber-400/15 text-amber-500 hover:bg-amber-400/25"
+                        : "bg-slate-100 dark:bg-zinc-800 text-slate-400 dark:text-zinc-500 hover:bg-slate-200 dark:hover:bg-zinc-700",
+                  )}
+                >
+                  <Lightbulb size={20} />
+                </button>
+              )}
 
               {/* Full-screen presentation mode (req 9) */}
               <button
@@ -3232,7 +3344,9 @@ export default function LivePitchRoom() {
                 <VolumeX size={18} />
                 <span className="whitespace-nowrap">
                   {verdictPhase
-                    ? "Getting Verdicts..."
+                    ? verdictPreliminary
+                      ? "Final feedback in report"
+                      : "Getting Verdicts..."
                     : isConcluding
                       ? "Concluding..."
                       : "End Session"}
@@ -3322,7 +3436,9 @@ export default function LivePitchRoom() {
                   onChange={(e) => setChatInput(e.target.value)}
                   placeholder={
                     verdictPhase
-                      ? "Panel is giving verdicts..."
+                      ? verdictPreliminary
+                        ? "Live reactions are preliminary..."
+                        : "Panel is preparing feedback..."
                       : "Type a message to the panel..."
                   }
                   disabled={verdictPhase}
@@ -3669,23 +3785,28 @@ export default function LivePitchRoom() {
                     <MonitorOff size={17} />
                   )}
                 </button>
-                {/* Req 12: same reusable show/hide as desktop. */}
-                <button
-                  onClick={toggleTipVisibility}
-                  title={showCoachingTip ? "Hide hint" : "Show hint"}
-                  aria-pressed={showCoachingTip}
-                  className={cn(
-                    "w-10 h-10 rounded-xl transition-all flex items-center justify-center cursor-pointer shrink-0",
-                    showCoachingTip
-                      ? "bg-amber-400 text-white shadow-md shadow-amber-400/20"
-                      : coachingTipsEnabled
-                        ? "bg-amber-400/20 text-amber-500"
-                        : "bg-slate-100 dark:bg-zinc-800 text-slate-400 dark:text-zinc-500",
-                  )}
-                >
-                  <Lightbulb size={17} />
-                </button>
-                <div className="w-px h-6 bg-slate-200 dark:bg-white/10 mx-1 shrink-0" />
+                {pitchConfig.mode !== "solo" && (
+                  <>
+                    {/* Same practice-hint control as desktop. */}
+                    <button
+                      onClick={toggleTipVisibility}
+                      title={showCoachingTip ? "Hide practice hints" : "Show a practice hint"}
+                      aria-label="Practice hints"
+                      aria-pressed={showCoachingTip}
+                      className={cn(
+                        "w-10 h-10 rounded-xl transition-all flex items-center justify-center cursor-pointer shrink-0",
+                        showCoachingTip
+                          ? "bg-amber-400 text-white shadow-md shadow-amber-400/20"
+                          : coachingTipsEnabled
+                            ? "bg-amber-400/20 text-amber-500"
+                            : "bg-slate-100 dark:bg-zinc-800 text-slate-400 dark:text-zinc-500",
+                      )}
+                    >
+                      <Lightbulb size={17} />
+                    </button>
+                    <div className="w-px h-6 bg-slate-200 dark:bg-white/10 mx-1 shrink-0" />
+                  </>
+                )}
                 <button
                   onClick={triggerConclusion}
                   disabled={
@@ -3698,7 +3819,9 @@ export default function LivePitchRoom() {
                   <VolumeX className="w-4 h-4 shrink-0" />
                   <span className="truncate">
                     {verdictPhase
-                      ? "Getting Verdicts..."
+                      ? verdictPreliminary
+                        ? "Final feedback in report"
+                        : "Getting Verdicts..."
                       : isConcluding
                         ? "Concluding..."
                         : "End Session"}
@@ -3813,8 +3936,13 @@ export default function LivePitchRoom() {
               <p className="text-[10px] font-bold text-sky-600 dark:text-sky-400 uppercase mt-1 tracking-wider">
                 {pitchConfig.mode === "solo"
                   ? "No interruptions"
-                  : pitchConfig.investorArchetype}
+                  : getArchetypeLabel(pitchConfig.investorArchetype)}
               </p>
+              {pitchConfig.mode === "panel" && (
+                <p className="text-[9px] text-slate-500 dark:text-zinc-500 mt-1">
+                  Simulated practice feedback; no affiliation or endorsement.
+                </p>
+              )}
             </div>
             <div className="flex-1 overflow-y-auto custom-scrollbar pr-1 min-h-0">
               {pitchConfig.mode !== "solo" ? (
@@ -3846,11 +3974,17 @@ export default function LivePitchRoom() {
               )}
             </div>
             {/* Verdict messages in panelists tab when verdict phase active */}
-            {verdictPhase && verdictMessages.length > 0 && (
+            {verdictPhase && (verdictMessages.length > 0 || verdictPreliminary) && (
               <div className="mt-3 shrink-0">
                 <p className="text-[9px] font-bold uppercase tracking-widest text-sky-500 mb-2">
-                  Verdicts
+                  {verdictPreliminary ? "Live reactions · preliminary" : "Verdicts"}
                 </p>
+                {verdictPreliminary && preliminaryVerdictText && (
+                  <div className="mb-2 rounded-xl border border-sky-500/20 bg-sky-500/5 p-2 text-[10px] text-slate-600 dark:text-slate-300">
+                    <span className="mr-1 font-bold uppercase tracking-wider text-sky-500">Preliminary</span>
+                    {preliminaryVerdictText}
+                  </div>
+                )}
                 <div className="space-y-2 max-h-32 overflow-y-auto">
                   {verdictMessages.map((vm, i) => (
                     <div

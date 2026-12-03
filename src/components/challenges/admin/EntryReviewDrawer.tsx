@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ExternalLink, Loader2, X } from "lucide-react";
 import { useAuth } from "../../../contexts/AuthContext";
 import { cn } from "../../../lib/utils";
+import { meanOfV1Categories } from "../../../lib/sessionScores";
 import {
   ENTRY_STATUS_LABELS,
   fetchStaffParticipant,
@@ -29,10 +30,11 @@ const PROFILE_FIELDS: Array<[string, string]> = [
   ["websiteUrl", "Website"],
 ];
 
+// A challenge entry's best v1 scores; null unless all four are present.
 const overall = (scores: Record<string, number> | null) => {
   if (!scores) return null;
   const values = ["delivery", "clarity", "scalability", "readiness"].map((key) => Number(scores[key]));
-  return values.every((v) => Number.isFinite(v)) ? Math.round(values.reduce((a, b) => a + b, 0) / 4) : null;
+  return values.every((v) => Number.isFinite(v)) ? meanOfV1Categories(scores) : null;
 };
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -67,6 +69,7 @@ export function EntryReviewDrawer({
   const [judgeNotes, setJudgeNotes] = useState("");
   const [shortlisted, setShortlisted] = useState(false);
   const locked = Boolean(challenge.resultsPublishedAt);
+  const scoreLabel = challenge.eligibleAssessmentVersion === "v2.0" ? "Pitch Performance" : "Overall score (v1)";
 
   const load = async () => {
     try {
@@ -154,16 +157,19 @@ export function EntryReviewDrawer({
 
             <Section title="Pitch (verified by PitchNest)">
               <p>
-                Best score <strong>{detail.bestScore ?? "none yet"}</strong>
+                Best {scoreLabel} <strong>{detail.bestScore ?? "none yet"}</strong>
                 {detail.bestScoreAt ? ` from ${new Date(detail.bestScoreAt).toLocaleString()}` : ""} · {detail.completedSessions} eligible complete
                 session{detail.completedSessions === 1 ? "" : "s"}
                 {detail.scoreFrozenAt ? " · frozen at the deadline" : ""}
               </p>
+              {challenge.eligibleAssessmentVersion === "v2.0" && challenge.v2TieBreaker === "investment_readiness" && (
+                <p className="mt-1 text-xs text-slate-500">Investment Readiness tie-breaker: {detail.bestTieBreakScore ?? "not scored"}</p>
+              )}
               {detail.sessions.length > 0 && (
                 <div className="mt-2 overflow-x-auto">
                   <table className="w-full min-w-[420px] text-left text-xs">
                     <thead className="text-slate-400">
-                      <tr><th className="py-1 pr-3">Session</th><th className="py-1 pr-3">When</th><th className="py-1 pr-3">Mode</th><th className="py-1 pr-3">Status</th><th className="py-1">Score</th></tr>
+                      <tr><th className="py-1 pr-3">Session</th><th className="py-1 pr-3">When</th><th className="py-1 pr-3">Mode</th><th className="py-1 pr-3">Status</th><th className="py-1">Score by version</th></tr>
                     </thead>
                     <tbody>
                       {detail.sessions.map((session) => (
@@ -172,12 +178,14 @@ export function EntryReviewDrawer({
                           <td className="py-1 pr-3">{new Date(session.createdAt).toLocaleString()}{!session.inWindow && " (after deadline)"}</td>
                           <td className="py-1 pr-3">{session.mode}</td>
                           <td className="py-1 pr-3">{session.status ?? "—"}</td>
-                          <td className="py-1">{overall(session.scores) ?? "—"}</td>
+                          <td className="py-1">{session.assessmentVersion === "v2.0"
+                            ? `V2 PP ${session.ppScore ?? "—"}${session.irScore === null ? "" : ` · IR ${session.irScore}`}`
+                            : `V1 ${overall(session.scores) ?? "—"}`}</td>
                         </tr>
                       ))}
                     </tbody>
                   </table>
-                  <p className="mt-1 text-[11px] text-slate-400">Only {challenge.eligibleSessionModes.join(" and ")} sessions with a complete evaluation inside the challenge window count.</p>
+                  <p className="mt-1 text-[11px] text-slate-400">Only {challenge.eligibleAssessmentVersion} {challenge.eligibleSessionModes.join(" and ")} sessions with a complete evaluation inside the challenge window count.</p>
                 </div>
               )}
             </Section>
@@ -260,7 +268,7 @@ export function EntryReviewDrawer({
               {locked && <p className="mt-2 text-xs text-slate-500">Results are published. Unpublish them to change reviews or scores.</p>}
             </Section>
 
-            <Section title={`Judging (pitch ${challenge.pitchWeight}% · profile ${100 - challenge.pitchWeight}%)`}>
+            <Section title={`Judging (${scoreLabel} ${challenge.pitchWeight}% · profile ${100 - challenge.pitchWeight}%)`}>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                 {PROFILE_CRITERIA.map(([key, label]) => (
                   <label key={key} className="block text-[11px] font-bold text-slate-600 dark:text-zinc-300">

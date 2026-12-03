@@ -27,6 +27,8 @@ import {
   type SessionMode,
 } from "../lib/sessionMode";
 import { buildRepitchState } from "../lib/repitch";
+import { legacyOverall } from "../lib/sessionScores";
+import { comparableScoreDeltas, sessionVersionOf, v2Headline } from "../lib/sessionComparisons";
 import { useAuth } from "../contexts/AuthContext";
 import { Skeleton } from "../components/Skeleton";
 import { LogoMark } from "../components/Logo";
@@ -40,7 +42,7 @@ import { LogoMark } from "../components/Logo";
  */
 async function copyShareUrl(url: string): Promise<void> {
   const note =
-    "Anyone with this link sees the score, the strengths and the fixes — not the transcript, and not the rest of the report. Turn it off any time from the same menu.";
+    "Anyone with this link sees the score card you previewed. The transcript, deck, answers and full report stay private. Turn the link off any time from the same menu.";
   try {
     await navigator.clipboard.writeText(url);
     alert(`Public link copied.\n\n${url}\n\n${note}`);
@@ -58,6 +60,11 @@ const PitchRow = ({
   date,
   duration,
   score,
+  assessmentVersion,
+  ppScore,
+  irScore,
+  ppDelta,
+  irDelta,
   mode,
   attemptsUsed,
   maxAttempts,
@@ -80,6 +87,11 @@ const PitchRow = ({
   date: string;
   duration: string;
   score: number;
+  assessmentVersion: "v1" | "v2" | "none";
+  ppScore: number | null;
+  irScore: number | null;
+  ppDelta: number | null;
+  irDelta: number | null;
   mode: SessionMode;
   /** Attempt state comes from the server (session.attempts) — the same numbers
    *  the session-start gate enforces. The frontend never counts attempts. */
@@ -95,7 +107,8 @@ const PitchRow = ({
   onSelectToggle: (id: number) => void;
   key?: React.Key;
 }) => {
-  const isIncomplete = score === 0;
+  const isIncomplete = assessmentVersion === "v1" && score === 0;
+  const sharingUnavailable = assessmentVersion === "none" || (assessmentVersion === "v2" && ppScore === null);
 
   return (
     <div className="group flex items-center gap-3 p-4 sm:p-6 bg-white dark:bg-zinc-900 border border-slate-100 dark:border-zinc-800 rounded-2xl hover:border-sky-200 dark:hover:border-sky-500/50 hover:shadow-lg hover:shadow-sky-50 dark:hover:shadow-none transition-all">
@@ -127,6 +140,9 @@ const PitchRow = ({
           {/* Each badge stays on one line; when space runs out a whole badge
               wraps to the next row instead of its text breaking inside it. */}
           <span className="flex flex-wrap items-center gap-1.5 mt-0.5">
+            <span className="inline-block whitespace-nowrap px-2 py-0.5 border border-violet-500/20 rounded-full text-[10px] font-bold uppercase tracking-widest bg-violet-500/10 text-violet-600 dark:text-violet-400">
+              {assessmentVersion === "v2" ? "Evaluation V2" : assessmentVersion === "v1" ? "Evaluation V1" : "Unscored"}
+            </span>
             <span
               className={cn(
                 "inline-block whitespace-nowrap px-2 py-0.5 border rounded-full text-[10px] font-bold uppercase tracking-widest",
@@ -186,6 +202,12 @@ const PitchRow = ({
         </div>
 
         {/* Score bar */}
+        {assessmentVersion === "v2" ? (
+          <div className="flex flex-col items-end gap-1 min-w-28 text-[11px] text-slate-500 dark:text-zinc-400">
+            <span>PP <strong className="text-slate-900 dark:text-zinc-100">{ppScore ?? "—"}</strong>{ppDelta !== null && ` (${ppDelta >= 0 ? `+${ppDelta}` : ppDelta})`}</span>
+            <span>IR <strong className="text-slate-900 dark:text-zinc-100">{irScore ?? "—"}</strong>{irDelta !== null && ` (${irDelta >= 0 ? `+${irDelta}` : irDelta})`}</span>
+          </div>
+        ) : (
         <div className="flex items-center gap-2 xl:w-28">
           <div className="flex-1 h-1.5 bg-slate-100 dark:bg-zinc-800 rounded-full overflow-hidden">
             <div
@@ -218,6 +240,7 @@ const PitchRow = ({
             </span>
           )}
         </div>
+        )}
       </div>
 
       {/* Actions */}
@@ -260,11 +283,11 @@ const PitchRow = ({
                 be a trap, so the revoke path is the same menu item.
               */}
               <DropdownMenu.Item
-                disabled={shareBusy || isIncomplete}
-                onSelect={shareBusy || isIncomplete ? undefined : onToggleShare}
+                disabled={shareBusy || isIncomplete || sharingUnavailable}
+                onSelect={shareBusy || isIncomplete || sharingUnavailable ? undefined : onToggleShare}
                 className={cn(
                   "flex items-center gap-2 px-3 py-2 text-xs font-bold rounded-lg outline-none select-none",
-                  shareBusy || isIncomplete
+                  shareBusy || isIncomplete || sharingUnavailable
                     ? "text-slate-400 dark:text-zinc-600 opacity-40 cursor-default"
                     : "text-slate-700 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800 cursor-pointer",
                 )}
@@ -276,7 +299,7 @@ const PitchRow = ({
                 ) : (
                   <Share2 size={14} />
                 )}
-                {isIncomplete ? "Share Pitch" : shareEnabled ? "Stop sharing" : "Share Pitch"}
+                {sharingUnavailable ? "Share after scoring" : isIncomplete ? "Share Pitch" : shareEnabled ? "Stop sharing" : "Preview and share"}
               </DropdownMenu.Item>
               {/* Req 14: after the 5th attempt (or past the practice window) the
                   pitch is read/replay/report-only. The server's
@@ -309,16 +332,10 @@ const PitchRow = ({
     </div>
   );
 };
-// Helper to compute overall score from evaluation_report
+// The v1 overall from the shared definition; 0 (shown as "no score") when the
+// session has none (failed, too short, or scored with Evaluation V2).
 function getOverallScore(report: any): number {
-  if (!report || !report.scores) return 0;
-  const s = report.scores;
-  const total =
-    (Number(s.delivery) || 0) +
-    (Number(s.clarity) || 0) +
-    (Number(s.scalability) || 0) +
-    (Number(s.readiness) || 0);
-  return Math.round(total / 4);
+  return legacyOverall(report) ?? 0;
 }
 
 // Helper to format date
@@ -347,19 +364,9 @@ function formatDuration(seconds: number): string {
 // cyclic or very deep chain can never hang the page.
 function computeAttemptInfo(
   sessions: any[],
-): Map<number, { attemptNumber: number; scoreDelta: number | null }> {
+): Map<number, { attemptNumber: number; scoreDelta: number | null; ppDelta: number | null; irDelta: number | null }> {
   const byId = new Map<number, any>(sessions.map((s) => [s.id, s]));
-  const overall = (s: any) => {
-    const sc = s?.evaluation_report?.scores || {};
-    return Math.round(
-      ((Number(sc.delivery) || 0) +
-        (Number(sc.clarity) || 0) +
-        (Number(sc.scalability) || 0) +
-        (Number(sc.readiness) || 0)) /
-        4,
-    );
-  };
-  const info = new Map<number, { attemptNumber: number; scoreDelta: number | null }>();
+  const info = new Map<number, { attemptNumber: number; scoreDelta: number | null; ppDelta: number | null; irDelta: number | null }>();
   for (const s of sessions) {
     let attemptNumber = 1;
     let cursor = s;
@@ -369,16 +376,28 @@ function computeAttemptInfo(
       attemptNumber++;
       cursor = byId.get(parentId);
     }
-    let scoreDelta: number | null = null;
+    let deltas = { overall: null as number | null, pitchPerformance: null as number | null, investmentReadiness: null as number | null };
     const parent = s.parent_session_id ? byId.get(s.parent_session_id) : null;
     if (parent) {
-      scoreDelta = overall(s) - overall(parent);
-    } else if (s.evaluation_report?.previous_attempt?.overallScore !== undefined) {
+      deltas = comparableScoreDeltas(s, parent);
+    } else if (s.evaluation_report?.previous_attempt) {
       // Parent row was deleted — fall back to the snapshot stored in the report.
-      scoreDelta =
-        overall(s) - (Number(s.evaluation_report.previous_attempt.overallScore) || 0);
+      const previous = s.evaluation_report.previous_attempt;
+      if (String(previous.assessmentVersion || "").startsWith("v2")) {
+        deltas = comparableScoreDeltas(s, {
+          assessment_version: previous.assessmentVersion,
+          mode: previous.mode,
+          assessment_v2: previous,
+        });
+      } else if (previous.assessmentVersion === "v1" && previous.mode === (s.mode || s.evaluation_report?.mode)) {
+        deltas = comparableScoreDeltas(s, {
+          assessment_version: "v1",
+          mode: previous.mode,
+          evaluation_report: { evaluationStatus: "complete", scores: previous.scores },
+        });
+      }
     }
-    info.set(s.id, { attemptNumber, scoreDelta });
+    info.set(s.id, { attemptNumber, scoreDelta: deltas.overall, ppDelta: deltas.pitchPerformance, irDelta: deltas.investmentReadiness });
   }
   return info;
 }
@@ -473,6 +492,23 @@ export default function MyPitchesArchive() {
         );
         return;
       }
+
+      const previewResponse = await authFetch(`/api/sessions/${id}/share-preview`);
+      // 409: nothing shareable yet (too short, failed, or still being assessed).
+      // Retrying would not help, so say so instead of the generic error.
+      if (previewResponse.status === 409) {
+        alert("This pitch can be shared once it has a completed score.");
+        return;
+      }
+      if (!previewResponse.ok) throw new Error(`preview unavailable (${previewResponse.status})`);
+      const preview = await previewResponse.json();
+      const scoreLines = preview.assessmentVersion === "v2.0"
+        ? [`Pitch Performance: ${preview.ppScore}/100`, `Investment Readiness: ${preview.irScore == null ? "Not assessed" : `${preview.irScore}/100`}`]
+        : [`Overall score (v1): ${preview.score}/100`, ...["delivery", "clarity", "scalability", "readiness"].map((key) => `${key}: ${preview.scores[key]}/100`)];
+      const approved = window.confirm(
+        `Preview of the public card for ${preview.businessName}\n\n${scoreLines.join("\n")}\n\nThe public card also shows the pitch date and mode. It does not show the transcript, deck, answers, financial details or full report. Anyone with the link can see the card until you turn sharing off.\n\nShare this card and copy its link?`,
+      );
+      if (!approved) return;
 
       const res = await authFetch(`/api/sessions/${id}/share`, {
         method: "POST",
@@ -672,7 +708,9 @@ export default function MyPitchesArchive() {
               (() => {
                 const attemptInfo = computeAttemptInfo(sessions);
                 return filteredSessions.map((session) => {
-                  const score = getOverallScore(session.evaluation_report);
+                  const assessmentVersion = sessionVersionOf(session);
+                  const headline = v2Headline(session);
+                  const score = assessmentVersion === "v1" ? getOverallScore(session.evaluation_report) : 0;
                   const name = session.business_name || "Untitled Pitch";
                   const date = formatDate(session.created_at);
                   const duration = formatDuration(
@@ -700,6 +738,11 @@ export default function MyPitchesArchive() {
                       date={date}
                       duration={duration}
                       score={score}
+                      assessmentVersion={assessmentVersion}
+                      ppScore={headline.pp}
+                      irScore={headline.ir}
+                      ppDelta={chain?.ppDelta ?? null}
+                      irDelta={chain?.irDelta ?? null}
                       mode={getSessionMode(session)}
                       attemptsUsed={Number(att.attemptsUsed) || 1}
                       maxAttempts={Number(att.maxAttempts) || 5}
@@ -751,7 +794,7 @@ export default function MyPitchesArchive() {
                 </div>
                 <div>
                   <p className="text-[10px] font-bold text-slate-400 dark:text-zinc-500 uppercase tracking-widest">
-                    Avg. Pitch Score
+                    Avg. Pitch Score (v1)
                   </p>
                   <p className="text-lg font-bold text-slate-900 dark:text-zinc-100">
                     {isLoading ? "—" : `${avgScore}/100`}

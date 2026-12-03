@@ -209,6 +209,8 @@ function SetupTab({ challenge, onSaved }: { challenge: StaffChallenge; onSaved: 
     terms: challenge.terms,
     pitchWeight: String(challenge.pitchWeight),
     eligibleSessionModes: challenge.eligibleSessionModes,
+    eligibleAssessmentVersion: challenge.eligibleAssessmentVersion,
+    v2TieBreaker: challenge.v2TieBreaker,
     minCompletedSessions: String(challenge.minCompletedSessions),
     requiredPlan: challenge.requiredPlan ?? "none",
     socialHandles: Object.fromEntries(SOCIAL_PLATFORMS.map((p) => [p, { handle: challenge.socialHandles[p]?.handle ?? "", url: challenge.socialHandles[p]?.url ?? "" }])) as Record<string, { handle: string; url: string }>,
@@ -224,6 +226,7 @@ function SetupTab({ challenge, onSaved }: { challenge: StaffChallenge; onSaved: 
 
   const set = <K extends keyof typeof form>(key: K, value: (typeof form)[K]) => setForm((f) => ({ ...f, [key]: value }));
   const pool = form.prizes.reduce((sum, value) => sum + (Number(value) || 0), 0);
+  const rulesLocked = challenge.status !== "draft";
 
   const save = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -240,17 +243,21 @@ function SetupTab({ challenge, onSaved }: { challenge: StaffChallenge; onSaved: 
         websiteUrl: form.websiteUrl,
         prizeCurrency: form.prizeCurrency,
         prizes: form.prizes.map((value) => Number(value)),
-        startsAt: fromLocalInput(form.startsAt),
-        submissionDeadline: fromLocalInput(form.submissionDeadline),
+        ...(!rulesLocked ? {
+          startsAt: fromLocalInput(form.startsAt),
+          submissionDeadline: fromLocalInput(form.submissionDeadline),
+          eligibility: form.eligibility,
+          requirements: form.requirements,
+          judgingCriteria: form.judgingCriteria,
+          pitchWeight: Number(form.pitchWeight),
+          eligibleSessionModes: form.eligibleSessionModes,
+          eligibleAssessmentVersion: form.eligibleAssessmentVersion,
+          v2TieBreaker: form.v2TieBreaker,
+          minCompletedSessions: Number(form.minCompletedSessions),
+          requiredPlan: form.requiredPlan,
+        } : {}),
         winnersAnnouncedOn: form.winnersAnnouncedOn || null,
-        eligibility: form.eligibility,
-        requirements: form.requirements,
-        judgingCriteria: form.judgingCriteria,
         terms: form.terms,
-        pitchWeight: Number(form.pitchWeight),
-        eligibleSessionModes: form.eligibleSessionModes,
-        minCompletedSessions: Number(form.minCompletedSessions),
-        requiredPlan: form.requiredPlan,
         socialHandles: form.socialHandles,
         promoEnabled: form.promoEnabled,
       });
@@ -332,21 +339,22 @@ function SetupTab({ challenge, onSaved }: { challenge: StaffChallenge; onSaved: 
 
         <fieldset className="grid gap-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900 sm:grid-cols-3">
           <legend className="px-1 text-sm font-extrabold text-slate-950 dark:text-white">Dates ({TIME_ZONE})</legend>
-          <Field label="Start" hint="Sessions count from here."><input type="datetime-local" value={form.startsAt} onChange={(e) => set("startsAt", e.target.value)} required className="input-field text-sm" /></Field>
-          <Field label="Submission deadline" hint="Entries close; scores freeze."><input type="datetime-local" value={form.submissionDeadline} onChange={(e) => set("submissionDeadline", e.target.value)} required className="input-field text-sm" /></Field>
+          <Field label="Start" hint="Sessions count from here."><input type="datetime-local" value={form.startsAt} onChange={(e) => set("startsAt", e.target.value)} disabled={rulesLocked} required className="input-field text-sm" /></Field>
+          <Field label="Submission deadline" hint="Entries close; scores freeze."><input type="datetime-local" value={form.submissionDeadline} onChange={(e) => set("submissionDeadline", e.target.value)} disabled={rulesLocked} required className="input-field text-sm" /></Field>
           <Field label="Winners announced"><input type="date" value={form.winnersAnnouncedOn} onChange={(e) => set("winnersAnnouncedOn", e.target.value)} className="input-field text-sm" /></Field>
         </fieldset>
 
         <fieldset className="grid gap-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900 sm:grid-cols-2">
           <legend className="px-1 text-sm font-extrabold text-slate-950 dark:text-white">Rules and judging</legend>
+          {rulesLocked && <p className="text-xs text-slate-500 dark:text-zinc-400 sm:col-span-2">Scoring and eligibility rules are fixed after publication.</p>}
           <Field label="Required plan">
-            <select value={form.requiredPlan} onChange={(e) => set("requiredPlan", e.target.value)} className="input-field text-sm">
+            <select value={form.requiredPlan} onChange={(e) => set("requiredPlan", e.target.value)} disabled={rulesLocked} className="input-field text-sm">
               <option value="pro">Pro Founder (paid)</option>
               <option value="prep">Founder or higher (paid)</option>
               <option value="none">No plan required</option>
             </select>
           </Field>
-          <Field label="Minimum complete sessions"><input type="number" min={1} max={20} value={form.minCompletedSessions} onChange={(e) => set("minCompletedSessions", e.target.value)} className="input-field text-sm" /></Field>
+          <Field label="Minimum complete sessions"><input type="number" min={1} max={20} value={form.minCompletedSessions} onChange={(e) => set("minCompletedSessions", e.target.value)} disabled={rulesLocked} className="input-field text-sm" /></Field>
           <div className="text-xs font-bold text-slate-600 dark:text-zinc-300">
             Session types that count
             <div className="mt-2 flex flex-wrap gap-3">
@@ -356,6 +364,7 @@ function SetupTab({ challenge, onSaved }: { challenge: StaffChallenge; onSaved: 
                     type="checkbox"
                     checked={form.eligibleSessionModes.includes(mode)}
                     onChange={(e) => set("eligibleSessionModes", e.target.checked ? [...form.eligibleSessionModes, mode] : form.eligibleSessionModes.filter((m) => m !== mode))}
+                    disabled={rulesLocked}
                     className="accent-indigo-600"
                   />
                   {label}
@@ -365,11 +374,28 @@ function SetupTab({ challenge, onSaved }: { challenge: StaffChallenge; onSaved: 
             <span className="mt-1 block text-[11px] font-normal text-slate-400">Coach sessions score more gently than investor sessions.</span>
           </div>
           <Field label="Pitch weight (%)" hint={`Business profile gets the remaining ${100 - (Number(form.pitchWeight) || 0)}%.`}>
-            <input type="number" min={0} max={100} value={form.pitchWeight} onChange={(e) => set("pitchWeight", e.target.value)} className="input-field text-sm" />
+            <input type="number" min={0} max={100} value={form.pitchWeight} onChange={(e) => set("pitchWeight", e.target.value)} disabled={rulesLocked} className="input-field text-sm" />
           </Field>
-          <Field label="Who can enter" className="sm:col-span-2"><textarea value={form.eligibility} onChange={(e) => set("eligibility", e.target.value)} maxLength={3000} rows={4} className="input-field resize-y text-sm" /></Field>
-          <Field label="Extra requirements (optional)" className="sm:col-span-2"><textarea value={form.requirements} onChange={(e) => set("requirements", e.target.value)} maxLength={5000} rows={3} className="input-field resize-y text-sm" /></Field>
-          <Field label="Judging criteria" className="sm:col-span-2"><textarea value={form.judgingCriteria} onChange={(e) => set("judgingCriteria", e.target.value)} maxLength={3000} rows={4} className="input-field resize-y text-sm" /></Field>
+          <Field label="Assessment version" hint="A challenge counts one score version. This rule locks after publication.">
+            <select value={form.eligibleAssessmentVersion} onChange={(e) => set("eligibleAssessmentVersion", e.target.value as "v1" | "v2.0")} disabled={challenge.status !== "draft"} className="input-field text-sm">
+              <option value="v1">V1 overall score</option>
+              <option value="v2.0">V2 Pitch Performance</option>
+            </select>
+          </Field>
+          {form.eligibleAssessmentVersion === "v2.0" && (
+            <Field label="V2 score tie-breaker" hint="Used only when Pitch Performance scores are equal.">
+              <select value={form.v2TieBreaker} onChange={(e) => set("v2TieBreaker", e.target.value as "none" | "investment_readiness")} disabled={challenge.status !== "draft"} className="input-field text-sm">
+                <option value="investment_readiness">Investment Readiness</option>
+                <option value="none">None; earliest session wins</option>
+              </select>
+            </Field>
+          )}
+          {form.eligibleAssessmentVersion === "v2.0" && !challenge.v2ActivationApprovedAt && (
+            <p className="text-xs text-amber-700 dark:text-amber-300 sm:col-span-2">Challenge-specific V2 scoring approval is required before publication.</p>
+          )}
+          <Field label="Who can enter" className="sm:col-span-2"><textarea value={form.eligibility} onChange={(e) => set("eligibility", e.target.value)} disabled={rulesLocked} maxLength={3000} rows={4} className="input-field resize-y text-sm" /></Field>
+          <Field label="Extra requirements (optional)" className="sm:col-span-2"><textarea value={form.requirements} onChange={(e) => set("requirements", e.target.value)} disabled={rulesLocked} maxLength={5000} rows={3} className="input-field resize-y text-sm" /></Field>
+          <Field label="Judging criteria" className="sm:col-span-2"><textarea value={form.judgingCriteria} onChange={(e) => set("judgingCriteria", e.target.value)} disabled={rulesLocked} maxLength={3000} rows={4} className="input-field resize-y text-sm" /></Field>
           <Field label="Terms and conditions" className="sm:col-span-2"><textarea value={form.terms} onChange={(e) => set("terms", e.target.value)} maxLength={15000} rows={10} className="input-field resize-y text-sm" /></Field>
         </fieldset>
 
@@ -736,8 +762,8 @@ function EntriesTab({ challenge, onChanged }: { challenge: StaffChallenge; onCha
     );
     const by = (value: number | null) => (value === null ? -1 : value);
     return [...list].sort((a, b) =>
-      sort === "final" ? by(b.finalScore) - by(a.finalScore) || by(b.bestScore) - by(a.bestScore)
-      : sort === "score" ? by(b.bestScore) - by(a.bestScore)
+      sort === "final" ? by(b.finalScore) - by(a.finalScore) || by(b.bestScore) - by(a.bestScore) || by(b.bestTieBreakScore) - by(a.bestTieBreakScore)
+      : sort === "score" ? by(b.bestScore) - by(a.bestScore) || by(b.bestTieBreakScore) - by(a.bestTieBreakScore)
       : sort === "name" ? a.name.localeCompare(b.name)
       : sort === "oldest" ? a.joinedAt.localeCompare(b.joinedAt)
       : b.joinedAt.localeCompare(a.joinedAt),
@@ -745,8 +771,8 @@ function EntriesTab({ challenge, onChanged }: { challenge: StaffChallenge; onCha
   }, [rows, query, statusFilter, eligibility, subscription, sort]);
 
   const exportCsv = () => {
-    const header = ["Name", "Email", "Joined", "Subscription", "Sessions", "Best score", "Business", "Post", "Status", "Eligible", "Profile score", "Final score", "Place"];
-    const lines = shown.map((r) => [r.name, r.email, r.joinedAt, r.subscription, r.completedSessions, r.bestScore ?? "", r.business?.name ?? "", r.socialPostUrl ?? "", r.status, r.eligible ? "yes" : "no", r.profileScore ?? "", r.finalScore ?? "", r.placement ?? ""]);
+    const header = ["Name", "Email", "Joined", "Subscription", "Sessions", challenge.eligibleAssessmentVersion === "v2.0" ? "Pitch Performance (V2)" : "Overall score (V1)", "IR tie-breaker", "Business", "Post", "Status", "Eligible", "Profile score", "Final score", "Place"];
+    const lines = shown.map((r) => [r.name, r.email, r.joinedAt, r.subscription, r.completedSessions, r.bestScore ?? "", r.bestTieBreakScore ?? "", r.business?.name ?? "", r.socialPostUrl ?? "", r.status, r.eligible ? "yes" : "no", r.profileScore ?? "", r.finalScore ?? "", r.placement ?? ""]);
     // Founders write their names and business names. A cell that starts like a
     // formula gets a leading ' so a spreadsheet shows it as text, never runs it.
     const cell = (v: unknown) => {
@@ -808,7 +834,7 @@ function EntriesTab({ challenge, onChanged }: { challenge: StaffChallenge; onCha
                 <th className="px-3 py-2">Joined</th>
                 <th className="px-3 py-2">Plan</th>
                 <th className="px-3 py-2">Sessions</th>
-                <th className="px-3 py-2">Best</th>
+                <th className="px-3 py-2">{challenge.eligibleAssessmentVersion === "v2.0" ? "PP (V2)" : "Overall (V1)"}</th>
                 <th className="px-3 py-2">Business</th>
                 <th className="px-3 py-2">Post</th>
                 <th className="px-3 py-2">Status</th>
@@ -826,7 +852,7 @@ function EntriesTab({ challenge, onChanged }: { challenge: StaffChallenge; onCha
                   <td className="px-3 py-2 text-xs">{new Date(row.joinedAt).toLocaleDateString()}</td>
                   <td className="px-3 py-2 text-xs">{SUBSCRIPTION_LABELS[row.subscription]}</td>
                   <td className="px-3 py-2 text-xs">{row.completedSessions}</td>
-                  <td className="px-3 py-2 font-bold">{row.bestScore ?? "—"}{!row.pitchScoreValid && <span className="ml-1 text-[10px] text-rose-600">invalid</span>}</td>
+                  <td className="px-3 py-2 font-bold">{row.bestScore ?? "—"}{challenge.eligibleAssessmentVersion === "v2.0" && challenge.v2TieBreaker === "investment_readiness" && row.bestTieBreakScore !== null && <span className="ml-1 block text-[10px] font-medium text-slate-500">IR {row.bestTieBreakScore}</span>}{!row.pitchScoreValid && <span className="ml-1 text-[10px] text-rose-600">invalid</span>}</td>
                   <td className="px-3 py-2 text-xs">
                     {row.business ? <>{row.business.name}<span className="block text-slate-400">{row.business.published ? `${row.business.percent}%` : "not published"}</span></> : "—"}
                   </td>
@@ -878,7 +904,7 @@ function WinnersTab({ challenge, onChanged }: { challenge: StaffChallenge; onCha
 
   const approved = (rows ?? [])
     .filter((r) => r.status === "approved")
-    .sort((a, b) => (b.finalScore ?? -1) - (a.finalScore ?? -1) || (b.bestScore ?? -1) - (a.bestScore ?? -1));
+    .sort((a, b) => (b.finalScore ?? -1) - (a.finalScore ?? -1) || (b.bestScore ?? -1) - (a.bestScore ?? -1) || (b.bestTieBreakScore ?? -1) - (a.bestTieBreakScore ?? -1));
   const chosen = Object.values(picks).filter(Boolean);
   const duplicate = chosen.length !== new Set(chosen).size;
   const allPlaced = challenge.prizes.every((p) => picks[p.place]);
@@ -956,7 +982,7 @@ function WinnersTab({ challenge, onChanged }: { challenge: StaffChallenge; onCha
                   <option value="">Choose an approved entry…</option>
                   {approved.map((r) => (
                     <option key={r.id} value={r.id}>
-                      {r.business?.name ?? r.name} — final {r.finalScore ?? "not judged"} · pitch {r.bestScore ?? "—"}{r.shortlisted ? " · shortlisted" : ""}
+                      {r.business?.name ?? r.name} — final {r.finalScore ?? "not judged"} · pitch {r.bestScore ?? "—"}{challenge.eligibleAssessmentVersion === "v2.0" && challenge.v2TieBreaker === "investment_readiness" && r.bestTieBreakScore !== null ? ` · IR ${r.bestTieBreakScore}` : ""}{r.shortlisted ? " · shortlisted" : ""}
                     </option>
                   ))}
                 </select>

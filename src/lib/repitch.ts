@@ -1,4 +1,5 @@
 import { getSessionMode } from "./sessionMode";
+import { meanOfV1Categories } from "./sessionScores";
 
 export interface RepitchState {
   parentSessionId: number;
@@ -44,9 +45,7 @@ export function buildRepitchState(session: any): RepitchState {
     scalability: Number(s.scalability) || 0,
     readiness: Number(s.readiness) || 0,
   };
-  const overallScore = Math.round(
-    (scores.delivery + scores.clarity + scores.scalability + scores.readiness) / 4,
-  );
+  const overallScore = meanOfV1Categories(scores);
 
   return {
     parentSessionId: session.id,

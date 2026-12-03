@@ -482,7 +482,10 @@ export default function ChallengePage() {
           </p>
           {challenge.judgingCriteria && <div className="mt-3"><TextBlock text={challenge.judgingCriteria} /></div>}
           <p className="mt-3 text-xs text-slate-500 dark:text-zinc-400">
-            Your pitch score is read from PitchNest's own reports. A screenshot is supporting evidence only and never changes your score.
+            {challenge.scoreAssessmentVersion === "v2.0"
+              ? `Only V2 sessions count. The pitch portion uses Pitch Performance${challenge.v2TieBreaker === "investment_readiness" ? ", with Investment Readiness used to break equal pitch scores" : ""}.`
+              : "Only V1 sessions count. The pitch portion uses the V1 overall score."}
+            {" "}Scores are read from PitchNest's own reports. A screenshot is supporting evidence only and never changes your score.
           </p>
         </div>
       </section>

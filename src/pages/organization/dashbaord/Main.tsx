@@ -57,7 +57,7 @@ import ProgramFormsPanel from "./ProgramFormsPanel";
 
 export type MemberRole = "Owner" | "Admin" | "Member" | "Founder";
 export type MemberStatus = "active" | "invited" | "suspended";
-export type PitchStatus = "Incomplete" | "Needs Work" | "Good" | "Excellent";
+export type PitchStatus = "Incomplete" | "Pending" | "Needs Work" | "Good" | "Excellent";
 export type ReportStatus = "ready" | "processing";
 export type Industry =
   | "Fintech"
@@ -94,11 +94,13 @@ export interface OrgOverview {
   totalSeats: number;
   usedSeats: number;
   totalPitches: number;
-  avgPitchScore: number; // 0-100
+  avgPitchScore: number | null; // v1 only
   activeFoundersThisWeek: number;
-  avgReadinessScore: number; // 0-100, aggregate pitch-readiness across founders
+  avgReadinessScore: number | null; // v1 only
   completionRate: number; // 0-100, % of pitches that were fully delivered
-  avgScoreImprovement: number; // avg point gain from a founder's first to latest scored pitch
+  avgScoreImprovement: number | null; // v1 comparable pairs only
+  avgPitchPerformanceV2?: number | null;
+  avgInvestmentReadinessV2?: number | null;
 }
 
 export interface Member {
@@ -113,6 +115,8 @@ export interface Member {
   lastActiveAt: string | null; // ISO date
   totalPitches: number;
   avgScore: number | null;
+  avgPitchPerformanceV2?: number | null;
+  avgInvestmentReadinessV2?: number | null;
   cohort: string;
   industry: Industry;
   fundingStage: FundingStage;
@@ -147,6 +151,9 @@ export interface FounderPitch {
   panelType: string;
   status: PitchStatus;
   score: number | null;
+  assessmentVersion?: string;
+  ppScore?: number | null;
+  irScore?: number | null;
 }
 
 export interface FounderDrilldown {
@@ -159,8 +166,10 @@ export interface FounderDrilldown {
   fundingStage: FundingStage;
   totalPitches: number;
   avgScore: number | null;
+  avgPitchPerformanceV2?: number | null;
+  avgInvestmentReadinessV2?: number | null;
   bestScore: number | null;
-  readinessScore: number; // 0-100, model's aggregate readiness-to-pitch signal
+  readinessScore: number | null; // v1 only
   completionRate: number; // 0-100, % of this founder's pitches that were fully delivered
   scoreImprovement: number; // latest scored pitch minus first scored pitch
   scoreHistory: { date: string; score: number }[]; // oldest first, for trend chart
@@ -177,7 +186,9 @@ export interface Report {
   rangeEnd: string;
   totalPitches: number;
   completionRate: number;
-  avgScore: number;
+  avgScore: number | null;
+  avgPitchPerformanceV2?: number | null;
+  avgInvestmentReadinessV2?: number | null;
   activeFounders: number;
   status: ReportStatus;
 }
@@ -190,11 +201,14 @@ export interface Replay {
   panelType: string;
   status: string;
   score: number | null;
+  assessmentVersion?: string;
+  ppScore?: number | null;
+  irScore?: number | null;
   replayUrl: string | null;
 }
 
 export interface ReadinessAggregation {
-  overallScore: number; // 0-100
+  overallScore: number | null; // v1 only
   byCohort: { cohort: string; score: number }[];
   byIndustry: { industry: Industry; score: number }[];
   byFundingStage: { stage: FundingStage; score: number }[];
@@ -208,7 +222,7 @@ export interface CompletionMetrics {
 }
 
 export interface ScoreImprovementSummary {
-  avgImprovement: number; // org-wide avg point gain
+  avgImprovement: number | null; // v1 comparable pairs only
   topImprovers: {
     memberId: string;
     name: string;
@@ -273,6 +287,7 @@ const deriveAnalytics = (founders: FounderDrilldown[]) => {
   const byKey = <K extends string>(getKey: (f: FounderDrilldown) => K) => {
     const map: Record<string, number[]> = {};
     founders.forEach((f) => {
+      if (f.readinessScore === null) return;
       const k = getKey(f);
       (map[k] ||= []).push(f.readinessScore);
     });
@@ -282,12 +297,13 @@ const deriveAnalytics = (founders: FounderDrilldown[]) => {
     }));
   };
 
+  const readinessFounders = founders.filter((f) => f.readinessScore !== null);
   const readiness: ReadinessAggregation = {
-    overallScore: founders.length
+    overallScore: readinessFounders.length
       ? Math.round(
-          founders.reduce((a, f) => a + f.readinessScore, 0) / founders.length,
+          readinessFounders.reduce((a, f) => a + (f.readinessScore ?? 0), 0) / readinessFounders.length,
         )
-      : 0,
+      : null,
     byCohort: byKey((f) => f.cohort).map((x) => ({
       cohort: x.key,
       score: x.score,
@@ -342,13 +358,14 @@ const deriveAnalytics = (founders: FounderDrilldown[]) => {
       avgScore: Math.round(vals.reduce((a, b) => a + b, 0) / vals.length),
     }));
 
+  const comparableFounders = founders.filter((f) => f.scoreHistory.length >= 2);
   const scoreImprovementSummary: ScoreImprovementSummary = {
-    avgImprovement: founders.length
+    avgImprovement: comparableFounders.length
       ? Math.round(
-          founders.reduce((a, f) => a + f.scoreImprovement, 0) /
-            founders.length,
+          comparableFounders.reduce((a, f) => a + f.scoreImprovement, 0) /
+            comparableFounders.length,
         )
-      : 0,
+      : null,
     topImprovers,
     monthlyTrend,
   };
@@ -392,6 +409,7 @@ const SectionHeading: React.FC<{ title: string; action?: React.ReactNode }> = ({
 const statusStyles: Record<PitchStatus, string> = {
   Incomplete:
     "bg-slate-200/70 text-slate-600 dark:bg-white/10 dark:text-slate-300",
+  Pending: "bg-sky-100 text-sky-700 dark:bg-sky-400/10 dark:text-sky-300",
   "Needs Work":
     "bg-amber-100 text-amber-700 dark:bg-amber-400/10 dark:text-amber-300",
   Good: "bg-emerald-100 text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-300",
@@ -406,6 +424,8 @@ const StatusPill: React.FC<{ status: PitchStatus }> = ({ status }) => (
     {status}
   </span>
 );
+
+const formatScore = (value: number | null | undefined) => value == null ? "—" : `${value}/100`;
 
 const memberStatusStyles: Record<
   MemberStatus,
@@ -1438,10 +1458,9 @@ const OverviewTab: React.FC<{
         </h1>
         <p className="text-indigo-50/90 max-w-xl text-sm leading-relaxed">
           {data.overview.activeFoundersThisWeek} founders pitched this week
-          across {data.overview.totalPitches} sessions. Average score is
-          currently {data.overview.avgPitchScore}/100, up{" "}
-          {data.overview.avgScoreImprovement} points per founder since they
-          started.
+          across {data.overview.totalPitches} sessions.
+          {data.overview.avgPitchScore !== null && ` Average V1 score: ${formatScore(data.overview.avgPitchScore)}.`}
+          {data.overview.avgPitchPerformanceV2 != null && ` Average V2 Pitch Performance: ${formatScore(data.overview.avgPitchPerformanceV2)}.`}
         </p>
       </div>
 
@@ -1468,14 +1487,26 @@ const OverviewTab: React.FC<{
         />
         <StatCard
           icon={<TrendingUp className="w-4 h-4" />}
-          label="Avg pitch score"
-          value={`${data.overview.avgPitchScore}/100`}
+          label="Avg pitch score (v1)"
+          value={formatScore(data.overview.avgPitchScore)}
           onClick={() => onNavigate("founders")}
         />
         <StatCard
           icon={<Gauge className="w-4 h-4" />}
-          label="Avg readiness score"
-          value={`${data.overview.avgReadinessScore}/100`}
+          label="Avg readiness (v1)"
+          value={formatScore(data.overview.avgReadinessScore)}
+          onClick={() => onNavigate("founders")}
+        />
+        <StatCard
+          icon={<TrendingUp className="w-4 h-4" />}
+          label="Avg Pitch Performance (v2)"
+          value={formatScore(data.overview.avgPitchPerformanceV2)}
+          onClick={() => onNavigate("founders")}
+        />
+        <StatCard
+          icon={<Gauge className="w-4 h-4" />}
+          label="Avg Investment Readiness (v2)"
+          value={formatScore(data.overview.avgInvestmentReadinessV2)}
           onClick={() => onNavigate("founders")}
         />
         <StatCard
@@ -1581,7 +1612,7 @@ const OverviewTab: React.FC<{
       <div className="grid lg:grid-cols-3 gap-5">
         <GlassCard className="p-6">
           <OverviewPanelHeader
-            title="Readiness aggregation"
+            title="Readiness (v1) aggregation"
             onView={() => onNavigate("founders")}
           />
           <div className="flex items-center gap-3 mb-5">
@@ -1590,10 +1621,10 @@ const OverviewTab: React.FC<{
             </div>
             <div>
               <p className="text-2xl font-bold text-slate-900 dark:text-white">
-                {data.readiness.overallScore}/100
+                {formatScore(data.readiness.overallScore)}
               </p>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                Org-wide pitch readiness
+                Org-wide pitch readiness (v1)
               </p>
             </div>
           </div>
@@ -1664,10 +1695,10 @@ const OverviewTab: React.FC<{
             </div>
             <div>
               <p className="text-2xl font-bold text-slate-900 dark:text-white">
-                +{data.scoreImprovementSummary.avgImprovement} pts
+                {data.scoreImprovementSummary.avgImprovement === null ? "—" : `${data.scoreImprovementSummary.avgImprovement} pts`}
               </p>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                Avg gain, first to latest pitch
+                Avg V1 gain, first to latest comparable pitch
               </p>
             </div>
           </div>
@@ -1720,7 +1751,7 @@ const OverviewTab: React.FC<{
 
         <GlassCard className="p-6">
           <p className="text-sm font-semibold text-slate-700 dark:text-slate-200 mb-4">
-            Readiness by segment
+            Readiness (v1) by segment
           </p>
           <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">
             Industry
@@ -2090,7 +2121,7 @@ const MembersTab: React.FC<{
               <th className="px-5 py-3 font-semibold">Status</th>
               <th className="px-5 py-3 font-semibold">Seat</th>
               <th className="px-5 py-3 font-semibold">Pitches</th>
-              <th className="px-5 py-3 font-semibold">Avg score</th>
+              <th className="px-5 py-3 font-semibold">Avg score (v1)</th>
               <th className="px-5 py-3 font-semibold">Last active</th>
               {canManage && <th className="px-5 py-3 font-semibold">Actions</th>}
             </tr>
@@ -2436,7 +2467,7 @@ const FoundersTab: React.FC<{
                 />
                 <MiniStat
                   icon={<TrendingUp className="w-4 h-4" />}
-                  label="Avg score"
+                  label="Avg score (v1)"
                   value={
                     selected.avgScore !== null
                       ? `${selected.avgScore}/100`
@@ -2445,7 +2476,7 @@ const FoundersTab: React.FC<{
                 />
                 <MiniStat
                   icon={<Award className="w-4 h-4" />}
-                  label="Best score"
+                  label="Best score (v1)"
                   value={
                     selected.bestScore !== null
                       ? `${selected.bestScore}/100`
@@ -2454,9 +2485,11 @@ const FoundersTab: React.FC<{
                 />
                 <MiniStat
                   icon={<Gauge className="w-4 h-4" />}
-                  label="Readiness score"
-                  value={`${selected.readinessScore}/100`}
+                  label="Readiness (v1)"
+                  value={formatScore(selected.readinessScore)}
                 />
+                <MiniStat icon={<TrendingUp className="w-4 h-4" />} label="Pitch Performance (v2)" value={formatScore(selected.avgPitchPerformanceV2)} />
+                <MiniStat icon={<Gauge className="w-4 h-4" />} label="Investment Readiness (v2)" value={formatScore(selected.avgInvestmentReadinessV2)} />
                 <MiniStat
                   icon={<ListChecks className="w-4 h-4" />}
                   label="Completion rate"
@@ -2471,14 +2504,14 @@ const FoundersTab: React.FC<{
                     )}
                     Score improvement
                   </div>
-                  <TrendBadge value={selected.scoreImprovement} suffix=" pts" />
+                  {selected.scoreHistory.length >= 2 ? <TrendBadge value={selected.scoreImprovement} suffix=" pts" /> : "—"}
                 </div>
               </div>
             </GlassCard>
 
             <GlassCard className="p-6">
               <p className="text-sm font-semibold text-slate-700 dark:text-slate-200 mb-4">
-                Score trend
+                V1 score trend
               </p>
               <div className="flex items-end gap-3 h-24">
                 {selected.scoreHistory.map((s) => (
@@ -2530,11 +2563,11 @@ const FoundersTab: React.FC<{
                         {p.title}
                       </p>
                       <p className="text-xs text-slate-500 dark:text-slate-400">
-                        {formatDate(p.date)} · {p.panelType}
+                        {formatDate(p.date)} · {p.panelType} · {p.assessmentVersion === "v2.0" ? "V2" : "V1"}
                       </p>
                     </div>
                     <span className="text-sm text-slate-600 dark:text-slate-300 w-14 text-right">
-                      {p.score !== null ? p.score : "N/A"}
+                      {p.assessmentVersion === "v2.0" ? `PP ${formatScore(p.ppScore)}${p.irScore != null ? ` · IR ${formatScore(p.irScore)}` : ""}` : formatScore(p.score)}
                     </span>
                     <StatusPill status={p.status} />
                   </div>
@@ -2660,7 +2693,9 @@ const ReportsTab: React.FC<{ reports: Report[]; onReportsChange: (reports: Repor
             <div className="grid grid-cols-2 gap-2 text-xs text-slate-500 dark:text-slate-400">
               <span>{r.totalPitches} pitches</span>
               <span>{r.completionRate}% completion</span>
-              <span>Avg score {r.avgScore}</span>
+              <span>Avg V1 score {formatScore(r.avgScore)}</span>
+              <span>Avg V2 PP {formatScore(r.avgPitchPerformanceV2)}</span>
+              <span>Avg V2 IR {formatScore(r.avgInvestmentReadinessV2)}</span>
               <span>{r.activeFounders} active founders</span>
             </div>
             <button type="button" onClick={() => void saveReport(r)} disabled={downloading !== null} className="mt-4 inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 disabled:opacity-50 dark:border-white/10 dark:text-slate-200">
@@ -2711,6 +2746,7 @@ const ReplaysTab: React.FC<{ replays: Replay[] }> = ({ replays: initialReplays }
                 <div className="min-w-0">
                   <p className="truncate font-semibold text-slate-900 dark:text-white">{replay.pitchTitle}</p>
                   <p className="mt-1 text-xs text-slate-500">{replay.founderName} · {formatDate(replay.date)} · {replay.panelType}</p>
+                  <p className="mt-1 text-xs text-slate-500">{replay.assessmentVersion === "v2.0" ? `V2 · PP ${formatScore(replay.ppScore)} · IR ${formatScore(replay.irScore)}` : `V1 · ${formatScore(replay.score)}`}</p>
                 </div>
                 <StatusPill status={replay.status as PitchStatus} />
               </div>

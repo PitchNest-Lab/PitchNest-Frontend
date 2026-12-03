@@ -78,6 +78,8 @@ export interface PublicChallenge {
   terms: string;
   pitchWeight: number;
   profileWeight: number;
+  scoreAssessmentVersion: "v1" | "v2.0";
+  v2TieBreaker: "none" | "investment_readiness";
   eligibleSessionModes: string[];
   minCompletedSessions: number;
   requiredPlan: string | null;
@@ -134,6 +136,8 @@ export interface ChallengeEntry {
   submittedAt: string | null;
   reviewNote: string | null;
   bestScore: number | null;
+  bestScoreLabel: string;
+  bestTieBreakScore: number | null;
   bestScoreAt: string | null;
   bestSessionId: number | null;
   completedSessions: number;
@@ -314,6 +318,9 @@ export interface StaffChallenge {
   terms: string;
   pitchWeight: number;
   eligibleSessionModes: string[];
+  eligibleAssessmentVersion: "v1" | "v2.0";
+  v2TieBreaker: "none" | "investment_readiness";
+  v2ActivationApprovedAt: string | null;
   minCompletedSessions: number;
   requiredPlan: string | null;
   socialHandles: Partial<Record<SocialPlatform, { handle: string; url: string }>>;
@@ -338,6 +345,7 @@ export interface StaffParticipant {
   subscription: "verified" | "pending" | "missing" | "not_required";
   completedSessions: number;
   bestScore: number | null;
+  bestTieBreakScore: number | null;
   bestScoreAt: string | null;
   pitchScoreValid: boolean;
   business: { id: string; name: string; slug: string; published: boolean; complete: boolean; percent: number; isExample: boolean } | null;
@@ -364,11 +372,12 @@ export interface StaffParticipantDetail {
   subscription: { state: string; plan: string | null; expiresAt: string | null; txRef: string | null } | null;
   subscriptionVerifiedAt: string | null;
   bestScore: number | null;
+  bestTieBreakScore: number | null;
   bestScoreAt: string | null;
   bestSessionId: number | null;
   completedSessions: number;
   scoreFrozenAt: string | null;
-  sessions: Array<{ id: number; createdAt: string; mode: string; status: string | null; scores: Record<string, number> | null; inWindow: boolean }>;
+  sessions: Array<{ id: number; createdAt: string; mode: string; assessmentVersion: "v1" | "v2.0"; status: string | null; scores: Record<string, number> | null; ppScore: number | null; irScore: number | null; inWindow: boolean }>;
   business: (StaffParticipant["business"] & { profile: Record<string, any> | null; missingRequired: string[]; missingRecommended: string[] }) | null;
   socialPlatform: SocialPlatform | null;
   socialPostUrl: string | null;

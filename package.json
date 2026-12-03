@@ -12,6 +12,7 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "lint": "tsc --noEmit",
+    "test": "vitest run",
     "test:deployment": "node scripts/check-deployment-config.mjs"
   },
   "dependencies": {
@@ -47,6 +48,7 @@
     "zod": "^4.3.6"
   },
   "devDependencies": {
+    "@testing-library/react": "16.3.3",
     "@types/js-cookie": "^3.0.6",
     "@types/node": "^24.10.0",
     "@types/qrcode": "^1.5.5",
@@ -54,10 +56,12 @@
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-basic-ssl": "^1.2.0",
     "autoprefixer": "^10.4.21",
+    "jsdom": "31.0.1",
     "playwright": "^1.61.1",
     "tailwindcss": "^4.1.14",
     "tsx": "^4.21.0",
     "typescript": "~5.8.2",
-    "vite": "^6.2.0"
+    "vite": "^6.2.0",
+    "vitest": "5.1.2"
   }
 }

@@ -23,7 +23,7 @@ import {
  *
  * WHAT THIS PAGE MAY SHOW IS DECIDED SERVER-SIDE. The payload comes from
  * GET /api/public/pitch/:shareId, which builds a deliberately narrow projection
- * of the evaluation report: score, sub-scores, top strengths, top fixes. Nothing
+ * of the evaluation report: score fields and basic session metadata. Nothing
  * here reads the full report, so there is no field on this page that could leak
  * a transcript, a raise figure or the panel's verbatim quotes even if this
  * component were rewritten carelessly. Treat the API as the boundary, not this
@@ -40,10 +40,13 @@ import {
  * document head across every route, and leaving it behind would deindex the
  * marketing site for whoever visits a share link first.
  */
-interface SharedPitch {
+interface SharedPitchBase {
   businessName: string;
   date: string | null;
   mode: string;
+}
+interface LegacySharedPitch extends SharedPitchBase {
+  assessmentVersion?: "v1";
   score: number;
   scores: {
     delivery: number;
@@ -54,6 +57,13 @@ interface SharedPitch {
   strengths: string[];
   fixes: { title: string; desc: string; priority: string }[];
 }
+interface V2SharedPitch extends SharedPitchBase {
+  assessmentVersion: "v2.0";
+  rubricVersion: string | null;
+  ppScore: number;
+  irScore: number | null;
+}
+type SharedPitch = LegacySharedPitch | V2SharedPitch;
 
 const SCORE_DIMENSIONS = [
   { key: "delivery", label: "Delivery" },
@@ -125,14 +135,15 @@ export default function PublicPitch() {
   useEffect(() => {
     if (!pitch?.businessName) return;
     const previous = document.title;
-    document.title = `${pitch.businessName} — PitchNest readiness report`;
+    document.title = `${pitch.businessName} — PitchNest shared pitch`;
     return () => {
       document.title = previous;
     };
   }, [pitch?.businessName]);
 
   const mode = getSessionMode({ mode: pitch?.mode });
-  const score = pitch?.score ?? 0;
+  const isV2 = pitch?.assessmentVersion === "v2.0";
+  const score = pitch ? (pitch.assessmentVersion === "v2.0" ? pitch.ppScore : pitch.score) : 0;
   const scoreClass =
     score >= 80
       ? "text-emerald-600 dark:text-emerald-400"
@@ -200,7 +211,7 @@ export default function PublicPitch() {
         {status === "ready" && pitch && (
           <>
             <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-zinc-500 mb-2">
-              Shared readiness report
+              Shared pitch card · {isV2 ? "V2" : "V1"}
             </p>
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-3">
               {pitch.businessName}
@@ -222,15 +233,21 @@ export default function PublicPitch() {
               <div className="flex flex-col sm:flex-row sm:items-center gap-6">
                 <div className="text-center sm:text-left">
                   <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-zinc-500 mb-1">
-                    Readiness score
+                    {isV2 ? "Pitch Performance" : "Overall score (v1)"}
                   </p>
                   <p className={cn("text-6xl font-extrabold leading-none", scoreClass)}>{score}</p>
                   <p className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 mt-2">
-                    {verdictLabel(mode, score)}
+                    {isV2 ? "Practice assessment" : verdictLabel(mode, score)}
                   </p>
                 </div>
                 <div className="flex-1 w-full space-y-3">
-                  {SCORE_DIMENSIONS.map((d) => (
+                  {pitch.assessmentVersion === "v2.0" ? (
+                    <div className="rounded-2xl bg-sky-50 p-4 dark:bg-sky-950/20">
+                      <p className="text-xs font-bold text-slate-500 dark:text-zinc-400">Investment Readiness</p>
+                      <p className="mt-1 text-2xl font-extrabold text-slate-900 dark:text-white">{pitch.irScore === null ? "Not assessed" : `${pitch.irScore}/100`}</p>
+                      <p className="mt-2 text-xs text-slate-500 dark:text-zinc-400">Separate from Pitch Performance; no combined V2 score.</p>
+                    </div>
+                  ) : SCORE_DIMENSIONS.map((d) => (
                     <div key={d.key}>
                       <div className="flex justify-between text-xs font-bold text-slate-500 dark:text-zinc-400 mb-1">
                         <span>{d.label}</span>
@@ -249,7 +266,7 @@ export default function PublicPitch() {
             </div>
 
             <div className="grid sm:grid-cols-2 gap-6">
-              {pitch.strengths.length > 0 && (
+              {pitch.assessmentVersion !== "v2.0" && pitch.strengths.length > 0 && (
                 <div className="rounded-3xl border border-emerald-100 dark:border-emerald-900/30 bg-emerald-50/40 dark:bg-emerald-900/10 p-6">
                   <h2 className="flex items-center gap-2 text-sm font-extrabold mb-4">
                     <CheckCircle2 size={16} className="text-emerald-500" /> What landed
@@ -267,7 +284,7 @@ export default function PublicPitch() {
                 </div>
               )}
 
-              {pitch.fixes.length > 0 && (
+              {pitch.assessmentVersion !== "v2.0" && pitch.fixes.length > 0 && (
                 <div className="rounded-3xl border border-amber-100 dark:border-amber-900/30 bg-amber-50/40 dark:bg-amber-900/10 p-6">
                   <h2 className="flex items-center gap-2 text-sm font-extrabold mb-4">
                     <Wrench size={16} className="text-amber-500" /> What to fix next
@@ -291,10 +308,9 @@ export default function PublicPitch() {
             </div>
 
             <p className="text-xs text-slate-400 dark:text-zinc-500 mt-8 leading-relaxed">
-              Score and feedback are generated by AI investor personas reacting to this founder's
-              spoken pitch. They are a practice tool, not an investment recommendation, and not a
-              prediction of any real investor's decision. Only this summary is shared — the
-              transcript and the rest of the report stay private to the founder.
+              These practice scores are generated by AI investor personas. They are not an investment
+              recommendation or a prediction of a real investor's decision. Only this card is shared;
+              the transcript, deck, answers, financial details and full report stay private.
             </p>
 
             {/* The conversion moment: someone who just read a scorecard is the

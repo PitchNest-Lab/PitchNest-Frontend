@@ -20,6 +20,8 @@ import { LogoMark } from "../components/Logo";
 import { FirstTimeTour } from "../components/FirstTimeTour";
 import { TrialEndedNotice } from "../components/TrialEndedNotice";
 import { getSessionMode, MODE_LABELS } from "../lib/sessionMode";
+import { legacyOverall } from "../lib/sessionScores";
+import { sessionVersionOf, v2Headline } from "../lib/sessionComparisons";
 
 const DASHBOARD_TOUR_STEPS = [
   {
@@ -50,6 +52,9 @@ const RecentPitchItem = ({
   date,
   modeLabel,
   score,
+  assessmentVersion,
+  ppScore,
+  irScore,
   status,
   attemptsUsed,
   maxAttempts,
@@ -62,6 +67,9 @@ const RecentPitchItem = ({
   date: string;
   modeLabel: string;
   score: number;
+  assessmentVersion: "v1" | "v2" | "none";
+  ppScore: number | null;
+  irScore: number | null;
   status: string;
   /** Server-attached attempt state — same numbers the session-start gate uses. */
   attemptsUsed: number;
@@ -71,7 +79,7 @@ const RecentPitchItem = ({
   onSelectToggle: (id: number) => void;
   key?: React.Key;
 }) => {
-  const isIncomplete = score === 0;
+  const isIncomplete = assessmentVersion === "v1" && score === 0;
 
   return (
     <div className="flex items-center gap-3 p-4 card-hover group">
@@ -98,13 +106,18 @@ const RecentPitchItem = ({
         </p>
         {/* Req 13: attempt status visible at a glance on the dashboard too. */}
         <p className="text-[10px] text-slate-400 dark:text-zinc-500 font-medium">
-          {date} · {modeLabel} · {attemptsUsed} of {maxAttempts} attempts used
+          {date} · {modeLabel} · {assessmentVersion === "v2" ? "Evaluation V2" : assessmentVersion === "v1" ? "Evaluation V1" : "Unscored"} · {attemptsUsed} of {maxAttempts} attempts used
         </p>
       </div>
 
       {/* Score bar — hidden on smallest screens */}
       <div className="hidden sm:flex flex-col items-end shrink-0">
-        {isIncomplete ? (
+        {assessmentVersion === "v2" ? (
+          <div className="text-[10px] text-slate-500 dark:text-zinc-400 text-right leading-5 whitespace-nowrap">
+            <div>PP <strong className="text-slate-800 dark:text-zinc-200">{ppScore ?? "—"}</strong></div>
+            <div>IR <strong className="text-slate-800 dark:text-zinc-200">{irScore ?? "—"}</strong></div>
+          </div>
+        ) : isIncomplete ? (
           <div className="flex items-center gap-1.5 text-slate-400">
             <AlertCircle size={14} />
             <span className="text-[10px] font-bold uppercase tracking-widest">
@@ -214,16 +227,10 @@ function getStatus(score: number): string {
   return "Needs Work";
 }
 
-// Helper to compute overall score from evaluation_report
+// The v1 overall from the shared definition; 0 (shown as "no score") when the
+// session has none (failed, too short, or scored with Evaluation V2).
 function getOverallScore(report: any): number {
-  if (!report || !report.scores) return 0;
-  const s = report.scores;
-  const total =
-    (Number(s.delivery) || 0) +
-    (Number(s.clarity) || 0) +
-    (Number(s.scalability) || 0) +
-    (Number(s.readiness) || 0);
-  return Math.round(total / 4);
+  return legacyOverall(report) ?? 0;
 }
 
 // Helper to format date
@@ -378,9 +385,9 @@ export default function Dashboard() {
       >
         {[
           {
-            label: "Average Pitch Score",
-            value: totalPitches > 0 ? avgScore.toString() : "—",
-            suffix: totalPitches > 0 ? "/100" : "",
+            label: "Average Pitch Score (v1)",
+            value: sessionScores.length > 0 ? avgScore.toString() : "—",
+            suffix: sessionScores.length > 0 ? "/100" : "",
             trend: "",
             icon: BarChart3,
             color: "text-sky-500",
@@ -394,8 +401,8 @@ export default function Dashboard() {
             color: "text-indigo-500",
           },
           {
-            label: "Best Score",
-            value: totalPitches > 0 ? bestScore.toString() : "—",
+            label: "Best Score (v1)",
+            value: sessionScores.length > 0 ? bestScore.toString() : "—",
             suffix: "",
             trend: "",
             icon: CheckCircle2,
@@ -508,7 +515,9 @@ export default function Dashboard() {
               </div>
             ) : (
               recentSessions.map((session: any) => {
-                const score = getOverallScore(session.evaluation_report);
+                const assessmentVersion = sessionVersionOf(session);
+                const headline = v2Headline(session);
+                const score = assessmentVersion === "v1" ? getOverallScore(session.evaluation_report) : 0;
                 // Server-attached attempt state; fallback keeps old cached rows
                 // rendering. The limit itself is enforced server-side.
                 const att = session.attempts || {
@@ -524,7 +533,10 @@ export default function Dashboard() {
                     date={formatDate(session.created_at)}
                     modeLabel={MODE_LABELS[getSessionMode(session)]}
                     score={score}
-                    status={getStatus(score)}
+                    assessmentVersion={assessmentVersion}
+                    ppScore={headline.pp}
+                    irScore={headline.ir}
+                    status={assessmentVersion === "v2" ? (headline.pp !== null || headline.ir !== null ? "V2 assessed" : "Assessment pending") : getStatus(score)}
                     attemptsUsed={Number(att.attemptsUsed) || 1}
                     maxAttempts={Number(att.maxAttempts) || 5}
                     attemptsExhausted={!!att.attemptsExhausted}

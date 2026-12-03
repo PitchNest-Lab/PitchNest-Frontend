@@ -142,7 +142,7 @@ export function ChallengeEntryPanel({
       {/* Verified facts */}
       <div className="mt-5 grid gap-3 sm:grid-cols-3">
         <div className="rounded-2xl bg-gradient-to-br from-indigo-600 to-sky-600 p-4 text-white">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-white/70">Best verified score</p>
+          <p className="text-[10px] font-bold uppercase tracking-widest text-white/70">Best verified {entry.bestScoreLabel}</p>
           <p className="mt-1 text-4xl font-extrabold">
             {entry.bestScore ?? "—"}
             {entry.bestScore !== null && <span className="text-base font-bold text-white/70">/100</span>}
@@ -152,6 +152,9 @@ export function ChallengeEntryPanel({
               ? `From your session on ${shortDate(entry.bestScoreAt)}${entry.scoreFrozen ? " · final" : ""}`
               : "Complete a full AI investor session to get one."}
           </p>
+          {entry.bestTieBreakScore !== null && (
+            <p className="mt-1 text-[11px] text-white/80">Investment Readiness tie-breaker: {entry.bestTieBreakScore}/100</p>
+          )}
           {entry.bestSessionId !== null && (
             <Link to={`/report?session=${entry.bestSessionId}`} className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-accent underline-offset-2 hover:underline">
               Open that report <ExternalLink size={11} />

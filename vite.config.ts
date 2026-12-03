@@ -2,7 +2,7 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
-import { defineConfig, loadEnv } from 'vite';
+import { defineConfig } from 'vite';
 
 /**
  * Long-lived vendor chunks. Libraries change far less often than app code, so
@@ -36,9 +36,7 @@ function vendorChunk(id: string): string | undefined {
   return VENDOR_GROUPS.find(([, matches]) => matches(pkg))?.[0];
 }
 
-export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, '.', '');
-
+export default defineConfig(() => {
   // Stable localhost certificate (generated once, trusted once in Windows).
   // basicSssl() minted a NEW self-signed cert on every restart, so the browser
   // re-warned "connection not secure" each time and service-worker / popup
@@ -50,6 +48,7 @@ export default defineConfig(({ mode }) => {
     fs.existsSync(path.join(certDir, 'localhost-key.pem'));
 
   return {
+    envDir: process.env.PITCHNEST_DISABLE_DOTENV === '1' ? false as const : undefined,
     plugins: [
       react(),
       tailwindcss(),

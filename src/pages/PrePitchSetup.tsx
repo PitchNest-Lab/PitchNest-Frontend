@@ -76,6 +76,7 @@ const setupSchema = z.object({
   fundingStage: z.string().min(1, 'Required'),
   aggressiveness: z.number().min(0).max(100),
   riskAppetite: z.number().min(0).max(100),
+  tipsEnabled: z.boolean(),
   cameraEnabled: z.boolean(),
   micEnabled: z.boolean(),
   screenShareEnabled: z.boolean(),
@@ -220,6 +221,7 @@ export default function PrePitchSetup() {
       fundingStage: localStorage.getItem('pitchnest_funding_stage') || 'Pre-Seed',
       aggressiveness: 60, 
       riskAppetite: 75,
+      tipsEnabled: localStorage.getItem('pn_coaching_tips') !== 'off',
       cameraEnabled: false, // Camera is disabled for now (avoiding heavy video storage)
       micEnabled: true,
       screenShareEnabled: false,
@@ -236,6 +238,7 @@ export default function PrePitchSetup() {
   const canScreenShare = typeof navigator?.mediaDevices?.getDisplayMedia === 'function';
   const aggressiveness = watch('aggressiveness');
   const riskAppetite = watch('riskAppetite');
+  const tipsEnabled = watch('tipsEnabled');
   const duration = watch('duration') || FREE_DURATION;
   const industryValue = watch('industry');
   const fundingStageValue = watch('fundingStage');
@@ -464,6 +467,9 @@ export default function PrePitchSetup() {
     }
     setIsSubmitting(true);
     setBridgeError('');
+    try {
+      localStorage.setItem('pn_coaching_tips', data.tipsEnabled ? 'on' : 'off');
+    } catch {}
 
     // Link the private session to a business through a fresh, single-use
     // draft. The server re-checks membership when the session starts.
@@ -565,7 +571,7 @@ export default function PrePitchSetup() {
                 <option value="">Personal practice (private)</option>
                 {programs.map((program) => <option key={program.membershipId} value={program.organizationId}>{program.organizationName}{program.cohort ? ` · ${program.cohort}` : ''}</option>)}
               </select>
-              <p className="mt-2 text-xs leading-relaxed text-slate-500 dark:text-zinc-400">Choose an organization to include this session’s score in its dashboard. To make the recording appear in that organization’s Replays tab, also opt in below. Transcripts and saved decks stay private.</p>
+              <p className="mt-2 text-xs leading-relaxed text-slate-500 dark:text-zinc-400">Choosing an organization shares this session’s scores, title, date, mode, industry and funding stage with its dashboard while you are a member. Your answers, the written AI feedback, transcripts and saved decks stay private. The recording is shared only if you also tick the box below. You can stop sharing later from the session’s report.</p>
               <label className={`mt-3 flex items-start gap-2 text-xs leading-relaxed text-slate-600 dark:text-zinc-300 ${selectedProgramId ? 'cursor-pointer' : 'opacity-60'}`}>
                 <input type="checkbox" checked={shareProgramReplay} disabled={!selectedProgramId} onChange={(event) => setShareProgramReplay(event.target.checked)} className="mt-0.5" />
                 <span>Share this recording with {programs.find((program) => String(program.organizationId) === selectedProgramId)?.organizationName || "the selected organization"}. This is optional and applies only to this session.</span>
@@ -637,6 +643,24 @@ export default function PrePitchSetup() {
             <ModeCard title="Solo" icon={User} active={currentMode === 'solo'} onClick={() => setValue('mode', 'solo')} />
           </div>
 
+          {currentMode !== 'solo' && (
+            <div className="flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+              <div>
+                <p id="practice-hints-label" className="font-semibold text-slate-800 dark:text-zinc-100">Practice hints</p>
+                <p className="mt-1 max-w-xl text-xs leading-relaxed text-slate-500 dark:text-zinc-400">Optional guidance between questions. Hints are recorded when shown and never change your score or provide a model answer.</p>
+              </div>
+              <Switch.Root
+                checked={tipsEnabled}
+                onCheckedChange={(checked) => setValue('tipsEnabled', checked, { shouldDirty: true })}
+                aria-labelledby="practice-hints-label"
+                aria-label="Practice hints"
+                className="h-6 w-11 shrink-0 rounded-full bg-slate-300 transition-colors data-[state=checked]:bg-sky-600 dark:bg-zinc-700"
+              >
+                <Switch.Thumb className="block h-5 w-5 translate-x-0.5 rounded-full bg-white shadow transition-transform data-[state=checked]:translate-x-5" />
+              </Switch.Root>
+            </div>
+          )}
+
           <div className="bg-white dark:bg-zinc-900 p-4 sm:p-6 rounded-3xl border border-slate-200 dark:border-zinc-800 shadow-sm shrink-0">
             {/* Two columns, each select stacked full-width inside its column:
                 the old three columns of side-by-side selects squeezed each one
@@ -663,14 +687,17 @@ export default function PrePitchSetup() {
                     <option value="Seed Stage - Venture Capital">Seed VC</option>
                     <option value="Angel Investor Group">Angel Group</option>
                     <option value="Growth Stage - Venture Capital">Growth Fund</option>
-                    <option value="Shark Tank Judge">Shark Tank Judge</option>
+                    <option value="Shark Tank Judge">TV Deal Panel (simulated)</option>
                     <option value="Private Equity">Private Equity</option>
                     <option value="Strategic Corporate VC">Corporate VC</option>
                     <option value="Family Office">Family Office</option>
-                    <option value="Y Combinator Partner">Y Combinator Partner</option>
+                    <option value="Y Combinator Partner">Top Accelerator Partner (simulated)</option>
                     <option value="ESG & Impact Investor">ESG & Impact Investor</option>
                     <option value="Demo Presentation">Demo Presentation</option>
                   </select>
+                  <p className="text-[10px] leading-relaxed text-slate-500 dark:text-zinc-500">
+                    All panel personas are simulated practice styles and are not affiliated with or endorsed by any investor, fund, accelerator, program or show.
+                  </p>
                 </div>
               </div>
               <div className="space-y-1.5 col-span-1">

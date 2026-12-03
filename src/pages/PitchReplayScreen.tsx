@@ -19,6 +19,8 @@ import {
 import { cn } from "../lib/utils";
 import { useAuth } from "../contexts/AuthContext";
 import { downloadPdf } from "../lib/downloadFile";
+import { meanOfV1Categories } from "../lib/sessionScores";
+import { sessionVersionOf } from "../lib/sessionComparisons";
 
 const TimelineEvent = ({
   type,
@@ -108,6 +110,15 @@ export default function PitchReplayScreen() {
   useEffect(() => {
     const fetchSession = async () => {
       try {
+        const attachV2Assessment = async (detail: any) => {
+          if (!detail?.id || sessionVersionOf(detail) !== "v2") return detail;
+          try {
+            const assessmentResponse = await authFetch(`/api/sessions/${detail.id}/assessment`, { cache: "no-store" });
+            return { ...detail, assessmentV2: assessmentResponse.ok ? await assessmentResponse.json() : null };
+          } catch {
+            return { ...detail, assessmentV2: null };
+          }
+        };
         let url = "/api/sessions";
         if (sessionId) {
           url = `/api/sessions/${sessionId}`;
@@ -121,10 +132,10 @@ export default function PitchReplayScreen() {
               setSession(null);
             } else {
               const detail = await authFetch(`/api/sessions/${latest.id}`);
-              setSession(detail.ok ? await detail.json() : null);
+              setSession(detail.ok ? await attachV2Assessment(await detail.json()) : null);
             }
           } else {
-            setSession(data);
+            setSession(await attachV2Assessment(data));
           }
         }
       } catch (err) {
@@ -134,7 +145,7 @@ export default function PitchReplayScreen() {
       }
     };
     fetchSession();
-  }, [sessionId]);
+  }, [sessionId, authFetch]);
 
   // Audio replay is the primary replay experience (req 4). The recording lives
   // in a private bucket and needs a short-lived signed URL; `available: false`
@@ -198,18 +209,22 @@ export default function PitchReplayScreen() {
   }
 
   const report = session.evaluation_report || {};
+  const assessmentVersion = sessionVersionOf(session);
+  const isV2 = assessmentVersion === "v2";
+  const assessment = session.assessmentV2;
   const rawScores = report.scores || {};
 
   // Match PostPitchReport + the PDF: the server now authoritatively marks a
   // too-short/empty pitch with evaluationStatus "insufficient_data" (or "failed").
   // Fall back to the all-zero-scores heuristic for older rows that predate the flag.
   const evaluationStatus = report.evaluationStatus as string | undefined;
-  const isInsufficientData =
-    evaluationStatus === "insufficient_data" ||
-    evaluationStatus === "failed" ||
-    !rawScores ||
-    Object.keys(rawScores).length === 0 ||
-    Object.values(rawScores).every((v) => v === 0);
+  const isInsufficientData = isV2
+    ? assessment?.status === "insufficient_evidence" || assessment?.status === "failed"
+    : evaluationStatus === "insufficient_data" ||
+      evaluationStatus === "failed" ||
+      !rawScores ||
+      Object.keys(rawScores).length === 0 ||
+      Object.values(rawScores).every((v) => v === 0);
 
   const scores = {
     delivery: Number(rawScores.delivery) || 0,
@@ -218,22 +233,43 @@ export default function PitchReplayScreen() {
     readiness: Number(rawScores.readiness) || 0,
   };
 
-  const overallScore = isInsufficientData
-    ? 0
-    : Math.round(
-        (scores.delivery +
-          scores.clarity +
-          scores.scalability +
-          scores.readiness) /
-          4,
-      );
+  const overallScore = isInsufficientData ? 0 : meanOfV1Categories(scores);
   const transcript = Array.isArray(report.transcript) ? report.transcript : [];
   const businessName = session.business_name || "Untitled Pitch";
 
-  const stats = [
+  const v2Pp = assessment?.scores?.pitchPerformance;
+  const v2Ir = assessment?.scores?.investmentReadiness;
+  const ratedDimensionCount = Object.values(assessment?.dimensionLevels || {})
+    .filter((level: any) => typeof level === "string" && /^L[1-5][+-]?$/.test(level)).length;
+  const stats = isV2 ? [
     {
-      label: "Overall Score",
-      value: isInsufficientData ? "N/A" : `${overallScore}%`,
+      label: "Pitch Performance (V2)",
+      value: v2Pp?.score == null ? (v2Pp?.status || "Pending") : `${v2Pp.score}/100 · ${v2Pp.status}`,
+      icon: Target,
+      color: "text-sky-500",
+    },
+    {
+      label: "Investment Readiness (V2)",
+      value: v2Ir?.score == null ? (v2Ir?.status || "Pending") : `${v2Ir.score}/100 · ${v2Ir.status}`,
+      icon: Sparkles,
+      color: "text-indigo-500",
+    },
+    {
+      label: "Assessment Status",
+      value: assessment?.status || "pending",
+      icon: MessageSquare,
+      color: "text-purple-500",
+    },
+    {
+      label: "Rated Dimensions",
+      value: String(ratedDimensionCount),
+      icon: Clock,
+      color: "text-amber-500",
+    },
+  ] : [
+    {
+      label: "Overall (v1)",
+      value: isInsufficientData ? "N/A" : `${overallScore}/100`,
       icon: Target,
       color: "text-sky-500",
     },
@@ -285,6 +321,9 @@ export default function PitchReplayScreen() {
             <span className="text-slate-900 dark:text-zinc-100 truncate">
               {businessName}
             </span>
+            <span className="shrink-0 rounded-full bg-violet-500/10 px-2 py-0.5 text-[9px] font-bold tracking-widest text-violet-600 dark:text-violet-400">
+              {isV2 ? "EVALUATION V2" : "EVALUATION V1"}
+            </span>
           </div>
         </div>
 
@@ -312,10 +351,10 @@ export default function PitchReplayScreen() {
         <div className="p-5 bg-sky-50 dark:bg-sky-900/10 border border-sky-200 dark:border-sky-900/40 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
             <h3 className="font-extrabold text-slate-900 dark:text-zinc-100 mb-1">
-              This pitch was too short to score
+              {isV2 ? "This V2 assessment could not be scored" : "This pitch was too short to score"}
             </h3>
             <p className="text-sm text-slate-600 dark:text-zinc-400">
-              There wasn't enough here to grade fairly, so scores and analytics were left out. Re-pitch to get your full report.
+              {isV2 ? "There wasn't enough assessable evidence to score this session. Its status is shown below." : "There wasn't enough here to grade fairly, so scores and analytics were left out. Re-pitch to get your full report."}
             </p>
           </div>
           <Link
@@ -460,13 +499,22 @@ export default function PitchReplayScreen() {
           </div>
           <div className="space-y-4 bg-sky-50 dark:bg-sky-900/10 p-6 rounded-2xl border border-sky-100 dark:border-sky-900/30">
             <p className="text-[10px] font-bold text-sky-600 dark:text-sky-400 uppercase tracking-widest">
-              Investor Readiness
+              {isV2 ? "Investment Readiness (V2)" : "Readiness (v1 category)"}
             </p>
             <p className="text-sm text-slate-700 dark:text-zinc-300 leading-relaxed">
-              Based on this session, your pitch readiness is evaluated at a{" "}
-              <strong className="text-sky-600">{scores.readiness}/100</strong>.
-              Focus on iterating your delivery and ensuring your market size
-              arguments are defensible before presenting to live VC panels.
+              {isV2 ? (
+                v2Ir?.score == null
+                  ? `Investment readiness is ${v2Ir?.status || assessment?.status || "pending"} for this assessment.`
+                  : <>Canonical V2 investment readiness: <strong className="text-sky-600">{v2Ir.score}/100</strong> ({v2Ir.status}).</>
+              ) : isInsufficientData ? (
+                "This session was too short to score readiness."
+              ) : (
+                <>
+                  How ready you were for your next investor conversation at your
+                  stage, as judged in this session:{" "}
+                  <strong className="text-sky-600">{scores.readiness}/100</strong>.
+                </>
+              )}
             </p>
           </div>
         </div>

@@ -25,6 +25,9 @@ import { cn } from '../lib/utils';
 import { useAuth } from '../contexts/AuthContext';
 import { Skeleton } from '../components/Skeleton';
 import { ChartFrame } from '../components/ChartFrame';
+import { legacyOverall } from '../lib/sessionScores';
+import { sameComparableV2Cohort, sessionModeOf, sessionVersionOf, v2Headline } from '../lib/sessionComparisons';
+import { MODE_LABELS } from '../lib/sessionMode';
 
 const StatCard = ({ title, value, subtitle, trend, progress, tooltip, isLoading }: { title: string, value: string, subtitle?: string, trend?: string, progress?: number, tooltip?: string, isLoading?: boolean }) => (
   <motion.div 
@@ -129,12 +132,11 @@ const InsightItem = ({ category, time, content, type, isLoading }: { category?: 
   );
 };
 
-// Helper to compute overall score from evaluation_report
+// The v1 overall (mean of the four categories), 0 when the session has none:
+// failed or too-short sessions, and sessions scored with Evaluation V2, which
+// never share a trend line with v1 numbers.
 function getOverallScore(report: any): number {
-  if (!report || !report.scores) return 0;
-  const s = report.scores;
-  const total = (Number(s.delivery) || 0) + (Number(s.clarity) || 0) + (Number(s.scalability) || 0) + (Number(s.readiness) || 0);
-  return Math.round(total / 4);
+  return legacyOverall(report) ?? 0;
 }
 
 function formatDate(timestamp: string): string {
@@ -166,9 +168,39 @@ export default function Analytics() {
   }, []);
 
   // Derive analytics from real session data
-  const scoredSessions = sessions
+  const v1Sessions = sessions
+    .filter(s => sessionVersionOf(s) === "v1")
     .map(s => ({ ...s, overallScore: getOverallScore(s.evaluation_report) }))
     .filter(s => s.overallScore > 0);
+  const currentV1Mode = v1Sessions.length ? sessionModeOf(v1Sessions[0]) : null;
+  const scoredSessions = currentV1Mode
+    ? v1Sessions.filter(s => sessionModeOf(s) === currentV1Mode)
+    : [];
+
+  const v2Sessions = sessions.filter((s) =>
+    sessionVersionOf(s) === "v2" && s.assessment_v2?.status === "complete");
+  const currentV2Cohort = v2Sessions.find((s) => {
+    const scores = v2Headline(s);
+    return scores.pp !== null || scores.ir !== null;
+  }) ?? null;
+  const comparableV2Sessions = currentV2Cohort
+    ? v2Sessions.filter((s) => sameComparableV2Cohort(currentV2Cohort, s))
+    : [];
+  const v2Scores = comparableV2Sessions.map((session) => ({ session, ...v2Headline(session) }));
+  const v2TrendData = [...comparableV2Sessions].reverse().slice(-8).map((session, index) => {
+    const scores = v2Headline(session);
+    return {
+      name: session.business_name?.substring(0, 12) || `Pitch ${index + 1}`,
+      pitchPerformance: scores.pp,
+      investmentReadiness: scores.ir,
+    };
+  });
+  const mean = (values: Array<number | null>) => {
+    const present = values.filter((value): value is number => value !== null);
+    return present.length ? Math.round(present.reduce((sum, value) => sum + value, 0) / present.length) : null;
+  };
+  const averagePP = mean(v2Scores.map((item) => item.pp));
+  const averageIR = mean(v2Scores.map((item) => item.ir));
 
   const avgReadiness = scoredSessions.length > 0
     ? Math.round(scoredSessions.reduce((a, b) => a + b.overallScore, 0) / scoredSessions.length)
@@ -211,7 +243,7 @@ export default function Analytics() {
 
   // Derive insights from real session reports
   const insights: any[] = [];
-  for (const session of sessions.slice(0, 3)) {
+  for (const session of sessions.filter((item) => sessionVersionOf(item) === "v1").slice(0, 3)) {
     const report = session.evaluation_report;
     if (report?.summary) {
       insights.push({
@@ -224,6 +256,7 @@ export default function Analytics() {
   }
 
   const hasData = scoredSessions.length > 0;
+  const hasAnyScoredData = hasData || v2Scores.length > 0;
 
   return (
     <Tooltip.Provider>
@@ -251,19 +284,65 @@ export default function Analytics() {
         </div>
 
         <div data-tour="analytics-stats" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <StatCard isLoading={isLoading} title="Avg. Investment Readiness" value={hasData ? avgReadiness.toString() : "—"} subtitle={hasData ? "/100" : ""} progress={hasData ? avgReadiness : undefined} trend={hasData && avgReadiness >= 70 ? "Strong" : undefined} tooltip="Based on AI analysis of your historical pitch sessions." />
+          <StatCard isLoading={isLoading} title={`Average score (v1${currentV1Mode ? ` · ${MODE_LABELS[currentV1Mode]}` : ""})`} value={hasData ? avgReadiness.toString() : "—"} subtitle={hasData ? "/100" : ""} progress={hasData ? avgReadiness : undefined} trend={hasData && avgReadiness >= 70 ? "Strong" : undefined} tooltip="V1 average is calculated only from completed V1 sessions in the latest V1 mode. V2 sessions are shown separately." />
           <StatCard isLoading={isLoading} title="Total Sessions" value={totalSessions.toString()} subtitle="pitches" tooltip="Total number of recorded pitches sent to the AI panel." />
-          <StatCard isLoading={isLoading} title="Most Improved" value={mostImproved} tooltip="The metric that has shown the highest growth trajectory." />
-          <StatCard isLoading={isLoading} title="Data Status" value={hasData ? "Live" : "Waiting"} trend={hasData ? "Synced" : undefined} tooltip="This dashboard is pulling processed AI evaluations." />
+          <StatCard isLoading={isLoading} title="Most Improved (v1)" value={mostImproved} tooltip={`The V1 metric with the largest gain in the latest V1 mode: ${currentV1Mode ? MODE_LABELS[currentV1Mode] : "no scored sessions"}.`} />
+          <StatCard isLoading={isLoading} title="Data Status" value={hasAnyScoredData ? "Live" : "Waiting"} trend={hasAnyScoredData ? "Synced" : undefined} tooltip="Completed V1 and V2 assessments are shown in separate trend groups." />
         </div>
+
+        <section className="card p-8 dark:bg-zinc-900 dark:border-zinc-800">
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-6">
+            <div>
+              <h2 className="text-lg font-bold text-slate-900 dark:text-zinc-100">Evaluation V2 trends</h2>
+              <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400">
+                {currentV2Cohort
+                  ? `Same mode, rubric, stage and evidence coverage · ${MODE_LABELS[sessionModeOf(currentV2Cohort)]} · ${String(currentV2Cohort.assessment_v2?.stageBand || "")}`
+                  : "No completed V2 assessments yet."}
+              </p>
+            </div>
+            {currentV2Cohort && (
+              <span className="text-xs text-slate-400">{comparableV2Sessions.length} comparable session{comparableV2Sessions.length === 1 ? "" : "s"}</span>
+            )}
+          </div>
+          {!currentV2Cohort ? (
+            <p className="py-12 text-center text-sm text-slate-400">Complete a V2 assessment to see its separate PP and IR trends.</p>
+          ) : (
+            <>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                <div className="rounded-xl bg-slate-50 dark:bg-zinc-800 p-4">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Average Pitch Performance</p>
+                  <p className="mt-2 text-2xl font-bold text-slate-900 dark:text-zinc-100">{averagePP ?? "—"}{averagePP !== null && <span className="ml-1 text-sm text-slate-400">/100</span>}</p>
+                </div>
+                <div className="rounded-xl bg-slate-50 dark:bg-zinc-800 p-4">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Average Investment Readiness</p>
+                  <p className="mt-2 text-2xl font-bold text-slate-900 dark:text-zinc-100">{averageIR ?? "—"}{averageIR !== null && <span className="ml-1 text-sm text-slate-400">/100</span>}</p>
+                </div>
+              </div>
+              <div className="h-64">
+                <ChartFrame>
+                  <ResponsiveContainer width="100%" height="100%">
+                    <AreaChart data={v2TrendData}>
+                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#F1F5F9" className="dark:stroke-zinc-800" />
+                      <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 10, fontWeight: 600, fill: "#94A3B8" }} />
+                      <YAxis hide domain={[0, 100]} />
+                      <RechartsTooltip />
+                      <Area type="monotone" dataKey="pitchPerformance" name="Pitch Performance" stroke="#0EA5E9" fill="#0EA5E9" fillOpacity={0.08} connectNulls={false} />
+                      <Area type="monotone" dataKey="investmentReadiness" name="Investment Readiness" stroke="#8B5CF6" fill="#8B5CF6" fillOpacity={0.06} connectNulls={false} />
+                    </AreaChart>
+                  </ResponsiveContainer>
+                </ChartFrame>
+              </div>
+            </>
+          )}
+        </section>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <motion.div data-tour="analytics-trends" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="lg:col-span-2 card p-8 dark:bg-zinc-900 dark:border-zinc-800">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-10 gap-4">
-              <h3 className="text-lg font-bold text-slate-900 dark:text-zinc-100">Pitch Score Trends</h3>
+              <h3 className="text-lg font-bold text-slate-900 dark:text-zinc-100">Pitch score trends · V1{currentV1Mode ? ` · ${MODE_LABELS[currentV1Mode]}` : ""}</h3>
               <div className="flex items-center gap-6">
-                <div className="flex items-center gap-2"><div className="w-3 h-3 rounded-full bg-sky-500" /><span className="text-xs font-medium text-slate-500 dark:text-zinc-500">Readiness Score</span></div>
-                <div className="flex items-center gap-2"><div className="w-3 h-3 rounded-full bg-indigo-400" /><span className="text-xs font-medium text-slate-500 dark:text-zinc-500">Confidence (Delivery)</span></div>
+                <div className="flex items-center gap-2"><div className="w-3 h-3 rounded-full bg-sky-500" /><span className="text-xs font-medium text-slate-500 dark:text-zinc-500">Overall (v1)</span></div>
+                <div className="flex items-center gap-2"><div className="w-3 h-3 rounded-full bg-indigo-400" /><span className="text-xs font-medium text-slate-500 dark:text-zinc-500">Delivery (v1)</span></div>
               </div>
             </div>
 
@@ -318,7 +397,7 @@ export default function Analytics() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="card p-8 dark:bg-zinc-900 dark:border-zinc-800">
-            <h3 className="text-sm font-bold uppercase tracking-widest text-slate-400 dark:text-zinc-500 mb-6">Market Understanding (Scalability)</h3>
+            <h3 className="text-sm font-bold uppercase tracking-widest text-slate-400 dark:text-zinc-500 mb-6">Market Understanding (Scalability · V1)</h3>
             <div className="flex items-end gap-3 h-40 overflow-visible">
               {isLoading ? (
                 [40, 60, 30, 80, 50].map((_, i) => <Skeleton key={i} className="flex-1 w-full h-full rounded-t-lg" />)
@@ -336,7 +415,7 @@ export default function Analytics() {
           </motion.div>
 
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="card p-8 dark:bg-zinc-900 dark:border-zinc-800">
-            <h3 className="text-sm font-bold uppercase tracking-widest text-slate-400 dark:text-zinc-500 mb-6">Technical Depth (Clarity)</h3>
+            <h3 className="text-sm font-bold uppercase tracking-widest text-slate-400 dark:text-zinc-500 mb-6">Technical Depth (Clarity · V1)</h3>
             <div className="flex items-end gap-3 h-40 overflow-visible">
                {isLoading ? (
                 [40, 60, 30, 80, 50].map((_, i) => <Skeleton key={i} className="flex-1 w-full h-full rounded-t-lg" />)
