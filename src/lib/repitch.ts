@@ -1,5 +1,5 @@
 import { getSessionMode } from "./sessionMode";
-import { meanOfV1Categories } from "./sessionScores";
+import { legacyOverall } from "./sessionScores";
 
 export interface RepitchState {
   parentSessionId: number;
@@ -19,7 +19,8 @@ export interface RepitchState {
   previousSession: {
     sessionId: number;
     date: string;
-    overallScore: number;
+    /** The v1 overall of a complete v1 report; null for v2, failed or too-short sessions (never 0). */
+    overallScore: number | null;
     scores: {
       delivery: number;
       clarity: number;
@@ -45,7 +46,9 @@ export function buildRepitchState(session: any): RepitchState {
     scalability: Number(s.scalability) || 0,
     readiness: Number(s.readiness) || 0,
   };
-  const overallScore = meanOfV1Categories(scores);
+  // A v2 report keeps no v1 category scores, and a failed or too-short session
+  // has none: there is no previous number to show rather than a zero.
+  const overallScore = legacyOverall(report);
 
   return {
     parentSessionId: session.id,

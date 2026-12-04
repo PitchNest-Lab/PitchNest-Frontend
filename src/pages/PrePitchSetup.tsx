@@ -542,7 +542,9 @@ export default function PrePitchSetup() {
         <div className="shrink-0 mb-6 px-4 py-3 bg-sky-50 dark:bg-sky-900/10 border border-sky-200 dark:border-sky-900/40 rounded-xl text-sm font-medium text-slate-700 dark:text-zinc-300 flex items-center gap-2 flex-wrap">
           <span className="font-extrabold text-sky-600 dark:text-sky-400">Re-pitching {repitch.config?.businessName || 'your startup'}</span>
           <span className="text-slate-400">·</span>
-          <span>previous score {repitch.previousSession?.overallScore ?? '—'}/100 — the panel will remember your last attempt.</span>
+          {typeof repitch.previousSession?.overallScore === 'number'
+            ? <span>previous score {repitch.previousSession.overallScore}/100 (v1) — the panel will remember your last attempt.</span>
+            : <span>same setup as your last attempt.</span>}
         </div>
       )}
 
