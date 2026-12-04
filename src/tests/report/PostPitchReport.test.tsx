@@ -111,12 +111,20 @@ describe('EV2-28 v1 report characterization', () => {
     expect(authFetchMock).toHaveBeenCalledWith('/api/sessions/synthetic-session-1', expect.objectContaining({ cache: 'no-store' }));
   });
 
-  it('shows the v1 comparability banner and save-failure state', async () => {
-    authFetchMock.mockResolvedValueOnce(jsonResponse(v1Session()));
+  it('shows the v1 comparability banner once v2 is current, and the save-failure state', async () => {
+    authFetchMock.mockResolvedValueOnce(jsonResponse(v1Session({ current_assessment_version: 'v2.0' })));
     renderRoute({ state: { session: { persistence_failed: true, business_name: 'Ignored' } } });
 
     expect(await screen.findByText(/Scored with an earlier version of PitchNest \(v1\)/u)).toBeTruthy();
     expect(screen.getByText(/could not be fully saved/u)).toBeTruthy();
+  });
+
+  it('does not call a v1 report "earlier" while v1 is still the current scoring', async () => {
+    authFetchMock.mockResolvedValueOnce(jsonResponse(v1Session({ current_assessment_version: 'v1' })));
+    renderRoute();
+
+    expect(await screen.findByRole('heading', { name: /Northstar Demo/u })).toBeTruthy();
+    expect(screen.queryByText(/earlier version of PitchNest/u)).toBeNull();
   });
 
   it('shows server-shaped v1 access limits without blurring leaked content', async () => {

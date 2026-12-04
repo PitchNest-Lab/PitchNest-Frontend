@@ -82,11 +82,16 @@ export default function PostPitchReport() {
     return <EvaluationV2Report session={session} persistenceFailed={persistenceFailed} />;
   }
 
+  // v1 is "earlier" only once this founder's new pitches are scored with v2;
+  // until then (v2 off or shadow) a fresh v1 report is the current scoring.
+  const v2IsCurrent = String(session.current_assessment_version ?? '').toLowerCase().startsWith('v2');
   return (
     <>
-      <div className="mx-auto mt-5 max-w-6xl rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-100" role="note">
-        Scored with an earlier version of PitchNest (v1). These scores aren’t comparable with newer reports.
-      </div>
+      {v2IsCurrent && (
+        <div className="mx-auto mt-5 max-w-6xl rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-100" role="note">
+          Scored with an earlier version of PitchNest (v1). These scores aren’t comparable with newer reports.
+        </div>
+      )}
       <LegacyPostPitchReport session={session} persistenceFailed={persistenceFailed} />
     </>
   );
