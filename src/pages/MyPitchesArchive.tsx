@@ -107,7 +107,8 @@ const PitchRow = ({
   onSelectToggle: (id: number) => void;
   key?: React.Key;
 }) => {
-  const isIncomplete = assessmentVersion === "v1" && score === 0;
+  // No score of either version (failed, too short): "N/A", never a 0.
+  const isIncomplete = assessmentVersion === "none" || (assessmentVersion === "v1" && score === 0);
   const sharingUnavailable = assessmentVersion === "none" || (assessmentVersion === "v2" && ppScore === null);
 
   return (
@@ -253,7 +254,7 @@ const PitchRow = ({
         </Link>
         <DropdownMenu.Root>
           <DropdownMenu.Trigger asChild>
-            <button className="p-2 text-slate-400 dark:text-zinc-500 hover:text-slate-600 dark:hover:text-zinc-300 transition-colors">
+            <button aria-label={`Actions for ${name}`} className="p-2 text-slate-400 dark:text-zinc-500 hover:text-slate-600 dark:hover:text-zinc-300 transition-colors">
               <MoreVertical size={20} />
             </button>
           </DropdownMenu.Trigger>
