@@ -45,6 +45,7 @@ import { matchAnswerTip, type AnswerTip } from "../lib/answerTips";
 import { FirstTimeTour } from "../components/FirstTimeTour";
 import { API_BASE_URL } from "../lib/apiBase";
 import { getStoredUser } from "../lib/authStorage";
+import { PcmPrebuffer } from "../lib/pcmPrebuffer";
 
 declare global {
   interface Window {
@@ -79,6 +80,9 @@ const VAD_THRESHOLD_MULTIPLIER = 2.5; // speech must exceed 2.5× the noise floo
 const VAD_MIN_THRESHOLD = 0.04; // absolute floor so a silent room can't make VAD hair-trigger
 const VAD_SUSTAIN_FRAMES = 3; // ~190ms of sustained loudness before counting as speech
 const VAD_BARGE_IN_MS = 600; // sustained speech duration that confirms an intentional interruption
+const VOICE_BARGE_IN_PREBUFFER_ENABLED =
+  import.meta.env.VITE_VOICE_BARGE_IN_PREBUFFER === "true";
+const BARGE_IN_PREBUFFER_MAX_FRAMES = 24; // 24 × 64ms ≈ 1.5s; remains off until the device echo check passes
 // One PCM frame from pcm-processor.js holds 1024 samples at 16kHz. Speech time
 // is accumulated as a COUNT of loud frames times this, rather than by clocking
 // wall time between two timestamps: a burst of late frames then still measures
@@ -1726,6 +1730,8 @@ export default function LivePitchRoom() {
 
       const worklet = new AudioWorkletNode(ctx, "pcm-processor");
       audioStreamProcessorRef.current = worklet as any;
+      const bargeInPrebuffer = new PcmPrebuffer(BARGE_IN_PREBUFFER_MAX_FRAMES);
+      let confirmedBargeIn = false;
 
       worklet.port.onmessage = ({ data }) => {
         const { pcm, rms } = data;
@@ -1745,6 +1751,21 @@ export default function LivePitchRoom() {
         }
         if (!socket || socket.readyState !== WebSocket.OPEN || verdictPhase)
           return;
+
+        const sinceAiSpoke = Date.now() - lastAiSpeakingEndedTimeRef.current;
+        const echoGuarded =
+          aiTurnActiveRef.current ||
+          isSpeakingRef.current ||
+          sinceAiSpoke < 700;
+        if (VOICE_BARGE_IN_PREBUFFER_ENABLED && isMicMuted) {
+          bargeInPrebuffer.clear();
+          confirmedBargeIn = false;
+        } else if (
+          VOICE_BARGE_IN_PREBUFFER_ENABLED &&
+          echoGuarded
+        ) {
+          bargeInPrebuffer.push(pcm);
+        }
 
         // ── Adaptive VAD ─────────────────────────────────────────────────
         // Calibrate the noise floor from the first ~1.5s of ambient frames
@@ -1789,6 +1810,12 @@ export default function LivePitchRoom() {
             aiTurnActiveRef.current = false; // founder took the floor
             stopAiAudio();
             socket.send(JSON.stringify({ type: "interrupt" }));
+            if (VOICE_BARGE_IN_PREBUFFER_ENABLED && !isMicMuted) {
+              for (const bufferedFrame of bargeInPrebuffer.drain()) {
+                socket.send(bufferedFrame);
+              }
+              confirmedBargeIn = true;
+            }
           }
         } else {
           userSpeakingStartRef.current = null;
@@ -1812,11 +1839,23 @@ export default function LivePitchRoom() {
         // speakers, gets transcribed, and is fed back as "user" input —
         // creating a self-talking loop. Barge-in still works via the RMS/VAD
         // interrupt above, which stops the AI audio and reopens the mic.
-        const sinceAiSpoke = Date.now() - lastAiSpeakingEndedTimeRef.current;
         // aiTurnActiveRef stays true across the silent gaps BETWEEN a turn's
         // sentences, so the mic never reopens to the server mid-turn.
-        if (aiTurnActiveRef.current || isSpeakingRef.current || sinceAiSpoke < 700)
+        if (echoGuarded) {
           return;
+        }
+
+        if (VOICE_BARGE_IN_PREBUFFER_ENABLED) {
+          if (confirmedBargeIn) {
+            for (const bufferedFrame of bargeInPrebuffer.drain()) {
+              socket.send(bufferedFrame);
+            }
+            confirmedBargeIn = false;
+          } else {
+            // Discard ordinary playback audio when its guard ends.
+            bargeInPrebuffer.clear();
+          }
+        }
 
         // Send raw binary — no JSON, no base64
         socket.send(pcm); // ArrayBuffer sent as binary frame
