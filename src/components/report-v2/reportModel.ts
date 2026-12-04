@@ -419,6 +419,77 @@ export function evidenceView(ref: Row): { label: string; quote: string } {
   return { label: 'Evidence', quote };
 }
 
+// ── Q&A navigation and suggested wording ────────────────────────────────────
+
+/** "Question n of N" for investor questions and prompts (never the opening presentation or a retry). */
+export function questionNumbers(exchanges: Exchange[]): Map<string, { index: number; count: number }> {
+  const questions = exchanges.filter((exchange) => QUESTION_KINDS.has(safeText(exchange.kind))).sort(byOrdinal);
+  return new Map(questions.map((question, index) => [exchangeId(question), { index: index + 1, count: questions.length }]));
+}
+
+/** The rubric area an answer was mainly about, from its stored ratings ("Product & execution feasibility"). */
+export function topicLabel(exchange: Exchange): string {
+  const details = detailsOf(exchange);
+  const topic = safeText(details.topicCorrection)
+    || safeText(asArray(asObject(details.businessEvidence).dims)[0])
+    || safeText(asArray(asObject(details.answerPerformance).dims)[0]);
+  return topic ? dimensionName(topic) : '';
+}
+
+/** "5 questions · opening presentation" — the presentation is never counted as a question. */
+export function qaListSummary(items: Exchange[], mode: ReportMode): string {
+  if (mode === 'solo') return `${items.length} presentation ${plural(items.length, 'section', 'sections')}`;
+  const [one, many] = questionNouns(mode);
+  const questions = items.filter((exchange) => QUESTION_KINDS.has(safeText(exchange.kind))).length;
+  const presentations = items.filter(isPresentation).length;
+  return [
+    questions ? `${questions} ${plural(questions, one, many)}` : '',
+    presentations ? (presentations === 1 ? 'opening presentation' : `${presentations} presentation parts`) : '',
+  ].filter(Boolean).join(' · ');
+}
+
+export type SuggestionView =
+  | { kind: 'wording'; text: string; derived: string[] }
+  | { kind: 'structure'; reason: 'unsafe' | 'not_eligible'; steps: Array<{ label: string; text: string }> }
+  | { kind: 'pending' }
+  | { kind: 'not_needed' }
+  | { kind: 'none' };
+
+/**
+ * Where the "stronger way to answer" stands for one answer. Uses the stored
+ * code-owned suggestion record; older rows without it are read safely (an old
+ * extractive fallback is the founder's own words, so it is never shown as a
+ * suggestion). When there is no safe wording, the structure is built only from
+ * the stored, validated feedback: the question, a quote of what worked, the
+ * main gap and the next step.
+ */
+export function suggestionView(exchange: Exchange, assessment: ReportStatus): SuggestionView {
+  if (!isEvaluated(exchange)) return { kind: 'none' };
+  const details = detailsOf(exchange);
+  const meta = asObject(details.suggestion);
+  const status = safeText(meta.status);
+  const text = safeText(details.strongerAnswer).trim();
+  const legacyFallback = asArray(details.guardFlags).includes('extractive_fallback');
+  if (text && !legacyFallback && (status === '' || status === 'grounded' || status === 'repaired')) {
+    return { kind: 'wording', text, derived: asArray(meta.derived).map((item) => safeText(asObject(item).expression)).filter(Boolean) };
+  }
+  if (status === 'not_needed') return { kind: 'not_needed' };
+  const running = assessment === 'pending' || assessment === 'processing';
+  if (running && (status === 'missing' || status === 'rejected' || status === '')) return { kind: 'pending' };
+
+  const steps: Array<{ label: string; text: string }> = [];
+  const question = safeText(exchange.questionText).trim();
+  steps.push({ label: 'Open with a direct answer', text: question && !isPresentation(exchange) ? `Answer “${excerpt(question, 120)}” in your first sentence.` : 'Say in one sentence what the business does and for whom.' });
+  const quote = asArray(details.evidence).map(asObject).find((ref) => ref.type === 'transcript' && safeText(ref.quote).trim());
+  if (quote) steps.push({ label: 'Keep what worked', text: `“${safeText(quote.quote).trim()}”` });
+  const gap = listOfText(details.gaps)[0];
+  if (gap) steps.push({ label: 'Add what was missing', text: gap });
+  const next = listOfText(details.nextActions)[0];
+  if (next) steps.push({ label: 'Close with your next step', text: next });
+  if (steps.length < 2) return { kind: 'none' };
+  return { kind: 'structure', reason: status === 'not_eligible' ? 'not_eligible' : 'unsafe', steps };
+}
+
 /** Splits suggested wording so [placeholders] can be marked as inputs the founder must supply. */
 export function splitPlaceholders(text: string): Array<{ text: string; placeholder: boolean }> {
   return text.split(/(\[[^\]\n]{1,80}\])/u).filter(Boolean).map((part) => ({ text: part, placeholder: /^\[[^\]]+\]$/u.test(part) }));

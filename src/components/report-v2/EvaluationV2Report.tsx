@@ -12,7 +12,7 @@ import OverviewPanel, { type OutcomeView, type Takeaway } from './OverviewPanel'
 import QaReviewPanel from './QaReviewPanel';
 import { CoachFeedbackPanel, InvestorsPanel } from './InvestorsPanel';
 import ActionPlanPanel from './ActionPlanPanel';
-import { FailedState, InsufficientState, LoadErrorCard, LoadingCard, PartialNotice, ProcessingState, type RetryState } from './ReportStates';
+import { FailedState, InsufficientState, LoadErrorCard, LoadingCard, PartialNotice, ProcessingState, SectionUnavailable, type RetryState } from './ReportStates';
 import { focusRing } from './ReportPrimitives';
 import {
   PANEL_ORDER, asArray, asObject, buildScoreViews, byOrdinal, deliveryItems, detailsOf, exchangeId, formatDate, formatDateTime,
@@ -168,12 +168,14 @@ export default function EvaluationV2Report({ session, persistenceFailed = false 
   ] as Array<[string, string] | null>).filter((row): row is [string, string] => Boolean(row && row[1]));
 
   // ── Tabs and URL state ────────────────────────────────────────────────────
+  // Every supported section stays reachable. A section that did not finish (or
+  // is gated) shows one honest state when opened instead of disappearing.
   const tabs: ReportTab<TabId>[] = [
     { id: 'overview', label: 'Overview' },
     { id: 'qa', label: isSolo ? 'Presentation Review' : 'Q&A Review' },
-    ...(isPanel && (status === 'complete' || canonicalVerdict) ? [{ id: 'investors' as const, label: 'Investors' }] : []),
-    ...(isCoach && (status === 'complete' || coachRows.length > 0) ? [{ id: 'coach' as const, label: 'Coach Feedback' }] : []),
-    ...(status === 'complete' || plan.length > 0 ? [{ id: 'plan' as const, label: 'Action Plan' }] : []),
+    ...(isPanel ? [{ id: 'investors' as const, label: 'Investors' }] : []),
+    ...(isCoach ? [{ id: 'coach' as const, label: 'Coach Feedback' }] : []),
+    { id: 'plan', label: 'Action Plan' },
   ];
   const requestedTab = searchParams.get('tab');
   const aliasedTab = requestedTab === 'investors' && isCoach ? 'coach' : requestedTab === 'coach' && isPanel ? 'investors' : requestedTab;
@@ -221,6 +223,10 @@ export default function EvaluationV2Report({ session, persistenceFailed = false 
     }
     updateParams({ tab: 'qa', q: id }, { fromList: true });
   }, [location.state, navigate, updateParams]);
+  // Previous / Next replace the entry, so Back still returns to the list (phones) or the previous page.
+  const stepQuestion = useCallback((id: string) => {
+    updateParams({ tab: 'qa', q: id }, { replace: true, fromList: asObject(location.state).reportQaFromList === true });
+  }, [location.state, updateParams]);
   const openAnswer = useCallback((id: string) => goToTab('qa', id), [goToTab]);
 
   // ── Actions ───────────────────────────────────────────────────────────────
@@ -328,20 +334,46 @@ export default function EvaluationV2Report({ session, persistenceFailed = false 
               plan={plan}
               selectedId={selectedQ}
               onSelect={selectQuestion}
+              onStep={stepQuestion}
               failures={asObject(coverage.failures)}
               checks={checks}
               retry={{ allowed: retryAllowed, busy: retrying, failedToStart: retryError !== null, onRetry: retryState.onRetry }}
               onUpgrade={upgradeForReport}
             />
           )}
-          {activeTab === 'investors' && (
+          {activeTab === 'investors' && (status === 'partial' ? (
+            <SectionUnavailable
+              title="The panel’s final views didn’t finish"
+              message="The simulated panel gives its final views after your headline scores are worked out, and that step didn’t finish for this session. This is a processing problem on our side, not the panel’s judgement of your business."
+              retry={retryState}
+              reviewLabel="Review your answers"
+              onReview={() => goToTab('qa')}
+            />
+          ) : (
             <InvestorsPanel verdict={verdict} feedback={investorFeedback} fullFeedback={fullFeedback} exchanges={sortedExchanges} onOpenAnswer={openAnswer} onUpgrade={upgradeForReport} />
-          )}
-          {activeTab === 'coach' && (
+          ))}
+          {activeTab === 'coach' && (status === 'partial' && coachRows.length === 0 ? (
+            <SectionUnavailable
+              title="Riley’s summary didn’t finish"
+              message="Riley’s overall coaching notes are written from the full analysis, which didn’t finish for this session. Each coaching moment that was reviewed already has its own feedback in Q&A Review."
+              retry={retryState}
+              reviewLabel="Review your coaching moments"
+              onReview={() => goToTab('qa')}
+            />
+          ) : (
             <CoachFeedbackPanel feedback={coachRows} exchanges={sortedExchanges} practiceReadiness={asObject(assessment?.practiceReadiness)} fullFeedback={fullFeedback} onOpenAnswer={openAnswer} onUpgrade={upgradeForReport} />
-          )}
+          ))}
           {activeTab === 'plan' && (
             <ActionPlanPanel
+              unavailable={status === 'partial' && plan.length === 0 ? (
+                <SectionUnavailable
+                  title="Your action plan didn’t finish"
+                  message="Your action plan is written from the full analysis, which didn’t finish for this session. Each reviewed answer in Q&A Review already has its own feedback and a stronger way to answer."
+                  retry={retryState}
+                  reviewLabel={isSolo ? 'Review your presentation' : 'Review your answers'}
+                  onReview={() => goToTab('qa')}
+                />
+              ) : undefined}
               plan={plan}
               fullPlan={fullPlan}
               lockedCount={lockedPlanItems}
@@ -381,16 +413,16 @@ export default function EvaluationV2Report({ session, persistenceFailed = false 
     let wentWell: Takeaway[];
     let priorities: Takeaway[];
     if (partial) {
-      // Only text the evaluator saved for answers it finished, never for locked ones.
-      wentWell = uniqueText(unlockedEvaluated.flatMap((exchange) => listOfText(detailsOf(exchange).strengths))).slice(0, 2).map((text) => ({ text }));
+      // Only text the evaluator saved for answers it finished, never for locked
+      // ones; at most one point per answer, so two points cover two answers.
+      wentWell = uniqueText(unlockedEvaluated.map((exchange) => listOfText(detailsOf(exchange).strengths)[0]).filter(Boolean)).slice(0, 2).map((text) => ({ text }));
       priorities = [];
       const seen = new Set<string>();
       for (const exchange of unlockedEvaluated) {
-        for (const text of listOfText(detailsOf(exchange).gaps)) {
-          if (priorities.length >= 2 || seen.has(text.toLowerCase())) continue;
-          seen.add(text.toLowerCase());
-          priorities.push({ text, exchangeId: exchangeId(exchange) });
-        }
+        const text = listOfText(detailsOf(exchange).gaps)[0];
+        if (!text || priorities.length >= 2 || seen.has(text.toLowerCase())) continue;
+        seen.add(text.toLowerCase());
+        priorities.push({ text, exchangeId: exchangeId(exchange) });
       }
     } else {
       wentWell = listOfText(findings.strengths).slice(0, 2).map((text) => ({ text }));

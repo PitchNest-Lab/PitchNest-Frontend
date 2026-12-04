@@ -165,6 +165,7 @@ describe('EV2-28 v1 report characterization', () => {
 // Every fixture below is synthetic test data.
 
 const FULL_ACCESS = { fullAnswerCards: true, fullInvestorFeedback: true, fullImprovementPlan: true, liveResearch: false, pdfDownload: true, lockedImprovementItems: 0 };
+const FREE_ACCESS = { fullAnswerCards: false, fullInvestorFeedback: false, fullImprovementPlan: false, liveResearch: false, pdfDownload: false, lockedImprovementItems: 0 };
 const INTERNAL_LABELS = /\b[B-G]\. (Assessment|Key findings|Questions|Investor|Improvement|Practice|Coaching|Riley|Presentation)|answer units?/u;
 
 const completeAssessment = (overrides: Record<string, unknown> = {}) => ({
@@ -436,27 +437,64 @@ describe('EV2 Q&A Review', () => {
   it('titles an opening presentation, never shows a blank heading, "Practice prompt" or "Responded"', async () => {
     renderV2(completeAssessment(), { exchanges: [presentationExchange, evaluatedExchange], search: '?session=synthetic-session-1&tab=qa&q=exchange-0' });
 
-    expect(await screen.findByRole('heading', { level: 3, name: 'Opening presentation' })).toBeTruthy();
+    const heading = await screen.findByRole('heading', { level: 3, name: 'How you introduced the business' });
+    const article = heading.closest('article') as HTMLElement;
+    expect(within(article).getByText('Opening presentation')).toBeTruthy();
+    expect(within(article).queryByText(/Question \d+ of/u)).toBeNull();
     expect(screen.getByRole('button', { name: /Opening presentation.*We help small clinics/u })).toBeTruthy();
+    expect(screen.getByText('1 question · opening presentation · in session order')).toBeTruthy();
     expect(screen.queryByText('Practice prompt')).toBeNull();
     expect(screen.queryByText(/Responded/u)).toBeNull();
-    expect(screen.getByText('What you said')).toBeTruthy();
+    expect(within(article).getAllByText(/^What you said/u).length).toBeGreaterThan(0);
   });
 
-  it('shows the answer, two indicators, feedback and the stronger answer with marked placeholders', async () => {
-    const { container } = renderV2(completeAssessment(), { exchanges: [evaluatedExchange], search: '?session=synthetic-session-1&tab=qa&q=exchange-1' });
+  it('shows one answer in the approved order: question, two scores, feedback, a visible stronger answer, then collapsed depth', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+    const { container } = renderV2(completeAssessment(), { exchanges: [presentationExchange, evaluatedExchange, secondExchange], search: '?session=synthetic-session-1&tab=qa&q=exchange-1' });
 
-    expect(await screen.findByText('Clinics pay 20,000 naira per month.')).toBeTruthy();
-    expect(screen.getByText('Answer Performance')).toBeTruthy();
-    expect(screen.getByText('Business Evidence')).toBeTruthy();
-    expect(screen.getByText('Judged on Relevance & directness.')).toBeTruthy();
-    expect(screen.getByRole('heading', { name: 'What you did well' })).toBeTruthy();
-    expect(screen.getByRole('heading', { name: 'What needs improvement' })).toBeTruthy();
-    expect(screen.getByRole('heading', { name: 'Stronger suggested answer' })).toBeTruthy();
+    const heading = await screen.findByRole('heading', { level: 3, name: 'Who pays for this?' });
+    const article = heading.closest('article') as HTMLElement;
+    expect(within(article).getByText('Marcus · Business model & unit economics')).toBeTruthy();
+    expect(within(article).getByText('Question 1 of 2')).toBeTruthy();
+    expect(within(article).getByText('Answer Performance')).toBeTruthy();
+    expect(within(article).getByText('Business Evidence')).toBeTruthy();
+    expect(within(article).getByRole('heading', { name: 'What you did well' })).toBeTruthy();
+    expect(within(article).getByRole('heading', { name: 'What needs improvement' })).toBeTruthy();
+    expect(within(article).getByRole('heading', { name: 'A stronger way to answer' })).toBeTruthy();
     expect(Array.from(container.querySelectorAll('mark')).map((mark) => mark.textContent)).toEqual(['[price]', '[number]']);
-    expect(screen.getByRole('button', { name: 'Copy answer' })).toBeTruthy();
-    expect(screen.getByText('Why the investor cares')).toBeTruthy();
-    expect(screen.getByText('Practice hint shown')).toBeTruthy();
+    expect(within(article).getByText('Practice hint shown')).toBeTruthy();
+
+    // The visual order the owner specified.
+    const text = article.textContent ?? '';
+    const order = ['Who pays for this?', 'Answer Performance', 'What you did well', 'A stronger way to answer', 'Your original answer', 'Why Marcus cares', 'Evidence and calculations', 'What to prepare next', 'Next'];
+    const positions = order.map((part) => text.indexOf(part));
+    expect(positions.every((position) => position >= 0)).toBe(true);
+    expect([...positions].sort((a, b) => a - b)).toEqual(positions);
+
+    // Depth is collapsed by default; the original answer is verbatim inside it.
+    const sections = Array.from(article.querySelectorAll('details'));
+    expect(sections.length).toBe(4);
+    expect(sections.every((section) => !section.open)).toBe(true);
+    const original = within(article).getAllByText(/^Your original answer/u)[0].closest('details') as HTMLDetailsElement;
+    expect(within(original).getByText('Clinics pay 20,000 naira per month.')).toBeTruthy();
+    expect(within(article).queryByText(/Judged on/u)).toBeNull();
+
+    // Copy copies the real suggested wording.
+    fireEvent.click(within(article).getByRole('button', { name: 'Copy' }));
+    await flushReactPromises();
+    expect(writeText).toHaveBeenCalledWith('Clinics pay [price] per month; [number] have agreed to a paid pilot.');
+
+    // Next / Previous move between answers without fetching anything.
+    const callsBefore = authFetchMock.mock.calls.length;
+    fireEvent.click(within(article).getByRole('button', { name: /Next/u }));
+    expect(await screen.findByRole('heading', { level: 3, name: 'How did you set the price?' })).toBeTruthy();
+    expect(currentUrl()).toContain('q=exchange-2');
+    expect(screen.getByText('Question 2 of 2')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: /Previous/u }));
+    expect(await screen.findByRole('heading', { level: 3, name: 'Who pays for this?' })).toBeTruthy();
+    await flushReactPromises();
+    expect(authFetchMock.mock.calls.length).toBe(callsBefore);
   });
 
   it('says the answers could not be loaded (not "none captured") when the request fails', async () => {
@@ -479,11 +517,67 @@ describe('EV2 Q&A Review', () => {
 
     fireEvent.change(screen.getByLabelText('Show'), { target: { value: 'weakest' } });
     expect(within(list).getAllByRole('button').map((row) => row.textContent?.match(/(\d+)\/100/u)?.[1])).toEqual(['61', '66', '72']);
-    expect(screen.getByText(/Sorted by answer score, weakest first/u)).toBeTruthy();
+    expect(screen.getByText(/weakest first/u)).toBeTruthy();
 
     fireEvent.change(screen.getByLabelText('Show'), { target: { value: 'all' } });
     fireEvent.change(screen.getByLabelText('Investor'), { target: { value: 'Sarah' } });
     expect(within(screen.getByRole('list', { name: 'Questions and answers' })).getAllByRole('button')).toHaveLength(1);
+  });
+});
+
+describe('EV2 stronger answer states (coaching correction)', () => {
+  const withSuggestion = (details: Record<string, unknown>) => ({
+    ...evaluatedExchange,
+    result: evaluatedResult(47, { nextActions: ['Define one authorised order end to end.'], ...details }),
+  });
+  const openAnswer = async (exchange: unknown, assessment = completeAssessment()) => {
+    renderV2(assessment, { exchanges: [exchange], search: '?session=synthetic-session-1&tab=qa&q=exchange-1' });
+    const heading = await screen.findByRole('heading', { level: 3, name: 'Who pays for this?' });
+    return heading.closest('article') as HTMLElement;
+  };
+
+  it('no safe wording: shows an answer structure built from the validated feedback, never a blank section or Copy', async () => {
+    const article = await openAnswer(withSuggestion({ strongerAnswer: null, suggestion: { status: 'structure', reasons: ['tense_upgrade'], derived: [] } }));
+    const section = within(article).getByRole('heading', { name: 'A stronger way to answer' }).closest('section') as HTMLElement;
+    expect(within(section).getByText(/couldn’t write wording that stays within what you actually said/u)).toBeTruthy();
+    expect(within(section).getByText('Answer “Who pays for this?” in your first sentence.')).toBeTruthy();
+    expect(within(section).getByText('“Clinics pay 20,000 naira per month”')).toBeTruthy();
+    expect(within(section).getByText('Add evidence from a paying customer.')).toBeTruthy();
+    expect(within(section).getByText('Define one authorised order end to end.')).toBeTruthy();
+    expect(within(article).queryByRole('button', { name: 'Copy' })).toBeNull();
+    expect(within(article).queryByText(/tense_upgrade/u)).toBeNull();
+  });
+
+  it('an older extractive fallback (the founder’s own words) is never presented as a stronger answer', async () => {
+    const article = await openAnswer(withSuggestion({ strongerAnswer: 'Clinics pay 20,000 naira per month.', guardFlags: ['guard_dropped_answer', 'extractive_fallback'] }));
+    expect(within(article).queryByRole('button', { name: 'Copy' })).toBeNull();
+    expect(within(article).getByText(/here is how to build it yourself/u)).toBeTruthy();
+  });
+
+  it('while the analysis runs, a suggestion still being written says so', async () => {
+    renderV2({ status: 'processing', retry: { allowed: false } }, { exchanges: [withSuggestion({ strongerAnswer: null, suggestion: { status: 'missing', reasons: ['missing'], derived: [] } })] });
+    fireEvent.click(await screen.findByRole('button', { name: /Marcus.*Who pays for this/u }));
+    expect(screen.getByText('Writing a stronger version of this answer…')).toBeTruthy();
+  });
+
+  it('an answer that was already strong is told so; a calculation from the founder’s own figures is shown', async () => {
+    const strong = await openAnswer(withSuggestion({ strongerAnswer: null, suggestion: { status: 'not_needed', reasons: [], derived: [] } }));
+    expect(within(strong).getByText(/Your answer already does this well/u)).toBeTruthy();
+    cleanup();
+    const derived = await openAnswer(withSuggestion({
+      strongerAnswer: 'If our ten interested distributors each paid twenty thousand naira, that would be 200,000 naira a month, which we still need to confirm.',
+      suggestion: { status: 'repaired', reasons: ['missing'], derived: [{ value: 200000, expression: '20,000 × 10 = 200,000' }] },
+    }));
+    expect(within(derived).getAllByText(/Calculated from your figures: 20,000 × 10 = 200,000/u).length).toBeGreaterThan(0);
+    expect(within(derived).getByRole('button', { name: 'Copy' })).toBeTruthy();
+  });
+
+  it('Free plan: a locked answer shows its scores and one upgrade notice, and no suggested wording', async () => {
+    const locked = { ...evaluatedExchange, answerText: null, contentLocked: true, result: { ...evaluatedExchange.result, details: null } };
+    const article = await openAnswer(locked, completeAssessment({ access: FREE_ACCESS }));
+    expect(within(article).getByText('Detailed feedback for this answer is locked')).toBeTruthy();
+    expect(within(article).queryByRole('heading', { name: 'A stronger way to answer' })).toBeNull();
+    expect(within(article).getByText('72')).toBeTruthy();
   });
 });
 
@@ -552,10 +646,21 @@ describe('EV2 report states (IT-11)', () => {
     expect(await screen.findByText('Part of the analysis didn’t finish')).toBeTruthy();
     expect(screen.getByText(/We reviewed 1 of 2 questions and your opening presentation\./u)).toBeTruthy();
     expect(screen.getByText('Partly complete')).toBeTruthy();
-    expect(within(screen.getByRole('tablist')).getAllByRole('tab').map((element) => element.textContent)).toEqual(['Overview', 'Q&A Review']);
+    expect(within(screen.getByRole('tablist')).getAllByRole('tab').map((element) => element.textContent)).toEqual(['Overview', 'Q&A Review', 'Investors', 'Action Plan']);
     expect(screen.queryByText(/Insufficient information|Not enough to assess|This part didn’t finish|didn't finish\./u)).toBeNull();
     expect(screen.queryByRole('heading', { name: 'Pitch Performance' })).toBeNull();
     expect(screen.getByText('From the answers reviewed so far.')).toBeTruthy();
+
+    // Sections that didn't finish stay reachable with one honest state, never placeholder investor cards.
+    fireEvent.click(tab('Investors'));
+    expect(screen.getByRole('heading', { name: 'The panel’s final views didn’t finish' })).toBeTruthy();
+    expect(screen.getByText(/not the panel’s judgement of your business/u)).toBeTruthy();
+    expect(screen.queryByText(/Insufficient information|Not enough to assess/u)).toBeNull();
+    expect(screen.queryByRole('heading', { level: 3, name: 'Marcus' })).toBeNull();
+    expect(screen.getByRole('button', { name: /Retry analysis/u })).toBeTruthy();
+    fireEvent.click(tab('Action Plan'));
+    expect(screen.getByRole('heading', { name: 'Your action plan didn’t finish' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Pitch again with the same setup/u })).toBeTruthy();
 
     fireEvent.click(tab('Q&A Review'));
     fireEvent.click(screen.getByRole('button', { name: /Sarah.*How did you set the price/u }));

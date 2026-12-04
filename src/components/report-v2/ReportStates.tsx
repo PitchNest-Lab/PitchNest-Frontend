@@ -233,7 +233,7 @@ export function PartialNotice({ sentence, missing, retry }: { sentence: string; 
       <h2 id="partial-title" className="font-sans text-base font-semibold text-amber-950 dark:text-amber-100">Part of the analysis didn’t finish</h2>
       <p className="mt-1 max-w-3xl text-sm leading-relaxed text-amber-950/80 dark:text-amber-100/80">
         {sentence}
-        {missingText ? ` ${missingText.charAt(0).toUpperCase()}${missingText.slice(1)} will appear when the full analysis finishes.` : ''}
+        {missingText ? ` ${missingText.charAt(0).toUpperCase()}${missingText.slice(1)} didn’t finish because of a processing problem on our side. It isn’t a judgement of your pitch.` : ''}
       </p>
       {retry.allowed ? (
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -245,6 +245,42 @@ export function PartialNotice({ sentence, missing, retry }: { sentence: string; 
       ) : (
         <p className="mt-2 text-xs text-amber-950/70 dark:text-amber-100/70">This analysis can’t be retried again. The answers reviewed so far stay available.</p>
       )}
+      <RetryError error={retry.error} />
+    </section>
+  );
+}
+
+/**
+ * One honest state for a report section that didn't finish (a partial run):
+ * what is missing and why, Retry when allowed, and the way to what is ready.
+ * Never placeholder cards or a negative verdict.
+ */
+export function SectionUnavailable({ title, message, retry, reviewLabel, onReview }: {
+  title: string;
+  message: string;
+  retry: RetryState;
+  reviewLabel?: string;
+  onReview?: () => void;
+}) {
+  return (
+    <section aria-labelledby="section-unavailable-title" className="card p-6 sm:p-8">
+      <h2 id="section-unavailable-title" className={cn('text-lg font-semibold', strongText)}>{title}</h2>
+      <p className={cn('mt-2 max-w-2xl text-sm leading-relaxed', bodyText)}>{message}</p>
+      <div className="mt-5 flex flex-wrap items-center gap-3">
+        {retry.allowed && (
+          <button type="button" onClick={retry.onRetry} disabled={retry.busy} className="btn-primary px-5 py-2.5 disabled:cursor-not-allowed disabled:opacity-60">
+            <RotateCcw size={16} aria-hidden="true" /> {retry.busy ? 'Starting…' : 'Retry analysis'}
+          </button>
+        )}
+        {onReview && reviewLabel && (
+          <button type="button" onClick={onReview} className="btn-secondary px-5 py-2.5">{reviewLabel}</button>
+        )}
+      </div>
+      <p className={cn('mt-3 text-xs', mutedText)}>
+        {retry.allowed
+          ? 'Retrying keeps the answers already reviewed and doesn’t count as a new pitch.'
+          : 'This analysis can’t be retried again. The answers reviewed so far stay available.'}
+      </p>
       <RetryError error={retry.error} />
     </section>
   );

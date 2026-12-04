@@ -8,15 +8,21 @@ import {
 } from './reportModel';
 
 const VISIBLE_ITEMS = 5;
+/** Practising how to say it, as opposed to building the business evidence itself. */
+const PRACTICE_CATEGORIES = new Set(['communication', 'targeted_practice']);
 
 /**
  * A short, prioritised list of supported actions (what, why, how and what
- * progress looks like), each linked to the answer it came from when known,
- * then the existing re-pitch workflow. No projected scores or charts.
+ * shows it is done), each linked to the answer it came from when known, then
+ * the existing re-pitch workflow. Communication practice and business
+ * validation are grouped apart when both are present. No projected scores or
+ * charts.
  */
 export default function ActionPlanPanel({
-  plan, fullPlan, lockedCount, exchanges, mode, followUps, research, onOpenAnswer, onUpgrade, onPitchAgain,
+  plan, fullPlan, lockedCount, exchanges, mode, followUps, research, onOpenAnswer, onUpgrade, onPitchAgain, unavailable,
 }: {
+  /** Shown in place of the plan when the plan didn't finish (partial run). */
+  unavailable?: React.ReactNode;
   plan: Row[];
   fullPlan: boolean;
   lockedCount: number;
@@ -33,59 +39,74 @@ export default function ActionPlanPanel({
   const items = showAll ? allowed : allowed.slice(0, VISIBLE_ITEMS);
   const byId = new Map(exchanges.map((exchange) => [exchangeId(exchange), exchange]));
   const numbering = presentationNumbers(exchanges);
+  const practice = items.filter((item) => PRACTICE_CATEGORIES.has(safeText(item.category)));
+  const evidence = items.filter((item) => !PRACTICE_CATEGORIES.has(safeText(item.category)));
+  const groups = practice.length > 0 && evidence.length > 0
+    ? [{ key: 'evidence', title: 'Strengthen the business evidence', items: evidence }, { key: 'practice', title: 'Practise how you answer', items: practice }]
+    : [{ key: 'all', title: '', items }];
+  const displayOrder = groups.flatMap((group) => group.items);
+
+  const renderItem = (item: Row, index: number) => {
+    const related = asArray(item.relatedExchangeIds).map(String).filter((id) => byId.has(id));
+    const meta = [humanize(item.category), PRIORITY_LABELS[Number(item.priority)] ?? ''].filter(Boolean).join(' · ');
+    return (
+      <li key={`${safeText(item.what)}-${index}`} className="flex gap-4 py-5 first:pt-0 last:pb-0">
+        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-indigo-50 text-sm font-bold text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-200" aria-hidden="true">{index + 1}</span>
+        <div className="min-w-0 flex-1">
+          {meta && <p className={cn('text-xs font-semibold uppercase tracking-wide', mutedText)}>{meta}</p>}
+          <h3 className={cn('mt-1 font-sans text-base font-semibold leading-snug', strongText)}>{safeText(item.what)}</h3>
+          <dl className="mt-2 space-y-1.5 text-sm leading-relaxed">
+            {safeText(item.why) && <PlanLine label="Why it matters" value={safeText(item.why)} />}
+            {safeText(item.how) && <PlanLine label="First step" value={safeText(item.how)} />}
+            {safeText(item.progressSignal) && <PlanLine label="Done when" value={safeText(item.progressSignal)} />}
+          </dl>
+          {related.length > 0 && (
+            <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
+              <span className={cn('text-xs', mutedText)}>From:</span>
+              {related.map((id) => {
+                const exchange = byId.get(id) as Exchange;
+                return (
+                  <button key={id} type="button" onClick={() => onOpenAnswer(id)} className={cn(linkButton, 'text-xs')}>
+                    {exchangeLinkLabel(exchange, mode, numbering.get(id))} <ArrowRight size={12} aria-hidden="true" />
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </li>
+    );
+  };
 
   return (
     <div className="space-y-5">
-      <section aria-labelledby="action-plan-title" className="card p-5 sm:p-6">
-        <h2 id="action-plan-title" className={cn('text-lg font-semibold', strongText)}>Your action plan</h2>
-        {items.length > 0 ? (
-          <>
-            <p className={cn('mt-1 text-sm', mutedText)}>In priority order. Each action says what to do and how you’ll know it’s working.</p>
-            <ol className="mt-5 divide-y divide-slate-100 dark:divide-zinc-800">
-              {items.map((item, index) => {
-                const related = asArray(item.relatedExchangeIds).map(String).filter((id) => byId.has(id));
-                const meta = [humanize(item.category), PRIORITY_LABELS[Number(item.priority)] ?? ''].filter(Boolean).join(' · ');
-                return (
-                  <li key={`${safeText(item.what)}-${index}`} className="flex gap-4 py-5 first:pt-0 last:pb-0">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-indigo-50 text-sm font-bold text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-200" aria-hidden="true">{index + 1}</span>
-                    <div className="min-w-0 flex-1">
-                      {meta && <p className={cn('text-xs font-semibold uppercase tracking-wide', mutedText)}>{meta}</p>}
-                      <h3 className={cn('mt-1 text-base font-semibold leading-snug', strongText)}>{safeText(item.what)}</h3>
-                      <dl className="mt-2 space-y-1.5 text-sm leading-relaxed">
-                        {safeText(item.why) && <PlanLine label="Why it matters" value={safeText(item.why)} />}
-                        {safeText(item.how) && <PlanLine label="What to do" value={safeText(item.how)} />}
-                        {safeText(item.progressSignal) && <PlanLine label="You’ll know it’s working when" value={safeText(item.progressSignal)} />}
-                      </dl>
-                      {related.length > 0 && (
-                        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
-                          <span className={cn('text-xs', mutedText)}>Related answers:</span>
-                          {related.map((id) => {
-                            const exchange = byId.get(id) as Exchange;
-                            return (
-                              <button key={id} type="button" onClick={() => onOpenAnswer(id)} className={cn(linkButton, 'text-xs')}>
-                                {exchangeLinkLabel(exchange, mode, numbering.get(id))} <ArrowRight size={12} aria-hidden="true" />
-                              </button>
-                            );
-                          })}
-                        </div>
-                      )}
-                    </div>
-                  </li>
-                );
-              })}
-            </ol>
-            {allowed.length > VISIBLE_ITEMS && (
-              <button type="button" onClick={() => setShowAll((value) => !value)} className={cn(linkButton, 'mt-4')} aria-expanded={showAll}>
-                {showAll ? 'Show fewer actions' : `Show all ${allowed.length} actions`}
-              </button>
-            )}
-          </>
-        ) : (
-          <p className={cn('mt-2 text-sm', bodyText)}>No action plan was recorded for this session. Your answer feedback in Q&A Review shows what to work on.</p>
-        )}
-      </section>
+      {unavailable ?? (
+        <section aria-labelledby="action-plan-title" className="card p-5 sm:p-6">
+          <h2 id="action-plan-title" className={cn('text-lg font-semibold', strongText)}>Your action plan</h2>
+          {items.length > 0 ? (
+            <>
+              <p className={cn('mt-1 text-sm', mutedText)}>Most important first. Each action says what to do and what shows it’s done.</p>
+              {groups.map((group) => (
+                <div key={group.key} className="mt-5">
+                  {group.title && <h3 className={cn('mb-3 font-sans text-xs font-semibold uppercase tracking-wide', mutedText)}>{group.title}</h3>}
+                  <ol className="divide-y divide-slate-100 dark:divide-zinc-800">
+                    {group.items.map((item) => renderItem(item, displayOrder.indexOf(item)))}
+                  </ol>
+                </div>
+              ))}
+              {allowed.length > VISIBLE_ITEMS && (
+                <button type="button" onClick={() => setShowAll((value) => !value)} className={cn(linkButton, 'mt-4')} aria-expanded={showAll}>
+                  {showAll ? 'Show fewer actions' : `Show all ${allowed.length} actions`}
+                </button>
+              )}
+            </>
+          ) : (
+            <p className={cn('mt-2 text-sm', bodyText)}>No action plan was recorded for this session. Your answer feedback in Q&A Review shows what to work on.</p>
+          )}
+        </section>
+      )}
 
-      {lockedCount > 0 && !fullPlan && (
+      {lockedCount > 0 && !fullPlan && !unavailable && (
         <LockedNotice
           title="Unlock your full action plan"
           message={`The first three actions are shown. ${lockedCount} more ${lockedCount === 1 ? 'action is' : 'actions are'} available with a paid plan.`}

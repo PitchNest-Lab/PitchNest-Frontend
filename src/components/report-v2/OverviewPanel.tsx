@@ -46,7 +46,7 @@ export default function OverviewPanel({
   // One toggle opens both breakdowns, so the two equal cards stay balanced.
   const [breakdownOpen, setBreakdownOpen] = useState(false);
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       {notice}
       {cards.length > 0 && (
         <div className="grid gap-4 md:grid-cols-2">
@@ -101,7 +101,7 @@ export default function OverviewPanel({
         </div>
       )}
 
-      <div className="flex justify-center pt-2">
+      <div className="flex justify-center pt-1">
         <button type="button" onClick={onPrimary} className={primaryIsMain ? 'btn-primary px-8' : 'btn-secondary px-6'}>
           {primaryLabel} <ArrowRight size={16} aria-hidden="true" />
         </button>
@@ -115,6 +115,18 @@ function ScoreCard({ card, deliveryItems, breakdownOpen, onToggleBreakdown }: { 
   const headingId = `score-${card.key}-title`;
   const breakdownId = `score-${card.key}-breakdown`;
   const hasBreakdown = card.dimensions.length > 0 || deliveryItems.length > 0;
+  const toggle = hasBreakdown ? (
+    <button
+      type="button"
+      onClick={onToggleBreakdown}
+      aria-expanded={breakdownOpen}
+      aria-controls={breakdownId}
+      className={cn('inline-flex shrink-0 items-center gap-1.5 rounded-md text-xs font-semibold text-slate-600 transition-colors hover:text-slate-900 dark:text-zinc-300 dark:hover:text-white', focusRing)}
+    >
+      {breakdownOpen ? 'Hide breakdown' : 'View breakdown'}
+      <ChevronDown size={15} aria-hidden="true" className={cn('transition-transform motion-reduce:transition-none', breakdownOpen && 'rotate-180')} />
+    </button>
+  ) : null;
   return (
     <section aria-labelledby={headingId} className="card flex flex-col p-5 sm:p-6">
       <div className="flex items-start justify-between gap-3">
@@ -128,38 +140,29 @@ function ScoreCard({ card, deliveryItems, breakdownOpen, onToggleBreakdown }: { 
 
       {shown ? (
         <>
-          <p className="mt-5 flex flex-wrap items-baseline gap-x-2">
-            <span className={cn('font-sans text-5xl font-semibold tracking-tight tabular-nums', strongText)}>{card.score}</span>
-            <span className={cn('text-lg font-medium', mutedText)}>/ 100</span>
-            {card.band && <span className={cn('ml-1 text-sm font-semibold', bodyText)}>{card.band}</span>}
-            <span className="sr-only">{`${card.title}: ${card.score} out of 100${card.band ? `, ${card.band}` : ''}${card.state === 'provisional' ? ', provisional' : ''}.`}</span>
-          </p>
+          {/* The score row carries the one optional expansion, so the card stays compact. */}
+          <div className="mt-3 flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
+            <p className="flex flex-wrap items-baseline gap-x-2">
+              <span className={cn('font-sans text-5xl font-semibold tracking-tight tabular-nums', strongText)}>{card.score}</span>
+              <span className={cn('text-lg font-medium', mutedText)}>/ 100</span>
+              {card.band && <span className={cn('ml-1 text-sm font-semibold', bodyText)}>{card.band}</span>}
+              <span className="sr-only">{`${card.title}: ${card.score} out of 100${card.band ? `, ${card.band}` : ''}${card.state === 'provisional' ? ', provisional' : ''}.`}</span>
+            </p>
+            {toggle && <span className="pb-1">{toggle}</span>}
+          </div>
           <ScoreBar value={card.score as number} className="mt-3" />
           {card.state === 'provisional' && <p className={cn('mt-3 text-sm', bodyText)}>Based on limited evidence, so treat it as a first indication.</p>}
           {card.explanation && <p className={cn('mt-3 text-sm leading-relaxed', bodyText)}>{card.explanation}</p>}
         </>
       ) : (
-        <div className="mt-5">
+        <div className="mt-3">
           <p className={cn('font-sans text-2xl font-semibold', strongText)}>{card.state === 'not_applicable' ? 'Not applicable' : 'Not scored'}</p>
           <p className={cn('mt-1 text-sm leading-relaxed', bodyText)}>{card.unscoredReason}</p>
+          {toggle && <div className="pt-3">{toggle}</div>}
         </div>
       )}
 
-      {hasBreakdown && (
-        <div className={cn('pt-4', !breakdownOpen && 'mt-auto')}>
-          <button
-            type="button"
-            onClick={onToggleBreakdown}
-            aria-expanded={breakdownOpen}
-            aria-controls={breakdownId}
-            className={cn('inline-flex items-center gap-1.5 rounded-md text-xs font-semibold text-slate-600 transition-colors hover:text-slate-900 dark:text-zinc-300 dark:hover:text-white', focusRing)}
-          >
-            {breakdownOpen ? 'Hide breakdown' : 'View breakdown'}
-            <ChevronDown size={15} aria-hidden="true" className={cn('transition-transform motion-reduce:transition-none', breakdownOpen && 'rotate-180')} />
-          </button>
-          {breakdownOpen && <div id={breakdownId} className="mt-3"><Breakdown dimensions={card.dimensions} deliveryItems={deliveryItems} /></div>}
-        </div>
-      )}
+      {hasBreakdown && breakdownOpen && <div id={breakdownId} className="mt-4"><Breakdown dimensions={card.dimensions} deliveryItems={deliveryItems} /></div>}
     </section>
   );
 }
