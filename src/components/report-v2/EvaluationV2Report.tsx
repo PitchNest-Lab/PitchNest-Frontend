@@ -21,6 +21,7 @@ import {
 } from './reportModel';
 
 type TabId = 'overview' | 'qa' | 'investors' | 'coach' | 'plan';
+type PdfKind = 'report' | 'qa';
 type RetryError = RetryState['error'];
 
 /**
@@ -44,7 +45,7 @@ export default function EvaluationV2Report({ session, persistenceFailed = false 
   const [offline, setOffline] = useState(false);
   const [retrying, setRetrying] = useState(false);
   const [retryError, setRetryError] = useState<RetryError>(null);
-  const [downloading, setDownloading] = useState(false);
+  const [downloading, setDownloading] = useState<PdfKind | null>(null);
   const [downloadError, setDownloadError] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
   const [startedAt, setStartedAt] = useState(Date.now());
@@ -265,21 +266,22 @@ export default function EvaluationV2Report({ session, persistenceFailed = false 
     }
   }, [authFetch, retryAllowed, retrying, sessionId]);
 
-  const downloadReport = useCallback(async () => {
+  // Two PDFs: the report (original PitchNest design) and the questions-and-answers PDF.
+  const downloadReport = useCallback(async (kind: PdfKind) => {
     if (downloading) return;
     if (!canPdf) { showUpgrade('pdf'); return; }
-    setDownloading(true);
+    setDownloading(kind);
     setDownloadError(false);
     try {
       await downloadPdf(
-        () => authFetch(`/api/sessions/${encodeURIComponent(sessionId)}/pdf`),
-        `PitchNest_Report_${String(session.business_name || 'Pitch').replace(/\s+/gu, '_')}.pdf`,
+        () => authFetch(`/api/sessions/${encodeURIComponent(sessionId)}/pdf${kind === 'qa' ? '?type=qa' : ''}`),
+        `PitchNest_${kind === 'qa' ? 'Questions_and_Answers' : 'Report'}_${String(session.business_name || 'Pitch').replace(/\s+/gu, '_')}.pdf`,
       );
     } catch (error) {
       if (error instanceof PdfDownloadError && error.status === 402) showUpgrade('pdf');
       else setDownloadError(true);
     } finally {
-      setDownloading(false);
+      setDownloading(null);
     }
   }, [authFetch, canPdf, downloading, session.business_name, sessionId, showUpgrade]);
 
@@ -296,12 +298,19 @@ export default function EvaluationV2Report({ session, persistenceFailed = false 
   // ── Header ────────────────────────────────────────────────────────────────
   const actions = status === 'complete' || status === 'partial' ? (
     <>
-      {status === 'complete' && (
-        <button type="button" onClick={downloadReport} disabled={downloading} className="btn-secondary px-4 py-2 disabled:cursor-not-allowed disabled:opacity-60">
+      {status === 'complete' && ([['report', 'Report PDF'], ['qa', 'Q&A PDF']] as Array<[PdfKind, string]>).map(([kind, label]) => (
+        <button
+          key={kind}
+          type="button"
+          onClick={() => { void downloadReport(kind); }}
+          disabled={downloading !== null}
+          aria-label={`Download ${label}${canPdf ? '' : ' (paid plans)'}`}
+          className="btn-secondary px-4 py-2 disabled:cursor-not-allowed disabled:opacity-60"
+        >
           {canPdf ? <Download size={16} aria-hidden="true" /> : <Lock size={16} aria-hidden="true" />}
-          {downloading ? 'Preparing PDF…' : canPdf ? 'Download PDF' : 'Download PDF (paid plans)'}
+          {downloading === kind ? 'Preparing…' : canPdf ? label : `${label} (paid plans)`}
         </button>
-      )}
+      ))}
       <button type="button" onClick={pitchAgain} className="btn-secondary px-4 py-2"><RotateCcw size={16} aria-hidden="true" /> Pitch again</button>
     </>
   ) : undefined;

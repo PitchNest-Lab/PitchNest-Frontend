@@ -525,6 +525,28 @@ describe('EV2 Q&A Review', () => {
   });
 });
 
+describe('EV2 PDF downloads', () => {
+  it('offers the report PDF and the Q&A PDF, each from its own server route', async () => {
+    renderV2(completeAssessment(), { exchanges: [evaluatedExchange] });
+    const reportButton = await screen.findByRole('button', { name: 'Download Report PDF' });
+    const qaButton = screen.getByRole('button', { name: 'Download Q&A PDF' });
+    const pdfResponse = () => Promise.resolve(new Response(new Blob(['%PDF-1.3']), { status: 200, headers: { 'Content-Type': 'application/pdf' } }));
+    const urls: string[] = [];
+    const previous = authFetchMock.getMockImplementation();
+    authFetchMock.mockImplementation((url: string, init?: unknown) => {
+      if (url.includes('/pdf')) { urls.push(url); return pdfResponse(); }
+      return previous!(url, init);
+    });
+    const createObjectURL = vi.fn(() => 'blob:report');
+    Object.assign(URL, { createObjectURL, revokeObjectURL: vi.fn() });
+    fireEvent.click(reportButton);
+    await flushReactPromises();
+    fireEvent.click(qaButton);
+    await flushReactPromises();
+    expect(urls).toEqual(['/api/sessions/synthetic-session-1/pdf', '/api/sessions/synthetic-session-1/pdf?type=qa']);
+  });
+});
+
 describe('EV2 stronger answer states (coaching correction)', () => {
   const withSuggestion = (details: Record<string, unknown>) => ({
     ...evaluatedExchange,
@@ -691,7 +713,7 @@ describe('EV2 report states (IT-11)', () => {
     expect(screen.queryByText('STORED VERDICT MUST NOT SHOW')).toBeNull();
     expect(screen.queryByText(/Not ready yet|Insufficient information|didn’t finish\./u)).toBeNull();
     expect(screen.queryByText('0')).toBeNull();
-    expect(screen.queryByRole('button', { name: /Download PDF/u })).toBeNull();
+    expect(screen.queryByRole('button', { name: /PDF/u })).toBeNull();
   });
 
   it('failed: once the server cap is reached there is no retry button, only support and pitch again', async () => {
@@ -759,7 +781,8 @@ describe('EV2-30 plan access in the redesigned report', () => {
     const privateText = /PRIVATE (PANEL SUMMARY|INVESTOR REASON|CHANGE CONDITION|LIVE SIGNAL|SUPPLEMENTAL FEEDBACK|FOURTH ACTION|ANSWER TEXT|ANSWER DETAIL|SUGGESTED WORDING)/u;
 
     renderV2(gatedAssessment, { exchanges: [lockedExchange] });
-    expect(await screen.findByRole('button', { name: /Download PDF \(paid plans\)/u })).toBeTruthy();
+    expect(await screen.findByRole('button', { name: 'Download Report PDF (paid plans)' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Download Q&A PDF (paid plans)' })).toBeTruthy();
     expect(document.body.textContent).not.toMatch(privateText);
 
     fireEvent.click(tab('Q&A Review'));
