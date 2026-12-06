@@ -18,7 +18,8 @@ import { usePreferredCurrency } from "../lib/currency";
  */
 export interface CatalogItem {
   plan: "prep" | "pro";
-  term: "monthly" | "annual";
+  /** "weekly" is the 1-week pass: one payment for 7 days that never renews. */
+  term: "weekly" | "monthly" | "annual";
   amount: number;
   currency: string;
   days: number;

@@ -208,8 +208,8 @@ export default function BillingReturn() {
               Payment wasn't completed
             </h1>
             <p className="mb-6 text-sm leading-relaxed text-slate-500 dark:text-zinc-400">
-              Nothing has been charged. You're still on the free plan — 2 pitches a
-              week, 10 minutes each.
+              Nothing has been charged. You're still on the free plan: 2 free
+              sessions in total, 4 minutes each.
             </p>
             <Link
               to={PRICING_PATH}

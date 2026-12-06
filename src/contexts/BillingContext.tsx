@@ -26,7 +26,8 @@ import { usePreferredCurrency } from "../lib/currency";
  */
 
 export type PaidPlan = "prep" | "pro";
-export type BillingTerm = "monthly" | "annual";
+/** "weekly" is the 1-week pass: one payment for 7 days that never renews. */
+export type BillingTerm = "weekly" | "monthly" | "annual";
 export type BillingMode = "auto_renew" | "manual";
 
 /** One purchasable SKU, priced server-side. */
@@ -91,6 +92,13 @@ interface BillingInfo {
   offer: OfferInfo;
   /** A discount code is switched on (staff tools), so the pricing page shows its code box. */
   discountCodes: boolean;
+  /** Free plan only: how many of its sessions (2 in total) are used. Null otherwise or unknown. */
+  freeSessions: FreeSessions | null;
+}
+
+export interface FreeSessions {
+  used: number;
+  limit: number;
 }
 
 const DEFAULT_INFO: BillingInfo = {
@@ -105,7 +113,14 @@ const DEFAULT_INFO: BillingInfo = {
   subscription: null,
   offer: { freeMonths: 0, eligible: false },
   discountCodes: false,
+  freeSessions: null,
 };
+
+function readFreeSessions(raw: any): FreeSessions | null {
+  const used = Number(raw?.used);
+  const limit = Number(raw?.limit);
+  return Number.isInteger(used) && used >= 0 && Number.isInteger(limit) && limit > 0 ? { used, limit } : null;
+}
 
 function readOffer(raw: any): OfferInfo {
   const freeMonths = Number(raw?.freeMonths);
@@ -191,6 +206,7 @@ export const BillingProvider: React.FC<{ children: React.ReactNode }> = ({ child
             : null,
         offer: readOffer(body.offer),
         discountCodes: body.discountCodes === true,
+        freeSessions: readFreeSessions(body.freeSessions),
       });
     } catch (err) {
       console.warn("billing/plan threw:", err);

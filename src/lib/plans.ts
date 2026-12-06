@@ -56,6 +56,8 @@ export interface Plan {
   price: string;
   /** "≈ $7.67" beside a local-currency price; empty for dollars. */
   priceApprox: string;
+  /** "or $10 for 1 week": the plan's 1-week pass, when the server prices one. */
+  weekPrice: string;
   /** What the plan includes today. */
   features: string[];
   /** Announced, not built: always shown apart from `features` and tagged "Coming soon". */
@@ -103,7 +105,7 @@ export const IN_DEVELOPMENT: { label: string; blurb: string }[] = [
   },
 ];
 
-const base: Omit<Plan, "price" | "priceApprox">[] = [
+const base: Omit<Plan, "price" | "priceApprox" | "weekPrice">[] = [
   {
     id: "free",
     name: "Free",
@@ -112,7 +114,7 @@ const base: Omit<Plan, "price" | "priceApprox">[] = [
     features: [
       "All 10 AI investor personas",
       "Solo, 1-on-1 coach and 3-VC panel modes",
-      "2 live sessions / week (10 min each)",
+      "2 free live sessions (4 min each)",
       "Readiness score, radar, strengths and risks on screen",
       "Deck-aware questioning",
     ],
@@ -183,7 +185,7 @@ const base: Omit<Plan, "price" | "priceApprox">[] = [
 
 
 /**
- * Renders a price line from a SERVER-supplied amount.
+ * Renders a monthly price line from a SERVER-supplied amount.
  *
  * Returns "" when the server has not supplied a usable one. This used to fall
  * back to a hardcoded "$15 /mo", which contradicted both this module's contract
@@ -221,6 +223,9 @@ export function getPlans(price: {
 
   const proMo = sku("pro", "monthly");
   const founderMo = sku("prep", "monthly");
+  // The 1-week pass, shown under the monthly price: one payment, never renews.
+  const weekPrice = (item: { amount: number; currency: string } | undefined) =>
+    item && item.amount > 0 ? `or ${formatMoney(item.amount, item.currency)} for 1 week` : "";
   const currency = proMo?.currency ?? price?.currency ?? null;
   // No numeric defaults. An amount the server never sent is exactly the kind of
   // number that can silently disagree with checkout — the catalogue is the only
@@ -230,14 +235,20 @@ export function getPlans(price: {
 
   return base.map((p) => {
     if (p.id === "pro")
-      return { ...p, price: formatPrice(proAmount, currency, null), priceApprox: dollarEquivalent(proMo) };
+      return {
+        ...p,
+        price: formatPrice(proAmount, currency, null),
+        priceApprox: dollarEquivalent(proMo),
+        weekPrice: weekPrice(sku("pro", "weekly")),
+      };
     if (p.id === "founder")
       return {
         ...p,
         price: formatPrice(founderAmount, founderMo?.currency ?? currency, null),
         priceApprox: dollarEquivalent(founderMo),
+        weekPrice: weekPrice(sku("prep", "weekly")),
       };
-    if (p.id === "enterprise") return { ...p, price: "Custom per seat", priceApprox: "" };
-    return { ...p, price: `${formatMoney(0, currency ?? "USD")} /mo`, priceApprox: "" };
+    if (p.id === "enterprise") return { ...p, price: "Custom per seat", priceApprox: "", weekPrice: "" };
+    return { ...p, price: formatMoney(0, currency ?? "USD"), priceApprox: "", weekPrice: "" };
   });
 }

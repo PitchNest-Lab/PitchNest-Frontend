@@ -1,4 +1,4 @@
-import type { BillingMode } from "../contexts/BillingContext";
+import type { BillingMode, BillingTerm } from "../contexts/BillingContext";
 
 /**
  * Display helpers for plans and prices. Amounts always come from the server;
@@ -69,6 +69,11 @@ export function currencyName(currency: string): string {
   } catch {
     return currency;
   }
+}
+
+/** "week", "month", "year": the period one payment of a term buys. */
+export function termPeriod(term: BillingTerm): "week" | "month" | "year" {
+  return term === "weekly" ? "week" : term === "annual" ? "year" : "month";
 }
 
 /** "1 month free", "2 months free". */

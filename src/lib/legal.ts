@@ -5,8 +5,8 @@ export const MIN_AGE = 13;
 export const LEGAL_LAST_UPDATED = 'October 17, 2026';
 /** The Terms changed after the other legal pages. */
 export const TERMS_LAST_UPDATED = 'October 21, 2026';
-/** The refund policy no longer describes a trial for new accounts. */
-export const REFUNDS_LAST_UPDATED = 'November 4, 2026';
+/** The refund policy describes the 1-week pass and the 2-session Free plan. */
+export const REFUNDS_LAST_UPDATED = 'December 6, 2026';
 /** The Privacy Policy added opt-in Google Ads cookies. */
 export const PRIVACY_LAST_UPDATED = 'November 1, 2026';
 

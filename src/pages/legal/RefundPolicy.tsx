@@ -13,8 +13,8 @@ export default function RefundPolicy() {
 
       <h2>1. Free plan</h2>
       <p>
-        New accounts start on the Free plan. No card is needed and nothing is charged, so there is nothing to refund.
-        Accounts that were given a free trial of Pro access before November 4, 2026 keep it until it ends, then move to
+        New accounts start on the Free plan: two practice sessions of four minutes each. No card is needed and nothing
+        is charged, so there is nothing to refund. Accounts that were given a free trial of Pro access before November 4, 2026 keep it until it ends, then move to
         the Free plan unless they subscribe.
       </p>
 
@@ -28,6 +28,10 @@ export default function RefundPolicy() {
           <strong>Manual renewal:</strong> you pay once for a period. Nothing is charged again unless you start another
           payment.
         </li>
+        <li>
+          <strong>1-week pass:</strong> you pay once for 7 days of a plan. It never renews; you can buy another week
+          whenever you need one.
+        </li>
       </ul>
       <p>
         The price, currency and renewal option are shown before you pay. A plan keeps the amount you subscribed at for
@@ -37,8 +41,8 @@ export default function RefundPolicy() {
       <h2>3. Cancelling</h2>
       <p>
         You can cancel automatic renewal at any time in Settings, under Billing. Future charges stop, and you keep your
-        plan until the end of the period you have paid for. A manual plan has nothing to cancel: it ends when its paid
-        period ends.
+        plan until the end of the period you have paid for. A manual plan or a 1-week pass has nothing to cancel: it ends
+        when its paid period ends.
       </p>
 
       <h2>4. Refunds</h2>

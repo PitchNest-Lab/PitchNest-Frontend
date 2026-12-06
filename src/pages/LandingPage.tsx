@@ -66,7 +66,7 @@ const faqs = [
   { q: "How does the panel help?", a: "It asks follow-up questions based on your pitch and scores your answers so you know what to improve." },
   { q: "Can I upload my pitch deck?", a: "Yes. The panel uses your slides to shape its questions." },
   { q: "What do I get after a session?", a: "An on-screen scorecard shows your strengths, risks, questions and progress. Paid plans include a downloadable action plan." },
-  { q: "Is there a free plan?", a: "Yes. Practise twice a week for up to 10 minutes per session and get the full on-screen scorecard." },
+  { q: "Is there a free plan?", a: "Yes. Try the panel twice, for up to 4 minutes per session, with the full on-screen scorecard. After that, subscribe, or pay for a single week when you have a pitch coming up." },
   { q: "Are my practice sessions private?", a: "Decks, recordings, transcripts and reports stay private unless you choose to share a report." },
 ];
 
@@ -246,7 +246,7 @@ export default function LandingPage() {
                 </motion.div>
 
                 <motion.ul variants={heroBlock} className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-500 dark:text-zinc-400">
-                  {['No card needed', '2 free sessions every week', 'Private by default'].map((item) => (
+                  {['No card needed', '2 free sessions to try it', 'Private by default'].map((item) => (
                     <li key={item} className="flex items-center gap-1.5">
                       <CheckCircle2 size={16} className="text-emerald-500" /> {item}
                     </li>
@@ -403,7 +403,7 @@ export default function LandingPage() {
               <p className="eyebrow justify-center">Pricing</p>
               <h2 className="section-heading mt-3">Start free. Upgrade when you're raising.</h2>
               <p className="section-subheading mx-auto mt-3">
-                Get 2 pitch sessions a week with the full on-screen scorecard.
+                Try 2 free pitch sessions with the full on-screen scorecard, or pay for just a week before a big pitch.
               </p>
             </SectionReveal>
 
@@ -437,6 +437,9 @@ export default function LandingPage() {
                         </>
                       )}
                     </p>
+                    {plan.weekPrice && (
+                      <p className={cn("text-xs font-semibold mb-1", plan.featured ? "text-white/80" : "text-slate-600 dark:text-zinc-300")}>{plan.weekPrice}</p>
+                    )}
                     <p className={cn("text-xs mb-5", plan.featured ? "text-white/60" : "text-slate-500 dark:text-zinc-400")}>{plan.tagline}</p>
                     <ul className={cn("space-y-2 text-[13px] mb-6", plan.featured ? "text-white/80" : "text-slate-600 dark:text-zinc-400")}>
                       {plan.features.slice(0, 4).map((line) => (
@@ -532,7 +535,7 @@ export default function LandingPage() {
               <div className="relative mx-auto max-w-2xl">
                 <h2 className="font-display text-3xl sm:text-4xl font-semibold leading-tight">Your next pitch starts here.</h2>
                 <p className="mt-4 text-base leading-relaxed text-white/70">
-                  Face the panel until the hard questions feel easy. Two free sessions every week,
+                  Face the panel until the hard questions feel easy. Two free sessions to start,
                   no card needed.
                 </p>
                 <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">

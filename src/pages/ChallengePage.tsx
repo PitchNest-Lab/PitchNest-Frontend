@@ -257,7 +257,7 @@ export default function ChallengePage() {
           >
             {discount.code} {copied ? <Check size={12} /> : <Copy size={12} />}
           </button>{" "}
-          for {discount.percentOff}% off your first {discount.terms.includes("annual") && !discount.terms.includes("monthly") ? "year" : "month"}.
+          for {discount.percentOff}% off your first {discount.terms.includes("monthly") ? "month" : discount.terms.includes("annual") ? "year" : discount.terms.includes("weekly") ? "week" : "month"}.
           {!discount.active && " The code isn't active yet."}
         </>
       ) : (

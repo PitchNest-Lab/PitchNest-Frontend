@@ -648,7 +648,8 @@ function DiscountTab({ challenge, onChanged }: { challenge: StaffChallenge; onCh
         </div>
         <div className="text-xs font-bold text-slate-600 dark:text-zinc-300">
           Billing periods
-          <div className="mt-2 flex gap-4 font-semibold">
+          <div className="mt-2 flex flex-wrap gap-4 font-semibold">
+            <label className="flex items-center gap-1.5"><input type="checkbox" checked={form.terms.includes("weekly")} onChange={(e) => toggle("terms", "weekly", e.target.checked)} className="accent-indigo-600" /> 1-week pass</label>
             <label className="flex items-center gap-1.5"><input type="checkbox" checked={form.terms.includes("monthly")} onChange={(e) => toggle("terms", "monthly", e.target.checked)} className="accent-indigo-600" /> Monthly</label>
             <label className="flex items-center gap-1.5"><input type="checkbox" checked={form.terms.includes("annual")} onChange={(e) => toggle("terms", "annual", e.target.checked)} className="accent-indigo-600" /> Yearly</label>
           </div>

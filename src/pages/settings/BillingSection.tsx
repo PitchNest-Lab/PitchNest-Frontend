@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, Gift, Loader2 } from 'lucide-react';
 import { useBilling } from '../../contexts/BillingContext';
-import { formatDate, formatMoney, freeMonthsLabel, hasPaidPlan, planName } from '../../lib/billing';
+import { formatDate, formatMoney, freeMonthsLabel, hasPaidPlan, planName, termPeriod } from '../../lib/billing';
 import { CONTACT_EMAIL } from '../../lib/legal';
 import { getPlans } from '../../lib/plans';
 import { PRICING_PATH } from '../../lib/routes';
@@ -49,10 +49,14 @@ export default function BillingSection() {
     );
   }
 
+  const pass = paid && sub?.status === 'active' && sub.term === 'weekly';
+  const freeSessions = info.freeSessions;
   let status: string;
   if (paid && sub && sub.autoRenew) {
-    const price = `${formatMoney(sub.amount, sub.currency)} a ${sub.term === 'annual' ? 'year' : 'month'}`;
+    const price = `${formatMoney(sub.amount, sub.currency)} a ${termPeriod(sub.term)}`;
     status = `Renews automatically at ${price}.${sub.nextChargeAt ? ` Next payment around ${formatDate(sub.nextChargeAt)}.` : ''}`;
+  } else if (pass) {
+    status = `1-week pass. Ends on ${formatDate(info.expiresAt)}; it doesn't renew. Buy another week, or subscribe, to keep practising.`;
   } else if (paid && sub && sub.billingMode === 'manual') {
     status = `Manual renewal. Renew before ${formatDate(info.expiresAt)} to keep access.`;
   } else if (paid && sub && !sub.autoRenew) {
@@ -61,11 +65,16 @@ export default function BillingSection() {
     status = info.expiresAt ? `Active until ${formatDate(info.expiresAt)}. This plan doesn't renew.` : "Your plan doesn't expire.";
   } else if (info.isTrial) {
     status = `Full Pro access during your free trial. ${info.trialDaysRemaining} day${info.trialDaysRemaining === 1 ? '' : 's'} left.`;
+  } else if (freeSessions) {
+    const left = Math.max(0, freeSessions.limit - freeSessions.used);
+    status = left > 0
+      ? `${left} of ${freeSessions.limit} free sessions left, 4 minutes each.`
+      : `You've used your ${freeSessions.limit} free sessions. Subscribe, or get a 1-week pass, to keep practising.`;
   } else {
-    status = '2 live sessions a week, 10 minutes each.';
+    status = '2 free sessions in total, 4 minutes each.';
   }
 
-  const badge = renewing ? 'Active' : paid && sub?.billingMode === 'manual' ? 'Manual renewal' : paid && sub ? 'Ends soon' : paid ? 'Active' : info.isTrial ? 'Trial' : null;
+  const badge = renewing ? 'Active' : pass ? '1-week pass' : paid && sub?.billingMode === 'manual' ? 'Manual renewal' : paid && sub ? 'Ends soon' : paid ? 'Active' : info.isTrial ? 'Trial' : null;
 
   return (
     <>
@@ -145,8 +154,8 @@ export default function BillingSection() {
       </SettingsGroup>
 
       <p className="px-1 text-xs leading-relaxed text-slate-400 dark:text-zinc-500">
-        Payments are handled by Flutterwave. Automatic plans renew by card until you cancel; manual plans never
-        charge again without your approval. Either way, you keep what you've paid for.
+        Payments are handled by Flutterwave. Automatic plans renew by card until you cancel; manual plans and
+        1-week passes never charge again without your approval. Either way, you keep what you've paid for.
       </p>
 
       {confirming && (

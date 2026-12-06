@@ -18,20 +18,22 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { cn } from '../lib/utils';
-import { planDurations } from '../lib/entitlements';
+import { FREE_SESSION_MINUTES, planDurations } from '../lib/entitlements';
 import { useAuth } from '../contexts/AuthContext';
+import { useBilling } from '../contexts/BillingContext';
 import { useUpgrade } from '../components/ui/UpgradeModal';
 import { Skeleton } from '../components/Skeleton';
 import { useScreenCapture } from '../hooks/useScreenCapture';
 import { fetchFounderPrograms, type FounderProgram } from '../api/founderPrograms';
 
 /**
- * Session lengths offered, in minutes. Free is pinned to the first; Pro gets
- * all four. Mirrors PRO_DURATIONS in backend/src/services/entitlementService.ts
- * — the server clamps regardless, so this list is presentation only.
+ * Paid session lengths, in minutes: Founder gets the first two, Pro all four.
+ * Free sessions are 4 minutes. Mirrors backend/src/services/entitlementService.ts
+ * — the server clamps regardless, so these lists are presentation only.
  */
 const DURATION_OPTIONS = [10, 20, 30, 40] as const;
-const FREE_DURATION = 10;
+/** The shortest paid length; a Free founder is snapped to 4 minutes below. */
+const DEFAULT_DURATION = 10;
 
 const INDUSTRY_OPTIONS = [
   'SaaS & Enterprise',
@@ -80,7 +82,7 @@ const setupSchema = z.object({
   cameraEnabled: z.boolean(),
   micEnabled: z.boolean(),
   screenShareEnabled: z.boolean(),
-  duration: z.number().min(5).max(60),
+  duration: z.number().min(2).max(60),
 });
 
 type SetupFormValues = z.infer<typeof setupSchema>;
@@ -104,8 +106,15 @@ export default function PrePitchSetup() {
   const navigate = useNavigate();
   const { authFetch, user } = useAuth();
   const { showUpgrade } = useUpgrade();
-  const isTrial = (user as any)?.isTrial ?? true;
+  const { info: billing, loaded: billingLoaded } = useBilling();
+  // Missing means no trial: an unknown state never offers Pro lengths.
+  const isTrial = (user as any)?.isTrial ?? false;
   const allowedDurations: number[] = planDurations(user?.plan, isTrial);
+  const isFreeLength = allowedDurations.length === 1 && allowedDurations[0] === FREE_SESSION_MINUTES;
+  const durationOptions: number[] = isFreeLength ? [FREE_SESSION_MINUTES, ...DURATION_OPTIONS] : [...DURATION_OPTIONS];
+  // The Free plan's 2 sessions in total; the server reports the count only for Free.
+  const freeSessions = billingLoaded ? billing.freeSessions : null;
+  const freeLeft = freeSessions ? Math.max(0, freeSessions.limit - freeSessions.used) : null;
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [availableDecks, setAvailableDecks] = useState<any[]>([]);
@@ -225,9 +234,9 @@ export default function PrePitchSetup() {
       cameraEnabled: false, // Camera is disabled for now (avoiding heavy video storage)
       micEnabled: true,
       screenShareEnabled: false,
-      // 10 is the free length and a valid Pro length, so it is the safe
-      // default for both tiers. A Pro user picks longer explicitly.
-      duration: FREE_DURATION,
+      // The shortest paid length. A Free founder is snapped to 4 minutes by
+      // the plan check below; a paid founder picks longer explicitly.
+      duration: DEFAULT_DURATION,
     }
   });
 
@@ -239,7 +248,7 @@ export default function PrePitchSetup() {
   const aggressiveness = watch('aggressiveness');
   const riskAppetite = watch('riskAppetite');
   const tipsEnabled = watch('tipsEnabled');
-  const duration = watch('duration') || FREE_DURATION;
+  const duration = watch('duration') || DEFAULT_DURATION;
   const industryValue = watch('industry');
   const fundingStageValue = watch('fundingStage');
   const selectedBusiness = businesses.find((business) => business.id === selectedBusinessId) || null;
@@ -465,6 +474,12 @@ export default function PrePitchSetup() {
       );
       return;
     }
+    // Both free sessions used: the room would refuse it, so offer the plans here.
+    // The server's own check (PLAN_QUOTA_EXCEEDED) still applies in the room.
+    if (freeSessions && freeLeft === 0) {
+      showUpgrade('sessions', { used: freeSessions.used, limit: freeSessions.limit });
+      return;
+    }
     setIsSubmitting(true);
     setBridgeError('');
     try {
@@ -545,6 +560,26 @@ export default function PrePitchSetup() {
           {typeof repitch.previousSession?.overallScore === 'number'
             ? <span>previous score {repitch.previousSession.overallScore}/100 (v1) — the panel will remember your last attempt.</span>
             : <span>same setup as your last attempt.</span>}
+        </div>
+      )}
+
+      {/* Free plan: 2 sessions in total, 4 minutes each (server count). */}
+      {freeSessions && freeLeft !== null && (
+        <div className={cn(
+          "shrink-0 mb-6 px-4 py-3 border rounded-xl text-sm font-medium flex items-center gap-x-3 gap-y-2 flex-wrap",
+          freeLeft > 0
+            ? "bg-sky-50 dark:bg-sky-900/10 border-sky-200 dark:border-sky-900/40 text-slate-700 dark:text-zinc-300"
+            : "bg-amber-50 dark:bg-amber-900/10 border-amber-200 dark:border-amber-900/40 text-amber-800 dark:text-amber-200",
+        )}>
+          <Clock size={14} className="shrink-0" />
+          <span className="flex-1 min-w-48">
+            {freeLeft > 0
+              ? <>Free plan: <strong>{freeLeft} of {freeSessions.limit} sessions left</strong> · {FREE_SESSION_MINUTES} minutes each</>
+              : <>You've used your {freeSessions.limit} free sessions. Subscribe, or get a 1-week pass, to keep practising.</>}
+          </span>
+          <Link to="/pricing" className="font-bold text-sky-700 dark:text-sky-300 underline-offset-4 hover:underline">
+            {freeLeft > 0 ? 'See plans' : 'Choose a plan'}
+          </Link>
         </div>
       )}
 
@@ -716,7 +751,7 @@ export default function PrePitchSetup() {
                     reverts to the highest the plan allows, and raises the
                     upgrade prompt — a native select CAN gate on change even
                     though an <option> can't intercept a raw click. Locked
-                    options stay VISIBLE (labelled "· Pro") to advertise Pro.
+                    options stay VISIBLE (labelled "· Founder" or "· Pro") to advertise them.
                   */}
                   <select
                     aria-label="Session duration"
@@ -733,11 +768,11 @@ export default function PrePitchSetup() {
                     }}
                     className="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-zinc-800 border rounded-xl dark:border-zinc-700 text-slate-700 dark:text-zinc-300 focus:outline-none focus:ring-2 focus:ring-sky-500/20"
                   >
-                    {DURATION_OPTIONS.map((mins) => {
+                    {durationOptions.map((mins) => {
                       const locked = !allowedDurations.includes(mins);
                       return (
                         <option key={mins} value={mins}>
-                          {mins} min{locked ? ' · Pro' : ''}
+                          {mins} min{locked ? (mins <= 20 ? ' · Founder' : ' · Pro') : ''}
                         </option>
                       );
                     })}

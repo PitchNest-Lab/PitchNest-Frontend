@@ -1053,6 +1053,9 @@ export default function LivePitchRoom() {
   // seconds we force the close so time-up can never hang. Cleared by the terminal
   // transitions (triggerVerdictPhase / handleEndSession).
   const timeUpGraceRef = useRef<NodeJS.Timeout | null>(null);
+  // Set by the server's time_up when a Free session reaches its 4 minutes:
+  // the room then closes straight away (no verdict round) and shows the plans.
+  const freeSessionEndRef = useRef<{ used: number | null; limit: number | null } | null>(null);
   const verdictCompleteReceivedRef = useRef(false);
   // ────────────────────────────────────────────────────────────────────────
 
@@ -1424,6 +1427,20 @@ export default function LivePitchRoom() {
       // signal before ending; the bounded fallback below covers old servers or
       // a lost control message.
       if (!serverTimeUp) return;
+      // A Free session closes at its limit: no verdict round, which would run
+      // past the 4 minutes. The panel stops, the short report is prepared, and
+      // the plans are offered on top of it.
+      if (freeSessionEndRef.current) {
+        if (isSpeakingRef.current || activeSourcesRef.current.length > 0) {
+          bargedInRef.current = true;
+          if (socket && socket.readyState === WebSocket.OPEN) {
+            socket.send(JSON.stringify({ type: "interrupt" }));
+          }
+        }
+        handleEndSession();
+        showUpgrade("free_ended", freeSessionEndRef.current);
+        return;
+      }
       // Time's up. Don't slam into the verdict phase on top of a panelist who is
       // still mid-turn — that overlapped the closing with an in-flight response
       // (the reported bug). Instead: start the evaluation now, mark the session
@@ -2084,6 +2101,12 @@ export default function LivePitchRoom() {
         // The server's `time_up` closes the talking window after any granted
         // grace. The client then follows its normal end-of-session flow.
         if (data.type === "time_up") {
+          if (data.freeSessionEnded === true) {
+            freeSessionEndRef.current = {
+              used: typeof data.used === "number" ? data.used : null,
+              limit: typeof data.limit === "number" ? data.limit : null,
+            };
+          }
           timerGraceEndsAtRef.current = null;
           setTimerGraceGranted(false);
           setTimerGraceSecondsLeft(null);
@@ -2201,7 +2224,10 @@ export default function LivePitchRoom() {
           // never be read. Leave the room and raise the upgrade prompt instead.
           if (data.code === "PLAN_QUOTA_EXCEEDED") {
             navigate("/dashboard", { replace: true });
-            showUpgrade("sessions");
+            showUpgrade("sessions", {
+              used: typeof data.used === "number" ? data.used : null,
+              limit: typeof data.limit === "number" ? data.limit : null,
+            });
             return;
           }
 
@@ -3061,7 +3087,8 @@ export default function LivePitchRoom() {
         <div
           className={cn(
             "flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-1.5 font-mono text-xs font-bold transition-colors md:text-sm",
-            timeLeft < 180
+            // The last 3 minutes, or the last minute of a short (Free) session.
+            timeLeft < ((pitchConfig?.duration || 15) <= 5 ? 60 : 180)
               ? "bg-rose-500/20 text-rose-500 border-rose-500/50 animate-pulse"
               : "bg-slate-100 dark:bg-zinc-900 text-slate-800 dark:text-white border-slate-200 dark:border-zinc-850",
           )}

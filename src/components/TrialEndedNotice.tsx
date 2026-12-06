@@ -17,8 +17,8 @@ import { useAuth } from "../contexts/AuthContext";
  * the real work is, and can be dismissed for good.
  *
  * IT DOES NOT ASK FOR ANYTHING THAT IS NOT TRUE. Every claim below is checked
- * against the actual entitlement matrix: free really is two sessions a week at
- * ten minutes each, the on-screen report really is unchanged, and nothing really
+ * against the actual entitlement matrix: free really is two sessions in total at
+ * four minutes each, the on-screen report really is unchanged, and nothing really
  * is deleted — the archive and any shared links keep working on the free tier.
  * If the matrix moves, this paragraph moves with it.
  */
@@ -92,10 +92,10 @@ export function TrialEndedNotice() {
           Your free trial has ended
         </h3>
         <p className="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed mb-3">
-          Your account is on the free plan now: two live sessions a week, ten minutes each, with
+          Your account is on the free plan now: two free live sessions of four minutes each, with
           every readiness report readable on screen — the score, the radar, your strengths and your
-          risks. The downloadable PDF, the 20-to-40-minute pitches, the written action plan, and live
-          market research in the panel are the Pro features that have switched off.
+          risks. Unlimited sessions, pitches of 10 to 40 minutes, the downloadable PDF, the written
+          action plan, and live market research in the panel are the paid features that have switched off.
         </p>
         <p className="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed mb-4">
           Nothing was deleted. Every pitch you recorded is still in your archive with its transcript

@@ -9,7 +9,7 @@ import { getPlans, IN_DEVELOPMENT, type Plan } from "../lib/plans";
 import { usePublicPrice } from "../hooks/usePublicPrice";
 import { useAuth } from "../contexts/AuthContext";
 import { useBilling, type BillingMode, type BillingTerm, type PaidPlan } from "../contexts/BillingContext";
-import { currencyName, defaultBillingMode, dollarEquivalent, formatMoney, freeMonthsLabel, hasPaidPlan } from "../lib/billing";
+import { currencyName, defaultBillingMode, dollarEquivalent, formatMoney, freeMonthsLabel, hasPaidPlan, termPeriod } from "../lib/billing";
 import { setPreferredCurrency } from "../lib/currency";
 import { CONTACT_EMAIL } from "../lib/legal";
 
@@ -32,7 +32,7 @@ import { CONTACT_EMAIL } from "../lib/legal";
  *
  * Every row is verified against what the product actually does today:
  * backend/src/services/entitlementService.ts for the four plan-level gates
- * (weekly session count, session length, the PDF, live market research), and the
+ * (session count, session length, the PDF, live market research), and the
  * paywall boundary in pages/PostPitchReport.tsx for the fifth.
  *
  * THE FIFTH DELTA IS EASY TO MISS. On the report, everything down to the score
@@ -43,8 +43,8 @@ import { CONTACT_EMAIL } from "../lib/legal";
  */
 type Cellv = string | boolean;
 const MATRIX: { label: string; free: Cellv; founder: Cellv; pro: Cellv; enterprise: Cellv }[] = [
-  { label: "Practice sessions", free: "2 / week", founder: "Unlimited", pro: "Unlimited", enterprise: "Unlimited" },
-  { label: "Session length", free: "10 min", founder: "10–20 min", pro: "10–40 min", enterprise: "10–40 min" },
+  { label: "Practice sessions", free: "2 in total", founder: "Unlimited", pro: "Unlimited", enterprise: "Unlimited" },
+  { label: "Session length", free: "4 min", founder: "10–20 min", pro: "10–40 min", enterprise: "10–40 min" },
   { label: "AI investor personas", free: "All 10", founder: "All 10", pro: "All 10", enterprise: "All 10" },
   { label: "Multi-VC panel simulation", free: true, founder: true, pro: true, enterprise: true },
   { label: "1-on-1 coach mode", free: true, founder: true, pro: true, enterprise: true },
@@ -107,10 +107,12 @@ export default function PricingPage() {
   // there is no code box and a ?code= link is ignored.
   const codesOn = useAccount ? info.discountCodes : publicPrice.discountCodes;
   // Visitors see the offer as it stands for new subscribers; a signed-in user
-  // sees it only while they still qualify.
-  const freeMonths = useAccount
-    ? info.offer.eligible ? info.offer.freeMonths : 0
-    : publicPrice.freeMonths;
+  // sees it only while they still qualify. A 1-week pass never carries it.
+  const freeMonths = term === "weekly"
+    ? 0
+    : useAccount
+      ? info.offer.eligible ? info.offer.freeMonths : 0
+      : publicPrice.freeMonths;
   const paid = useAccount && hasPaidPlan(info);
   const currentPlan = paid ? info.plan : "free";
   const currentSub = useAccount && info.subscription?.status === "active" ? info.subscription : null;
@@ -206,7 +208,9 @@ export default function PricingPage() {
     const label =
       withCode && quote
         ? `Pay ${formatMoney(quote.amount, quote.currency)} with ${quote.code}`
-        : freeMonths > 0 ? `Claim ${freeMonthsLabel(freeMonths)}` : plan.id === "pro" ? "Upgrade to Pro Founder" : "Get Founder";
+        : term === "weekly"
+          ? "Get a 1-week pass"
+          : freeMonths > 0 ? `Claim ${freeMonthsLabel(freeMonths)}` : plan.id === "pro" ? "Upgrade to Pro Founder" : "Get Founder";
 
     if (!signedIn) return <Link to="/signup" className={action}>{label}</Link>;
     // Until this account's plan answers, no button can say what it would do.
@@ -222,6 +226,10 @@ export default function PricingPage() {
       return <span className={quiet}>Your current plan</span>;
     }
     if (paid && RANK[currentPlan] > RANK[target]) return <span className={quiet}>Included in your plan</span>;
+    // A pass on top of a renewing subscription would pay twice for the same access.
+    if (term === "weekly" && currentSub?.billingMode === "auto_renew") {
+      return <span className={quiet}>Your plan already renews</span>;
+    }
     if (!billingEnabled || selectedSku?.purchasable !== true) {
       return <a href={`mailto:${CONTACT_EMAIL}?subject=Upgrade%20my%20PitchNest%20plan`} className={action}>Contact us to upgrade</a>;
     }
@@ -243,7 +251,9 @@ export default function PricingPage() {
         {starting === target && <Loader2 size={15} className="animate-spin" />}
         {switching
           ? sameManualRenewal
-            ? "Renew now"
+            ? term === "weekly" ? "Add another week" : "Renew now"
+            : term === "weekly"
+            ? "Add a 1-week pass"
             : currentSub?.currency !== selectedSku?.currency
             ? `Switch to ${selectedSku?.currency}`
             : currentSub?.billingMode !== billingMode
@@ -256,7 +266,7 @@ export default function PricingPage() {
 
   // `approx` is the dollar value shown right beside a local-currency amount.
   const priceFor = (plan: Plan) => {
-    if (plan.id === "free") return { amount: formatMoney(0, shownCurrency), unit: "/ month", approx: "", was: "" };
+    if (plan.id === "free") return { amount: formatMoney(0, shownCurrency), unit: "· 2 sessions", approx: "", was: "" };
     if (plan.id === "enterprise") return { amount: "Custom", unit: "per seat", approx: "", was: "" };
     const item = sku(CARD_PLAN[plan.id], term);
     if (!item) {
@@ -266,14 +276,14 @@ export default function PricingPage() {
     if (CARD_PLAN[plan.id] === discountPlan && codeApplies && quote) {
       return {
         amount: formatMoney(quote.amount, quote.currency),
-        unit: `first ${term === "annual" ? "year" : "month"}`,
+        unit: `first ${termPeriod(term)}`,
         approx: quote.listAmount > 0 ? dollarEquivalent(item, quote.amount / quote.listAmount) : "",
         was: `was ${formatMoney(quote.listAmount, quote.currency)}`,
       };
     }
     return {
       amount: formatMoney(item.amount, item.currency),
-      unit: term === "annual" ? "/ year" : "/ month",
+      unit: `/ ${termPeriod(term)}`,
       approx: dollarEquivalent(item),
       was: "",
     };
@@ -316,7 +326,7 @@ export default function PricingPage() {
           <p className="mx-auto mt-3 max-w-xl text-sm text-slate-500 dark:text-zinc-400 sm:text-base">
             {freeMonths > 0
               ? `Subscribe to any plan and we add ${freeMonthsLabel(freeMonths).replace(" free", "")} on top. Choose automatic renewal or a one-time payment.`
-              : "Choose automatic renewal by card or a one-time payment. You can renew manually whenever you are ready."}
+              : "Pay for a week when you have a pitch coming up, or subscribe monthly or yearly. Subscriptions renew by card or by a one-time payment whenever you are ready."}
           </p>
         </div>
 
@@ -367,9 +377,9 @@ export default function PricingPage() {
           )}
           {signedIn && codeApplies && quote && (
             <p className="mt-2 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
-              {quote.code}: {quote.percentOff}% off your first {term === "annual" ? "year" : "month"} of {discountPlanLabel},{" "}
+              {quote.code}: {quote.percentOff}% off your first {termPeriod(term)} of {discountPlanLabel},{" "}
               {formatMoney(quote.amount, quote.currency)} instead of {formatMoney(quote.listAmount, quote.currency)}. It is a one-time
-              payment; you renew manually at the normal price.
+              payment{term === "weekly" ? " and doesn't renew." : "; you renew manually at the normal price."}
               {freeMonths > 0 && !quote.combineWithOffer ? " The code replaces the free-month offer." : ""}
             </p>
           )}
@@ -381,7 +391,7 @@ export default function PricingPage() {
         {/* Billing period and currency */}
         <div className="mb-10 flex flex-wrap items-center justify-center gap-3">
           <div role="radiogroup" aria-label="Billing period" className="inline-flex rounded-full border border-slate-200 bg-white/70 p-1 dark:border-zinc-800 dark:bg-zinc-900/70">
-            {(["monthly", "annual"] as const).map((option) => (
+            {(["weekly", "monthly", "annual"] as const).map((option) => (
               <button
                 key={option}
                 type="button"
@@ -395,7 +405,7 @@ export default function PricingPage() {
                     : "text-slate-500 hover:text-slate-800 dark:text-zinc-400 dark:hover:text-zinc-200",
                 )}
               >
-                {option === "monthly" ? "Monthly" : "Yearly"}
+                {option === "weekly" ? "1 week" : option === "monthly" ? "Monthly" : "Yearly"}
                 {option === "annual" && annualSaving > 0 && (
                   <span className="ml-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">Save {annualSaving}%</span>
                 )}
@@ -441,7 +451,9 @@ export default function PricingPage() {
           )}
         </div>
         <p className="mx-auto -mt-5 mb-8 max-w-xl text-center text-xs text-slate-500 dark:text-zinc-400">
-          {billingMode === "auto_renew"
+          {term === "weekly"
+            ? "A 1-week pass is one payment for 7 days of the plan. It never renews; buy another week whenever you need one."
+            : billingMode === "auto_renew"
             ? "Automatic renewal is card-based on Flutterwave; you can cancel before the next charge."
             : "Manual renewal is a one-time checkout. Nothing is charged again without you starting another payment."}
         </p>
@@ -534,7 +546,9 @@ export default function PricingPage() {
 
                 <p className="mt-6 text-[11px] leading-relaxed text-slate-400 dark:text-zinc-500">
                   {plan.id === "free"
-                    ? "No card needed. Every new account starts on the Free plan."
+                    ? "No card needed. Two 4-minute sessions to try the panel."
+                    : recurring && term === "weekly"
+                      ? `One payment of ${formatMoney(recurring.amount, recurring.currency)} for 7 days. It doesn't renew.`
                     : recurring
                       ? billingMode === "auto_renew"
                         ? `${cardFreeMonths > 0 ? "The free month applies to your first subscription only. " : ""}Renews at ${formatMoney(recurring.amount, recurring.currency)} ${term === "annual" ? "a year" : "a month"} until you cancel.`
@@ -598,9 +612,9 @@ export default function PricingPage() {
         </div>
 
         <p className="mt-4 text-xs text-slate-400 dark:text-zinc-500">
-          New accounts start on the Free plan: two sessions a week, and every report you generate stays
-          readable. Upgrade whenever you need more sessions, longer sessions, the PDF report or the Pro tools.
-          Hubs & Accelerators is priced custom per seat or cohort.
+          New accounts start on the Free plan: two sessions of four minutes each, and every report you generate
+          stays readable. Upgrade, or buy a 1-week pass, whenever you need more sessions, longer sessions, the PDF
+          report or the Pro tools. Hubs & Accelerators is priced custom per seat or cohort.
         </p>
 
         {/* Roadmap — deliberately OUTSIDE the comparison table, so nothing here

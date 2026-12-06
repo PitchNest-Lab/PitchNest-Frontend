@@ -19,9 +19,12 @@ function normalize(plan: string | null | undefined): UiPlan {
   return "free";
 }
 
+/** Free sessions are 4 minutes, and there are 2 of them in total. */
+export const FREE_SESSION_MINUTES = 4;
+
 /** Session durations (minutes) the plan may select. */
 const DURATIONS: Record<UiPlan, number[]> = {
-  free: [10],
+  free: [FREE_SESSION_MINUTES],
   founder: [10, 20],
   prep: [10, 20],
   pro: [10, 20, 30, 40],

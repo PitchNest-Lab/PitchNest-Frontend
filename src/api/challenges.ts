@@ -250,7 +250,7 @@ export interface DiscountQuote {
   code: string;
   percentOff: number;
   plan: "prep" | "pro";
-  term: "monthly" | "annual";
+  term: "weekly" | "monthly" | "annual";
   currency: string;
   listAmount: number;
   amount: number;

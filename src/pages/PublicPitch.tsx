@@ -323,7 +323,7 @@ export default function PublicPitch() {
                 </h2>
                 <p className="text-sm text-white/80 mb-5">
                   Upload your deck, pitch out loud to AI investors, and get a scored report like
-                  this one. Two sessions a week are free.
+                  this one. Your first two sessions are free.
                 </p>
                 <Link
                   to="/signup"
