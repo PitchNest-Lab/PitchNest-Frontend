@@ -51,7 +51,7 @@ export default function ActionPlanPanel({
     const meta = [humanize(item.category), PRIORITY_LABELS[Number(item.priority)] ?? ''].filter(Boolean).join(' · ');
     return (
       <li key={`${safeText(item.what)}-${index}`} className="flex gap-4 py-5 first:pt-0 last:pb-0">
-        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-indigo-50 text-sm font-bold text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-200" aria-hidden="true">{index + 1}</span>
+        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-50 text-sm font-bold text-brand-700 dark:bg-brand-950/50 dark:text-brand-200" aria-hidden="true">{index + 1}</span>
         <div className="min-w-0 flex-1">
           {meta && <p className={cn('text-xs font-semibold uppercase tracking-wide', mutedText)}>{meta}</p>}
           <h3 className={cn('mt-1 font-sans text-base font-semibold leading-snug', strongText)}>{safeText(item.what)}</h3>
@@ -89,7 +89,7 @@ export default function ActionPlanPanel({
               {groups.map((group) => (
                 <div key={group.key} className="mt-5">
                   {group.title && <h3 className={cn('mb-3 font-sans text-xs font-semibold uppercase tracking-wide', mutedText)}>{group.title}</h3>}
-                  <ol className="divide-y divide-slate-100 dark:divide-zinc-800">
+                  <ol className="divide-y divide-ink-100 dark:divide-ink-800">
                     {group.items.map((item) => renderItem(item, displayOrder.indexOf(item)))}
                   </ol>
                 </div>

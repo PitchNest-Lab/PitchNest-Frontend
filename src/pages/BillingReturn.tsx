@@ -120,15 +120,15 @@ export default function BillingReturn() {
   }, [outcome, refreshUser, refresh]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-bg-main dark:bg-[#09090B]">
-      <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+    <div className="min-h-screen flex items-center justify-center p-4 bg-bg-main dark:bg-ink-950">
+      <div className="w-full max-w-md rounded-3xl border border-ink-200 bg-white p-8 text-center shadow-sm dark:border-ink-800 dark:bg-ink-900">
         {outcome === "checking" && (
           <>
-            <Loader2 className="mx-auto mb-5 animate-spin text-sky-500" size={40} />
-            <h1 className="mb-2 text-xl font-bold text-slate-900 dark:text-zinc-100">
+            <Loader2 className="mx-auto mb-5 animate-spin text-brand-500" size={40} />
+            <h1 className="mb-2 text-xl font-bold text-ink-900 dark:text-ink-100">
               Confirming your payment
             </h1>
-            <p className="text-sm text-slate-500 dark:text-zinc-400">
+            <p className="text-sm text-ink-500 dark:text-ink-400">
               This usually takes a couple of seconds.
             </p>
           </>
@@ -136,13 +136,13 @@ export default function BillingReturn() {
 
         {outcome === "success" && (
           <>
-            <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 dark:bg-emerald-500/10">
-              <CheckCircle2 className="text-emerald-500" size={30} strokeWidth={1.8} />
+            <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-positive-50 dark:bg-positive-500/10">
+              <CheckCircle2 className="text-positive-500" size={30} strokeWidth={1.8} />
             </div>
-            <h1 className="mb-2 text-xl font-bold text-slate-900 dark:text-zinc-100">
+            <h1 className="mb-2 text-xl font-bold text-ink-900 dark:text-ink-100">
               You're on {planLabel}
             </h1>
-            <p className="mb-6 text-sm leading-relaxed text-slate-500 dark:text-zinc-400">
+            <p className="mb-6 text-sm leading-relaxed text-ink-500 dark:text-ink-400">
               {billingMode === "auto_renew"
                 ? "Your plan renews automatically by card. You can see it or cancel any time in Settings, under Billing."
                 : "This is a one-time payment. Renew manually before your paid period ends in Settings, under Billing."}
@@ -151,7 +151,7 @@ export default function BillingReturn() {
               <button
                 type="button"
                 onClick={backToChallenge}
-                className="mb-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 py-3 text-sm font-bold text-white transition-colors hover:bg-indigo-700"
+                className="mb-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-700"
               >
                 Continue the challenge <ArrowRight size={16} />
               </button>
@@ -160,8 +160,8 @@ export default function BillingReturn() {
               type="button"
               onClick={() => navigate("/setup", { replace: true })}
               className={challengePath
-                ? "inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 py-3 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
-                : "inline-flex w-full items-center justify-center gap-2 rounded-xl bg-sky-500 py-3 text-sm font-bold text-white transition-colors hover:bg-sky-600"}
+                ? "inline-flex w-full items-center justify-center gap-2 rounded-xl border border-ink-200 py-3 text-sm font-bold text-ink-700 transition-colors hover:bg-ink-50 dark:border-ink-700 dark:text-ink-300 dark:hover:bg-ink-800"
+                : "inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-500 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-600"}
             >
               Start a pitch <ArrowRight size={16} />
             </button>
@@ -170,13 +170,13 @@ export default function BillingReturn() {
 
         {outcome === "processing" && (
           <>
-            <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-50 dark:bg-amber-500/10">
-              <Loader2 className="animate-spin text-amber-500" size={28} />
+            <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-spot-50 dark:bg-spot-500/10">
+              <Loader2 className="animate-spin text-spot-500" size={28} />
             </div>
-            <h1 className="mb-2 text-xl font-bold text-slate-900 dark:text-zinc-100">
+            <h1 className="mb-2 text-xl font-bold text-ink-900 dark:text-ink-100">
               Payment is still processing
             </h1>
-            <p className="mb-6 text-sm leading-relaxed text-slate-500 dark:text-zinc-400">
+            <p className="mb-6 text-sm leading-relaxed text-ink-500 dark:text-ink-400">
               Your bank hasn't confirmed yet. If money left your account, your plan
               will activate automatically — you don't need to pay again. Check Billing
               in a few minutes, and contact us if it hasn't appeared.
@@ -185,14 +185,14 @@ export default function BillingReturn() {
               <button
                 type="button"
                 onClick={backToChallenge}
-                className="mb-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 py-3 text-sm font-bold text-white transition-colors hover:bg-indigo-700"
+                className="mb-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-700"
               >
                 Back to the challenge <ArrowRight size={16} />
               </button>
             )}
             <Link
               to={SUBSCRIPTION_TAB_PATH}
-              className="inline-flex w-full items-center justify-center rounded-xl border border-slate-200 py-3 text-sm font-bold text-slate-700 transition-colors hover:bg-slate-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+              className="inline-flex w-full items-center justify-center rounded-xl border border-ink-200 py-3 text-sm font-bold text-ink-700 transition-colors hover:bg-ink-50 dark:border-ink-700 dark:text-ink-300 dark:hover:bg-ink-800"
             >
               Go to Settings
             </Link>
@@ -201,19 +201,19 @@ export default function BillingReturn() {
 
         {outcome === "failed" && (
           <>
-            <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-rose-50 dark:bg-rose-500/10">
-              <AlertTriangle className="text-rose-500" size={28} />
+            <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-clay-50 dark:bg-clay-500/10">
+              <AlertTriangle className="text-clay-500" size={28} />
             </div>
-            <h1 className="mb-2 text-xl font-bold text-slate-900 dark:text-zinc-100">
+            <h1 className="mb-2 text-xl font-bold text-ink-900 dark:text-ink-100">
               Payment wasn't completed
             </h1>
-            <p className="mb-6 text-sm leading-relaxed text-slate-500 dark:text-zinc-400">
+            <p className="mb-6 text-sm leading-relaxed text-ink-500 dark:text-ink-400">
               Nothing has been charged. You're still on the free plan: 2 free
               sessions in total, 4 minutes each.
             </p>
             <Link
               to={PRICING_PATH}
-              className="inline-flex w-full items-center justify-center rounded-xl bg-sky-500 py-3 text-sm font-bold text-white transition-colors hover:bg-sky-600"
+              className="inline-flex w-full items-center justify-center rounded-xl bg-brand-500 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-600"
             >
               Try again
             </Link>

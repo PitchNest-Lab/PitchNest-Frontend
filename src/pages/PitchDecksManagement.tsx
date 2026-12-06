@@ -40,8 +40,8 @@ const DeckCard = ({
   onPreview?: (deckId: string | number, fileUrl?: string) => void;
   key?: React.Key;
 }) => (
-  <div className="card overflow-hidden group dark:bg-zinc-900 dark:border-zinc-800 flex flex-col shadow-sm hover:shadow-xl transition-shadow relative">
-    <div className="aspect-4/3 relative overflow-hidden bg-slate-100 dark:bg-zinc-800">
+  <div className="card overflow-hidden group dark:bg-ink-900 dark:border-ink-800 flex flex-col shadow-sm hover:shadow-xl transition-shadow relative">
+    <div className="aspect-4/3 relative overflow-hidden bg-ink-100 dark:bg-ink-800">
       {image ? (
         <img
           src={image}
@@ -55,7 +55,7 @@ const DeckCard = ({
           alt="Deck cover"
         />
       ) : (
-        <div className="w-full h-full flex flex-col items-center justify-center text-slate-300 dark:text-zinc-600 gap-3">
+        <div className="w-full h-full flex flex-col items-center justify-center text-ink-300 dark:text-ink-600 gap-3">
           <FileText size={48} />
         </div>
       )}
@@ -65,15 +65,15 @@ const DeckCard = ({
         <div className="absolute inset-0 flex flex-col items-center justify-center z-10 gap-3">
           <Loader2
             size={32}
-            className="animate-spin text-sky-500 drop-shadow-md"
+            className="animate-spin text-brand-500 drop-shadow-md"
           />
         </div>
       )}
 
       {status === "FAILED" && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center z-10 gap-3 bg-rose-500/10">
-          <AlertTriangle size={32} className="text-rose-500 drop-shadow-md" />
-          <span className="text-xs font-bold text-rose-600 px-3 py-1 bg-white rounded-full shadow-sm">
+        <div className="absolute inset-0 flex flex-col items-center justify-center z-10 gap-3 bg-clay-500/10">
+          <AlertTriangle size={32} className="text-clay-500 drop-shadow-md" />
+          <span className="text-xs font-bold text-clay-600 px-3 py-1 bg-white rounded-full shadow-sm">
             Upload Failed
           </span>
         </div>
@@ -84,10 +84,10 @@ const DeckCard = ({
           className={cn(
             "text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm flex items-center gap-1",
             status === "READY"
-              ? "bg-emerald-500 text-white"
+              ? "bg-positive-500 text-white"
               : status === "DRAFT"
-                ? "bg-amber-500 text-white"
-                : "bg-rose-500 text-white",
+                ? "bg-spot-500 text-white"
+                : "bg-clay-500 text-white",
           )}
         >
           {status === "DRAFT" ? "UPLOADING" : status}
@@ -95,7 +95,7 @@ const DeckCard = ({
         {onRemove && status.toUpperCase() == "READY" && (
           <button
             onClick={onRemove}
-            className="p-1.5 bg-rose-500 text-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity hover:bg-rose-600 shadow-sm"
+            className="p-1.5 bg-clay-500 text-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity hover:bg-clay-600 shadow-sm"
           >
             <Trash2 size={12} />
           </button>
@@ -105,12 +105,12 @@ const DeckCard = ({
     <div className="p-6 space-y-6 flex-1 flex flex-col justify-between">
       <div>
         <h3
-          className="text-lg font-bold text-slate-900 dark:text-zinc-100 mb-1 truncate"
+          className="text-lg font-bold text-ink-900 dark:text-ink-100 mb-1 truncate"
           title={name}
         >
           {name}
         </h3>
-        <p className="text-xs text-slate-400 dark:text-zinc-500 font-medium">
+        <p className="text-xs text-ink-400 dark:text-ink-500 font-medium">
           {status === "DRAFT"
             ? "Processing file..."
             : status === "FAILED"
@@ -127,7 +127,7 @@ const DeckCard = ({
             }}
             disabled={!fileUrl || status !== "READY"}
             className={cn(
-              "py-2.5 bg-slate-50 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 text-xs font-bold rounded-xl hover:bg-slate-100 dark:hover:bg-zinc-700 transition-colors flex items-center justify-center gap-2",
+              "py-2.5 bg-ink-50 dark:bg-ink-800 text-ink-700 dark:text-ink-300 text-xs font-bold rounded-xl hover:bg-ink-100 dark:hover:bg-ink-700 transition-colors flex items-center justify-center gap-2",
               (!fileUrl || status !== "READY") &&
                 "opacity-50 pointer-events-none cursor-not-allowed",
             )}
@@ -141,8 +141,8 @@ const DeckCard = ({
           className={cn(
             "w-full py-3 text-xs font-bold rounded-xl transition-colors flex items-center justify-center gap-2",
             status !== "READY"
-              ? "bg-slate-100 text-slate-400 cursor-not-allowed pointer-events-none dark:bg-zinc-800 dark:text-zinc-600"
-              : "bg-sky-50 dark:bg-sky-900/20 text-sky-600 dark:text-sky-400 hover:bg-sky-100 dark:hover:bg-sky-900/30",
+              ? "bg-ink-100 text-ink-400 cursor-not-allowed pointer-events-none dark:bg-ink-800 dark:text-ink-600"
+              : "bg-brand-50 dark:bg-brand-900/20 text-brand-600 dark:text-brand-400 hover:bg-brand-100 dark:hover:bg-brand-900/30",
           )}
         >
           <Play size={14} fill={status === "READY" ? "currentColor" : "none"} />{" "}
@@ -297,41 +297,41 @@ export default function PitchDecksManagement() {
       {/* Header Stats */}
       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-6">
         <div>
-          <h1 className="text-4xl font-bold text-slate-900 dark:text-zinc-100 mb-2">
+          <h1 className="text-4xl font-bold text-ink-900 dark:text-ink-100 mb-2">
             Pitch Decks
           </h1>
-          <p className="text-slate-500 dark:text-zinc-500">
+          <p className="text-ink-500 dark:text-ink-500">
             Manage and prepare your presentations for AI investor sessions.
           </p>
         </div>
-        <div className="flex flex-wrap gap-6 bg-white dark:bg-zinc-900 p-4 rounded-2xl border border-slate-200 dark:border-zinc-800 shadow-sm">
-          <div className="flex flex-col items-end px-4 border-r border-slate-100 dark:border-zinc-800">
-            <span className="text-[10px] font-bold text-slate-400 dark:text-zinc-500 uppercase tracking-widest mb-1">
+        <div className="flex flex-wrap gap-6 bg-white dark:bg-ink-900 p-4 rounded-2xl border border-ink-200 dark:border-ink-800 shadow-sm">
+          <div className="flex flex-col items-end px-4 border-r border-ink-100 dark:border-ink-800">
+            <span className="text-[10px] font-bold text-ink-400 dark:text-ink-500 uppercase tracking-widest mb-1">
               Total Decks
             </span>
-            <span className="text-2xl font-bold text-slate-900 dark:text-zinc-100">
+            <span className="text-2xl font-bold text-ink-900 dark:text-ink-100">
               {decks.length}
             </span>
           </div>
-          <div className="flex flex-col items-end px-4 border-r border-slate-100 dark:border-zinc-800">
-            <span className="text-[10px] font-bold text-slate-400 dark:text-zinc-500 uppercase tracking-widest mb-1">
+          <div className="flex flex-col items-end px-4 border-r border-ink-100 dark:border-ink-800">
+            <span className="text-[10px] font-bold text-ink-400 dark:text-ink-500 uppercase tracking-widest mb-1">
               Ready
             </span>
-            <span className="text-2xl font-bold text-emerald-500">
+            <span className="text-2xl font-bold text-positive-500">
               {readyDecks}
             </span>
           </div>
           <div className="flex flex-col items-end min-w-35 px-2">
-            <span className="text-[10px] font-bold text-slate-400 dark:text-zinc-500 uppercase tracking-widest mb-1">
+            <span className="text-[10px] font-bold text-ink-400 dark:text-ink-500 uppercase tracking-widest mb-1">
               Storage Used
             </span>
             <div className="flex items-center gap-3 w-full">
-              <span className="text-xl font-bold text-slate-900 dark:text-zinc-100">
+              <span className="text-xl font-bold text-ink-900 dark:text-ink-100">
                 {Math.round(storagePercentage)}%
               </span>
-              <div className="flex-1 h-2 bg-slate-100 dark:bg-zinc-800 rounded-full overflow-hidden">
+              <div className="flex-1 h-2 bg-ink-100 dark:bg-ink-800 rounded-full overflow-hidden">
                 <div
-                  className="bg-sky-500 h-full transition-all duration-500"
+                  className="bg-brand-500 h-full transition-all duration-500"
                   style={{ width: `${storagePercentage}%` }}
                 />
               </div>
@@ -349,8 +349,8 @@ export default function PitchDecksManagement() {
             className={cn(
               "border-2 border-dashed rounded-4xl flex flex-col items-center justify-center p-8 transition-all group min-h-75",
               isDragActive
-                ? "border-sky-500 bg-sky-50 dark:bg-sky-900/20"
-                : "border-slate-200 dark:border-zinc-800 bg-slate-50/50 dark:bg-zinc-900/50",
+                ? "border-brand-500 bg-brand-50 dark:bg-brand-900/20"
+                : "border-ink-200 dark:border-ink-800 bg-ink-50/50 dark:bg-ink-900/50",
             )}
           >
             <input {...getInputProps()} />
@@ -358,8 +358,8 @@ export default function PitchDecksManagement() {
               className={cn(
                 "w-16 h-16 rounded-2xl flex items-center justify-center mb-4 transition-colors shadow-sm",
                 isDragActive
-                  ? "bg-sky-500 text-white"
-                  : "bg-white dark:bg-zinc-800 text-slate-400 dark:text-zinc-500",
+                  ? "bg-brand-500 text-white"
+                  : "bg-white dark:bg-ink-800 text-ink-400 dark:text-ink-500",
               )}
             >
               {isDragActive ? (
@@ -368,39 +368,39 @@ export default function PitchDecksManagement() {
                 <Upload size={32} />
               )}
             </div>
-            <p className="text-sm font-bold text-slate-900 dark:text-zinc-100 mb-1 text-center">
+            <p className="text-sm font-bold text-ink-900 dark:text-ink-100 mb-1 text-center">
               {isDragActive ? "Drop files here..." : "Drag & Drop files"}
             </p>
-            <p className="text-xs text-slate-400 dark:text-zinc-500 text-center mb-6">
+            <p className="text-xs text-ink-400 dark:text-ink-500 text-center mb-6">
               PDF or PPTX (Max 25MB)
             </p>
 
             <button
               type="button"
               onClick={open}
-              className="px-6 py-3 bg-sky-500 text-white text-xs font-bold rounded-xl shadow-lg shadow-sky-500/20 hover:bg-sky-600 transition-colors flex items-center gap-2"
+              className="px-6 py-3 bg-brand-500 text-white text-xs font-bold rounded-xl shadow-lg shadow-brand-500/20 hover:bg-brand-600 transition-colors flex items-center gap-2"
             >
               <Plus size={16} />
               Add Pitch Deck
             </button>
 
             {uploadedFiles.length > 0 && (
-              <div className="mt-8 w-full space-y-2 border-t border-slate-200 dark:border-zinc-800 pt-6">
-                <p className="text-[10px] font-bold text-slate-400 dark:text-zinc-500 uppercase tracking-widest text-center mb-3">
+              <div className="mt-8 w-full space-y-2 border-t border-ink-200 dark:border-ink-800 pt-6">
+                <p className="text-[10px] font-bold text-ink-400 dark:text-ink-500 uppercase tracking-widest text-center mb-3">
                   Recently Added
                 </p>
                 {uploadedFiles.slice(0, 2).map((file, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center gap-3 p-3 bg-white dark:bg-zinc-900 border border-slate-100 dark:border-zinc-800 rounded-xl shadow-sm"
+                    className="flex items-center gap-3 p-3 bg-white dark:bg-ink-900 border border-ink-100 dark:border-ink-800 rounded-xl shadow-sm"
                   >
-                    <FileText size={16} className="text-sky-500 shrink-0" />
-                    <span className="text-xs font-medium text-slate-700 dark:text-zinc-300 truncate flex-1">
+                    <FileText size={16} className="text-brand-500 shrink-0" />
+                    <span className="text-xs font-medium text-ink-700 dark:text-ink-300 truncate flex-1">
                       {file.name}
                     </span>
                     <CheckCircle2
                       size={14}
-                      className="text-emerald-500 shrink-0"
+                      className="text-positive-500 shrink-0"
                     />
                   </div>
                 ))}
@@ -423,7 +423,7 @@ export default function PitchDecksManagement() {
               </div>
             </>
           ) : decks.length === 0 ? (
-            <div className="md:col-span-1 lg:col-span-2 flex flex-col items-center justify-center p-10 text-slate-400 border-2 border-dashed border-slate-100 dark:border-zinc-800 rounded-4xl">
+            <div className="md:col-span-1 lg:col-span-2 flex flex-col items-center justify-center p-10 text-ink-400 border-2 border-dashed border-ink-100 dark:border-ink-800 rounded-4xl">
               <FileText size={48} className="mb-4 opacity-50" />
               <p>No pitch decks uploaded yet.</p>
             </div>
@@ -446,10 +446,10 @@ export default function PitchDecksManagement() {
 
         {/* Right Sidebar */}
         <div className="space-y-8">
-          <div className="bg-slate-900 dark:bg-zinc-900 rounded-[40px] p-8 text-white relative overflow-hidden border border-white/5 shadow-xl">
+          <div className="bg-ink-900 dark:bg-ink-900 rounded-[40px] p-8 text-white relative overflow-hidden border border-white/5 shadow-xl">
             <div className="relative z-10 space-y-8">
               <div className="flex items-center gap-2">
-                <Sparkles className="text-sky-400" size={20} />
+                <Sparkles className="text-brand-400" size={20} />
                 <h3 className="text-lg font-bold">AI Quick Prep</h3>
               </div>
               <p className="text-xs text-white/60 leading-relaxed">
@@ -472,7 +472,7 @@ export default function PitchDecksManagement() {
                   },
                 ].map((tip, i) => (
                   <div key={i} className="flex gap-4">
-                    <div className="w-6 h-6 bg-sky-500/20 text-sky-400 rounded-lg flex items-center justify-center shrink-0">
+                    <div className="w-6 h-6 bg-brand-500/20 text-brand-400 rounded-lg flex items-center justify-center shrink-0">
                       <CheckCircle2 size={14} />
                     </div>
                     <div>
@@ -488,7 +488,7 @@ export default function PitchDecksManagement() {
                 View Full Guide
               </button>
             </div>
-            <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-brand-500/10 rounded-full blur-3xl pointer-events-none" />
           </div>
         </div>
       </div>

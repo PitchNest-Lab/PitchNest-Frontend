@@ -11,12 +11,12 @@ import { ExampleBadge } from "./ExampleBadge";
  */
 
 const PALETTES = [
-  "from-indigo-500 to-violet-600",
-  "from-emerald-500 to-teal-600",
-  "from-amber-500 to-orange-600",
-  "from-rose-500 to-pink-600",
-  "from-sky-500 to-blue-600",
-  "from-violet-500 to-fuchsia-600",
+  "from-brand-500 to-dusk-600",
+  "from-positive-500 to-brand-600",
+  "from-spot-500 to-spot-600",
+  "from-clay-500 to-dusk-600",
+  "from-brand-500 to-brand-600",
+  "from-dusk-500 to-dusk-600",
 ];
 
 function paletteFor(slug: string) {
@@ -80,7 +80,7 @@ export function BusinessLogo({
   }
   return (
     <span
-      className={`flex shrink-0 items-center justify-center overflow-hidden border border-slate-200 bg-white shadow-sm dark:border-zinc-700 ${LOGO_DIMENSIONS[size]} ${className}`}
+      className={`flex shrink-0 items-center justify-center overflow-hidden border border-ink-200 bg-white shadow-sm dark:border-ink-700 ${LOGO_DIMENSIONS[size]} ${className}`}
     >
       <img
         src={logoUrl}
@@ -98,7 +98,7 @@ export function BusinessList({ children, label }: { children: React.ReactNode; l
   return (
     <ol
       aria-label={label}
-      className="divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-900"
+      className="divide-y divide-ink-100 overflow-hidden rounded-2xl border border-ink-200 bg-white dark:divide-ink-800 dark:border-ink-800 dark:bg-ink-900"
     >
       {children}
     </ol>
@@ -118,29 +118,29 @@ export function BusinessRow({
   const supporters = business.engagement?.supportCount;
   const comments = business.engagement?.commentCount;
   return (
-    <li className="group relative flex items-center gap-3 px-3 py-3.5 transition hover:bg-slate-50 dark:hover:bg-zinc-800/50 sm:gap-4 sm:px-5 sm:py-4">
+    <li className="group relative flex items-center gap-3 px-3 py-3.5 transition hover:bg-ink-50 dark:hover:bg-ink-800/50 sm:gap-4 sm:px-5 sm:py-4">
       {rank !== undefined && (
-        <span className="hidden w-5 shrink-0 text-center text-xs font-bold tabular-nums text-slate-400 sm:block">{rank}</span>
+        <span className="hidden w-5 shrink-0 text-center text-xs font-bold tabular-nums text-ink-400 sm:block">{rank}</span>
       )}
       <BusinessLogo name={business.name} slug={business.slug} logoUrl={business.logoUrl} />
       <div className="min-w-0 flex-1">
         <div className="flex min-w-0 items-center gap-1.5">
-          <Heading className="truncate font-sans text-sm font-extrabold text-slate-950 dark:text-white">
+          <Heading className="truncate font-sans text-sm font-extrabold text-ink-950 dark:text-white">
             <Link
               to={`/businesses/${encodeURIComponent(business.slug)}`}
-              className="outline-none after:absolute after:inset-0 after:content-[''] group-hover:text-indigo-600 focus-visible:underline dark:group-hover:text-indigo-300"
+              className="outline-none after:absolute after:inset-0 after:content-[''] group-hover:text-brand-600 focus-visible:underline dark:group-hover:text-brand-300"
             >
               {business.name}
             </Link>
           </Heading>
           {business.isExample && <ExampleBadge />}
         </div>
-        <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-zinc-400">
+        <p className="mt-0.5 truncate text-xs text-ink-500 dark:text-ink-400">
           {business.tagline || "Founder-approved business profile."}
         </p>
-        <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[10px] font-medium text-slate-400">
+        <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[10px] font-medium text-ink-400">
           {business.industry && (
-            <span className="rounded-md bg-indigo-50 px-1.5 py-0.5 font-bold text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300">
+            <span className="rounded-md bg-brand-50 px-1.5 py-0.5 font-bold text-brand-700 dark:bg-brand-950/40 dark:text-brand-300">
               {business.industry}
             </span>
           )}
@@ -151,14 +151,14 @@ export function BusinessRow({
         </div>
       </div>
       {comments !== undefined && (
-        <span className="hidden shrink-0 items-center gap-1 text-[11px] font-semibold tabular-nums text-slate-400 sm:flex" title="Comments">
+        <span className="hidden shrink-0 items-center gap-1 text-[11px] font-semibold tabular-nums text-ink-400 sm:flex" title="Comments">
           <MessageSquare size={13} aria-hidden="true" />
           <span className="sr-only">Comments:</span> {comments}
         </span>
       )}
       {supporters !== undefined && (
         <span
-          className="flex min-w-[48px] shrink-0 flex-col items-center rounded-xl border border-slate-200 bg-slate-50 px-2 py-1.5 text-xs font-extrabold tabular-nums text-slate-700 transition group-hover:border-accent-strong group-hover:bg-accent-soft dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200 dark:group-hover:border-accent/60 dark:group-hover:bg-accent/10"
+          className="flex min-w-[48px] shrink-0 flex-col items-center rounded-xl border border-ink-200 bg-ink-50 px-2 py-1.5 text-xs font-extrabold tabular-nums text-ink-700 transition group-hover:border-accent-strong group-hover:bg-accent-soft dark:border-ink-700 dark:bg-ink-800 dark:text-ink-200 dark:group-hover:border-accent/60 dark:group-hover:bg-accent/10"
           title="Supporters"
         >
           <ArrowBigUp size={16} aria-hidden="true" />
@@ -172,12 +172,12 @@ export function BusinessRow({
 export function BusinessRowSkeleton() {
   return (
     <li className="flex items-center gap-4 px-5 py-4" aria-hidden="true">
-      <span className="h-11 w-11 shrink-0 animate-pulse rounded-xl bg-slate-200 dark:bg-zinc-800" />
+      <span className="h-11 w-11 shrink-0 animate-pulse rounded-xl bg-ink-200 dark:bg-ink-800" />
       <span className="flex-1 space-y-2">
-        <span className="block h-3.5 w-1/3 animate-pulse rounded bg-slate-200 dark:bg-zinc-800" />
-        <span className="block h-3 w-2/3 animate-pulse rounded bg-slate-100 dark:bg-zinc-800/70" />
+        <span className="block h-3.5 w-1/3 animate-pulse rounded bg-ink-200 dark:bg-ink-800" />
+        <span className="block h-3 w-2/3 animate-pulse rounded bg-ink-100 dark:bg-ink-800/70" />
       </span>
-      <span className="h-11 w-12 animate-pulse rounded-xl bg-slate-100 dark:bg-zinc-800" />
+      <span className="h-11 w-12 animate-pulse rounded-xl bg-ink-100 dark:bg-ink-800" />
     </li>
   );
 }

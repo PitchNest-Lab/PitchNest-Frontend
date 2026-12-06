@@ -149,44 +149,44 @@ export function BusinessActivityPanel({ business, canEdit }: { business: Busines
     <>
       <section
         id="questions"
-        className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900 sm:p-6"
+        className="scroll-mt-24 rounded-2xl border border-ink-200 bg-white p-5 dark:border-ink-800 dark:bg-ink-900 sm:p-6"
       >
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h3 className="text-base font-bold text-slate-950 dark:text-white">Questions from the community</h3>
-            <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400">
+            <h3 className="text-base font-bold text-ink-950 dark:text-white">Questions from the community</h3>
+            <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">
               What people asked on your public profile. Rehearse any of them privately before you answer.
             </p>
           </div>
-          <Inbox size={19} className="shrink-0 text-indigo-500" />
+          <Inbox size={19} className="shrink-0 text-brand-500" />
         </div>
 
         <div className="mt-5">
           {status === "loading" && (
-            <div className="flex justify-center py-6"><Loader2 size={19} className="animate-spin text-slate-400" /></div>
+            <div className="flex justify-center py-6"><Loader2 size={19} className="animate-spin text-ink-400" /></div>
           )}
           {status === "error" && (
-            <p className="rounded-xl bg-slate-50 p-3 text-xs text-slate-500 dark:bg-zinc-800/60 dark:text-zinc-400">
+            <p className="rounded-xl bg-ink-50 p-3 text-xs text-ink-500 dark:bg-ink-800/60 dark:text-ink-400">
               Questions aren't available right now.
             </p>
           )}
           {status === "ready" && questions.length === 0 && (
-            <p className="text-xs leading-relaxed text-slate-500 dark:text-zinc-400">
+            <p className="text-xs leading-relaxed text-ink-500 dark:text-ink-400">
               {isPublished
                 ? "No questions yet. When people ask something on your profile, it appears here."
                 : "Publish your profile to start receiving questions from the community."}
             </p>
           )}
           {status === "ready" && questions.length > 0 && (
-            <ul className="divide-y divide-slate-100 dark:divide-zinc-800">
+            <ul className="divide-y divide-ink-100 dark:divide-ink-800">
               {questions.map((question) => (
                 <li key={question.id} className="py-3.5 first:pt-0 last:pb-0">
                   <div className="flex flex-wrap items-center gap-x-2 text-[11px]">
-                    <span className="font-bold text-slate-700 dark:text-zinc-200">{question.author.name}</span>
+                    <span className="font-bold text-ink-700 dark:text-ink-200">{question.author.name}</span>
                     <FeedbackBadge category={question.category} onPitch={question.onPitch} />
-                    <span className="text-slate-400">{timeAgo(question.createdAt)}</span>
+                    <span className="text-ink-400">{timeAgo(question.createdAt)}</span>
                   </div>
-                  <p className="mt-1 whitespace-pre-wrap break-words text-sm leading-relaxed text-slate-700 dark:text-zinc-300">
+                  <p className="mt-1 whitespace-pre-wrap break-words text-sm leading-relaxed text-ink-700 dark:text-ink-300">
                     {question.body}
                   </p>
                   <div className="mt-2.5 flex flex-wrap items-center gap-2">
@@ -194,7 +194,7 @@ export function BusinessActivityPanel({ business, canEdit }: { business: Busines
                       type="button"
                       onClick={() => void practise(question)}
                       disabled={practisingId !== null}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-[11px] font-bold text-white transition hover:bg-indigo-700 disabled:opacity-60"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-3 py-1.5 text-[11px] font-bold text-white transition hover:bg-brand-700 disabled:opacity-60"
                     >
                       {practisingId === question.id ? <Loader2 size={12} className="animate-spin" /> : <Mic size={12} />}
                       Practise this question
@@ -202,7 +202,7 @@ export function BusinessActivityPanel({ business, canEdit }: { business: Busines
                     {isPublished && (
                       <Link
                         to={`/businesses/${business.slug}#discussion`}
-                        className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-[11px] font-bold text-slate-600 transition hover:bg-slate-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                        className="inline-flex items-center gap-1 rounded-lg border border-ink-200 px-3 py-1.5 text-[11px] font-bold text-ink-600 transition hover:bg-ink-50 dark:border-ink-700 dark:text-ink-300 dark:hover:bg-ink-800"
                       >
                         Reply on profile <ExternalLink size={11} />
                       </Link>
@@ -215,17 +215,17 @@ export function BusinessActivityPanel({ business, canEdit }: { business: Busines
         </div>
       </section>
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900 sm:p-6">
+      <section className="rounded-2xl border border-ink-200 bg-white p-5 dark:border-ink-800 dark:bg-ink-900 sm:p-6">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h3 className="text-base font-bold text-slate-950 dark:text-white">Updates and milestones</h3>
-            <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400">
+            <h3 className="text-base font-bold text-ink-950 dark:text-white">Updates and milestones</h3>
+            <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">
               {isPublished
                 ? "Shown on your public profile. Followers get a notification."
                 : "Saved privately now; shown on your profile once you publish."}
             </p>
           </div>
-          <Megaphone size={19} className="shrink-0 text-indigo-500" />
+          <Megaphone size={19} className="shrink-0 text-brand-500" />
         </div>
 
         {canEdit && engagementEnabled && (
@@ -241,8 +241,8 @@ export function BusinessActivityPanel({ business, canEdit }: { business: Busines
                   className={cn(
                     "rounded-full px-3 py-1 text-[11px] font-bold transition",
                     kind === value
-                      ? "bg-indigo-600 text-white"
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700",
+                      ? "bg-brand-600 text-white"
+                      : "bg-ink-100 text-ink-600 hover:bg-ink-200 dark:bg-ink-800 dark:text-ink-300 dark:hover:bg-ink-700",
                   )}
                 >
                   {UPDATE_KIND_LABELS[value]}
@@ -260,7 +260,7 @@ export function BusinessActivityPanel({ business, canEdit }: { business: Busines
               placeholder="e.g. We signed our first 20 merchants in Ibadan."
             />
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-[11px] text-slate-400">{UPDATE_MAX_LENGTH - draft.length} characters left · up to 3 links</span>
+              <span className="text-[11px] text-ink-400">{UPDATE_MAX_LENGTH - draft.length} characters left · up to 3 links</span>
               <button
                 type="submit"
                 disabled={posting || draft.trim().length < 2}
@@ -273,37 +273,37 @@ export function BusinessActivityPanel({ business, canEdit }: { business: Busines
         )}
 
         {message && (
-          <p className="mt-3 text-xs font-medium text-rose-600 dark:text-rose-400" role="alert">{message}</p>
+          <p className="mt-3 text-xs font-medium text-clay-600 dark:text-clay-400" role="alert">{message}</p>
         )}
 
         <div className="mt-5">
           {status === "ready" && updates.length === 0 && (
-            <p className="text-xs text-slate-500 dark:text-zinc-400">No updates yet.</p>
+            <p className="text-xs text-ink-500 dark:text-ink-400">No updates yet.</p>
           )}
           {updates.length > 0 && (
             <ul className="space-y-3">
               {updates.map((update) => {
                 const Icon = KIND_ICONS[update.kind] ?? Megaphone;
                 return (
-                  <li key={update.id} className="rounded-xl border border-slate-100 p-3 dark:border-zinc-800">
+                  <li key={update.id} className="rounded-xl border border-ink-100 p-3 dark:border-ink-800">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-indigo-700 dark:text-indigo-300">
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-brand-700 dark:text-brand-300">
                         <Icon size={12} /> {UPDATE_KIND_LABELS[update.kind]}
-                        <span className="font-medium text-slate-400">· {timeAgo(update.createdAt)}</span>
+                        <span className="font-medium text-ink-400">· {timeAgo(update.createdAt)}</span>
                       </span>
                       {canEdit && (
                         <button
                           type="button"
                           onClick={() => void remove(update)}
                           disabled={removingId === update.id}
-                          className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-400 transition hover:text-rose-600 disabled:opacity-50"
+                          className="inline-flex items-center gap-1 text-[11px] font-semibold text-ink-400 transition hover:text-clay-600 disabled:opacity-50"
                           aria-label="Remove update"
                         >
                           <Trash2 size={12} /> Remove
                         </button>
                       )}
                     </div>
-                    <p className="mt-1.5 whitespace-pre-wrap break-words text-sm leading-relaxed text-slate-700 dark:text-zinc-300">
+                    <p className="mt-1.5 whitespace-pre-wrap break-words text-sm leading-relaxed text-ink-700 dark:text-ink-300">
                       {update.body}
                     </p>
                   </li>

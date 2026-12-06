@@ -73,26 +73,26 @@ export function BusinessMediaPanel({
     const spec = SLOTS[kind];
     return (
       <div className="min-w-0">
-        <p className="text-xs font-bold text-slate-700 dark:text-zinc-200">{spec.label}</p>
+        <p className="text-xs font-bold text-ink-700 dark:text-ink-200">{spec.label}</p>
         <div
           className={cn(
-            "relative mt-2 flex items-center justify-center overflow-hidden rounded-2xl border border-dashed border-slate-300 bg-slate-50 dark:border-zinc-700 dark:bg-zinc-800/50",
+            "relative mt-2 flex items-center justify-center overflow-hidden rounded-2xl border border-dashed border-ink-300 bg-ink-50 dark:border-ink-700 dark:bg-ink-800/50",
             kind === "logo" ? "h-28 w-28" : "aspect-8/3 w-full",
-            url && "border-solid bg-white dark:bg-zinc-900",
+            url && "border-solid bg-white dark:bg-ink-900",
           )}
         >
           {url ? (
             <img src={url} alt={`${business.name} ${spec.label.toLowerCase()}`} className={cn("h-full w-full", kind === "logo" ? "object-contain p-2" : "object-cover")} />
           ) : (
-            <ImageIcon size={22} className="text-slate-300 dark:text-zinc-600" />
+            <ImageIcon size={22} className="text-ink-300 dark:text-ink-600" />
           )}
           {busy === kind && (
-            <div className="absolute inset-0 flex items-center justify-center bg-white/70 dark:bg-zinc-900/70">
-              <Loader2 size={20} className="animate-spin text-indigo-500" />
+            <div className="absolute inset-0 flex items-center justify-center bg-white/70 dark:bg-ink-900/70">
+              <Loader2 size={20} className="animate-spin text-brand-500" />
             </div>
           )}
         </div>
-        <p className="mt-2 text-[11px] leading-snug text-slate-400">{spec.hint}</p>
+        <p className="mt-2 text-[11px] leading-snug text-ink-400">{spec.hint}</p>
         {canEdit && (
           <div className="mt-2 flex flex-wrap gap-2">
             <input
@@ -106,7 +106,7 @@ export function BusinessMediaPanel({
               type="button"
               disabled={busy !== null}
               onClick={() => inputs[kind].current?.click()}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:border-indigo-300 hover:text-indigo-600 disabled:opacity-50 dark:border-zinc-700 dark:text-zinc-200"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-ink-200 px-3 py-1.5 text-xs font-bold text-ink-700 transition hover:border-brand-300 hover:text-brand-600 disabled:opacity-50 dark:border-ink-700 dark:text-ink-200"
             >
               <Upload size={13} /> {url ? "Replace" : "Upload"}
             </button>
@@ -115,7 +115,7 @@ export function BusinessMediaPanel({
                 type="button"
                 disabled={busy !== null}
                 onClick={() => void remove(kind)}
-                className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-500 transition hover:text-rose-600 disabled:opacity-50 dark:text-zinc-400"
+                className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold text-ink-500 transition hover:text-clay-600 disabled:opacity-50 dark:text-ink-400"
               >
                 <Trash2 size={13} /> Remove
               </button>
@@ -127,14 +127,14 @@ export function BusinessMediaPanel({
   };
 
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900 sm:p-6">
-      <h3 className="text-base font-bold text-slate-950 dark:text-white">Logo and cover</h3>
-      <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400">
+    <section className="rounded-2xl border border-ink-200 bg-white p-5 dark:border-ink-800 dark:bg-ink-900 sm:p-6">
+      <h3 className="text-base font-bold text-ink-950 dark:text-white">Logo and cover</h3>
+      <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">
         Shown on your public profile, Discover and shared links once you publish.
         {business.status === "published" && " Changes go live when you publish again."}
       </p>
       {error && (
-        <p className="mt-3 flex items-center gap-2 rounded-xl bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700 dark:bg-rose-950/30 dark:text-rose-300">
+        <p className="mt-3 flex items-center gap-2 rounded-xl bg-clay-50 px-3 py-2 text-xs font-medium text-clay-700 dark:bg-clay-950/30 dark:text-clay-300">
           <AlertCircle size={14} className="shrink-0" /> {error}
         </p>
       )}

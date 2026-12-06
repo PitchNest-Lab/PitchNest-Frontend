@@ -8,7 +8,7 @@ const ROLE_OPTIONS = ['Founder', 'Investor', 'Advisor'] as const;
 type Role = (typeof ROLE_OPTIONS)[number];
 
 const fieldClass =
-  'w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-sky-400 focus:ring-2 focus:ring-sky-500/15 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100';
+  'w-full rounded-xl border border-ink-200 bg-white px-3.5 py-2.5 text-sm text-ink-900 outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-500/15 dark:border-ink-700 dark:bg-ink-950 dark:text-ink-100';
 
 export default function ProfileSection() {
   const { authFetch } = useAuth();
@@ -94,7 +94,7 @@ export default function ProfileSection() {
     <>
       <SectionHeader title="Profile" description="How you appear across PitchNest." />
 
-      <div className="mb-6 flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
+      <div className="mb-6 flex items-center gap-4 rounded-2xl border border-ink-200/80 bg-white p-5 dark:border-ink-800 dark:bg-ink-900">
         <div className="relative">
           <UserAvatar name={user.name} avatarUrl={user.avatarUrl} size={72} />
           <button
@@ -102,16 +102,16 @@ export default function ProfileSection() {
             onClick={() => fileInput.current?.click()}
             disabled={uploading}
             aria-label="Change profile photo"
-            className="absolute -bottom-1 -right-1 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-sm transition-colors hover:text-sky-600 disabled:opacity-60 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
+            className="absolute -bottom-1 -right-1 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-ink-200 bg-white text-ink-600 shadow-sm transition-colors hover:text-brand-600 disabled:opacity-60 dark:border-ink-700 dark:bg-ink-800 dark:text-ink-300"
           >
             {uploading ? <Loader2 size={14} className="animate-spin" /> : <Camera size={14} />}
           </button>
           <input ref={fileInput} type="file" accept="image/*" className="hidden" onChange={uploadAvatar} />
         </div>
         <div className="min-w-0">
-          <p className="truncate text-base font-semibold text-slate-900 dark:text-zinc-100">{user.name}</p>
-          <p className="truncate text-sm text-slate-500 dark:text-zinc-400">{user.email}</p>
-          {avatarError && <p className="mt-1 text-xs text-rose-600">{avatarError}</p>}
+          <p className="truncate text-base font-semibold text-ink-900 dark:text-ink-100">{user.name}</p>
+          <p className="truncate text-sm text-ink-500 dark:text-ink-400">{user.email}</p>
+          {avatarError && <p className="mt-1 text-xs text-clay-600">{avatarError}</p>}
         </div>
       </div>
 
@@ -119,11 +119,11 @@ export default function ProfileSection() {
         <SettingsGroup>
           <div className="space-y-4 p-5">
             <label className="block">
-              <span className="mb-1.5 block text-sm font-semibold text-slate-900 dark:text-zinc-100">Full name</span>
+              <span className="mb-1.5 block text-sm font-semibold text-ink-900 dark:text-ink-100">Full name</span>
               <input value={name} onChange={(e) => setName(e.target.value)} maxLength={120} className={fieldClass} autoComplete="name" />
             </label>
             <label className="block">
-              <span className="mb-1.5 block text-sm font-semibold text-slate-900 dark:text-zinc-100">Role</span>
+              <span className="mb-1.5 block text-sm font-semibold text-ink-900 dark:text-ink-100">Role</span>
               <select value={role} onChange={(e) => setRole(e.target.value as Role)} className={`${fieldClass} cursor-pointer`}>
                 {ROLE_OPTIONS.map((option) => (
                   <option key={option} value={option}>{option}</option>
@@ -131,7 +131,7 @@ export default function ProfileSection() {
               </select>
             </label>
             <label className="block">
-              <span className="mb-1.5 block text-sm font-semibold text-slate-900 dark:text-zinc-100">Bio</span>
+              <span className="mb-1.5 block text-sm font-semibold text-ink-900 dark:text-ink-100">Bio</span>
               <textarea
                 rows={4}
                 value={bio}
@@ -145,7 +145,7 @@ export default function ProfileSection() {
         </SettingsGroup>
         <div className="flex items-center justify-end gap-3">
           {message && (
-            <span className={message.tone === 'ok' ? 'text-sm text-emerald-600 dark:text-emerald-400' : 'text-sm text-rose-600'}>
+            <span className={message.tone === 'ok' ? 'text-sm text-positive-600 dark:text-positive-400' : 'text-sm text-clay-600'}>
               {message.text}
             </span>
           )}

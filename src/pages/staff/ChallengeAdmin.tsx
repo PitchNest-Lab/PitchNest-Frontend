@@ -59,10 +59,10 @@ const TABS: Array<[Tab, string]> = [
 
 function Field({ label, hint, className, children }: { label: string; hint?: string; className?: string; children: React.ReactNode }) {
   return (
-    <label className={cn("block text-xs font-bold text-slate-600 dark:text-zinc-300", className)}>
+    <label className={cn("block text-xs font-bold text-ink-600 dark:text-ink-300", className)}>
       {label}
       <div className="mt-1.5">{children}</div>
-      {hint && <span className="mt-1 block text-[11px] font-normal text-slate-400">{hint}</span>}
+      {hint && <span className="mt-1 block text-[11px] font-normal text-ink-400">{hint}</span>}
     </label>
   );
 }
@@ -82,9 +82,9 @@ const Banner = ({ tone, children }: { tone: "error" | "ok" | "warn"; children: R
   <p
     className={cn(
       "rounded-xl p-3 text-sm",
-      tone === "error" && "bg-rose-50 text-rose-700 dark:bg-rose-500/10 dark:text-rose-300",
-      tone === "ok" && "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300",
-      tone === "warn" && "bg-amber-50 text-amber-800 dark:bg-amber-500/10 dark:text-amber-200",
+      tone === "error" && "bg-clay-50 text-clay-700 dark:bg-clay-500/10 dark:text-clay-300",
+      tone === "ok" && "bg-positive-50 text-positive-700 dark:bg-positive-500/10 dark:text-positive-300",
+      tone === "warn" && "bg-spot-50 text-spot-800 dark:bg-spot-500/10 dark:text-spot-200",
     )}
     role={tone === "error" ? "alert" : "status"}
   >
@@ -116,15 +116,15 @@ export default function ChallengeAdmin() {
   if (status === "forbidden") {
     return (
       <div className="mx-auto max-w-lg px-4 py-20 text-center">
-        <ShieldAlert size={32} className="mx-auto text-slate-300" />
-        <h1 className="mt-4 text-xl font-bold text-slate-900 dark:text-zinc-100">This challenge isn't available</h1>
+        <ShieldAlert size={32} className="mx-auto text-ink-300" />
+        <h1 className="mt-4 text-xl font-bold text-ink-900 dark:text-ink-100">This challenge isn't available</h1>
         <Link to="/staff/challenges" className="btn-secondary mt-6 px-4 py-2 text-sm">All challenges</Link>
       </div>
     );
   }
   if (status !== "ready" || !challenge) {
     return (
-      <p className="flex items-center gap-2 px-4 py-16 text-sm text-slate-400">
+      <p className="flex items-center gap-2 px-4 py-16 text-sm text-ink-400">
         {status === "loading" ? <><Loader2 size={16} className="animate-spin" /> Loading…</> : "The challenge couldn't load."}
       </p>
     );
@@ -134,18 +134,18 @@ export default function ChallengeAdmin() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      <Link to="/staff/challenges" className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-indigo-600">
+      <Link to="/staff/challenges" className="inline-flex items-center gap-1.5 text-xs font-bold text-ink-500 hover:text-brand-600">
         <ArrowLeft size={14} /> All challenges
       </Link>
       <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <span className={cn("rounded-full px-2.5 py-0.5 text-[11px] font-bold capitalize", CHALLENGE_STATUS_STYLES[challenge.status])}>{challenge.status}</span>
-            {challenge.phase !== "draft" && <span className="text-[11px] font-semibold text-slate-400">Founders see "{PHASE_LABELS[challenge.phase]}"</span>}
-            {pending > 0 && <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-bold text-amber-700">{pending} to confirm</span>}
+            {challenge.phase !== "draft" && <span className="text-[11px] font-semibold text-ink-400">Founders see "{PHASE_LABELS[challenge.phase]}"</span>}
+            {pending > 0 && <span className="rounded-full bg-spot-50 px-2.5 py-0.5 text-[11px] font-bold text-spot-700">{pending} to confirm</span>}
           </div>
-          <h1 className="mt-1 truncate text-2xl font-extrabold text-slate-950 dark:text-white">{challenge.title}</h1>
-          <p className="text-xs text-slate-500 dark:text-zinc-400">
+          <h1 className="mt-1 truncate text-2xl font-extrabold text-ink-950 dark:text-white">{challenge.title}</h1>
+          <p className="text-xs text-ink-500 dark:text-ink-400">
             {challenge.counts.total ?? 0} joined · {challenge.counts.submitted ?? 0} awaiting review · {challenge.counts.approved ?? 0} approved
           </p>
         </div>
@@ -157,7 +157,7 @@ export default function ChallengeAdmin() {
         </div>
       </div>
 
-      <nav className="mt-6 flex gap-1 overflow-x-auto border-b border-slate-200 dark:border-zinc-800" aria-label="Challenge sections">
+      <nav className="mt-6 flex gap-1 overflow-x-auto border-b border-ink-200 dark:border-ink-800" aria-label="Challenge sections">
         {TABS.map(([key, label]) => (
           <button
             key={key}
@@ -166,7 +166,7 @@ export default function ChallengeAdmin() {
             aria-current={tab === key ? "page" : undefined}
             className={cn(
               "shrink-0 border-b-2 px-3 py-2 text-sm font-bold transition",
-              tab === key ? "border-indigo-600 text-indigo-700 dark:text-indigo-300" : "border-transparent text-slate-500 hover:text-slate-800 dark:text-zinc-400",
+              tab === key ? "border-brand-600 text-brand-700 dark:text-brand-300" : "border-transparent text-ink-500 hover:text-ink-800 dark:text-ink-400",
             )}
           >
             {label}
@@ -295,8 +295,8 @@ function SetupTab({ challenge, onSaved }: { challenge: StaffChallenge; onSaved: 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
       <form onSubmit={(event) => void save(event)} className="space-y-6">
-        <fieldset className="grid gap-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900 sm:grid-cols-2">
-          <legend className="px-1 text-sm font-extrabold text-slate-950 dark:text-white">Basics</legend>
+        <fieldset className="grid gap-3 rounded-2xl border border-ink-200 bg-white p-5 dark:border-ink-800 dark:bg-ink-900 sm:grid-cols-2">
+          <legend className="px-1 text-sm font-extrabold text-ink-950 dark:text-white">Basics</legend>
           <Field label="Challenge name"><input value={form.title} onChange={(e) => set("title", e.target.value)} maxLength={140} required className="input-field text-sm" /></Field>
           <Field label="Organizer"><input value={form.organizer} onChange={(e) => set("organizer", e.target.value)} maxLength={120} required className="input-field text-sm" /></Field>
           <Field label="Tagline" className="sm:col-span-2"><input value={form.tagline} onChange={(e) => set("tagline", e.target.value)} maxLength={300} required className="input-field text-sm" /></Field>
@@ -306,14 +306,14 @@ function SetupTab({ challenge, onSaved }: { challenge: StaffChallenge; onSaved: 
           </Field>
           <Field label="Where (shown on the card)"><input value={form.region} onChange={(e) => set("region", e.target.value)} maxLength={120} className="input-field text-sm" /></Field>
           <Field label="Website (optional)"><input type="url" value={form.websiteUrl} onChange={(e) => set("websiteUrl", e.target.value)} maxLength={500} className="input-field text-sm" /></Field>
-          <label className="flex items-center gap-2 self-end text-xs font-bold text-slate-600 dark:text-zinc-300">
-            <input type="checkbox" checked={form.promoEnabled} onChange={(e) => set("promoEnabled", e.target.checked)} className="accent-indigo-600" />
+          <label className="flex items-center gap-2 self-end text-xs font-bold text-ink-600 dark:text-ink-300">
+            <input type="checkbox" checked={form.promoEnabled} onChange={(e) => set("promoEnabled", e.target.checked)} className="accent-brand-600" />
             Show as a pop-up when people open the app (while upcoming or open)
           </label>
         </fieldset>
 
-        <fieldset className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
-          <legend className="px-1 text-sm font-extrabold text-slate-950 dark:text-white">Prizes</legend>
+        <fieldset className="rounded-2xl border border-ink-200 bg-white p-5 dark:border-ink-800 dark:bg-ink-900">
+          <legend className="px-1 text-sm font-extrabold text-ink-950 dark:text-white">Prizes</legend>
           <div className="grid gap-3 sm:grid-cols-[120px_minmax(0,1fr)]">
             <Field label="Currency"><input value={form.prizeCurrency} onChange={(e) => set("prizeCurrency", e.target.value.toUpperCase())} maxLength={3} className="input-field text-sm uppercase" /></Field>
             <div className="space-y-2">
@@ -323,7 +323,7 @@ function SetupTab({ challenge, onSaved }: { challenge: StaffChallenge; onSaved: 
                     <input type="number" min={1} step="0.01" value={value} onChange={(e) => set("prizes", form.prizes.map((v, i) => (i === index ? e.target.value : v)))} required className="input-field text-sm" />
                   </Field>
                   {form.prizes.length > 1 && (
-                    <button type="button" onClick={() => set("prizes", form.prizes.filter((_, i) => i !== index))} className="mb-1 rounded-lg p-2 text-slate-400 hover:text-rose-600" aria-label={`Remove ${placeLabel(index + 1)}`}>
+                    <button type="button" onClick={() => set("prizes", form.prizes.filter((_, i) => i !== index))} className="mb-1 rounded-lg p-2 text-ink-400 hover:text-clay-600" aria-label={`Remove ${placeLabel(index + 1)}`}>
                       <Trash2 size={16} />
                     </button>
                   )}
@@ -334,19 +334,19 @@ function SetupTab({ challenge, onSaved }: { challenge: StaffChallenge; onSaved: 
               )}
             </div>
           </div>
-          <p className="mt-3 text-sm font-bold text-slate-800 dark:text-zinc-100">Total prize pool: {formatPrize(pool, form.prizeCurrency || "NGN")}</p>
+          <p className="mt-3 text-sm font-bold text-ink-800 dark:text-ink-100">Total prize pool: {formatPrize(pool, form.prizeCurrency || "NGN")}</p>
         </fieldset>
 
-        <fieldset className="grid gap-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900 sm:grid-cols-3">
-          <legend className="px-1 text-sm font-extrabold text-slate-950 dark:text-white">Dates ({TIME_ZONE})</legend>
+        <fieldset className="grid gap-3 rounded-2xl border border-ink-200 bg-white p-5 dark:border-ink-800 dark:bg-ink-900 sm:grid-cols-3">
+          <legend className="px-1 text-sm font-extrabold text-ink-950 dark:text-white">Dates ({TIME_ZONE})</legend>
           <Field label="Start" hint="Sessions count from here."><input type="datetime-local" value={form.startsAt} onChange={(e) => set("startsAt", e.target.value)} disabled={rulesLocked} required className="input-field text-sm" /></Field>
           <Field label="Submission deadline" hint="Entries close; scores freeze."><input type="datetime-local" value={form.submissionDeadline} onChange={(e) => set("submissionDeadline", e.target.value)} disabled={rulesLocked} required className="input-field text-sm" /></Field>
           <Field label="Winners announced"><input type="date" value={form.winnersAnnouncedOn} onChange={(e) => set("winnersAnnouncedOn", e.target.value)} className="input-field text-sm" /></Field>
         </fieldset>
 
-        <fieldset className="grid gap-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900 sm:grid-cols-2">
-          <legend className="px-1 text-sm font-extrabold text-slate-950 dark:text-white">Rules and judging</legend>
-          {rulesLocked && <p className="text-xs text-slate-500 dark:text-zinc-400 sm:col-span-2">Scoring and eligibility rules are fixed after publication.</p>}
+        <fieldset className="grid gap-3 rounded-2xl border border-ink-200 bg-white p-5 dark:border-ink-800 dark:bg-ink-900 sm:grid-cols-2">
+          <legend className="px-1 text-sm font-extrabold text-ink-950 dark:text-white">Rules and judging</legend>
+          {rulesLocked && <p className="text-xs text-ink-500 dark:text-ink-400 sm:col-span-2">Scoring and eligibility rules are fixed after publication.</p>}
           <Field label="Required plan">
             <select value={form.requiredPlan} onChange={(e) => set("requiredPlan", e.target.value)} disabled={rulesLocked} className="input-field text-sm">
               <option value="pro">Pro Founder (paid)</option>
@@ -355,7 +355,7 @@ function SetupTab({ challenge, onSaved }: { challenge: StaffChallenge; onSaved: 
             </select>
           </Field>
           <Field label="Minimum complete sessions"><input type="number" min={1} max={20} value={form.minCompletedSessions} onChange={(e) => set("minCompletedSessions", e.target.value)} disabled={rulesLocked} className="input-field text-sm" /></Field>
-          <div className="text-xs font-bold text-slate-600 dark:text-zinc-300">
+          <div className="text-xs font-bold text-ink-600 dark:text-ink-300">
             Session types that count
             <div className="mt-2 flex flex-wrap gap-3">
               {[["panel", "VC panel"], ["solo", "Solo investor"], ["coach", "Coach"]].map(([mode, label]) => (
@@ -365,13 +365,13 @@ function SetupTab({ challenge, onSaved }: { challenge: StaffChallenge; onSaved: 
                     checked={form.eligibleSessionModes.includes(mode)}
                     onChange={(e) => set("eligibleSessionModes", e.target.checked ? [...form.eligibleSessionModes, mode] : form.eligibleSessionModes.filter((m) => m !== mode))}
                     disabled={rulesLocked}
-                    className="accent-indigo-600"
+                    className="accent-brand-600"
                   />
                   {label}
                 </label>
               ))}
             </div>
-            <span className="mt-1 block text-[11px] font-normal text-slate-400">Coach sessions score more gently than investor sessions.</span>
+            <span className="mt-1 block text-[11px] font-normal text-ink-400">Coach sessions score more gently than investor sessions.</span>
           </div>
           <Field label="Pitch weight (%)" hint={`Business profile gets the remaining ${100 - (Number(form.pitchWeight) || 0)}%.`}>
             <input type="number" min={0} max={100} value={form.pitchWeight} onChange={(e) => set("pitchWeight", e.target.value)} disabled={rulesLocked} className="input-field text-sm" />
@@ -391,7 +391,7 @@ function SetupTab({ challenge, onSaved }: { challenge: StaffChallenge; onSaved: 
             </Field>
           )}
           {form.eligibleAssessmentVersion === "v2.0" && !challenge.v2ActivationApprovedAt && (
-            <p className="text-xs text-amber-700 dark:text-amber-300 sm:col-span-2">Challenge-specific V2 scoring approval is required before publication.</p>
+            <p className="text-xs text-spot-700 dark:text-spot-300 sm:col-span-2">Challenge-specific V2 scoring approval is required before publication.</p>
           )}
           <Field label="Who can enter" className="sm:col-span-2"><textarea value={form.eligibility} onChange={(e) => set("eligibility", e.target.value)} disabled={rulesLocked} maxLength={3000} rows={4} className="input-field resize-y text-sm" /></Field>
           <Field label="Extra requirements (optional)" className="sm:col-span-2"><textarea value={form.requirements} onChange={(e) => set("requirements", e.target.value)} disabled={rulesLocked} maxLength={5000} rows={3} className="input-field resize-y text-sm" /></Field>
@@ -399,12 +399,12 @@ function SetupTab({ challenge, onSaved }: { challenge: StaffChallenge; onSaved: 
           <Field label="Terms and conditions" className="sm:col-span-2"><textarea value={form.terms} onChange={(e) => set("terms", e.target.value)} maxLength={15000} rows={10} className="input-field resize-y text-sm" /></Field>
         </fieldset>
 
-        <fieldset className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
-          <legend className="px-1 text-sm font-extrabold text-slate-950 dark:text-white">Official social media accounts</legend>
+        <fieldset className="rounded-2xl border border-ink-200 bg-white p-5 dark:border-ink-800 dark:bg-ink-900">
+          <legend className="px-1 text-sm font-extrabold text-ink-950 dark:text-white">Official social media accounts</legend>
           <div className="space-y-3">
             {SOCIAL_PLATFORMS.map((platform) => (
               <div key={platform} className="grid gap-2 sm:grid-cols-[140px_minmax(0,1fr)_minmax(0,1.4fr)] sm:items-end">
-                <p className="text-sm font-bold text-slate-700 dark:text-zinc-200">{PLATFORM_LABELS[platform]}</p>
+                <p className="text-sm font-bold text-ink-700 dark:text-ink-200">{PLATFORM_LABELS[platform]}</p>
                 <Field label="Handle">
                   <input value={form.socialHandles[platform].handle} onChange={(e) => set("socialHandles", { ...form.socialHandles, [platform]: { ...form.socialHandles[platform], handle: e.target.value } })} maxLength={61} placeholder="@pitchnestapp" className="input-field text-sm" />
                 </Field>
@@ -414,23 +414,23 @@ function SetupTab({ challenge, onSaved }: { challenge: StaffChallenge; onSaved: 
               </div>
             ))}
           </div>
-          <p className="mt-2 text-[11px] text-slate-400">Leave a platform empty to leave it out. Use only the verified official accounts.</p>
+          <p className="mt-2 text-[11px] text-ink-400">Leave a platform empty to leave it out. Use only the verified official accounts.</p>
         </fieldset>
 
-        <div className="sticky bottom-3 z-10 flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-white/95 p-3 shadow-lg backdrop-blur dark:border-zinc-800 dark:bg-zinc-900/95">
+        <div className="sticky bottom-3 z-10 flex flex-wrap items-center gap-3 rounded-2xl border border-ink-200 bg-white/95 p-3 shadow-lg backdrop-blur dark:border-ink-800 dark:bg-ink-900/95">
           <button type="submit" disabled={saving} className="btn-primary px-5 py-2.5 text-sm disabled:opacity-60">
             {saving && <Loader2 size={15} className="animate-spin" />} Save changes
           </button>
-          {message && <span className={cn("text-sm", message.tone === "error" ? "text-rose-600" : "text-emerald-700 dark:text-emerald-400")}>{message.text}</span>}
+          {message && <span className={cn("text-sm", message.tone === "error" ? "text-clay-600" : "text-positive-700 dark:text-positive-400")}>{message.text}</span>}
         </div>
       </form>
 
       <aside className="space-y-4">
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
-          <h2 className="text-sm font-extrabold text-slate-950 dark:text-white">Challenge image</h2>
-          <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400">The poster on the hub card, the challenge page and the pop-up. Kept whole, never cropped. PNG, JPEG or WebP, under 4 MB.</p>
-          <div className="mt-3 overflow-hidden rounded-xl bg-slate-100 dark:bg-zinc-800">
-            {posterUrl ? <img src={posterUrl} alt="Challenge poster" className="w-full object-contain" /> : <p className="p-6 text-center text-xs text-slate-400">No image yet</p>}
+        <div className="rounded-2xl border border-ink-200 bg-white p-4 dark:border-ink-800 dark:bg-ink-900">
+          <h2 className="text-sm font-extrabold text-ink-950 dark:text-white">Challenge image</h2>
+          <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">The poster on the hub card, the challenge page and the pop-up. Kept whole, never cropped. PNG, JPEG or WebP, under 4 MB.</p>
+          <div className="mt-3 overflow-hidden rounded-xl bg-ink-100 dark:bg-ink-800">
+            {posterUrl ? <img src={posterUrl} alt="Challenge poster" className="w-full object-contain" /> : <p className="p-6 text-center text-xs text-ink-400">No image yet</p>}
           </div>
           <div className="mt-3 flex flex-wrap gap-2">
             <label className={cn("btn-secondary cursor-pointer px-3 py-2 text-xs", imageBusy && "pointer-events-none opacity-60")}>
@@ -442,7 +442,7 @@ function SetupTab({ challenge, onSaved }: { challenge: StaffChallenge; onSaved: 
                 type="button"
                 disabled={imageBusy}
                 onClick={() => { if (window.confirm("Remove the challenge image?")) void removeStaffChallengeImage(authFetch, challenge.id).then(onSaved).catch((err) => setMessage({ tone: "error", text: err?.message || "Couldn't remove it." })); }}
-                className="inline-flex items-center gap-1 px-2 py-2 text-xs font-semibold text-rose-600"
+                className="inline-flex items-center gap-1 px-2 py-2 text-xs font-semibold text-clay-600"
               >
                 <Trash2 size={13} /> Remove
               </button>
@@ -499,19 +499,19 @@ function LaunchTab({ challenge, onSaved }: { challenge: StaffChallenge; onSaved:
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
-        <h2 className="text-sm font-extrabold text-slate-950 dark:text-white">Confirm the rules before going public</h2>
-        <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400">
+      <section className="rounded-2xl border border-ink-200 bg-white p-5 dark:border-ink-800 dark:bg-ink-900">
+        <h2 className="text-sm font-extrabold text-ink-950 dark:text-white">Confirm the rules before going public</h2>
+        <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">
           Read each part on the Setup and Discount tabs, then confirm it. Editing a part after confirming it asks you to confirm it again.
         </p>
         <ul className="mt-4 space-y-2">
           {challenge.confirmations.map((c) => (
-            <li key={c.item} className="flex items-start gap-3 rounded-xl border border-slate-100 p-3 dark:border-zinc-800">
-              {c.confirmed ? <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-emerald-500" /> : c.stale ? <AlertTriangle size={18} className="mt-0.5 shrink-0 text-amber-500" /> : <Circle size={18} className="mt-0.5 shrink-0 text-slate-300" />}
+            <li key={c.item} className="flex items-start gap-3 rounded-xl border border-ink-100 p-3 dark:border-ink-800">
+              {c.confirmed ? <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-positive-500" /> : c.stale ? <AlertTriangle size={18} className="mt-0.5 shrink-0 text-spot-500" /> : <Circle size={18} className="mt-0.5 shrink-0 text-ink-300" />}
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-bold text-slate-900 dark:text-zinc-100">{CONFIRMATION_COPY[c.item][0]}</p>
-                <p className="text-xs text-slate-500 dark:text-zinc-400">{CONFIRMATION_COPY[c.item][1]}</p>
-                <p className="mt-0.5 text-[11px] text-slate-400">
+                <p className="text-sm font-bold text-ink-900 dark:text-ink-100">{CONFIRMATION_COPY[c.item][0]}</p>
+                <p className="text-xs text-ink-500 dark:text-ink-400">{CONFIRMATION_COPY[c.item][1]}</p>
+                <p className="mt-0.5 text-[11px] text-ink-400">
                   {c.confirmed && c.at ? `Confirmed ${new Date(c.at).toLocaleString()}` : c.stale ? "Changed since it was confirmed" : "Not confirmed"}
                 </p>
               </div>
@@ -529,9 +529,9 @@ function LaunchTab({ challenge, onSaved }: { challenge: StaffChallenge; onSaved:
       </section>
 
       <section className="space-y-4">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
-          <h2 className="text-sm font-extrabold text-slate-950 dark:text-white">Status</h2>
-          <p className="mt-1 text-sm text-slate-600 dark:text-zinc-300">
+        <div className="rounded-2xl border border-ink-200 bg-white p-5 dark:border-ink-800 dark:bg-ink-900">
+          <h2 className="text-sm font-extrabold text-ink-950 dark:text-white">Status</h2>
+          <p className="mt-1 text-sm text-ink-600 dark:text-ink-300">
             Now <strong className="capitalize">{challenge.status}</strong> · founders see "{PHASE_LABELS[challenge.phase]}".
           </p>
           {!allConfirmed && <div className="mt-3"><Banner tone="warn">Publishing and opening stay locked until every part of the rules is confirmed.</Banner></div>}
@@ -547,14 +547,14 @@ function LaunchTab({ challenge, onSaved }: { challenge: StaffChallenge; onSaved:
                 }}
                 className={cn(
                   "px-4 py-2.5 text-sm disabled:cursor-not-allowed disabled:opacity-50",
-                  t.tone === "primary" ? "btn-primary" : t.tone === "danger" ? "rounded-xl border border-rose-200 font-bold text-rose-700 hover:bg-rose-50 dark:border-rose-900" : "btn-secondary",
+                  t.tone === "primary" ? "btn-primary" : t.tone === "danger" ? "rounded-xl border border-clay-200 font-bold text-clay-700 hover:bg-clay-50 dark:border-clay-900" : "btn-secondary",
                 )}
               >
                 {busy === t.to && <Loader2 size={14} className="animate-spin" />} {t.label}
               </button>
             ))}
           </div>
-          <p className="mt-3 text-[11px] text-slate-400">An open challenge stops taking entries at its deadline by itself; closing it is for tidiness and for ending early.</p>
+          <p className="mt-3 text-[11px] text-ink-400">An open challenge stops taking entries at its deadline by itself; closing it is for tidiness and for ending early.</p>
         </div>
         {message && <Banner tone={message.tone}>{message.text}</Banner>}
       </section>
@@ -626,7 +626,7 @@ function DiscountTab({ challenge, onChanged }: { challenge: StaffChallenge; onCh
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
       <form
-        className="grid gap-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900 sm:grid-cols-2"
+        className="grid gap-3 rounded-2xl border border-ink-200 bg-white p-5 dark:border-ink-800 dark:bg-ink-900 sm:grid-cols-2"
         onSubmit={(event) => {
           event.preventDefault();
           void run("save", async () => {
@@ -635,50 +635,50 @@ function DiscountTab({ challenge, onChanged }: { challenge: StaffChallenge; onCh
           }, code ? "Discount saved. Confirm the discount part of the rules again." : "Code created and linked to this challenge.");
         }}
       >
-        <h2 className="text-sm font-extrabold text-slate-950 dark:text-white sm:col-span-2">{code ? `Code ${code.code}` : "Create the challenge's code"}</h2>
+        <h2 className="text-sm font-extrabold text-ink-950 dark:text-white sm:col-span-2">{code ? `Code ${code.code}` : "Create the challenge's code"}</h2>
         <Field label="Code"><input value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "") })} maxLength={32} required className="input-field font-mono text-sm uppercase" /></Field>
         <Field label="Percent off" hint="1 to 90. Applies to the first period only."><input type="number" min={1} max={90} value={form.percentOff} onChange={(e) => setForm({ ...form, percentOff: e.target.value })} required className="input-field text-sm" /></Field>
         <Field label="Description (staff only)" className="sm:col-span-2"><input value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} maxLength={300} className="input-field text-sm" /></Field>
-        <div className="text-xs font-bold text-slate-600 dark:text-zinc-300">
+        <div className="text-xs font-bold text-ink-600 dark:text-ink-300">
           Plans
           <div className="mt-2 flex gap-4 font-semibold">
-            <label className="flex items-center gap-1.5"><input type="checkbox" checked={form.plans.includes("pro")} onChange={(e) => toggle("plans", "pro", e.target.checked)} className="accent-indigo-600" /> Pro Founder</label>
-            <label className="flex items-center gap-1.5"><input type="checkbox" checked={form.plans.includes("prep")} onChange={(e) => toggle("plans", "prep", e.target.checked)} className="accent-indigo-600" /> Founder</label>
+            <label className="flex items-center gap-1.5"><input type="checkbox" checked={form.plans.includes("pro")} onChange={(e) => toggle("plans", "pro", e.target.checked)} className="accent-brand-600" /> Pro Founder</label>
+            <label className="flex items-center gap-1.5"><input type="checkbox" checked={form.plans.includes("prep")} onChange={(e) => toggle("plans", "prep", e.target.checked)} className="accent-brand-600" /> Founder</label>
           </div>
         </div>
-        <div className="text-xs font-bold text-slate-600 dark:text-zinc-300">
+        <div className="text-xs font-bold text-ink-600 dark:text-ink-300">
           Billing periods
           <div className="mt-2 flex flex-wrap gap-4 font-semibold">
-            <label className="flex items-center gap-1.5"><input type="checkbox" checked={form.terms.includes("weekly")} onChange={(e) => toggle("terms", "weekly", e.target.checked)} className="accent-indigo-600" /> 1-week pass</label>
-            <label className="flex items-center gap-1.5"><input type="checkbox" checked={form.terms.includes("monthly")} onChange={(e) => toggle("terms", "monthly", e.target.checked)} className="accent-indigo-600" /> Monthly</label>
-            <label className="flex items-center gap-1.5"><input type="checkbox" checked={form.terms.includes("annual")} onChange={(e) => toggle("terms", "annual", e.target.checked)} className="accent-indigo-600" /> Yearly</label>
+            <label className="flex items-center gap-1.5"><input type="checkbox" checked={form.terms.includes("weekly")} onChange={(e) => toggle("terms", "weekly", e.target.checked)} className="accent-brand-600" /> 1-week pass</label>
+            <label className="flex items-center gap-1.5"><input type="checkbox" checked={form.terms.includes("monthly")} onChange={(e) => toggle("terms", "monthly", e.target.checked)} className="accent-brand-600" /> Monthly</label>
+            <label className="flex items-center gap-1.5"><input type="checkbox" checked={form.terms.includes("annual")} onChange={(e) => toggle("terms", "annual", e.target.checked)} className="accent-brand-600" /> Yearly</label>
           </div>
         </div>
         <Field label="Discounted payments per founder" hint="1 = the first period only. Each discounted payment is a one-time (manual) payment."><input type="number" min={1} max={12} value={form.periods} onChange={(e) => setForm({ ...form, periods: e.target.value })} className="input-field text-sm" /></Field>
         <Field label="Usage limit (all founders)" hint="Empty for no limit."><input type="number" min={1} value={form.maxRedemptions} onChange={(e) => setForm({ ...form, maxRedemptions: e.target.value })} className="input-field text-sm" /></Field>
         <Field label={`Valid from (${TIME_ZONE})`} hint="Empty: from activation."><input type="datetime-local" value={form.startsAt} onChange={(e) => setForm({ ...form, startsAt: e.target.value })} className="input-field text-sm" /></Field>
         <Field label="Valid until" hint="Empty: no end date."><input type="datetime-local" value={form.endsAt} onChange={(e) => setForm({ ...form, endsAt: e.target.value })} className="input-field text-sm" /></Field>
-        <label className="flex items-start gap-2 text-xs font-semibold text-slate-600 dark:text-zinc-300 sm:col-span-2">
-          <input type="checkbox" checked={form.newCustomersOnly} onChange={(e) => setForm({ ...form, newCustomersOnly: e.target.checked })} className="mt-0.5 accent-indigo-600" />
+        <label className="flex items-start gap-2 text-xs font-semibold text-ink-600 dark:text-ink-300 sm:col-span-2">
+          <input type="checkbox" checked={form.newCustomersOnly} onChange={(e) => setForm({ ...form, newCustomersOnly: e.target.checked })} className="mt-0.5 accent-brand-600" />
           First-time subscribers only (anyone who has paid before can't use it)
         </label>
-        <label className="flex items-start gap-2 text-xs font-semibold text-slate-600 dark:text-zinc-300 sm:col-span-2">
-          <input type="checkbox" checked={form.combineWithOffer} onChange={(e) => setForm({ ...form, combineWithOffer: e.target.checked })} className="mt-0.5 accent-indigo-600" />
+        <label className="flex items-start gap-2 text-xs font-semibold text-ink-600 dark:text-ink-300 sm:col-span-2">
+          <input type="checkbox" checked={form.combineWithOffer} onChange={(e) => setForm({ ...form, combineWithOffer: e.target.checked })} className="mt-0.5 accent-brand-600" />
           Also give the first-subscription free month (off: the code replaces that offer)
         </label>
         <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
           <button type="submit" disabled={busy !== null} className="btn-primary px-5 py-2.5 text-sm disabled:opacity-60">
             {busy === "save" && <Loader2 size={15} className="animate-spin" />} {code ? "Save code" : "Create and link code"}
           </button>
-          {message && <span className={cn("text-sm", message.tone === "error" ? "text-rose-600" : "text-emerald-700 dark:text-emerald-400")}>{message.text}</span>}
+          {message && <span className={cn("text-sm", message.tone === "error" ? "text-clay-600" : "text-positive-700 dark:text-positive-400")}>{message.text}</span>}
         </div>
       </form>
 
       <aside className="space-y-4">
         {code && (
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
-            <p className="text-sm font-extrabold text-slate-950 dark:text-white">{code.active ? "Active" : "Not active"}</p>
-            <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400">{code.redeemed} paid with the code · {code.pending} checkout{code.pending === 1 ? "" : "s"} in progress</p>
+          <div className="rounded-2xl border border-ink-200 bg-white p-4 dark:border-ink-800 dark:bg-ink-900">
+            <p className="text-sm font-extrabold text-ink-950 dark:text-white">{code.active ? "Active" : "Not active"}</p>
+            <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">{code.redeemed} paid with the code · {code.pending} checkout{code.pending === 1 ? "" : "s"} in progress</p>
             <button
               type="button"
               disabled={busy !== null}
@@ -694,8 +694,8 @@ function DiscountTab({ challenge, onChanged }: { challenge: StaffChallenge; onCh
             </button>
           </div>
         )}
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 text-xs text-slate-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
-          <p className="font-bold text-slate-700 dark:text-zinc-200">How codes work</p>
+        <div className="rounded-2xl border border-ink-200 bg-white p-4 text-xs text-ink-500 dark:border-ink-800 dark:bg-ink-900 dark:text-ink-400">
+          <p className="font-bold text-ink-700 dark:text-ink-200">How codes work</p>
           <ul className="mt-2 list-disc space-y-1 pl-4">
             <li>Activate and Deactivate switch the code on and off. While any code is active, the Plans page shows a discount code box and the challenge page shows the code; with none active, both are hidden.</li>
             <li>The pricing page shows the discounted price; the server prices and checks the code again at checkout.</li>
@@ -794,7 +794,7 @@ function EntriesTab({ challenge, onChanged }: { challenge: StaffChallenge; onCha
       <div className="flex flex-wrap items-end gap-2">
         <label className="relative min-w-52 flex-1">
           <span className="sr-only">Search entries</span>
-          <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+          <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-400" />
           <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search name, email or business" className="input-field py-2 pl-9 text-sm" />
         </label>
         <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="input-field w-auto py-2 text-sm" aria-label="Status">
@@ -822,14 +822,14 @@ function EntriesTab({ challenge, onChanged }: { challenge: StaffChallenge; onCha
         <button type="button" onClick={exportCsv} disabled={!shown.length} className="btn-secondary px-3 py-2 text-xs disabled:opacity-50">Export CSV</button>
       </div>
       {error && <div className="mt-3"><Banner tone="error">{error}</Banner></div>}
-      {rows === null && !error && <p className="mt-6 flex items-center gap-2 text-sm text-slate-400"><Loader2 size={16} className="animate-spin" /> Loading entries and refreshing scores…</p>}
+      {rows === null && !error && <p className="mt-6 flex items-center gap-2 text-sm text-ink-400"><Loader2 size={16} className="animate-spin" /> Loading entries and refreshing scores…</p>}
       {rows && (
-        <p className="mt-3 text-xs text-slate-500 dark:text-zinc-400">{shown.length} of {rows.length} entr{rows.length === 1 ? "y" : "ies"} · scores refreshed just now</p>
+        <p className="mt-3 text-xs text-ink-500 dark:text-ink-400">{shown.length} of {rows.length} entr{rows.length === 1 ? "y" : "ies"} · scores refreshed just now</p>
       )}
       {rows && shown.length > 0 && (
-        <div className="mt-3 overflow-x-auto rounded-2xl border border-slate-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="mt-3 overflow-x-auto rounded-2xl border border-ink-200 bg-white dark:border-ink-800 dark:bg-ink-900">
           <table className="w-full min-w-[960px] text-left text-sm">
-            <thead className="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:bg-zinc-800/60 dark:text-zinc-400">
+            <thead className="bg-ink-50 text-[11px] font-bold uppercase tracking-wider text-ink-500 dark:bg-ink-800/60 dark:text-ink-400">
               <tr>
                 <th className="px-3 py-2">Founder</th>
                 <th className="px-3 py-2">Joined</th>
@@ -845,25 +845,25 @@ function EntriesTab({ challenge, onChanged }: { challenge: StaffChallenge; onCha
             </thead>
             <tbody>
               {shown.map((row) => (
-                <tr key={row.id} onClick={() => setOpenId(row.id)} className="cursor-pointer border-t border-slate-100 hover:bg-indigo-50/40 dark:border-zinc-800 dark:hover:bg-indigo-500/5">
+                <tr key={row.id} onClick={() => setOpenId(row.id)} className="cursor-pointer border-t border-ink-100 hover:bg-brand-50/40 dark:border-ink-800 dark:hover:bg-brand-500/5">
                   <td className="px-3 py-2">
-                    <p className="font-bold text-slate-900 dark:text-zinc-100">{row.name}</p>
-                    <p className="text-xs text-slate-500">{row.email}</p>
+                    <p className="font-bold text-ink-900 dark:text-ink-100">{row.name}</p>
+                    <p className="text-xs text-ink-500">{row.email}</p>
                   </td>
                   <td className="px-3 py-2 text-xs">{new Date(row.joinedAt).toLocaleDateString()}</td>
                   <td className="px-3 py-2 text-xs">{SUBSCRIPTION_LABELS[row.subscription]}</td>
                   <td className="px-3 py-2 text-xs">{row.completedSessions}</td>
-                  <td className="px-3 py-2 font-bold">{row.bestScore ?? "—"}{challenge.eligibleAssessmentVersion === "v2.0" && challenge.v2TieBreaker === "investment_readiness" && row.bestTieBreakScore !== null && <span className="ml-1 block text-[10px] font-medium text-slate-500">IR {row.bestTieBreakScore}</span>}{!row.pitchScoreValid && <span className="ml-1 text-[10px] text-rose-600">invalid</span>}</td>
+                  <td className="px-3 py-2 font-bold">{row.bestScore ?? "—"}{challenge.eligibleAssessmentVersion === "v2.0" && challenge.v2TieBreaker === "investment_readiness" && row.bestTieBreakScore !== null && <span className="ml-1 block text-[10px] font-medium text-ink-500">IR {row.bestTieBreakScore}</span>}{!row.pitchScoreValid && <span className="ml-1 text-[10px] text-clay-600">invalid</span>}</td>
                   <td className="px-3 py-2 text-xs">
-                    {row.business ? <>{row.business.name}<span className="block text-slate-400">{row.business.published ? `${row.business.percent}%` : "not published"}</span></> : "—"}
+                    {row.business ? <>{row.business.name}<span className="block text-ink-400">{row.business.published ? `${row.business.percent}%` : "not published"}</span></> : "—"}
                   </td>
                   <td className="px-3 py-2 text-xs">{row.socialPlatform ? PLATFORM_LABELS[row.socialPlatform] : "—"}</td>
                   <td className="px-3 py-2 text-xs font-semibold">{ENTRY_STATUS_LABELS[row.status]}</td>
-                  <td className="px-3 py-2 text-xs">{row.eligible ? <span className="font-bold text-emerald-600">Yes</span> : <span className="text-slate-500">Missing {row.missing.join(", ")}</span>}</td>
+                  <td className="px-3 py-2 text-xs">{row.eligible ? <span className="font-bold text-positive-600">Yes</span> : <span className="text-ink-500">Missing {row.missing.join(", ")}</span>}</td>
                   <td className="px-3 py-2 text-xs">
                     {row.finalScore !== null ? <strong>{row.finalScore}</strong> : "—"}
-                    {row.shortlisted && <span className="ml-1 rounded bg-indigo-50 px-1 text-[10px] font-bold text-indigo-700">shortlist</span>}
-                    {row.placement && <span className="ml-1 rounded bg-amber-100 px-1 text-[10px] font-bold text-amber-800">#{row.placement}</span>}
+                    {row.shortlisted && <span className="ml-1 rounded bg-brand-50 px-1 text-[10px] font-bold text-brand-700">shortlist</span>}
+                    {row.placement && <span className="ml-1 rounded bg-spot-100 px-1 text-[10px] font-bold text-spot-800">#{row.placement}</span>}
                   </td>
                 </tr>
               ))}
@@ -871,7 +871,7 @@ function EntriesTab({ challenge, onChanged }: { challenge: StaffChallenge; onCha
           </table>
         </div>
       )}
-      {rows && rows.length === 0 && <p className="mt-6 text-sm text-slate-500">No one has joined yet.</p>}
+      {rows && rows.length === 0 && <p className="mt-6 text-sm text-ink-500">No one has joined yet.</p>}
       {openId && (
         <EntryReviewDrawer
           challenge={challenge}
@@ -965,16 +965,16 @@ function WinnersTab({ challenge, onChanged }: { challenge: StaffChallenge; onCha
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
-        <h2 className="text-sm font-extrabold text-slate-950 dark:text-white">Choose the winners</h2>
-        <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400">
+      <section className="rounded-2xl border border-ink-200 bg-white p-5 dark:border-ink-800 dark:bg-ink-900">
+        <h2 className="text-sm font-extrabold text-ink-950 dark:text-white">Choose the winners</h2>
+        <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">
           Only approved entries can win, one place each. They are listed by final score (pitch {challenge.pitchWeight}%, profile {100 - challenge.pitchWeight}%);
           the highest AI score alone doesn't decide.
         </p>
         {rows === null ? (
-          <p className="mt-4 flex items-center gap-2 text-sm text-slate-400"><Loader2 size={15} className="animate-spin" /> Loading…</p>
+          <p className="mt-4 flex items-center gap-2 text-sm text-ink-400"><Loader2 size={15} className="animate-spin" /> Loading…</p>
         ) : approved.length === 0 ? (
-          <p className="mt-4 text-sm text-slate-500">No approved entries yet. Approve entries on the Entries tab.</p>
+          <p className="mt-4 text-sm text-ink-500">No approved entries yet. Approve entries on the Entries tab.</p>
         ) : (
           <div className="mt-4 space-y-3">
             {challenge.prizes.map((prize) => (
@@ -998,21 +998,21 @@ function WinnersTab({ challenge, onChanged }: { challenge: StaffChallenge; onCha
       </section>
 
       <section className="space-y-4">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
-          <h2 className="text-sm font-extrabold text-slate-950 dark:text-white">{published ? "Published results" : "Preview (not public yet)"}</h2>
+        <div className="rounded-2xl border border-ink-200 bg-white p-5 dark:border-ink-800 dark:bg-ink-900">
+          <h2 className="text-sm font-extrabold text-ink-950 dark:text-white">{published ? "Published results" : "Preview (not public yet)"}</h2>
           {preview.length === 0 ? (
-            <p className="mt-2 text-sm text-slate-500">Save winners to see the preview.</p>
+            <p className="mt-2 text-sm text-ink-500">Save winners to see the preview.</p>
           ) : (
             <ol className="mt-3 space-y-2">
               {preview.map((w) => (
-                <li key={w.place} className="flex items-center justify-between gap-2 rounded-xl bg-slate-50 px-3 py-2 text-sm dark:bg-zinc-800/60">
+                <li key={w.place} className="flex items-center justify-between gap-2 rounded-xl bg-ink-50 px-3 py-2 text-sm dark:bg-ink-800/60">
                   <span><strong>{placeLabel(w.place)}</strong> · {w.businessName}{w.founderName ? ` (${w.founderName})` : ""}</span>
                   <span className="font-bold">{formatPrize(w.prize, challenge.prizeCurrency)}</span>
                 </li>
               ))}
             </ol>
           )}
-          <p className="mt-2 text-[11px] text-slate-400">The public sees business names and Discover links; a founder's name only if they agreed. Never emails.</p>
+          <p className="mt-2 text-[11px] text-ink-400">The public sees business names and Discover links; a founder's name only if they agreed. Never emails.</p>
           <div className="mt-4 flex flex-wrap gap-2">
             {!published ? (
               <button type="button" disabled={busy !== null || !allPlaced || preview.length === 0} onClick={() => void publish(true)} className="btn-accent px-4 py-2 text-sm disabled:opacity-50">
@@ -1022,11 +1022,11 @@ function WinnersTab({ challenge, onChanged }: { challenge: StaffChallenge; onCha
               <button type="button" disabled={busy !== null} onClick={() => void publish(false)} className="btn-secondary px-4 py-2 text-sm">Unpublish results</button>
             )}
           </div>
-          {!allPlaced && !published && <p className="mt-2 text-[11px] text-slate-400">Choose and save a winner for every prize place first.</p>}
+          {!allPlaced && !published && <p className="mt-2 text-[11px] text-ink-400">Choose and save a winner for every prize place first.</p>}
         </div>
         {preview.length > 0 && (
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
-            <h2 className="text-sm font-extrabold text-slate-950 dark:text-white">Announcement for social media</h2>
+          <div className="rounded-2xl border border-ink-200 bg-white p-5 dark:border-ink-800 dark:bg-ink-900">
+            <h2 className="text-sm font-extrabold text-ink-950 dark:text-white">Announcement for social media</h2>
             <textarea readOnly value={announcement} rows={9} className="input-field mt-3 font-mono text-xs" />
             <button
               type="button"
@@ -1037,7 +1037,7 @@ function WinnersTab({ challenge, onChanged }: { challenge: StaffChallenge; onCha
             </button>
           </div>
         )}
-        <p className="text-[11px] text-slate-400">Prize money is never transferred from PitchNest. Pay winners through your separately approved process.</p>
+        <p className="text-[11px] text-ink-400">Prize money is never transferred from PitchNest. Pay winners through your separately approved process.</p>
         {message && <Banner tone={message.tone}>{message.text}</Banner>}
       </section>
     </div>
@@ -1074,15 +1074,15 @@ function ActivityTab({ challenge }: { challenge: StaffChallenge }) {
   useEffect(() => {
     void fetchStaffAudit(authFetch, challenge.id).then(setRows).catch(() => setRows([]));
   }, [authFetch, challenge.id]);
-  if (rows === null) return <p className="flex items-center gap-2 text-sm text-slate-400"><Loader2 size={15} className="animate-spin" /> Loading…</p>;
-  if (rows.length === 0) return <p className="text-sm text-slate-500">No decisions recorded yet.</p>;
+  if (rows === null) return <p className="flex items-center gap-2 text-sm text-ink-400"><Loader2 size={15} className="animate-spin" /> Loading…</p>;
+  if (rows.length === 0) return <p className="text-sm text-ink-500">No decisions recorded yet.</p>;
   return (
-    <ul className="divide-y divide-slate-100 rounded-2xl border border-slate-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-900">
+    <ul className="divide-y divide-ink-100 rounded-2xl border border-ink-200 bg-white dark:divide-ink-800 dark:border-ink-800 dark:bg-ink-900">
       {rows.map((row) => (
         <li key={row.id} className="flex flex-col gap-0.5 px-4 py-3 text-sm sm:flex-row sm:items-center sm:gap-4">
-          <span className="w-44 shrink-0 text-xs text-slate-400">{new Date(row.createdAt).toLocaleString()}</span>
-          <span className="w-36 shrink-0 text-xs font-bold text-slate-600 dark:text-zinc-300">{row.actor}</span>
-          <span className="min-w-0 break-words text-slate-800 dark:text-zinc-100">{describe(row)}</span>
+          <span className="w-44 shrink-0 text-xs text-ink-400">{new Date(row.createdAt).toLocaleString()}</span>
+          <span className="w-36 shrink-0 text-xs font-bold text-ink-600 dark:text-ink-300">{row.actor}</span>
+          <span className="min-w-0 break-words text-ink-800 dark:text-ink-100">{describe(row)}</span>
         </li>
       ))}
     </ul>

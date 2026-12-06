@@ -10,7 +10,7 @@ export function ExampleBadge({ className = "" }: { className?: string }) {
     <span
       title="An example profile that shows what a complete PitchNest business page looks like"
       className={cn(
-        "inline-flex shrink-0 items-center rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-700 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300",
+        "inline-flex shrink-0 items-center rounded-full border border-spot-200 bg-spot-50 px-2 py-0.5 text-[10px] font-bold text-spot-700 dark:border-spot-500/30 dark:bg-spot-500/10 dark:text-spot-300",
         className,
       )}
     >

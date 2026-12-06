@@ -19,9 +19,9 @@ export const MODE_LABELS: Record<SessionMode, string> = {
 
 /** Tailwind classes for the mode pill, per mode. */
 export const MODE_BADGE_CLASSES: Record<SessionMode, string> = {
-  panel: "bg-sky-500/10 text-sky-500 border-sky-500/20",
-  coach: "bg-violet-500/10 text-violet-500 border-violet-500/20",
-  solo: "bg-amber-500/10 text-amber-500 border-amber-500/20",
+  panel: "bg-brand-500/10 text-brand-500 border-brand-500/20",
+  coach: "bg-dusk-500/10 text-dusk-500 border-dusk-500/20",
+  solo: "bg-spot-500/10 text-spot-500 border-spot-500/20",
 };
 
 /**

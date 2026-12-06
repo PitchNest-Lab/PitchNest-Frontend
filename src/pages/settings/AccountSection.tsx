@@ -61,13 +61,13 @@ export default function AccountSection() {
 
       <SettingsGroup title="Sign-in">
         <SettingRow label="Email" description="Your login. It can't be changed.">
-          <span className="text-sm text-slate-600 dark:text-zinc-300">{user.email || authUser?.email}</span>
+          <span className="text-sm text-ink-600 dark:text-ink-300">{user.email || authUser?.email}</span>
         </SettingRow>
         <SettingRow
           label="Sign-in method"
           description={isGoogle ? 'You sign in with your Google account.' : 'You sign in with your email and a password.'}
         >
-          <span className="text-sm text-slate-600 dark:text-zinc-300">{isGoogle ? 'Google' : 'Email and password'}</span>
+          <span className="text-sm text-ink-600 dark:text-ink-300">{isGoogle ? 'Google' : 'Email and password'}</span>
         </SettingRow>
         {!isGoogle && (
           <SettingRow label="Password" description="We'll email you a link to set a new one.">
@@ -98,17 +98,17 @@ export default function AccountSection() {
 
       {showDelete && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="delete-title">
-          <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-zinc-800 dark:bg-zinc-900">
+          <div className="w-full max-w-md rounded-2xl border border-ink-200 bg-white p-6 shadow-2xl dark:border-ink-800 dark:bg-ink-900">
             <div className="mb-3 flex items-center gap-2.5">
-              <AlertTriangle size={20} className="text-rose-500" />
-              <h2 id="delete-title" className="text-lg font-semibold text-slate-900 dark:text-zinc-100">Delete your account?</h2>
+              <AlertTriangle size={20} className="text-clay-500" />
+              <h2 id="delete-title" className="text-lg font-semibold text-ink-900 dark:text-ink-100">Delete your account?</h2>
             </div>
-            <p className="mb-4 text-sm text-slate-500 dark:text-zinc-400">This can't be undone. All your pitch data will be permanently removed.</p>
-            {deleteError && <p className="mb-3 text-sm font-medium text-rose-600">{deleteError}</p>}
+            <p className="mb-4 text-sm text-ink-500 dark:text-ink-400">This can't be undone. All your pitch data will be permanently removed.</p>
+            {deleteError && <p className="mb-3 text-sm font-medium text-clay-600">{deleteError}</p>}
             {isGoogle ? (
               <div className="mb-4">
                 {googleCredential ? (
-                  <p className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700 dark:border-emerald-900/50 dark:bg-emerald-950/30 dark:text-emerald-300">
+                  <p className="rounded-xl border border-positive-200 bg-positive-50 px-4 py-3 text-sm text-positive-700 dark:border-positive-900/50 dark:bg-positive-950/30 dark:text-positive-300">
                     Google account confirmed.
                   </p>
                 ) : (
@@ -124,12 +124,12 @@ export default function AccountSection() {
               </div>
             ) : (
               <label className="mb-4 block">
-                <span className="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-zinc-300">Password</span>
+                <span className="mb-1.5 block text-xs font-semibold text-ink-700 dark:text-ink-300">Password</span>
                 <input
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm dark:border-zinc-700 dark:bg-zinc-800"
+                  className="w-full rounded-xl border border-ink-200 bg-ink-50 px-4 py-3 text-sm dark:border-ink-700 dark:bg-ink-800"
                   placeholder="Confirm your password"
                   autoComplete="current-password"
                 />
@@ -137,7 +137,7 @@ export default function AccountSection() {
             )}
             <label className="mb-6 flex cursor-pointer items-start gap-2">
               <input type="checkbox" checked={confirmed} onChange={(e) => setConfirmed(e.target.checked)} className="mt-0.5" />
-              <span className="text-xs text-slate-600 dark:text-zinc-400">I understand this permanently deletes my account and data.</span>
+              <span className="text-xs text-ink-600 dark:text-ink-400">I understand this permanently deletes my account and data.</span>
             </label>
             <div className="flex gap-3">
               <button type="button" onClick={() => setShowDelete(false)} className={`${secondaryButton} flex-1`}>
@@ -147,7 +147,7 @@ export default function AccountSection() {
                 type="button"
                 onClick={deleteAccount}
                 disabled={deleting}
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-rose-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-rose-700 disabled:opacity-50"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-clay-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-clay-700 disabled:opacity-50"
               >
                 {deleting ? <Loader2 size={16} className="animate-spin" /> : 'Delete'}
               </button>

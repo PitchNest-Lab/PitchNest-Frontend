@@ -388,7 +388,7 @@ const GlassCard: React.FC<React.PropsWithChildren<{ className?: string }>> = ({
   children,
 }) => (
   <div
-    className={`rounded-2xl border border-slate-200/80 dark:border-zinc-800/80 bg-white dark:bg-[#121215] shadow-sm transition-colors ${className}`}
+    className={`rounded-2xl border border-ink-200/80 dark:border-ink-800/80 bg-white dark:bg-ink-900 shadow-sm transition-colors ${className}`}
   >
     {children}
   </div>
@@ -399,7 +399,7 @@ const SectionHeading: React.FC<{ title: string; action?: React.ReactNode }> = ({
   action,
 }) => (
   <div className="flex min-w-0 flex-wrap items-center justify-between gap-3 mb-4">
-    <h2 className="min-w-0 break-words font-display font-semibold text-2xl tracking-tight text-slate-900 dark:text-zinc-100">
+    <h2 className="min-w-0 break-words font-display font-semibold text-2xl tracking-tight text-ink-900 dark:text-ink-100">
       {title}
     </h2>
     {action}
@@ -408,13 +408,13 @@ const SectionHeading: React.FC<{ title: string; action?: React.ReactNode }> = ({
 
 const statusStyles: Record<PitchStatus, string> = {
   Incomplete:
-    "bg-slate-200/70 text-slate-600 dark:bg-white/10 dark:text-slate-300",
-  Pending: "bg-sky-100 text-sky-700 dark:bg-sky-400/10 dark:text-sky-300",
+    "bg-ink-200/70 text-ink-600 dark:bg-white/10 dark:text-ink-300",
+  Pending: "bg-brand-100 text-brand-700 dark:bg-brand-400/10 dark:text-brand-300",
   "Needs Work":
-    "bg-amber-100 text-amber-700 dark:bg-amber-400/10 dark:text-amber-300",
-  Good: "bg-emerald-100 text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-300",
+    "bg-spot-100 text-spot-700 dark:bg-spot-400/10 dark:text-spot-300",
+  Good: "bg-positive-100 text-positive-700 dark:bg-positive-400/10 dark:text-positive-300",
   Excellent:
-    "bg-indigo-100 text-indigo-700 dark:bg-indigo-400/10 dark:text-indigo-300",
+    "bg-brand-100 text-brand-700 dark:bg-brand-400/10 dark:text-brand-300",
 };
 
 const StatusPill: React.FC<{ status: PitchStatus }> = ({ status }) => (
@@ -434,18 +434,18 @@ const memberStatusStyles: Record<
   active: {
     label: "Active",
     className:
-      "bg-emerald-100 text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-300",
+      "bg-positive-100 text-positive-700 dark:bg-positive-400/10 dark:text-positive-300",
     icon: <CheckCircle2 className="w-3.5 h-3.5" />,
   },
   invited: {
     label: "Invited",
     className:
-      "bg-blue-100 text-blue-700 dark:bg-blue-400/10 dark:text-blue-300",
+      "bg-brand-100 text-brand-700 dark:bg-brand-400/10 dark:text-brand-300",
     icon: <Hourglass className="w-3.5 h-3.5" />,
   },
   suspended: {
     label: "Suspended",
-    className: "bg-red-100 text-red-700 dark:bg-red-400/10 dark:text-red-300",
+    className: "bg-clay-100 text-clay-700 dark:bg-clay-400/10 dark:text-clay-300",
     icon: <AlertCircle className="w-3.5 h-3.5" />,
   },
 };
@@ -495,10 +495,10 @@ const TrendBadge: React.FC<{ value: number; suffix?: string }> = ({
     <span
       className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap ${
         isFlat
-          ? "bg-slate-200/70 text-slate-600 dark:bg-white/10 dark:text-slate-300"
+          ? "bg-ink-200/70 text-ink-600 dark:bg-white/10 dark:text-ink-300"
           : isPositive
-            ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-300"
-            : "bg-red-100 text-red-700 dark:bg-red-400/10 dark:text-red-300"
+            ? "bg-positive-100 text-positive-700 dark:bg-positive-400/10 dark:text-positive-300"
+            : "bg-clay-100 text-clay-700 dark:bg-clay-400/10 dark:text-clay-300"
       }`}
     >
       {!isFlat &&
@@ -520,21 +520,21 @@ const MiniBarList: React.FC<{
   max?: number;
   barClassName?: string;
   formatValue?: (v: number) => string;
-}> = ({ items, max, barClassName = "bg-indigo-400/80", formatValue }) => {
+}> = ({ items, max, barClassName = "bg-brand-400/80", formatValue }) => {
   const m = max ?? Math.max(...items.map((i) => i.value), 1);
   return (
     <div className="space-y-3">
       {items.map((item) => (
         <div key={item.label}>
           <div className="flex items-center justify-between text-xs mb-1">
-            <span className="text-slate-600 dark:text-slate-300">
+            <span className="text-ink-600 dark:text-ink-300">
               {item.label}
             </span>
-            <span className="text-slate-400">
+            <span className="text-ink-400">
               {formatValue ? formatValue(item.value) : item.value}
             </span>
           </div>
-          <div className="h-1.5 rounded-full bg-slate-100 dark:bg-white/10 overflow-hidden">
+          <div className="h-1.5 rounded-full bg-ink-100 dark:bg-white/10 overflow-hidden">
             <div
               className={`h-full rounded-full ${barClassName}`}
               style={{ width: `${Math.min(100, (item.value / m) * 100)}%` }}
@@ -577,18 +577,18 @@ const FilterBar: React.FC<{
   return (
     <GlassCard className="p-4 mb-5">
       <div className="flex flex-wrap items-stretch gap-4 sm:items-end">
-        <div className="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400 pr-1">
+        <div className="flex items-center gap-2 text-xs font-semibold text-ink-500 dark:text-ink-400 pr-1">
           <Filter className="w-3.5 h-3.5" /> Filters
         </div>
 
         <div className="flex flex-col gap-1">
-          <span className="flex items-center gap-1.5 text-[11px] font-medium text-slate-500 dark:text-slate-400">
+          <span className="flex items-center gap-1.5 text-[11px] font-medium text-ink-500 dark:text-ink-400">
             <Layers className="w-3.5 h-3.5" /> Cohort
           </span>
           <select
             value={filters.cohort}
             onChange={(e) => update({ cohort: e.target.value })}
-            className="w-full min-w-0 rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-400/50 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 sm:w-auto sm:min-w-[130px]"
+            className="w-full min-w-0 rounded-lg border border-ink-200 bg-white px-2.5 py-2 text-xs text-ink-700 focus:outline-none focus:ring-2 focus:ring-brand-400/50 dark:border-white/10 dark:bg-white/5 dark:text-ink-200 sm:w-auto sm:min-w-[130px]"
           >
             <option value="all">All cohorts</option>
             {cohorts.map((c) => (
@@ -600,7 +600,7 @@ const FilterBar: React.FC<{
         </div>
 
         <div className="flex flex-col gap-1">
-          <span className="flex items-center gap-1.5 text-[11px] font-medium text-slate-500 dark:text-slate-400">
+          <span className="flex items-center gap-1.5 text-[11px] font-medium text-ink-500 dark:text-ink-400">
             <CalendarRange className="w-3.5 h-3.5" /> {dateLabel}
           </span>
           <div className="flex min-w-0 flex-wrap items-center gap-2">
@@ -608,14 +608,14 @@ const FilterBar: React.FC<{
               type="date"
               value={filters.dateFrom}
               onChange={(e) => update({ dateFrom: e.target.value })}
-              className="min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-2.5 py-[7px] text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-400/50 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 sm:flex-none"
+              className="min-w-0 flex-1 rounded-lg border border-ink-200 bg-white px-2.5 py-[7px] text-xs text-ink-700 focus:outline-none focus:ring-2 focus:ring-brand-400/50 dark:border-white/10 dark:bg-white/5 dark:text-ink-200 sm:flex-none"
             />
-            <span className="text-slate-400 text-xs">–</span>
+            <span className="text-ink-400 text-xs">–</span>
             <input
               type="date"
               value={filters.dateTo}
               onChange={(e) => update({ dateTo: e.target.value })}
-              className="min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-2.5 py-[7px] text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-400/50 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 sm:flex-none"
+              className="min-w-0 flex-1 rounded-lg border border-ink-200 bg-white px-2.5 py-[7px] text-xs text-ink-700 focus:outline-none focus:ring-2 focus:ring-brand-400/50 dark:border-white/10 dark:bg-white/5 dark:text-ink-200 sm:flex-none"
             />
           </div>
         </div>
@@ -623,7 +623,7 @@ const FilterBar: React.FC<{
         {isFiltersActive(filters) && (
           <button
             onClick={() => onChange(DEFAULT_FILTERS)}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300 hover:bg-slate-100 dark:hover:bg-white/5 transition-colors ml-auto"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-ink-500 dark:text-ink-400 hover:text-brand-600 dark:hover:text-brand-300 hover:bg-ink-100 dark:hover:bg-white/5 transition-colors ml-auto"
           >
             <RotateCcw className="w-3.5 h-3.5" /> Reset
           </button>
@@ -832,15 +832,15 @@ const OrganizationDashboard: React.FC = () => {
     navigate("/organization-login", { replace: true });
   };
 
-  if (loading) return <div className="h-screen grid place-items-center text-slate-400">Loading dashboard…</div>;
-  if (error || !data) return <div className="h-screen grid place-items-center text-red-500">Couldn't load dashboard: {error}</div>;
+  if (loading) return <div className="h-screen grid place-items-center text-ink-400">Loading dashboard…</div>;
+  if (error || !data) return <div className="h-screen grid place-items-center text-clay-500">Couldn't load dashboard: {error}</div>;
 
   const seatPct = Math.round((data.seatUsage.usedSeats / data.seatUsage.totalSeats) * 100);
   const maxActivity = Math.max(...data.activity.last7Days.map((d) => d.pitches), 1);
   const maxHistory = Math.max(...data.seatUsage.history.map((h) => h.used), 1);
 
   return (
-    <div className="h-screen min-w-0 overflow-hidden bg-[#FAFBFC] font-sans text-slate-900 transition-colors dark:bg-[#09090B] dark:text-zinc-100">
+    <div className="h-screen min-w-0 overflow-hidden bg-bg-main font-sans text-ink-900 transition-colors dark:bg-ink-950 dark:text-ink-100">
       <div className="flex h-full">
         {/* Mobile menu backdrop */}
         {isMobileMenuOpen && (
@@ -855,8 +855,8 @@ const OrganizationDashboard: React.FC = () => {
           className={`
             fixed lg:sticky top-0 left-0 z-50 lg:z-0
             w-64 shrink-0 h-screen
-            border-r border-slate-200/80 dark:border-zinc-800/80
-            bg-white/95 dark:bg-zinc-950/95 lg:bg-white dark:lg:bg-zinc-950
+            border-r border-ink-200/80 dark:border-ink-800/80
+            bg-white/95 dark:bg-ink-950/95 lg:bg-white dark:lg:bg-ink-950
             backdrop-blur-xl
             flex flex-col px-4 py-6
             transition-transform duration-300 ease-in-out
@@ -868,10 +868,10 @@ const OrganizationDashboard: React.FC = () => {
             <div className="flex items-center gap-3">
               <LogoMark size="sm" />
               <div className="flex items-center gap-2">
-                <span className="font-display font-semibold text-lg tracking-tight text-slate-900 dark:text-zinc-100">
+                <span className="font-display font-semibold text-lg tracking-tight text-ink-900 dark:text-ink-100">
                   PitchNest
                 </span>
-                <span className="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 border border-indigo-200/50 dark:border-indigo-800/50 font-sans">
+                <span className="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-brand-50 dark:bg-brand-950/40 text-brand-600 dark:text-brand-400 border border-brand-200/50 dark:border-brand-800/50 font-sans">
                   Org
                 </span>
               </div>
@@ -879,7 +879,7 @@ const OrganizationDashboard: React.FC = () => {
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen(false)}
-              className="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-800"
+              className="lg:hidden p-1.5 rounded-lg text-ink-400 hover:text-ink-600 dark:hover:text-ink-200 hover:bg-ink-100 dark:hover:bg-ink-800"
             >
               <X size={18} />
             </button>
@@ -897,8 +897,8 @@ const OrganizationDashboard: React.FC = () => {
                   }}
                   className={`group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-colors text-left ${
                     isActive
-                      ? "bg-indigo-50 dark:bg-indigo-950/30 text-indigo-600 dark:text-indigo-400 font-semibold"
-                      : "text-slate-500 dark:text-zinc-400 hover:bg-slate-50 dark:hover:bg-zinc-800/50 hover:text-slate-700 dark:hover:text-zinc-200 font-medium"
+                      ? "bg-brand-50 dark:bg-brand-950/30 text-brand-600 dark:text-brand-400 font-semibold"
+                      : "text-ink-500 dark:text-ink-400 hover:bg-ink-50 dark:hover:bg-ink-800/50 hover:text-ink-700 dark:hover:text-ink-200 font-medium"
                   }`}
                 >
                   {item.icon}
@@ -908,7 +908,7 @@ const OrganizationDashboard: React.FC = () => {
             })}
           </nav>
 
-          <div className="mt-auto pt-4 border-t border-slate-200/80 dark:border-zinc-800/80 flex items-center gap-2">
+          <div className="mt-auto pt-4 border-t border-ink-200/80 dark:border-ink-800/80 flex items-center gap-2">
             <button
               onClick={() => {
                 setActive("organization");
@@ -916,16 +916,16 @@ const OrganizationDashboard: React.FC = () => {
               }}
               className={`flex-1 min-w-0 flex items-center gap-3 p-2 rounded-xl text-left transition-colors ${
                 active === "organization"
-                  ? "bg-indigo-50 dark:bg-indigo-950/40"
-                  : "hover:bg-slate-100/70 dark:hover:bg-zinc-800/50"
+                  ? "bg-brand-50 dark:bg-brand-950/40"
+                  : "hover:bg-ink-100/70 dark:hover:bg-ink-800/50"
               }`}
             >
               <Avatar name={data.organization.orgName} size={34} />
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-semibold text-slate-900 dark:text-zinc-100 truncate">
+                <p className="text-sm font-semibold text-ink-900 dark:text-ink-100 truncate">
                   {data.organization.orgName}
                 </p>
-                <p className="text-xs text-slate-500 dark:text-zinc-400 capitalize">
+                <p className="text-xs text-ink-500 dark:text-ink-400 capitalize">
                   {data.organization.plan} plan
                 </p>
               </div>
@@ -936,7 +936,7 @@ const OrganizationDashboard: React.FC = () => {
                 navigate("/organization-login");
               }}
               title="Sign out"
-              className="p-2.5 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
+              className="p-2.5 rounded-xl text-ink-400 hover:text-clay-600 hover:bg-clay-50 dark:hover:bg-clay-950/30 transition-colors"
             >
               <LogOut className="w-4 h-4" />
             </button>
@@ -946,30 +946,30 @@ const OrganizationDashboard: React.FC = () => {
         {/* ---------------------------------------------------- Main */}
         <main className="flex-1 min-w-0 h-full overflow-y-auto overscroll-contain">
           {/* Top bar */}
-          <header className="sticky top-0 z-10 flex min-w-0 items-center gap-3 border-b border-slate-200/80 bg-[#FAFBFC]/80 px-4 py-4 backdrop-blur-xl dark:border-zinc-800/80 dark:bg-[#09090B]/80 sm:gap-4 sm:px-6 lg:px-10">
+          <header className="sticky top-0 z-10 flex min-w-0 items-center gap-3 border-b border-ink-200/80 bg-bg-main/80 px-4 py-4 backdrop-blur-xl dark:border-ink-800/80 dark:bg-ink-950/80 sm:gap-4 sm:px-6 lg:px-10">
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen(true)}
-              className="lg:hidden p-2 -ml-2 rounded-xl text-slate-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors"
+              className="lg:hidden p-2 -ml-2 rounded-xl text-ink-600 dark:text-ink-300 hover:bg-ink-100 dark:hover:bg-ink-800 transition-colors"
             >
               <Menu size={20} />
             </button>
 
             <div className="relative hidden min-w-0 max-w-md flex-1 sm:block">
-              <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+              <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-400" />
               <input
                 placeholder="Search members, founders, reports..."
-                className="w-full pl-10 pr-4 py-2 rounded-xl text-sm bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-all"
+                className="w-full pl-10 pr-4 py-2 rounded-xl text-sm bg-white dark:bg-ink-900 border border-ink-200/80 dark:border-ink-800 text-ink-900 dark:text-ink-100 placeholder:text-ink-400 dark:placeholder:text-ink-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all"
               />
             </div>
             <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
               <ThemeToggle />
               <button
-                className="w-9 h-9 grid place-items-center rounded-xl border border-slate-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors relative"
+                className="w-9 h-9 grid place-items-center rounded-xl border border-ink-200/80 dark:border-ink-800 bg-white dark:bg-ink-900 text-ink-600 dark:text-ink-300 hover:bg-ink-100 dark:hover:bg-ink-800 transition-colors relative"
                 aria-label="Notifications"
               >
                 <Bell className="w-4 h-4" />
-                <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-indigo-500" />
+                <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-brand-500" />
               </button>
               <button
                 onClick={() => setActive("plan")}
@@ -1065,9 +1065,9 @@ const DetailRow: React.FC<{ label: string; value: React.ReactNode }> = ({
   label,
   value,
 }) => (
-  <div className="rounded-xl bg-slate-50 dark:bg-white/5 p-4">
-    <p className="text-xs text-slate-500 dark:text-slate-400 mb-1">{label}</p>
-    <p className="text-sm font-medium text-slate-900 dark:text-white break-words">
+  <div className="rounded-xl bg-ink-50 dark:bg-white/5 p-4">
+    <p className="text-xs text-ink-500 dark:text-ink-400 mb-1">{label}</p>
+    <p className="text-sm font-medium text-ink-900 dark:text-white break-words">
       {value}
     </p>
   </div>
@@ -1078,8 +1078,8 @@ const HeaderFact: React.FC<{ label: string; value: React.ReactNode }> = ({
   value,
 }) => (
   <div>
-    <p className="text-xs text-slate-500 dark:text-slate-400">{label}</p>
-    <p className="text-sm font-semibold text-slate-900 dark:text-white">
+    <p className="text-xs text-ink-500 dark:text-ink-400">{label}</p>
+    <p className="text-sm font-semibold text-ink-900 dark:text-white">
       {value}
     </p>
   </div>
@@ -1110,16 +1110,16 @@ const OrganizationTab: React.FC<{
           <div className="flex items-center gap-4">
             <Avatar name={org.orgName} size={64} />
             <div>
-              <p className="font-display font-semibold text-xl text-slate-900 dark:text-zinc-100">
+              <p className="font-display font-semibold text-xl text-ink-900 dark:text-ink-100">
                 {org.orgName}
               </p>
-              <p className="text-sm text-indigo-600 dark:text-indigo-400 font-medium">
+              <p className="text-sm text-brand-600 dark:text-brand-400 font-medium">
                 {org.plan} plan · Org #{org.orgCode}
               </p>
             </div>
           </div>
 
-          <div className="hidden sm:block w-px self-stretch bg-slate-200 dark:bg-white/10" />
+          <div className="hidden sm:block w-px self-stretch bg-ink-200 dark:bg-white/10" />
 
           <div className="flex flex-wrap gap-x-10 gap-y-3">
             <HeaderFact label="Account email" value={org.email} />
@@ -1134,8 +1134,8 @@ const OrganizationTab: React.FC<{
                 <span
                   className={`px-2 py-0.5 rounded-full text-xs font-medium ${
                     org.trialStatus === "Active"
-                      ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-300"
-                      : "bg-slate-200/70 text-slate-600 dark:bg-white/10 dark:text-slate-300"
+                      ? "bg-positive-100 text-positive-700 dark:bg-positive-400/10 dark:text-positive-300"
+                      : "bg-ink-200/70 text-ink-600 dark:bg-white/10 dark:text-ink-300"
                   }`}
                 >
                   {org.trialStatus}
@@ -1148,7 +1148,7 @@ const OrganizationTab: React.FC<{
 
       <div className="grid lg:grid-cols-3 gap-5">
         <GlassCard className="lg:col-span-2 p-6">
-          <p className="text-sm font-semibold text-slate-700 dark:text-slate-200 mb-5">
+          <p className="text-sm font-semibold text-ink-700 dark:text-ink-200 mb-5">
             Organization details
           </p>
           <div className="grid sm:grid-cols-3 gap-4">
@@ -1165,7 +1165,7 @@ const OrganizationTab: React.FC<{
                     href={org.websiteUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 text-indigo-600 dark:text-indigo-300 hover:underline"
+                    className="inline-flex items-center gap-1.5 text-brand-600 dark:text-brand-300 hover:underline"
                   >
                     <Globe className="w-3.5 h-3.5" /> {org.websiteUrl}
                   </a>
@@ -1186,8 +1186,8 @@ const OrganizationTab: React.FC<{
                 <span
                   className={`px-2.5 py-1 rounded-full text-xs font-medium ${
                     org.trialStatus === "Active"
-                      ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-300"
-                      : "bg-slate-200/70 text-slate-600 dark:bg-white/10 dark:text-slate-300"
+                      ? "bg-positive-100 text-positive-700 dark:bg-positive-400/10 dark:text-positive-300"
+                      : "bg-ink-200/70 text-ink-600 dark:bg-white/10 dark:text-ink-300"
                   }`}
                 >
                   {org.trialStatus}
@@ -1213,10 +1213,10 @@ const OrganizationTab: React.FC<{
 
 const OrganizationPlanTab: React.FC<{ org: OrganizationDetails; onBack: () => void }> = ({ org, onBack }) => (
   <div>
-    <SectionHeading title="Organization plan" action={<button type="button" onClick={onBack} className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 dark:border-white/10 dark:text-slate-200"><ArrowLeft size={14} /> Dashboard</button>} />
+    <SectionHeading title="Organization plan" action={<button type="button" onClick={onBack} className="inline-flex items-center gap-2 rounded-lg border border-ink-200 px-3 py-2 text-xs font-semibold text-ink-600 dark:border-white/10 dark:text-ink-200"><ArrowLeft size={14} /> Dashboard</button>} />
     <div className="grid gap-5 lg:grid-cols-3">
       <GlassCard className="p-6 lg:col-span-2">
-        <div className="flex items-center gap-3"><div className="grid h-11 w-11 place-items-center rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950/40 dark:text-indigo-300"><CreditCard size={20} /></div><div><p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Current plan</p><h2 className="text-xl font-bold capitalize text-slate-900 dark:text-white">{org.plan || "Organization"}</h2></div></div>
+        <div className="flex items-center gap-3"><div className="grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-950/40 dark:text-brand-300"><CreditCard size={20} /></div><div><p className="text-xs font-semibold uppercase tracking-wider text-ink-500">Current plan</p><h2 className="text-xl font-bold capitalize text-ink-900 dark:text-white">{org.plan || "Organization"}</h2></div></div>
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
           <DetailRow label="Seats in use" value={`${org.enrolled} of ${org.capacity}`} />
           <DetailRow label="Valid through" value={formatDate(org.validity)} />
@@ -1225,9 +1225,9 @@ const OrganizationPlanTab: React.FC<{ org: OrganizationDetails; onBack: () => vo
         </div>
       </GlassCard>
       <GlassCard className="p-6">
-        <h2 className="font-semibold text-slate-900 dark:text-white">Need more seats or a plan change?</h2>
-        <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">Contact PitchNest with your organization name and the change you need. We’ll follow up about plan options and seat capacity.</p>
-        <a href={`mailto:pitchnestapp@gmail.com?subject=${encodeURIComponent(`Plan change for ${org.orgName}`)}&body=${encodeURIComponent(`Organization: ${org.orgName}\nOrganization code: ${org.orgCode}\n\nRequested change: `)}`} className="mt-5 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"><Mail size={15} /> Contact PitchNest</a>
+        <h2 className="font-semibold text-ink-900 dark:text-white">Need more seats or a plan change?</h2>
+        <p className="mt-2 text-sm leading-relaxed text-ink-500 dark:text-ink-400">Contact PitchNest with your organization name and the change you need. We’ll follow up about plan options and seat capacity.</p>
+        <a href={`mailto:pitchnestapp@gmail.com?subject=${encodeURIComponent(`Plan change for ${org.orgName}`)}&body=${encodeURIComponent(`Organization: ${org.orgName}\nOrganization code: ${org.orgCode}\n\nRequested change: `)}`} className="mt-5 inline-flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700"><Mail size={15} /> Contact PitchNest</a>
       </GlassCard>
     </div>
   </div>
@@ -1285,25 +1285,25 @@ const OrganizationSettingsTab: React.FC<{
     <SectionHeading title="Organization settings" />
     <div className="space-y-5">
       <GlassCard className="p-6">
-        <h2 className="font-semibold text-slate-900 dark:text-white">Organization profile</h2>
-        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Keep your organization name and public contact details up to date.</p>
+        <h2 className="font-semibold text-ink-900 dark:text-white">Organization profile</h2>
+        <p className="mt-1 text-sm text-ink-500 dark:text-ink-400">Keep your organization name and public contact details up to date.</p>
         <form onSubmit={submit} className="mt-5 grid gap-4 sm:grid-cols-2">
-          <label className="text-xs font-semibold text-slate-600 dark:text-slate-300">Organization name<input value={orgName} onChange={(event) => setOrgName(event.target.value)} minLength={2} maxLength={120} required disabled={!isOwner} className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-normal text-slate-900 disabled:bg-slate-50 dark:border-white/10 dark:bg-zinc-900 dark:text-white dark:disabled:bg-white/5" /></label>
-          <label className="text-xs font-semibold text-slate-600 dark:text-slate-300">Country<input value={country} onChange={(event) => setCountry(event.target.value)} maxLength={100} disabled={!isOwner} placeholder="Country or region" className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-normal text-slate-900 disabled:bg-slate-50 dark:border-white/10 dark:bg-zinc-900 dark:text-white dark:disabled:bg-white/5" /></label>
-          <label className="text-xs font-semibold text-slate-600 dark:text-slate-300 sm:col-span-2">Website<input type="url" value={websiteUrl} onChange={(event) => setWebsiteUrl(event.target.value)} maxLength={2048} disabled={!isOwner} placeholder="https://example.org" className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-normal text-slate-900 disabled:bg-slate-50 dark:border-white/10 dark:bg-zinc-900 dark:text-white dark:disabled:bg-white/5" /></label>
+          <label className="text-xs font-semibold text-ink-600 dark:text-ink-300">Organization name<input value={orgName} onChange={(event) => setOrgName(event.target.value)} minLength={2} maxLength={120} required disabled={!isOwner} className="mt-1.5 w-full rounded-xl border border-ink-200 bg-white px-3 py-2.5 text-sm font-normal text-ink-900 disabled:bg-ink-50 dark:border-white/10 dark:bg-ink-900 dark:text-white dark:disabled:bg-white/5" /></label>
+          <label className="text-xs font-semibold text-ink-600 dark:text-ink-300">Country<input value={country} onChange={(event) => setCountry(event.target.value)} maxLength={100} disabled={!isOwner} placeholder="Country or region" className="mt-1.5 w-full rounded-xl border border-ink-200 bg-white px-3 py-2.5 text-sm font-normal text-ink-900 disabled:bg-ink-50 dark:border-white/10 dark:bg-ink-900 dark:text-white dark:disabled:bg-white/5" /></label>
+          <label className="text-xs font-semibold text-ink-600 dark:text-ink-300 sm:col-span-2">Website<input type="url" value={websiteUrl} onChange={(event) => setWebsiteUrl(event.target.value)} maxLength={2048} disabled={!isOwner} placeholder="https://example.org" className="mt-1.5 w-full rounded-xl border border-ink-200 bg-white px-3 py-2.5 text-sm font-normal text-ink-900 disabled:bg-ink-50 dark:border-white/10 dark:bg-ink-900 dark:text-white dark:disabled:bg-white/5" /></label>
           <div className="sm:col-span-2 grid gap-3 sm:grid-cols-2"><DetailRow label="Organization code" value={`#${org.orgCode}`} /><DetailRow label="Owner account email" value={org.email} /></div>
-          {!isOwner && <p className="text-xs text-slate-500 sm:col-span-2">Only the organization owner can change profile details.</p>}
-          {message && <p role="status" className="text-sm text-emerald-700 dark:text-emerald-300 sm:col-span-2">{message}</p>}
-          {error && <p role="alert" className="text-sm text-rose-600 sm:col-span-2">{error}</p>}
-          {isOwner && <div className="sm:col-span-2"><button type="submit" disabled={saveBusy} className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60"><Save size={15} />{saveBusy ? "Saving…" : "Save settings"}</button></div>}
+          {!isOwner && <p className="text-xs text-ink-500 sm:col-span-2">Only the organization owner can change profile details.</p>}
+          {message && <p role="status" className="text-sm text-positive-700 dark:text-positive-300 sm:col-span-2">{message}</p>}
+          {error && <p role="alert" className="text-sm text-clay-600 sm:col-span-2">{error}</p>}
+          {isOwner && <div className="sm:col-span-2"><button type="submit" disabled={saveBusy} className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60"><Save size={15} />{saveBusy ? "Saving…" : "Save settings"}</button></div>}
         </form>
       </GlassCard>
       {canManageTeam && <OrganizationTeamManagement />}
-      {isOwner && <GlassCard className="border border-rose-200 p-6 dark:border-rose-900/60">
-        <h2 className="font-semibold text-rose-700 dark:text-rose-300">Delete organization</h2>
-        <p className="mt-1 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">This permanently removes the organization, its staff access, invitations, forms, submissions, and reports. Founder accounts and their private pitch history remain; shared program sessions become private. This cannot be undone.</p>
-        <label className="mt-4 block max-w-md text-xs font-semibold text-slate-600 dark:text-slate-300">Type <span className="text-rose-700 dark:text-rose-300">{org.orgName}</span> to confirm<input value={deleteName} onChange={(event) => setDeleteName(event.target.value)} className="mt-1.5 w-full rounded-xl border border-rose-200 bg-white px-3 py-2.5 text-sm font-normal text-slate-900 dark:border-rose-900/60 dark:bg-zinc-900 dark:text-white" /></label>
-        <button type="button" disabled={deleteBusy || deleteName !== org.orgName} onClick={() => void remove()} className="mt-3 inline-flex items-center gap-2 rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"><Trash2 size={15} />{deleteBusy ? "Deleting…" : "Delete organization"}</button>
+      {isOwner && <GlassCard className="border border-clay-200 p-6 dark:border-clay-900/60">
+        <h2 className="font-semibold text-clay-700 dark:text-clay-300">Delete organization</h2>
+        <p className="mt-1 max-w-3xl text-sm leading-relaxed text-ink-600 dark:text-ink-300">This permanently removes the organization, its staff access, invitations, forms, submissions, and reports. Founder accounts and their private pitch history remain; shared program sessions become private. This cannot be undone.</p>
+        <label className="mt-4 block max-w-md text-xs font-semibold text-ink-600 dark:text-ink-300">Type <span className="text-clay-700 dark:text-clay-300">{org.orgName}</span> to confirm<input value={deleteName} onChange={(event) => setDeleteName(event.target.value)} className="mt-1.5 w-full rounded-xl border border-clay-200 bg-white px-3 py-2.5 text-sm font-normal text-ink-900 dark:border-clay-900/60 dark:bg-ink-900 dark:text-white" /></label>
+        <button type="button" disabled={deleteBusy || deleteName !== org.orgName} onClick={() => void remove()} className="mt-3 inline-flex items-center gap-2 rounded-xl bg-clay-600 px-4 py-2.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"><Trash2 size={15} />{deleteBusy ? "Deleting…" : "Delete organization"}</button>
       </GlassCard>}
     </div>
   </div>;
@@ -1374,26 +1374,26 @@ const OrganizationTeamManagement: React.FC = () => {
   return (
     <GlassCard className="mt-5 p-6">
       <div className="mb-5 flex items-start gap-3">
-        <div className="grid h-10 w-10 place-items-center rounded-xl bg-slate-100 text-slate-600 dark:bg-white/10 dark:text-slate-300"><ShieldCheck size={18} /></div>
-        <div><h2 className="font-semibold text-slate-900 dark:text-white">Organization administrators</h2><p className="mt-1 text-xs text-slate-500">Each person has a separate account and role. Invitation links expire after seven days.</p></div>
+        <div className="grid h-10 w-10 place-items-center rounded-xl bg-ink-100 text-ink-600 dark:bg-white/10 dark:text-ink-300"><ShieldCheck size={18} /></div>
+        <div><h2 className="font-semibold text-ink-900 dark:text-white">Organization administrators</h2><p className="mt-1 text-xs text-ink-500">Each person has a separate account and role. Invitation links expire after seven days.</p></div>
       </div>
       <form onSubmit={submit} className="grid gap-2 sm:grid-cols-[1fr_1fr_170px_auto]">
-        <input value={name} onChange={(event) => setName(event.target.value)} placeholder="Name" minLength={2} maxLength={120} required className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm dark:border-white/10 dark:bg-zinc-900 dark:text-white" />
-        <input type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="Email address" required className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm dark:border-white/10 dark:bg-zinc-900 dark:text-white" />
-        <select value={role} onChange={(event) => setRole(event.target.value as "admin" | "facilitator")} className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm dark:border-white/10 dark:bg-zinc-900 dark:text-white">
+        <input value={name} onChange={(event) => setName(event.target.value)} placeholder="Name" minLength={2} maxLength={120} required className="rounded-xl border border-ink-200 bg-white px-3 py-2.5 text-sm dark:border-white/10 dark:bg-ink-900 dark:text-white" />
+        <input type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="Email address" required className="rounded-xl border border-ink-200 bg-white px-3 py-2.5 text-sm dark:border-white/10 dark:bg-ink-900 dark:text-white" />
+        <select value={role} onChange={(event) => setRole(event.target.value as "admin" | "facilitator")} className="rounded-xl border border-ink-200 bg-white px-3 py-2.5 text-sm dark:border-white/10 dark:bg-ink-900 dark:text-white">
           {owner && <option value="admin">Administrator</option>}
           <option value="facilitator">Facilitator</option>
         </select>
-        <button disabled={busy} className="rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60 dark:bg-white dark:text-slate-900">Invite</button>
+        <button disabled={busy} className="rounded-xl bg-ink-900 px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60 dark:bg-white dark:text-ink-900">Invite</button>
       </form>
-      {message && <p role="status" className="mt-3 text-sm text-emerald-700 dark:text-emerald-300">{message}</p>}
-      {error && <p role="alert" className="mt-3 text-sm text-rose-600">{error}</p>}
-      {inviteUrl && <div className="mt-3 flex flex-col gap-2 sm:flex-row"><input readOnly value={inviteUrl} aria-label="Private administrator invitation link" className="min-w-0 flex-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-white/10 dark:bg-zinc-950 dark:text-slate-200" /><button type="button" onClick={copy} className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold dark:border-white/10 dark:text-white">Copy link</button></div>}
-      <div className="mt-5 divide-y divide-slate-100 dark:divide-white/5">
+      {message && <p role="status" className="mt-3 text-sm text-positive-700 dark:text-positive-300">{message}</p>}
+      {error && <p role="alert" className="mt-3 text-sm text-clay-600">{error}</p>}
+      {inviteUrl && <div className="mt-3 flex flex-col gap-2 sm:flex-row"><input readOnly value={inviteUrl} aria-label="Private administrator invitation link" className="min-w-0 flex-1 rounded-lg border border-ink-200 bg-ink-50 px-3 py-2 text-xs dark:border-white/10 dark:bg-ink-950 dark:text-ink-200" /><button type="button" onClick={copy} className="rounded-lg border border-ink-200 px-3 py-2 text-xs font-semibold dark:border-white/10 dark:text-white">Copy link</button></div>}
+      <div className="mt-5 divide-y divide-ink-100 dark:divide-white/5">
         {members.map((member) => <div key={member.id} className="flex flex-wrap items-center gap-3 py-3 text-sm">
-          <div className="min-w-0 flex-1"><p className="truncate font-medium text-slate-800 dark:text-slate-100">{member.name}</p><p className="truncate text-xs text-slate-500">{member.email}</p></div>
-          <span className="capitalize text-xs text-slate-500">{member.role} · {member.status}</span>
-          {member.status !== "revoked" && member.role !== "owner" && member.id !== user?.organizationMemberId && <button type="button" disabled={busy} onClick={() => void revoke(member)} className="text-xs font-semibold text-rose-600 disabled:opacity-50">Revoke</button>}
+          <div className="min-w-0 flex-1"><p className="truncate font-medium text-ink-800 dark:text-ink-100">{member.name}</p><p className="truncate text-xs text-ink-500">{member.email}</p></div>
+          <span className="capitalize text-xs text-ink-500">{member.role} · {member.status}</span>
+          {member.status !== "revoked" && member.role !== "owner" && member.id !== user?.organizationMemberId && <button type="button" disabled={busy} onClick={() => void revoke(member)} className="text-xs font-semibold text-clay-600 disabled:opacity-50">Revoke</button>}
         </div>)}
       </div>
     </GlassCard>
@@ -1446,17 +1446,17 @@ const OverviewTab: React.FC<{
 
   return (
     <>
-      <div className="relative overflow-hidden rounded-2xl gradient-brand px-8 py-10 shadow-xl shadow-indigo-500/10">
+      <div className="relative overflow-hidden rounded-2xl gradient-brand px-8 py-10 shadow-xl shadow-brand-500/10">
         <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none" />
         <Sparkles className="absolute -right-6 -bottom-10 w-56 h-56 text-white/10 pointer-events-none" />
-        <p className="text-indigo-100 text-sm font-medium mb-2 capitalize">
+        <p className="text-brand-100 text-sm font-medium mb-2 capitalize">
           {data.organization.plan} plan · valid through{" "}
           {formatDate(data.organization.validity)}
         </p>
         <h1 className="font-display font-semibold text-3xl text-white mb-3 tracking-tight">
           {data.organization.orgName}
         </h1>
-        <p className="text-indigo-50/90 max-w-xl text-sm leading-relaxed">
+        <p className="text-brand-50/90 max-w-xl text-sm leading-relaxed">
           {data.overview.activeFoundersThisWeek} founders pitched this week
           across {data.overview.totalPitches} sessions.
           {data.overview.avgPitchScore !== null && ` Average V1 score: ${formatScore(data.overview.avgPitchScore)}.`}
@@ -1536,7 +1536,7 @@ const OverviewTab: React.FC<{
             title="Pitch activity, last 7 days"
             onView={() => onNavigate("activity")}
           />
-          <div className="flex items-center gap-4 text-xs text-slate-500 dark:text-slate-400 mb-5">
+          <div className="flex items-center gap-4 text-xs text-ink-500 dark:text-ink-400 mb-5">
             <span>
               {data.activity.totalPitchesThisMonth} pitches this month
             </span>
@@ -1553,11 +1553,11 @@ const OverviewTab: React.FC<{
               >
                 <div className="w-full flex items-end h-24">
                   <div
-                    className="w-full rounded-t-lg bg-gradient-to-t from-indigo-500 to-blue-400 shadow-sm"
+                    className="w-full rounded-t-lg bg-gradient-to-t from-brand-500 to-brand-400 shadow-sm"
                     style={{ height: `${(d.pitches / maxActivity) * 100}%` }}
                   />
                 </div>
-                <span className="text-[11px] text-slate-400">
+                <span className="text-[11px] text-ink-400">
                   {new Date(d.date).toLocaleDateString(undefined, {
                     weekday: "short",
                   })}
@@ -1591,17 +1591,17 @@ const OverviewTab: React.FC<{
               <MemberStatusRow
                 label="Active"
                 count={activeMembers}
-                color="bg-emerald-400"
+                color="bg-positive-400"
               />
               <MemberStatusRow
                 label="Invited"
                 count={invitedMembers}
-                color="bg-blue-400"
+                color="bg-brand-400"
               />
               <MemberStatusRow
                 label="Suspended"
                 count={suspendedMembers}
-                color="bg-red-400"
+                color="bg-clay-400"
               />
             </div>
           </GlassCard>
@@ -1616,19 +1616,19 @@ const OverviewTab: React.FC<{
             onView={() => onNavigate("founders")}
           />
           <div className="flex items-center gap-3 mb-5">
-            <div className="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 grid place-items-center shrink-0">
-              <Gauge className="w-5 h-5 text-indigo-600 dark:text-indigo-300" />
+            <div className="w-12 h-12 rounded-xl bg-brand-50 dark:bg-brand-500/10 grid place-items-center shrink-0">
+              <Gauge className="w-5 h-5 text-brand-600 dark:text-brand-300" />
             </div>
             <div>
-              <p className="text-2xl font-bold text-slate-900 dark:text-white">
+              <p className="text-2xl font-bold text-ink-900 dark:text-white">
                 {formatScore(data.readiness.overallScore)}
               </p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-ink-500 dark:text-ink-400">
                 Org-wide pitch readiness (v1)
               </p>
             </div>
           </div>
-          <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">
+          <p className="text-xs font-semibold text-ink-500 dark:text-ink-400 mb-2">
             By cohort
           </p>
           <MiniBarList
@@ -1647,30 +1647,30 @@ const OverviewTab: React.FC<{
             onView={() => onNavigate("founders")}
           />
           <div className="flex items-center gap-3 mb-5">
-            <div className="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 grid place-items-center shrink-0">
-              <ListChecks className="w-5 h-5 text-indigo-600 dark:text-indigo-300" />
+            <div className="w-12 h-12 rounded-xl bg-brand-50 dark:bg-brand-500/10 grid place-items-center shrink-0">
+              <ListChecks className="w-5 h-5 text-brand-600 dark:text-brand-300" />
             </div>
             <div>
-              <p className="text-2xl font-bold text-slate-900 dark:text-white">
+              <p className="text-2xl font-bold text-ink-900 dark:text-white">
                 {data.completion.overallRate}%
               </p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-ink-500 dark:text-ink-400">
                 {data.completion.completedPitches} complete ·{" "}
                 {data.completion.incompletePitches} incomplete
               </p>
             </div>
           </div>
-          <div className="h-2.5 rounded-full bg-slate-100 dark:bg-white/10 overflow-hidden flex mb-5">
+          <div className="h-2.5 rounded-full bg-ink-100 dark:bg-white/10 overflow-hidden flex mb-5">
             <div
-              className="h-full bg-emerald-400"
+              className="h-full bg-positive-400"
               style={{ width: `${data.completion.overallRate}%` }}
             />
             <div
-              className="h-full bg-slate-300 dark:bg-white/20"
+              className="h-full bg-ink-300 dark:bg-white/20"
               style={{ width: `${100 - data.completion.overallRate}%` }}
             />
           </div>
-          <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">
+          <p className="text-xs font-semibold text-ink-500 dark:text-ink-400 mb-2">
             By cohort
           </p>
           <MiniBarList
@@ -1679,7 +1679,7 @@ const OverviewTab: React.FC<{
               value: c.rate,
             }))}
             max={100}
-            barClassName="bg-emerald-400/80"
+            barClassName="bg-positive-400/80"
             formatValue={(v) => `${v}%`}
           />
         </GlassCard>
@@ -1690,19 +1690,19 @@ const OverviewTab: React.FC<{
             onView={() => onNavigate("founders")}
           />
           <div className="flex items-center gap-3 mb-5">
-            <div className="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 grid place-items-center shrink-0">
-              <TrendingUp className="w-5 h-5 text-indigo-600 dark:text-indigo-300" />
+            <div className="w-12 h-12 rounded-xl bg-brand-50 dark:bg-brand-500/10 grid place-items-center shrink-0">
+              <TrendingUp className="w-5 h-5 text-brand-600 dark:text-brand-300" />
             </div>
             <div>
-              <p className="text-2xl font-bold text-slate-900 dark:text-white">
+              <p className="text-2xl font-bold text-ink-900 dark:text-white">
                 {data.scoreImprovementSummary.avgImprovement === null ? "—" : `${data.scoreImprovementSummary.avgImprovement} pts`}
               </p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-ink-500 dark:text-ink-400">
                 Avg V1 gain, first to latest comparable pitch
               </p>
             </div>
           </div>
-          <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-3">
+          <p className="text-xs font-semibold text-ink-500 dark:text-ink-400 mb-3">
             Top improvers
           </p>
           <div className="space-y-3">
@@ -1710,10 +1710,10 @@ const OverviewTab: React.FC<{
               <div key={f.memberId} className="flex items-center gap-3">
                 <Avatar name={f.name} size={26} />
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm text-slate-700 dark:text-slate-200 truncate">
+                  <p className="text-sm text-ink-700 dark:text-ink-200 truncate">
                     {f.name}
                   </p>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-[11px] text-ink-400">
                     {f.from} → {f.to}
                   </p>
                 </div>
@@ -1739,21 +1739,21 @@ const OverviewTab: React.FC<{
               >
                 <div className="w-full flex items-end h-20">
                   <div
-                    className="w-full rounded-t-lg bg-gradient-to-t from-emerald-500 to-emerald-300 shadow-sm"
+                    className="w-full rounded-t-lg bg-gradient-to-t from-positive-500 to-positive-300 shadow-sm"
                     style={{ height: `${(t.avgScore / maxTrend) * 100}%` }}
                   />
                 </div>
-                <span className="text-[11px] text-slate-400">{t.month}</span>
+                <span className="text-[11px] text-ink-400">{t.month}</span>
               </div>
             ))}
           </div>
         </GlassCard>
 
         <GlassCard className="p-6">
-          <p className="text-sm font-semibold text-slate-700 dark:text-slate-200 mb-4">
+          <p className="text-sm font-semibold text-ink-700 dark:text-ink-200 mb-4">
             Readiness (v1) by segment
           </p>
-          <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">
+          <p className="text-xs font-semibold text-ink-500 dark:text-ink-400 mb-2">
             Industry
           </p>
           <MiniBarList
@@ -1762,10 +1762,10 @@ const OverviewTab: React.FC<{
               value: i.score,
             }))}
             max={100}
-            barClassName="bg-blue-400/80"
+            barClassName="bg-brand-400/80"
             formatValue={(v) => `${v}/100`}
           />
-          <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-5 mb-2">
+          <p className="text-xs font-semibold text-ink-500 dark:text-ink-400 mt-5 mb-2">
             Funding stage
           </p>
           <MiniBarList
@@ -1774,7 +1774,7 @@ const OverviewTab: React.FC<{
               value: s.score,
             }))}
             max={100}
-            barClassName="bg-purple-400/80"
+            barClassName="bg-dusk-400/80"
             formatValue={(v) => `${v}/100`}
           />
         </GlassCard>
@@ -1790,24 +1790,24 @@ const OverviewTab: React.FC<{
           <div className="space-y-4">
             {topFounders.map((f, i) => (
               <div key={f.memberId} className="flex items-center gap-3">
-                <span className="w-5 h-5 rounded-full grid place-items-center text-[11px] font-semibold bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 shrink-0">
+                <span className="w-5 h-5 rounded-full grid place-items-center text-[11px] font-semibold bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-300 shrink-0">
                   {i + 1}
                 </span>
                 <Avatar name={f.name} url={f.avatarUrl} size={26} />
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm text-slate-700 dark:text-slate-200 truncate">
+                  <p className="text-sm text-ink-700 dark:text-ink-200 truncate">
                     {f.name}
                   </p>
-                  <div className="h-1.5 rounded-full bg-slate-100 dark:bg-white/10 overflow-hidden mt-1">
+                  <div className="h-1.5 rounded-full bg-ink-100 dark:bg-white/10 overflow-hidden mt-1">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-blue-400"
+                      className="h-full rounded-full bg-gradient-to-r from-brand-500 to-brand-400"
                       style={{
                         width: `${((f.avgScore ?? 0) / topFounderScore) * 100}%`,
                       }}
                     />
                   </div>
                 </div>
-                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 shrink-0">
+                <span className="text-xs font-semibold text-ink-500 dark:text-ink-400 shrink-0">
                   {f.avgScore !== null ? f.avgScore : "N/A"}
                 </span>
               </div>
@@ -1823,17 +1823,17 @@ const OverviewTab: React.FC<{
           <div className="space-y-4">
             {recentReplays.map((r) => (
               <div key={r.id} className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-full bg-indigo-50 dark:bg-indigo-500/10 grid place-items-center shrink-0">
+                <div className="w-8 h-8 rounded-full bg-brand-50 dark:bg-brand-500/10 grid place-items-center shrink-0">
                   <Play
-                    className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-300"
+                    className="w-3.5 h-3.5 text-brand-600 dark:text-brand-300"
                     fill="currentColor"
                   />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm text-slate-700 dark:text-slate-200 truncate">
+                  <p className="text-sm text-ink-700 dark:text-ink-200 truncate">
                     {r.founderName}
                   </p>
-                  <p className="text-xs text-slate-400 truncate">
+                  <p className="text-xs text-ink-400 truncate">
                     {formatDate(r.date)} · {r.panelType}
                   </p>
                 </div>
@@ -1851,21 +1851,21 @@ const OverviewTab: React.FC<{
           <div className="space-y-4">
             {recentReports.map((r) => (
               <div key={r.id} className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-500/10 grid place-items-center shrink-0">
-                  <FileBarChart2 className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-300" />
+                <div className="w-8 h-8 rounded-lg bg-brand-50 dark:bg-brand-500/10 grid place-items-center shrink-0">
+                  <FileBarChart2 className="w-3.5 h-3.5 text-brand-600 dark:text-brand-300" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm text-slate-700 dark:text-slate-200 truncate">
+                  <p className="text-sm text-ink-700 dark:text-ink-200 truncate">
                     {r.title}
                   </p>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-ink-400">
                     {formatDate(r.generatedAt)}
                   </p>
                 </div>
                 {r.status === "ready" ? (
-                  <BadgeCheck className="w-4 h-4 text-emerald-500 shrink-0" />
+                  <BadgeCheck className="w-4 h-4 text-positive-500 shrink-0" />
                 ) : (
-                  <Hourglass className="w-4 h-4 text-amber-500 shrink-0" />
+                  <Hourglass className="w-4 h-4 text-spot-500 shrink-0" />
                 )}
               </div>
             ))}
@@ -1881,12 +1881,12 @@ const OverviewPanelHeader: React.FC<{ title: string; onView: () => void }> = ({
   onView,
 }) => (
   <div className="flex items-center justify-between mb-5">
-    <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
+    <p className="text-sm font-semibold text-ink-700 dark:text-ink-200">
       {title}
     </p>
     <button
       onClick={onView}
-      className="flex items-center gap-0.5 text-xs font-medium text-indigo-600 dark:text-indigo-300 hover:text-indigo-700 dark:hover:text-indigo-200 transition-colors"
+      className="flex items-center gap-0.5 text-xs font-medium text-brand-600 dark:text-brand-300 hover:text-brand-700 dark:hover:text-brand-200 transition-colors"
     >
       View all <ChevronRight className="w-3.5 h-3.5" />
     </button>
@@ -1900,8 +1900,8 @@ const MemberStatusRow: React.FC<{
 }> = ({ label, count, color }) => (
   <div className="flex items-center gap-2.5 text-sm">
     <span className={`w-2 h-2 rounded-full ${color}`} />
-    <span className="text-slate-600 dark:text-slate-300 flex-1">{label}</span>
-    <span className="font-semibold text-slate-900 dark:text-white">
+    <span className="text-ink-600 dark:text-ink-300 flex-1">{label}</span>
+    <span className="font-semibold text-ink-900 dark:text-white">
       {count}
     </span>
   </div>
@@ -1919,18 +1919,18 @@ const StatCard: React.FC<{
   >
     <button onClick={onClick} className="w-full text-left" disabled={!onClick}>
       <div className="flex items-center justify-between mb-4">
-        <span className="text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400">
+        <span className="text-xs font-semibold tracking-wide text-ink-500 dark:text-ink-400">
           {label}
         </span>
-        <span className="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 grid place-items-center">
+        <span className="w-8 h-8 rounded-lg bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-300 grid place-items-center">
           {icon}
         </span>
       </div>
-      <p className="text-2xl font-bold text-slate-900 dark:text-white">
+      <p className="text-2xl font-bold text-ink-900 dark:text-white">
         {value}
       </p>
       {sub && (
-        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">{sub}</p>
+        <p className="text-xs text-ink-500 dark:text-ink-400 mt-1">{sub}</p>
       )}
     </button>
   </GlassCard>
@@ -2014,33 +2014,33 @@ const FounderInvites: React.FC = () => {
   return (
     <GlassCard className="mb-5 p-5">
       <div className="mb-4 flex items-start gap-3">
-        <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-300"><UserPlus size={18} /></div>
+        <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-300"><UserPlus size={18} /></div>
         <div>
-          <h3 className="font-semibold text-slate-900 dark:text-white">Invite founders</h3>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Paste up to 100 email addresses, one per line or separated by commas. Each private invitation expires after seven days and can only be used once.</p>
+          <h3 className="font-semibold text-ink-900 dark:text-white">Invite founders</h3>
+          <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">Paste up to 100 email addresses, one per line or separated by commas. Each private invitation expires after seven days and can only be used once.</p>
         </div>
       </div>
       <form onSubmit={create} className="space-y-2">
-        <textarea required rows={4} value={emailsText} onChange={(event) => setEmailsText(event.target.value)} placeholder="founder1@example.com&#10;founder2@example.com" aria-label="Founder email addresses" className="w-full resize-y rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm dark:border-white/10 dark:bg-zinc-900 dark:text-white" />
+        <textarea required rows={4} value={emailsText} onChange={(event) => setEmailsText(event.target.value)} placeholder="founder1@example.com&#10;founder2@example.com" aria-label="Founder email addresses" className="w-full resize-y rounded-xl border border-ink-200 bg-white px-3 py-2.5 text-sm dark:border-white/10 dark:bg-ink-900 dark:text-white" />
         <div className="flex flex-col gap-2 sm:flex-row">
-          <input value={cohort} onChange={(event) => setCohort(event.target.value)} maxLength={80} placeholder="Cohort for these founders (optional)" aria-label="Assign cohort to invited founders" className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm dark:border-white/10 dark:bg-zinc-900 dark:text-white" />
-          <button disabled={busy} className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60"><Mail size={15} /> Invite founders</button>
+          <input value={cohort} onChange={(event) => setCohort(event.target.value)} maxLength={80} placeholder="Cohort for these founders (optional)" aria-label="Assign cohort to invited founders" className="min-w-0 flex-1 rounded-xl border border-ink-200 bg-white px-3 py-2.5 text-sm dark:border-white/10 dark:bg-ink-900 dark:text-white" />
+          <button disabled={busy} className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60"><Mail size={15} /> Invite founders</button>
         </div>
       </form>
-      {notice && <p role="status" className="mt-3 text-sm text-emerald-700 dark:text-emerald-300">{notice}</p>}
-      {error && <p role="alert" className="mt-3 text-sm text-rose-600">{error}</p>}
-      {inviteResults.some((item) => item.status !== "invited") && <div className="mt-3 space-y-1 rounded-xl bg-amber-50 p-3 text-xs text-amber-900 dark:bg-amber-950/30 dark:text-amber-200">
+      {notice && <p role="status" className="mt-3 text-sm text-positive-700 dark:text-positive-300">{notice}</p>}
+      {error && <p role="alert" className="mt-3 text-sm text-clay-600">{error}</p>}
+      {inviteResults.some((item) => item.status !== "invited") && <div className="mt-3 space-y-1 rounded-xl bg-spot-50 p-3 text-xs text-spot-900 dark:bg-spot-950/30 dark:text-spot-200">
         {inviteResults.filter((item) => item.status !== "invited").map((item, index) => <p key={`${item.email}-${index}`}><strong>{item.email || "Invalid address"}</strong>: {item.message}</p>)}
       </div>}
-      {inviteLinks && <div className="mt-3 space-y-2"><label htmlFor="bulk-invite-links" className="text-xs font-semibold text-slate-600 dark:text-slate-300">Invite links (email and private link)</label><textarea id="bulk-invite-links" readOnly rows={Math.min(6, inviteResults.filter((item) => item.status === "invited").length)} value={inviteLinks} className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-white/10 dark:bg-zinc-950 dark:text-slate-200" /><button type="button" onClick={copy} className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold dark:border-white/10 dark:text-white">Copy all links</button></div>}
-      {invites.length > 0 && <div className="mt-4 space-y-2 border-t border-slate-200 pt-4 dark:border-white/10">
-        <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Recent invitations</p>
+      {inviteLinks && <div className="mt-3 space-y-2"><label htmlFor="bulk-invite-links" className="text-xs font-semibold text-ink-600 dark:text-ink-300">Invite links (email and private link)</label><textarea id="bulk-invite-links" readOnly rows={Math.min(6, inviteResults.filter((item) => item.status === "invited").length)} value={inviteLinks} className="w-full rounded-lg border border-ink-200 bg-ink-50 px-3 py-2 text-xs dark:border-white/10 dark:bg-ink-950 dark:text-ink-200" /><button type="button" onClick={copy} className="rounded-lg border border-ink-200 px-3 py-2 text-xs font-semibold dark:border-white/10 dark:text-white">Copy all links</button></div>}
+      {invites.length > 0 && <div className="mt-4 space-y-2 border-t border-ink-200 pt-4 dark:border-white/10">
+        <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">Recent invitations</p>
         {invites.slice(0, 5).map((invite) => <div key={invite.id} className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="min-w-0 flex-1 truncate text-slate-700 dark:text-slate-200">{invite.email}</span>
-          {invite.cohort && <span className="text-slate-500">{invite.cohort}</span>}
-          <span className="capitalize text-slate-500">{invite.status}</span>
-          <span className="text-slate-400">expires {formatDate(invite.expiresAt)}</span>
-          {invite.status === "pending" && <button type="button" disabled={busy} onClick={() => void revoke(invite)} className="font-semibold text-rose-600 disabled:opacity-50">Revoke</button>}
+          <span className="min-w-0 flex-1 truncate text-ink-700 dark:text-ink-200">{invite.email}</span>
+          {invite.cohort && <span className="text-ink-500">{invite.cohort}</span>}
+          <span className="capitalize text-ink-500">{invite.status}</span>
+          <span className="text-ink-400">expires {formatDate(invite.expiresAt)}</span>
+          {invite.status === "pending" && <button type="button" disabled={busy} onClick={() => void revoke(invite)} className="font-semibold text-clay-600 disabled:opacity-50">Revoke</button>}
         </div>)}
       </div>}
     </GlassCard>
@@ -2088,12 +2088,12 @@ const MembersTab: React.FC<{
       title="Member list"
       action={
         <div className="relative">
-          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-ink-400" />
           <input
             value={query}
             onChange={(e) => onQueryChange(e.target.value)}
             placeholder="Filter members..."
-            className="pl-9 pr-3 py-2 rounded-lg text-sm bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-400/50"
+            className="pl-9 pr-3 py-2 rounded-lg text-sm bg-white dark:bg-white/5 border border-ink-200 dark:border-white/10 text-ink-900 dark:text-white placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-brand-400/50"
           />
         </div>
       }
@@ -2101,7 +2101,7 @@ const MembersTab: React.FC<{
 
     <FounderInvites />
 
-    {removeError && <p role="alert" className="mb-4 rounded-xl bg-rose-50 p-3 text-sm text-rose-700 dark:bg-rose-950/30 dark:text-rose-300">{removeError}</p>}
+    {removeError && <p role="alert" className="mb-4 rounded-xl bg-clay-50 p-3 text-sm text-clay-700 dark:bg-clay-950/30 dark:text-clay-300">{removeError}</p>}
 
     <FilterBar
       filters={filters}
@@ -2114,7 +2114,7 @@ const MembersTab: React.FC<{
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
-            <tr className="text-left text-xs font-semibold text-slate-500 dark:text-slate-400 border-b border-slate-200/70 dark:border-white/10">
+            <tr className="text-left text-xs font-semibold text-ink-500 dark:text-ink-400 border-b border-ink-200/70 dark:border-white/10">
               <th className="px-5 py-3 font-semibold">Member</th>
               <th className="px-5 py-3 font-semibold">Role</th>
               <th className="px-5 py-3 font-semibold">Cohort</th>
@@ -2130,25 +2130,25 @@ const MembersTab: React.FC<{
             {members.map((m) => (
               <tr
                 key={m.id}
-                className="border-b border-slate-100 dark:border-white/5 last:border-0 hover:bg-slate-50 dark:hover:bg-white/[0.03] transition-colors"
+                className="border-b border-ink-100 dark:border-white/5 last:border-0 hover:bg-ink-50 dark:hover:bg-white/[0.03] transition-colors"
               >
                 <td className="px-5 py-3.5">
                   <div className="flex items-center gap-3">
                     <Avatar name={m.name} url={m.avatarUrl} size={32} />
                     <div className="min-w-0">
-                      <p className="font-medium text-slate-900 dark:text-white truncate">
+                      <p className="font-medium text-ink-900 dark:text-white truncate">
                         {m.name}
                       </p>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1 truncate">
+                      <p className="text-xs text-ink-500 dark:text-ink-400 flex items-center gap-1 truncate">
                         <Mail className="w-3 h-3 shrink-0" /> {m.email}
                       </p>
                     </div>
                   </div>
                 </td>
-                <td className="px-5 py-3.5 text-slate-600 dark:text-slate-300">
+                <td className="px-5 py-3.5 text-ink-600 dark:text-ink-300">
                   {m.role}
                 </td>
-                <td className="px-5 py-3.5 text-slate-600 dark:text-slate-300">
+                <td className="px-5 py-3.5 text-ink-600 dark:text-ink-300">
                   {canManage ? <CohortEditor member={m} onSave={onCohortChange} /> : m.cohort}
                 </td>
                 <td className="px-5 py-3.5">
@@ -2156,24 +2156,24 @@ const MembersTab: React.FC<{
                 </td>
                 <td className="px-5 py-3.5">
                   {m.seatAssigned ? (
-                    <span className="text-emerald-600 dark:text-emerald-400 text-xs font-medium">
+                    <span className="text-positive-600 dark:text-positive-400 text-xs font-medium">
                       Assigned
                     </span>
                   ) : (
-                    <span className="text-slate-400 text-xs">Unassigned</span>
+                    <span className="text-ink-400 text-xs">Unassigned</span>
                   )}
                 </td>
-                <td className="px-5 py-3.5 text-slate-600 dark:text-slate-300">
+                <td className="px-5 py-3.5 text-ink-600 dark:text-ink-300">
                   {m.totalPitches}
                 </td>
-                <td className="px-5 py-3.5 text-slate-600 dark:text-slate-300">
+                <td className="px-5 py-3.5 text-ink-600 dark:text-ink-300">
                   {m.avgScore !== null ? `${m.avgScore}/100` : "—"}
                 </td>
-                <td className="px-5 py-3.5 text-slate-500 dark:text-slate-400">
+                <td className="px-5 py-3.5 text-ink-500 dark:text-ink-400">
                   {formatDate(m.lastActiveAt)}
                 </td>
                 {canManage && <td className="px-5 py-3.5">
-                  <button type="button" disabled={removingId === m.id || m.status !== "active"} onClick={() => void remove(m)} className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-rose-600 hover:bg-rose-50 disabled:cursor-not-allowed disabled:opacity-50 dark:text-rose-300 dark:hover:bg-rose-950/30">
+                  <button type="button" disabled={removingId === m.id || m.status !== "active"} onClick={() => void remove(m)} className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-clay-600 hover:bg-clay-50 disabled:cursor-not-allowed disabled:opacity-50 dark:text-clay-300 dark:hover:bg-clay-950/30">
                     <Trash2 size={13} /> {removingId === m.id ? "Removing…" : "Remove"}
                   </button>
                 </td>}
@@ -2183,7 +2183,7 @@ const MembersTab: React.FC<{
               <tr>
                 <td
                   colSpan={canManage ? 9 : 8}
-                  className="px-5 py-10 text-center text-slate-400 text-sm"
+                  className="px-5 py-10 text-center text-ink-400 text-sm"
                 >
                   No members match your search or filters.
                 </td>
@@ -2221,9 +2221,9 @@ const CohortEditor: React.FC<{
   };
 
   return <form onSubmit={submit} className="flex min-w-[180px] items-center gap-1.5">
-    <input value={value} onChange={(event) => setValue(event.target.value)} maxLength={80} aria-label={`Cohort for ${member.name}`} placeholder="Unassigned" className="w-28 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs text-slate-700 dark:border-white/10 dark:bg-zinc-900 dark:text-white" />
-    <button type="submit" disabled={saving || value.trim() === (member.cohort === "Unassigned" ? "" : member.cohort)} title="Save cohort" className="rounded-lg border border-slate-200 p-1.5 text-slate-500 hover:text-indigo-600 disabled:opacity-40 dark:border-white/10 dark:text-slate-300"><Save size={13} /></button>
-    {error && <span role="alert" title={error} className="text-xs text-rose-600">!</span>}
+    <input value={value} onChange={(event) => setValue(event.target.value)} maxLength={80} aria-label={`Cohort for ${member.name}`} placeholder="Unassigned" className="w-28 rounded-lg border border-ink-200 bg-white px-2 py-1.5 text-xs text-ink-700 dark:border-white/10 dark:bg-ink-900 dark:text-white" />
+    <button type="submit" disabled={saving || value.trim() === (member.cohort === "Unassigned" ? "" : member.cohort)} title="Save cohort" className="rounded-lg border border-ink-200 p-1.5 text-ink-500 hover:text-brand-600 disabled:opacity-40 dark:border-white/10 dark:text-ink-300"><Save size={13} /></button>
+    {error && <span role="alert" title={error} className="text-xs text-clay-600">!</span>}
   </form>;
 };
 
@@ -2242,24 +2242,24 @@ const SeatUsageTab: React.FC<{ seatUsage: SeatUsage; maxHistory: number }> = ({
       <div className="grid lg:grid-cols-3 gap-5">
         <GlassCard className="lg:col-span-2 p-6">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-sm font-semibold text-slate-700 dark:text-slate-200">
+            <span className="text-sm font-semibold text-ink-700 dark:text-ink-200">
               {seatUsage.usedSeats} of {seatUsage.totalSeats} seats used
             </span>
-            <span className="text-sm text-slate-500 dark:text-slate-400">
+            <span className="text-sm text-ink-500 dark:text-ink-400">
               {seatUsage.planName} plan
             </span>
           </div>
-          <div className="h-3 rounded-full bg-slate-100 dark:bg-white/10 overflow-hidden mb-1">
+          <div className="h-3 rounded-full bg-ink-100 dark:bg-white/10 overflow-hidden mb-1">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-blue-500 transition-all"
+              className="h-full rounded-full bg-gradient-to-r from-brand-500 to-brand-500 transition-all"
               style={{ width: `${pct}%` }}
             />
           </div>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mb-6">
+          <p className="text-xs text-ink-500 dark:text-ink-400 mb-6">
             {pct}% utilized · {seatUsage.pendingInvites} pending invites
           </p>
 
-          <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-3">
+          <p className="text-xs font-semibold text-ink-500 dark:text-ink-400 mb-3">
             Seats used, last 6 months
           </p>
           <div className="flex items-end gap-3 h-32">
@@ -2270,18 +2270,18 @@ const SeatUsageTab: React.FC<{ seatUsage: SeatUsage; maxHistory: number }> = ({
               >
                 <div className="w-full flex items-end h-24">
                   <div
-                    className="w-full rounded-t-lg bg-gradient-to-t from-indigo-500/80 to-blue-400/80"
+                    className="w-full rounded-t-lg bg-gradient-to-t from-brand-500/80 to-brand-400/80"
                     style={{ height: `${(h.used / maxHistory) * 100}%` }}
                   />
                 </div>
-                <span className="text-[11px] text-slate-400">{h.month}</span>
+                <span className="text-[11px] text-ink-400">{h.month}</span>
               </div>
             ))}
           </div>
         </GlassCard>
 
         <GlassCard className="p-6">
-          <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-4">
+          <p className="text-xs font-semibold text-ink-500 dark:text-ink-400 mb-4">
             Seats by role
           </p>
           <MiniBarList
@@ -2310,10 +2310,10 @@ const ActivityTab: React.FC<{
     <div className="grid lg:grid-cols-3 gap-5">
       <GlassCard className="lg:col-span-2 p-6">
         <div className="flex items-center justify-between mb-6">
-          <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
+          <p className="text-sm font-semibold text-ink-700 dark:text-ink-200">
             Pitches, last 7 days
           </p>
-          <div className="flex items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
+          <div className="flex items-center gap-4 text-xs text-ink-500 dark:text-ink-400">
             <span>{activity.totalPitchesThisMonth} this month</span>
             <span>·</span>
             <span>{activity.totalActiveUsersThisMonth} active founders</span>
@@ -2327,16 +2327,16 @@ const ActivityTab: React.FC<{
             >
               <div className="w-full flex items-end h-32">
                 <div
-                  className="w-full rounded-t-lg bg-gradient-to-t from-indigo-500 to-blue-400 shadow-sm"
+                  className="w-full rounded-t-lg bg-gradient-to-t from-brand-500 to-brand-400 shadow-sm"
                   style={{ height: `${(d.pitches / maxActivity) * 100}%` }}
                 />
               </div>
-              <span className="text-[11px] text-slate-400">
+              <span className="text-[11px] text-ink-400">
                 {new Date(d.date).toLocaleDateString(undefined, {
                   weekday: "short",
                 })}
               </span>
-              <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+              <span className="text-[11px] font-semibold text-ink-600 dark:text-ink-300">
                 {d.pitches}
               </span>
             </div>
@@ -2345,20 +2345,20 @@ const ActivityTab: React.FC<{
       </GlassCard>
 
       <GlassCard className="p-6">
-        <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-4">
+        <p className="text-xs font-semibold text-ink-500 dark:text-ink-400 mb-4">
           Most active this month
         </p>
         <div className="space-y-3">
           {activity.topActiveMembers.map((m, i) => (
             <div key={m.memberId} className="flex items-center gap-3">
-              <span className="w-6 h-6 rounded-full grid place-items-center text-xs font-semibold bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-300">
+              <span className="w-6 h-6 rounded-full grid place-items-center text-xs font-semibold bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-300">
                 {i + 1}
               </span>
               <Avatar name={m.name} size={28} />
-              <span className="flex-1 text-sm text-slate-700 dark:text-slate-200 truncate">
+              <span className="flex-1 text-sm text-ink-700 dark:text-ink-200 truncate">
                 {m.name}
               </span>
-              <span className="text-xs text-slate-500 dark:text-slate-400">
+              <span className="text-xs text-ink-500 dark:text-ink-400">
                 {m.pitches} pitches
               </span>
             </div>
@@ -2412,24 +2412,24 @@ const FoundersTab: React.FC<{
                 onClick={() => onSelect(f.memberId)}
                 className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-colors ${
                   selected?.memberId === f.memberId
-                    ? "bg-indigo-50 dark:bg-indigo-500/10"
-                    : "hover:bg-slate-50 dark:hover:bg-white/[0.03]"
+                    ? "bg-brand-50 dark:bg-brand-500/10"
+                    : "hover:bg-ink-50 dark:hover:bg-white/[0.03]"
                 }`}
               >
                 <Avatar name={f.name} url={f.avatarUrl} size={34} />
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium text-slate-900 dark:text-white truncate">
+                  <p className="text-sm font-medium text-ink-900 dark:text-white truncate">
                     {f.name}
                   </p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                  <p className="text-xs text-ink-500 dark:text-ink-400 truncate">
                     {f.cohort}
                   </p>
                 </div>
-                <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
+                <ChevronRight className="w-4 h-4 text-ink-400 shrink-0" />
               </button>
             ))}
             {founders.length === 0 && (
-              <p className="px-3 py-10 text-center text-slate-400 text-sm">
+              <p className="px-3 py-10 text-center text-ink-400 text-sm">
                 No founders match your filters.
               </p>
             )}
@@ -2447,15 +2447,15 @@ const FoundersTab: React.FC<{
                     size={52}
                   />
                   <div>
-                    <p className="font-display font-semibold text-xl text-slate-900 dark:text-zinc-100">
+                    <p className="font-display font-semibold text-xl text-ink-900 dark:text-ink-100">
                       {selected.name}
                     </p>
-                    <p className="text-sm text-slate-500 dark:text-zinc-400 flex items-center gap-1">
+                    <p className="text-sm text-ink-500 dark:text-ink-400 flex items-center gap-1">
                       <Mail className="w-3.5 h-3.5" /> {selected.email}
                     </p>
                   </div>
                 </div>
-                <span className="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300">
+                <span className="px-2.5 py-1 rounded-full text-xs font-medium bg-ink-100 dark:bg-white/10 text-ink-600 dark:text-ink-300">
                   {selected.cohort}
                 </span>
               </div>
@@ -2495,8 +2495,8 @@ const FoundersTab: React.FC<{
                   label="Completion rate"
                   value={`${selected.completionRate}%`}
                 />
-                <div className="rounded-xl bg-slate-50 dark:bg-white/5 p-4">
-                  <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-2">
+                <div className="rounded-xl bg-ink-50 dark:bg-white/5 p-4">
+                  <div className="flex items-center gap-2 text-xs text-ink-500 dark:text-ink-400 mb-2">
                     {selected.scoreImprovement >= 0 ? (
                       <TrendingUp className="w-4 h-4" />
                     ) : (
@@ -2510,7 +2510,7 @@ const FoundersTab: React.FC<{
             </GlassCard>
 
             <GlassCard className="p-6">
-              <p className="text-sm font-semibold text-slate-700 dark:text-slate-200 mb-4">
+              <p className="text-sm font-semibold text-ink-700 dark:text-ink-200 mb-4">
                 V1 score trend
               </p>
               <div className="flex items-end gap-3 h-24">
@@ -2521,14 +2521,14 @@ const FoundersTab: React.FC<{
                   >
                     <div className="w-full flex items-end h-16">
                       <div
-                        className="w-full rounded-t-lg bg-gradient-to-t from-indigo-500 to-blue-400 shadow-sm"
+                        className="w-full rounded-t-lg bg-gradient-to-t from-brand-500 to-brand-400 shadow-sm"
                         style={{
                           height: `${(s.score / maxScoreHistory) * 100}%`,
                         }}
                       />
                     </div>
-                    <span className="text-[11px] text-slate-400">{s.date}</span>
-                    <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+                    <span className="text-[11px] text-ink-400">{s.date}</span>
+                    <span className="text-[11px] font-semibold text-ink-600 dark:text-ink-300">
                       {s.score}
                     </span>
                   </div>
@@ -2537,36 +2537,36 @@ const FoundersTab: React.FC<{
             </GlassCard>
 
             {selected.lastFeedback && (
-              <GlassCard className="p-6 border-l-4 border-l-indigo-500 rounded-l-none">
-                <p className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white mb-2">
-                  <Sparkles className="w-4 h-4 text-indigo-500" /> Latest AI
+              <GlassCard className="p-6 border-l-4 border-l-brand-500 rounded-l-none">
+                <p className="flex items-center gap-2 text-sm font-semibold text-ink-900 dark:text-white mb-2">
+                  <Sparkles className="w-4 h-4 text-brand-500" /> Latest AI
                   feedback
                 </p>
-                <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <p className="text-sm text-ink-600 dark:text-ink-300 leading-relaxed">
                   &ldquo;{selected.lastFeedback}&rdquo;
                 </p>
               </GlassCard>
             )}
 
             <GlassCard className="p-2">
-              <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 px-4 pt-3 pb-2">
+              <p className="text-xs font-semibold text-ink-500 dark:text-ink-400 px-4 pt-3 pb-2">
                 Recent pitches
               </p>
-              <div className="divide-y divide-slate-100 dark:divide-white/5">
+              <div className="divide-y divide-ink-100 dark:divide-white/5">
                 {selected.recentPitches.map((p) => (
                   <div key={p.id} className="flex items-center gap-4 px-4 py-3">
-                    <div className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-white/5 grid place-items-center shrink-0">
-                      <Play className="w-4 h-4 text-slate-500 dark:text-slate-300" />
+                    <div className="w-9 h-9 rounded-lg bg-ink-100 dark:bg-white/5 grid place-items-center shrink-0">
+                      <Play className="w-4 h-4 text-ink-500 dark:text-ink-300" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-medium text-slate-900 dark:text-white truncate">
+                      <p className="text-sm font-medium text-ink-900 dark:text-white truncate">
                         {p.title}
                       </p>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">
+                      <p className="text-xs text-ink-500 dark:text-ink-400">
                         {formatDate(p.date)} · {p.panelType} · {p.assessmentVersion === "v2.0" ? "V2" : "V1"}
                       </p>
                     </div>
-                    <span className="text-sm text-slate-600 dark:text-slate-300 w-14 text-right">
+                    <span className="text-sm text-ink-600 dark:text-ink-300 w-14 text-right">
                       {p.assessmentVersion === "v2.0" ? `PP ${formatScore(p.ppScore)}${p.irScore != null ? ` · IR ${formatScore(p.irScore)}` : ""}` : formatScore(p.score)}
                     </span>
                     <StatusPill status={p.status} />
@@ -2586,12 +2586,12 @@ const MiniStat: React.FC<{
   label: string;
   value: React.ReactNode;
 }> = ({ icon, label, value }) => (
-  <div className="rounded-xl bg-slate-50 dark:bg-white/5 p-4">
-    <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-2">
+  <div className="rounded-xl bg-ink-50 dark:bg-white/5 p-4">
+    <div className="flex items-center gap-2 text-xs text-ink-500 dark:text-ink-400 mb-2">
       {icon}
       {label}
     </div>
-    <p className="text-lg font-bold text-slate-900 dark:text-white">{value}</p>
+    <p className="text-lg font-bold text-ink-900 dark:text-white">{value}</p>
   </div>
 );
 
@@ -2662,7 +2662,7 @@ const ReportsTab: React.FC<{ reports: Report[]; onReportsChange: (reports: Repor
             <button
               onClick={runWeekly}
               disabled={generating !== null}
-              className="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-600 text-white disabled:opacity-50"
+              className="px-4 py-2 rounded-lg text-sm font-semibold bg-brand-600 text-white disabled:opacity-50"
             >
               {generating === "weekly"
                 ? "Generating…"
@@ -2671,7 +2671,7 @@ const ReportsTab: React.FC<{ reports: Report[]; onReportsChange: (reports: Repor
             <button
               onClick={runMonthly}
               disabled={generating !== null}
-              className="px-4 py-2 rounded-lg text-sm font-semibold bg-slate-900 dark:bg-white dark:text-slate-900 text-white disabled:opacity-50"
+              className="px-4 py-2 rounded-lg text-sm font-semibold bg-ink-900 dark:bg-white dark:text-ink-900 text-white disabled:opacity-50"
             >
               {generating === "monthly"
                 ? "Generating…"
@@ -2680,17 +2680,17 @@ const ReportsTab: React.FC<{ reports: Report[]; onReportsChange: (reports: Repor
           </div>
         }
       />
-      {error && <p role="alert" className="mb-4 text-sm text-rose-600">{error}</p>}
+      {error && <p role="alert" className="mb-4 text-sm text-clay-600">{error}</p>}
       <div className="grid md:grid-cols-2 gap-4">
         {reports.map((r) => (
           <GlassCard key={r.id} className="p-5">
-            <p className="text-sm font-medium text-slate-900 dark:text-white mb-1">
+            <p className="text-sm font-medium text-ink-900 dark:text-white mb-1">
               {r.title}
             </p>
-            <p className="text-xs text-slate-400 mb-3">
+            <p className="text-xs text-ink-400 mb-3">
               {formatDate(r.generatedAt)}
             </p>
-            <div className="grid grid-cols-2 gap-2 text-xs text-slate-500 dark:text-slate-400">
+            <div className="grid grid-cols-2 gap-2 text-xs text-ink-500 dark:text-ink-400">
               <span>{r.totalPitches} pitches</span>
               <span>{r.completionRate}% completion</span>
               <span>Avg V1 score {formatScore(r.avgScore)}</span>
@@ -2698,13 +2698,13 @@ const ReportsTab: React.FC<{ reports: Report[]; onReportsChange: (reports: Repor
               <span>Avg V2 IR {formatScore(r.avgInvestmentReadinessV2)}</span>
               <span>{r.activeFounders} active founders</span>
             </div>
-            <button type="button" onClick={() => void saveReport(r)} disabled={downloading !== null} className="mt-4 inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 disabled:opacity-50 dark:border-white/10 dark:text-slate-200">
+            <button type="button" onClick={() => void saveReport(r)} disabled={downloading !== null} className="mt-4 inline-flex items-center gap-2 rounded-lg border border-ink-200 px-3 py-2 text-xs font-semibold text-ink-700 disabled:opacity-50 dark:border-white/10 dark:text-ink-200">
               <Download size={14} /> {downloading === r.id ? "Preparing…" : "Download JSON"}
             </button>
           </GlassCard>
         ))}
         {reports.length === 0 && (
-          <p className="text-slate-400 text-sm">
+          <p className="text-ink-400 text-sm">
             No reports generated yet — use the buttons above.
           </p>
         )}
@@ -2732,10 +2732,10 @@ const ReplaysTab: React.FC<{ replays: Replay[] }> = ({ replays: initialReplays }
   return (
     <div>
       <SectionHeading title="Shared pitch recordings" />
-      <p className="-mt-2 mb-4 max-w-3xl text-sm leading-relaxed text-slate-500 dark:text-slate-400">Founders assign a session to your program in Pre-Pitch Configuration. Its score is shared with the program; the recording appears here only if the founder also opts in to share it.</p>
-      {error && <p role="alert" className="mb-4 text-sm text-rose-600">{error}</p>}
+      <p className="-mt-2 mb-4 max-w-3xl text-sm leading-relaxed text-ink-500 dark:text-ink-400">Founders assign a session to your program in Pre-Pitch Configuration. Its score is shared with the program; the recording appears here only if the founder also opts in to share it.</p>
+      {error && <p role="alert" className="mb-4 text-sm text-clay-600">{error}</p>}
       {replays.length === 0 ? (
-        <GlassCard className="p-10 text-center text-sm text-slate-500 dark:text-slate-400">
+        <GlassCard className="p-10 text-center text-sm text-ink-500 dark:text-ink-400">
           No recordings have been shared with this organization yet. Founders control whether a pitch is shared.
         </GlassCard>
       ) : (
@@ -2744,13 +2744,13 @@ const ReplaysTab: React.FC<{ replays: Replay[] }> = ({ replays: initialReplays }
             <GlassCard key={replay.id} className="p-5">
               <div className="mb-3 flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="truncate font-semibold text-slate-900 dark:text-white">{replay.pitchTitle}</p>
-                  <p className="mt-1 text-xs text-slate-500">{replay.founderName} · {formatDate(replay.date)} · {replay.panelType}</p>
-                  <p className="mt-1 text-xs text-slate-500">{replay.assessmentVersion === "v2.0" ? `V2 · PP ${formatScore(replay.ppScore)} · IR ${formatScore(replay.irScore)}` : `V1 · ${formatScore(replay.score)}`}</p>
+                  <p className="truncate font-semibold text-ink-900 dark:text-white">{replay.pitchTitle}</p>
+                  <p className="mt-1 text-xs text-ink-500">{replay.founderName} · {formatDate(replay.date)} · {replay.panelType}</p>
+                  <p className="mt-1 text-xs text-ink-500">{replay.assessmentVersion === "v2.0" ? `V2 · PP ${formatScore(replay.ppScore)} · IR ${formatScore(replay.irScore)}` : `V1 · ${formatScore(replay.score)}`}</p>
                 </div>
                 <StatusPill status={replay.status as PitchStatus} />
               </div>
-              {replay.replayUrl ? <audio controls preload="none" className="w-full" src={replay.replayUrl}>Your browser does not support audio playback.</audio> : <p className="text-xs text-slate-500">Recording is unavailable or could not be verified.</p>}
+              {replay.replayUrl ? <audio controls preload="none" className="w-full" src={replay.replayUrl}>Your browser does not support audio playback.</audio> : <p className="text-xs text-ink-500">Recording is unavailable or could not be verified.</p>}
             </GlassCard>
           ))}
         </div>

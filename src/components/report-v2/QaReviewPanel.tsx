@@ -160,13 +160,13 @@ export default function QaReviewPanel({
         <div className="card flex flex-col p-3 lg:max-h-[calc(100vh-6.5rem)]">
           <div className="flex flex-wrap items-center gap-2 px-1">
             <label className="sr-only" htmlFor="qa-show-filter">Show</label>
-            <select id="qa-show-filter" value={effectiveShow} onChange={(event) => setShow(event.target.value as ShowFilter)} className={cn('min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-sm text-slate-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200', focusRing)}>
+            <select id="qa-show-filter" value={effectiveShow} onChange={(event) => setShow(event.target.value as ShowFilter)} className={cn('min-w-0 flex-1 rounded-lg border border-ink-200 bg-white px-2.5 py-1.5 text-sm text-ink-700 dark:border-ink-700 dark:bg-ink-900 dark:text-ink-200', focusRing)}>
               {showOptions.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
             </select>
             {investors.length >= 2 && (
               <>
                 <label className="sr-only" htmlFor="qa-investor-filter">Investor</label>
-                <select id="qa-investor-filter" value={investor} onChange={(event) => setInvestor(event.target.value)} className={cn('min-w-0 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-sm text-slate-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200', focusRing)}>
+                <select id="qa-investor-filter" value={investor} onChange={(event) => setInvestor(event.target.value)} className={cn('min-w-0 rounded-lg border border-ink-200 bg-white px-2.5 py-1.5 text-sm text-ink-700 dark:border-ink-700 dark:bg-ink-900 dark:text-ink-200', focusRing)}>
                   <option value="all">Everyone</option>
                   {investors.map((name) => <option key={name} value={name}>{name}</option>)}
                 </select>
@@ -220,7 +220,7 @@ export default function QaReviewPanel({
             onOpenAnswer={select}
             headingRef={headingRef}
             footer={(previous || next) ? (
-              <nav aria-label="Move between answers" className="mt-6 flex items-center justify-between gap-3 border-t border-slate-100 pt-4 dark:border-zinc-800">
+              <nav aria-label="Move between answers" className="mt-6 flex items-center justify-between gap-3 border-t border-ink-100 pt-4 dark:border-ink-800">
                 {previous ? (
                   <button type="button" onClick={() => step(previous)} className="btn-secondary min-w-0 px-3 py-2 text-sm">
                     <ArrowLeft size={15} aria-hidden="true" className="shrink-0" />
@@ -259,20 +259,20 @@ export function ListRow({ exchange, mode, status, numbering, selected, priority,
         'w-full rounded-xl px-3 py-2 text-left transition-colors',
         focusRing,
         selected
-          ? 'bg-indigo-50 shadow-[inset_3px_0_0_#F5B82E] dark:bg-indigo-950/40 dark:shadow-[inset_3px_0_0_#FFD268]'
-          : 'hover:bg-slate-50 dark:hover:bg-zinc-800/50',
+          ? 'bg-brand-50 shadow-[inset_3px_0_0_var(--color-spot-400)] dark:bg-brand-950/40 dark:shadow-[inset_3px_0_0_var(--color-spot-300)]'
+          : 'hover:bg-ink-50 dark:hover:bg-ink-800/50',
       )}
     >
       <span className="flex items-start justify-between gap-3">
         <span className="min-w-0">
-          <span className={cn('block text-xs font-semibold', selected ? 'text-indigo-700 dark:text-indigo-200' : mutedText)}>{tag ? `${title} · ${tag}` : title}</span>
+          <span className={cn('block text-xs font-semibold', selected ? 'text-brand-700 dark:text-brand-200' : mutedText)}>{tag ? `${title} · ${tag}` : title}</span>
           {text && <span className={cn('mt-0.5 line-clamp-2 text-[13px] leading-snug', strongText)}>{excerpt(text, 120)}</span>}
         </span>
         <span className="shrink-0 text-right">
           {score !== null
             ? <span className={cn('block text-sm font-semibold tabular-nums', strongText)}>{score}<span className={cn('text-xs font-medium', mutedText)}>/100</span></span>
             : <span className={cn('block text-xs', mutedText)}>{unscoredStatus(exchange, status)}</span>}
-          {priority && <span className="mt-0.5 block text-[11px] font-semibold text-amber-700 dark:text-amber-400">Priority</span>}
+          {priority && <span className="mt-0.5 block text-[11px] font-semibold text-spot-700 dark:text-spot-400">Priority</span>}
           {isLocked(exchange) && <span className={cn('mt-0.5 inline-flex items-center gap-1 text-[11px]', mutedText)}><Lock size={11} aria-hidden="true" /> Locked</span>}
         </span>
       </span>
@@ -337,7 +337,7 @@ export function AnswerDetail({
       <Heading ref={headingRef} id={headingId} tabIndex={-1} className={cn('mt-1.5 font-sans text-base font-semibold leading-snug outline-none sm:text-[17px]', strongText)}>{heading}</Heading>
       {(priority || exchange.tipShown === true || parent) && (
         <div className="mt-2 flex flex-wrap items-center gap-2">
-          {priority && <Chip className="bg-amber-50 text-amber-800 dark:bg-amber-900/30 dark:text-amber-200">Priority</Chip>}
+          {priority && <Chip className="bg-spot-50 text-spot-800 dark:bg-spot-900/30 dark:text-spot-200">Priority</Chip>}
           {exchange.tipShown === true && <Chip>Practice hint shown</Chip>}
           {parent && (
             <p className={cn('text-xs', mutedText)}>
@@ -403,7 +403,7 @@ export function AnswerDetail({
 function StrongerAnswer({ exchange, status }: { exchange: Exchange; status: ReportStatus }) {
   const view = suggestionView(exchange, status);
   if (view.kind === 'none') return null;
-  const frame = 'mt-5 rounded-xl border border-indigo-100 bg-indigo-50/50 p-4 shadow-[inset_3px_0_0_#F5B82E] dark:border-indigo-900/50 dark:bg-indigo-950/20 dark:shadow-[inset_3px_0_0_#FFD268] sm:p-5';
+  const frame = 'mt-5 rounded-xl border border-brand-100 bg-brand-50/50 p-4 shadow-[inset_3px_0_0_var(--color-spot-400)] dark:border-brand-900/50 dark:bg-brand-950/20 dark:shadow-[inset_3px_0_0_var(--color-spot-300)] sm:p-5';
   if (view.kind === 'pending') {
     return (
       <section className={frame} aria-busy="true">
@@ -432,7 +432,7 @@ function StrongerAnswer({ exchange, status }: { exchange: Exchange; status: Repo
         <ol className="mt-3 space-y-2">
           {view.steps.map((item, index) => (
             <li key={item.label} className="flex gap-3 text-sm leading-relaxed">
-              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white text-[11px] font-bold text-indigo-700 ring-1 ring-indigo-100 dark:bg-zinc-900 dark:text-indigo-200 dark:ring-indigo-900" aria-hidden="true">{index + 1}</span>
+              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white text-[11px] font-bold text-brand-700 ring-1 ring-brand-100 dark:bg-ink-900 dark:text-brand-200 dark:ring-brand-900" aria-hidden="true">{index + 1}</span>
               <span><span className={cn('font-semibold', strongText)}>{item.label}: </span><span className={bodyText}>{item.text}</span></span>
             </li>
           ))}
@@ -482,7 +482,7 @@ function Indicators({ exchange, mode }: { exchange: Exchange; mode: ReportMode }
 
 function Indicator({ title, score, band, note, limited }: { title: string; score: number | null; band: string; note: string; limited: boolean }) {
   return (
-    <div className="rounded-xl border border-slate-200/80 px-4 py-3 dark:border-zinc-800">
+    <div className="rounded-xl border border-ink-200/80 px-4 py-3 dark:border-ink-800">
       <div className="flex items-center justify-between gap-3">
         <p className={cn('text-sm font-semibold', strongText)}>{title}</p>
         {score !== null ? (
@@ -507,14 +507,14 @@ function StatusNote({ exchange, status, failureCode, retry }: { exchange: Exchan
   const result = evaluationStatus(exchange);
   if (result === 'failed' || failureCode) {
     return (
-      <div className="mt-5 rounded-xl border border-slate-200/80 p-4 dark:border-zinc-800">
+      <div className="mt-5 rounded-xl border border-ink-200/80 p-4 dark:border-ink-800">
         <p className={cn('text-sm', bodyText)}>This answer couldn’t be reviewed because of a processing problem on our side. It isn’t counted against you.</p>
         {retry?.allowed && (
           <button type="button" onClick={retry.onRetry} disabled={retry.busy} className="btn-secondary mt-3 px-4 py-2 disabled:cursor-not-allowed disabled:opacity-60">
             {retry.busy ? 'Starting…' : 'Retry analysis'}
           </button>
         )}
-        {retry?.failedToStart && <p className="mt-2 text-sm text-amber-800 dark:text-amber-200" role="alert">We couldn’t start the retry. Please try again later.</p>}
+        {retry?.failedToStart && <p className="mt-2 text-sm text-spot-800 dark:text-spot-200" role="alert">We couldn’t start the retry. Please try again later.</p>}
       </div>
     );
   }
@@ -523,10 +523,10 @@ function StatusNote({ exchange, status, failureCode, retry }: { exchange: Exchan
     : status === 'pending' || status === 'processing'
       ? 'This answer is still being reviewed.'
       : 'This answer wasn’t reviewed.';
-  return <p className={cn('mt-5 rounded-xl border border-slate-200/80 p-4 text-sm dark:border-zinc-800', bodyText)}>{text}</p>;
+  return <p className={cn('mt-5 rounded-xl border border-ink-200/80 p-4 text-sm dark:border-ink-800', bodyText)}>{text}</p>;
 }
 
-const sectionDisclosure = 'border-t border-slate-100 dark:border-zinc-800';
+const sectionDisclosure = 'border-t border-ink-100 dark:border-ink-800';
 const sectionSummary = 'flex w-full items-center justify-between gap-3 py-3 text-left';
 
 /** Secondary depth, all collapsed by default: the answer as said, why it matters, evidence and calculations, preparation. */
@@ -551,7 +551,7 @@ function DetailSections({ exchange, mode, checks, retries }: { exchange: Exchang
   const hasPrep = nextSteps.length > 0 || bring.length > 0 || followUps.length > 0;
 
   return (
-    <div className="border-b border-slate-100 dark:border-zinc-800">
+    <div className="border-b border-ink-100 dark:border-ink-800">
       <OriginalAnswer exchange={exchange} label={answerLabel} />
       {why && (
         <Disclosure summary={whyTitle} className={sectionDisclosure} summaryClassName={sectionSummary}>
@@ -560,7 +560,7 @@ function DetailSections({ exchange, mode, checks, retries }: { exchange: Exchang
       )}
       {hasEvidence && (
         <Disclosure
-          summary={<span>Evidence and calculations{relatedChecks.length > 0 && <span className="ml-2 align-middle"><Chip className="bg-amber-50 text-amber-800 dark:bg-amber-900/30 dark:text-amber-200">{`${relatedChecks.length} ${relatedChecks.length === 1 ? 'number' : 'numbers'} to check`}</Chip></span>}</span>}
+          summary={<span>Evidence and calculations{relatedChecks.length > 0 && <span className="ml-2 align-middle"><Chip className="bg-spot-50 text-spot-800 dark:bg-spot-900/30 dark:text-spot-200">{`${relatedChecks.length} ${relatedChecks.length === 1 ? 'number' : 'numbers'} to check`}</Chip></span>}</span>}
           className={sectionDisclosure}
           summaryClassName={sectionSummary}
         >
@@ -574,7 +574,7 @@ function DetailSections({ exchange, mode, checks, retries }: { exchange: Exchang
             {relatedChecks.length > 0 && (
               <ul className="space-y-3">
                 {relatedChecks.map((check, index) => (
-                  <li key={`${safeText(check.checkId)}-${index}`} className="rounded-xl border border-amber-200 bg-amber-50/60 p-3 dark:border-amber-900/60 dark:bg-amber-950/20">
+                  <li key={`${safeText(check.checkId)}-${index}`} className="rounded-xl border border-spot-200 bg-spot-50/60 p-3 dark:border-spot-900/60 dark:bg-spot-950/20">
                     <p className={cn('text-sm font-semibold', strongText)}>{CHECK_LABELS[safeText(check.checkId)] ?? 'Number check'}</p>
                     {CHECK_REASON_LABELS[safeText(check.reason)] && <p className={cn('mt-0.5 text-sm', bodyText)}>{CHECK_REASON_LABELS[safeText(check.reason)]}</p>}
                     {checkComparison(check.measurements).length > 0 && (
@@ -661,10 +661,10 @@ function CoachRetry({ firstAttempt, retry, onUpgrade }: { firstAttempt: Exchange
       ? 'More specific'
       : retryScore > firstScore ? 'Clearer' : retryScore < firstScore ? 'Less clear' : 'Same';
   return (
-    <article aria-label="Your retry" className="mt-6 border-t border-slate-100 pt-5 dark:border-zinc-800">
+    <article aria-label="Your retry" className="mt-6 border-t border-ink-100 pt-5 dark:border-ink-800">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h4 className={cn('font-sans text-sm font-semibold', strongText)}>Your retry</h4>
-        {improvement && <Chip className="bg-sky-50 text-sky-800 dark:bg-sky-900/30 dark:text-sky-200">{improvement}</Chip>}
+        {improvement && <Chip className="bg-brand-50 text-brand-800 dark:bg-brand-900/30 dark:text-brand-200">{improvement}</Chip>}
       </div>
       {isLocked(retry) ? (
         <LockedNotice className="mt-3" title="Retry details are locked" message="Your first attempt remains the score basis. A paid plan includes the retry answer for comparison." onUpgrade={onUpgrade} />

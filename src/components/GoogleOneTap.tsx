@@ -114,10 +114,10 @@ export function GoogleOneTap() {
     return (
       <div
         role="status"
-        className="fixed inset-0 z-[70] flex flex-col items-center justify-center bg-white/80 dark:bg-zinc-950/80 backdrop-blur-sm"
+        className="fixed inset-0 z-[70] flex flex-col items-center justify-center bg-white/80 dark:bg-ink-950/80 backdrop-blur-sm"
       >
-        <div className="w-12 h-12 border-4 border-sky-500 border-t-transparent rounded-full animate-spin" />
-        <p className="mt-4 text-sm font-semibold text-slate-600 dark:text-zinc-400">Signing in with Google…</p>
+        <div className="w-12 h-12 border-4 border-brand-500 border-t-transparent rounded-full animate-spin" />
+        <p className="mt-4 text-sm font-semibold text-ink-600 dark:text-ink-400">Signing in with Google…</p>
       </div>
     );
   }
@@ -127,14 +127,14 @@ export function GoogleOneTap() {
   return (
     <div
       role="alert"
-      className="fixed top-4 inset-x-4 sm:left-auto sm:w-96 z-[70] bg-white dark:bg-zinc-900 border border-rose-200 dark:border-rose-900/50 rounded-2xl shadow-2xl p-4 flex items-start gap-3"
+      className="fixed top-4 inset-x-4 sm:left-auto sm:w-96 z-[70] bg-white dark:bg-ink-900 border border-clay-200 dark:border-clay-900/50 rounded-2xl shadow-2xl p-4 flex items-start gap-3"
     >
-      <p className="flex-1 text-sm font-semibold text-rose-600 dark:text-rose-400">
+      <p className="flex-1 text-sm font-semibold text-clay-600 dark:text-clay-400">
         {error}{" "}
         <Link
           to="/login"
           onClick={() => setError("")}
-          className="text-sky-600 dark:text-sky-400 hover:underline"
+          className="text-brand-600 dark:text-brand-400 hover:underline"
         >
           Log in
         </Link>
@@ -143,7 +143,7 @@ export function GoogleOneTap() {
         type="button"
         onClick={() => setError("")}
         aria-label="Dismiss"
-        className="text-slate-400 hover:text-slate-600 dark:hover:text-zinc-200 shrink-0"
+        className="text-ink-400 hover:text-ink-600 dark:hover:text-ink-200 shrink-0"
       >
         <X size={18} />
       </button>

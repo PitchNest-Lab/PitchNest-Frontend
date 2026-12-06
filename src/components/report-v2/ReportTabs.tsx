@@ -36,7 +36,7 @@ const ReportTabs = forwardRef(function ReportTabs<T extends string>(
       ref={ref}
       role="tablist"
       aria-label={label}
-      className="custom-scrollbar -mx-1 flex scroll-mt-24 gap-1 overflow-x-auto overscroll-x-contain border-b border-slate-200 px-1 dark:border-zinc-800"
+      className="custom-scrollbar -mx-1 flex scroll-mt-24 gap-1 overflow-x-auto overscroll-x-contain border-b border-ink-200 px-1 dark:border-ink-800"
     >
       {tabs.map((tab, index) => {
         const selected = tab.id === active;
@@ -53,10 +53,10 @@ const ReportTabs = forwardRef(function ReportTabs<T extends string>(
             onClick={() => onSelect(tab.id, 'pointer')}
             onKeyDown={(event) => onKeyDown(event, index)}
             className={cn(
-              'relative shrink-0 whitespace-nowrap rounded-t-lg px-3 py-3 text-sm transition focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sky-500 sm:px-4',
+              'relative shrink-0 whitespace-nowrap rounded-t-lg px-3 py-3 text-sm transition focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-500 sm:px-4',
               selected
-                ? 'font-bold text-slate-950 after:absolute after:inset-x-3 after:-bottom-px after:h-[3px] after:rounded-full after:bg-accent-strong dark:text-white dark:after:bg-accent'
-                : 'font-semibold text-slate-500 hover:text-slate-800 dark:text-zinc-400 dark:hover:text-zinc-200',
+                ? 'font-bold text-ink-950 after:absolute after:inset-x-3 after:-bottom-px after:h-[3px] after:rounded-full after:bg-accent-strong dark:text-white dark:after:bg-accent'
+                : 'font-semibold text-ink-500 hover:text-ink-800 dark:text-ink-400 dark:hover:text-ink-200',
             )}
           >
             {tab.label}

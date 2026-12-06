@@ -103,32 +103,32 @@ export default function DeleteAccount() {
       </p>
 
       {success ? (
-        <div className="mt-8 p-6 rounded-2xl bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300">
+        <div className="mt-8 p-6 rounded-2xl bg-positive-50 dark:bg-positive-900/20 border border-positive-200 dark:border-positive-800 text-positive-800 dark:text-positive-300">
           <p className="font-bold">Your account has been deleted.</p>
           <p className="text-sm mt-2">Redirecting you to the home page…</p>
         </div>
       ) : (
         <form onSubmit={handleDelete} className="mt-8 space-y-5 not-prose">
-          <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 flex gap-3">
-            <AlertTriangle className="text-amber-600 shrink-0 mt-0.5" size={20} />
-            <p className="text-sm text-amber-900 dark:text-amber-200">
+          <div className="p-4 rounded-xl bg-spot-50 dark:bg-spot-900/20 border border-spot-200 dark:border-spot-800 flex gap-3">
+            <AlertTriangle className="text-spot-600 shrink-0 mt-0.5" size={20} />
+            <p className="text-sm text-spot-900 dark:text-spot-200">
               This action is <strong>permanent</strong> and cannot be undone.
             </p>
           </div>
 
           {error && (
-            <div id="delete-account-error" role="alert" className="p-3 rounded-xl bg-rose-50 dark:bg-rose-900/20 border border-rose-200 text-rose-700 dark:text-rose-300 text-sm font-medium">
+            <div id="delete-account-error" role="alert" className="p-3 rounded-xl bg-clay-50 dark:bg-clay-900/20 border border-clay-200 text-clay-700 dark:text-clay-300 text-sm font-medium">
               {error}
             </div>
           )}
 
           {token && user ? (
-            <p className="text-sm text-slate-600 dark:text-zinc-400">
+            <p className="text-sm text-ink-600 dark:text-ink-400">
               Signed in as <strong>{user.email}</strong>
             </p>
           ) : (
             <div>
-              <label htmlFor="delete-account-email" className="block text-sm font-bold text-slate-700 dark:text-zinc-300 mb-1.5">
+              <label htmlFor="delete-account-email" className="block text-sm font-bold text-ink-700 dark:text-ink-300 mb-1.5">
                 Email address
               </label>
               <input
@@ -136,7 +136,7 @@ export default function DeleteAccount() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-sm"
+                className="w-full px-4 py-3 rounded-xl border border-ink-200 dark:border-ink-700 bg-white dark:bg-ink-900 text-sm"
                 placeholder="you@startup.com"
                 autoComplete="email"
                 aria-describedby={error ? 'delete-account-error' : undefined}
@@ -146,7 +146,7 @@ export default function DeleteAccount() {
           )}
 
           {user?.authProvider !== 'google' && <div>
-            <label htmlFor="delete-account-password" className="block text-sm font-bold text-slate-700 dark:text-zinc-300 mb-1.5">
+            <label htmlFor="delete-account-password" className="block text-sm font-bold text-ink-700 dark:text-ink-300 mb-1.5">
               Password
             </label>
             <input
@@ -154,7 +154,7 @@ export default function DeleteAccount() {
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-sm"
+              className="w-full px-4 py-3 rounded-xl border border-ink-200 dark:border-ink-700 bg-white dark:bg-ink-900 text-sm"
               placeholder="Your account password"
               required={!googleCredential}
               autoComplete="current-password"
@@ -164,11 +164,11 @@ export default function DeleteAccount() {
 
           {(user?.authProvider === 'google' || !token) && (
             <div className="space-y-2">
-              <p className="text-sm font-bold text-slate-700 dark:text-zinc-300">
+              <p className="text-sm font-bold text-ink-700 dark:text-ink-300">
                 {googleCredential ? 'Google account confirmed' : 'Confirm with Google'}
               </p>
               {googleCredential ? (
-                <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
+                <div className="rounded-xl border border-positive-200 bg-positive-50 px-4 py-3 text-sm text-positive-700">
                   Identity confirmed. Submit below to permanently delete the account.
                 </div>
               ) : (
@@ -189,9 +189,9 @@ export default function DeleteAccount() {
               type="checkbox"
               checked={confirmed}
               onChange={(e) => setConfirmed(e.target.checked)}
-              className="mt-1 rounded border-slate-300"
+              className="mt-1 rounded border-ink-300"
             />
-            <span className="text-sm text-slate-600 dark:text-zinc-400">
+            <span className="text-sm text-ink-600 dark:text-ink-400">
               I understand that my account and associated data will be permanently deleted.
             </span>
           </label>
@@ -200,7 +200,7 @@ export default function DeleteAccount() {
             type="submit"
             disabled={isSubmitting}
             aria-label={isSubmitting ? 'Deleting account' : 'Delete my account permanently'}
-            className="w-full py-3.5 bg-rose-600 hover:bg-rose-700 disabled:opacity-50 text-white font-bold rounded-xl flex items-center justify-center gap-2 transition-colors"
+            className="w-full py-3.5 bg-clay-600 hover:bg-clay-700 disabled:opacity-50 text-white font-bold rounded-xl flex items-center justify-center gap-2 transition-colors"
           >
             {isSubmitting ? (
               <><Loader2 className="animate-spin" size={18} aria-hidden="true" /><span className="sr-only">Deleting account</span></>
@@ -212,9 +212,9 @@ export default function DeleteAccount() {
           </button>
 
           {!token && (
-            <p className="text-xs text-slate-500 text-center">
+            <p className="text-xs text-ink-500 text-center">
               Or{' '}
-              <Link to="/login" className="text-sky-600 font-bold hover:underline">
+              <Link to="/login" className="text-brand-600 font-bold hover:underline">
                 sign in
               </Link>{' '}
               and use Settings → Account → Delete Account.

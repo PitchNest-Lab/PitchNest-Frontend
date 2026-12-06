@@ -101,21 +101,21 @@ export function ChallengePromo() {
 
   return (
     <div
-      className="fixed inset-0 z-[55] flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[55] flex items-center justify-center bg-ink-950/70 p-4 backdrop-blur-sm"
       onClick={() => setOpen(false)}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="challenge-promo-title"
-        className="relative flex max-h-[92vh] w-full max-w-md flex-col overflow-hidden rounded-3xl bg-white shadow-2xl dark:bg-zinc-900"
+        className="relative flex max-h-[92vh] w-full max-w-md flex-col overflow-hidden rounded-3xl bg-white shadow-2xl dark:bg-ink-900"
         onClick={(event) => event.stopPropagation()}
       >
         <button
           type="button"
           onClick={() => setOpen(false)}
           aria-label="Close"
-          className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-slate-950/60 text-white transition hover:bg-slate-950/80"
+          className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-ink-950/60 text-white transition hover:bg-ink-950/80"
         >
           <X size={18} />
         </button>
@@ -136,12 +136,12 @@ export function ChallengePromo() {
             </div>
           )}
         </button>
-        <div className="shrink-0 border-t border-slate-100 p-4 dark:border-zinc-800">
-          <p id="challenge-promo-title" className="text-sm font-extrabold text-slate-950 dark:text-white">
+        <div className="shrink-0 border-t border-ink-100 p-4 dark:border-ink-800">
+          <p id="challenge-promo-title" className="text-sm font-extrabold text-ink-950 dark:text-white">
             {promo.title} · {formatPrize(promo.prizePool, promo.prizeCurrency)} in prizes
           </p>
           {deadline && (
-            <p className="mt-0.5 flex items-center gap-1.5 text-xs text-slate-500 dark:text-zinc-400">
+            <p className="mt-0.5 flex items-center gap-1.5 text-xs text-ink-500 dark:text-ink-400">
               <CalendarDays size={13} />
               {promo.phase === "upcoming" ? "Opening soon" : `Enter by ${deadline}`}
             </p>

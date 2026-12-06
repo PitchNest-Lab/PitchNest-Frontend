@@ -30,15 +30,15 @@ export function HostedChallengeCard({ item, variant = "compact" }: { item: Hoste
   return (
     <article
       className={cn(
-        "relative flex h-full flex-col overflow-hidden rounded-2xl border bg-white dark:bg-zinc-900",
-        "border-indigo-200 shadow-lg shadow-indigo-500/5 dark:border-indigo-900/60",
+        "relative flex h-full flex-col overflow-hidden rounded-2xl border bg-white dark:bg-ink-900",
+        "border-brand-200 shadow-lg shadow-brand-500/5 dark:border-brand-900/60",
         featured && "sm:flex-row",
       )}
     >
       <Link
         to={href}
         className={cn(
-          "block shrink-0 bg-gradient-to-br from-indigo-700 to-sky-600",
+          "block shrink-0 bg-gradient-to-br from-brand-700 to-brand-600",
           featured ? "sm:w-[46%] lg:w-[42%]" : "",
         )}
         aria-label={`Open the ${item.title}`}
@@ -64,33 +64,33 @@ export function HostedChallengeCard({ item, variant = "compact" }: { item: Hoste
           <span className="inline-flex items-center gap-1 rounded-full bg-accent-soft px-2.5 py-0.5 text-[11px] font-bold text-accent-text dark:bg-accent/15 dark:text-accent">
             <ShieldCheck size={12} /> Hosted by PitchNest
           </span>
-          <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300">
+          <span className="rounded-full bg-brand-50 px-2.5 py-0.5 text-[11px] font-bold text-brand-700 dark:bg-brand-950/40 dark:text-brand-300">
             Pitch competition
           </span>
           <span
             className={cn(
               "rounded-full px-2.5 py-0.5 text-[11px] font-bold",
-              open ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300"
-                : challenge.phase === "upcoming" ? "bg-sky-50 text-sky-700 dark:bg-sky-500/10 dark:text-sky-300"
-                : "bg-slate-100 text-slate-500 dark:bg-zinc-800 dark:text-zinc-400",
+              open ? "bg-positive-50 text-positive-700 dark:bg-positive-500/10 dark:text-positive-300"
+                : challenge.phase === "upcoming" ? "bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-300"
+                : "bg-ink-100 text-ink-500 dark:bg-ink-800 dark:text-ink-400",
             )}
           >
             {PHASE_LABELS[challenge.phase]}
           </span>
         </div>
-        <h2 className={cn("mt-3 font-extrabold text-slate-950 dark:text-white", featured ? "text-xl sm:text-2xl" : "text-base")}>{item.title}</h2>
-        <p className="mt-0.5 text-xs font-semibold text-slate-500 dark:text-zinc-400">by {item.organizer}</p>
-        {challenge.tagline && <p className="mt-2 text-sm font-bold text-indigo-700 dark:text-indigo-300">{challenge.tagline}</p>}
-        {featured && item.summary && <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-zinc-300">{item.summary}</p>}
+        <h2 className={cn("mt-3 font-extrabold text-ink-950 dark:text-white", featured ? "text-xl sm:text-2xl" : "text-base")}>{item.title}</h2>
+        <p className="mt-0.5 text-xs font-semibold text-ink-500 dark:text-ink-400">by {item.organizer}</p>
+        {challenge.tagline && <p className="mt-2 text-sm font-bold text-brand-700 dark:text-brand-300">{challenge.tagline}</p>}
+        {featured && item.summary && <p className="mt-2 text-sm leading-relaxed text-ink-600 dark:text-ink-300">{item.summary}</p>}
 
         <dl className="mt-4 grid grid-cols-2 gap-3">
-          <div className="rounded-xl bg-slate-50 p-3 dark:bg-zinc-800/60">
-            <dt className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Prize pool</dt>
-            <dd className="mt-0.5 text-lg font-extrabold text-slate-950 dark:text-white">{formatPrize(challenge.prizePool, challenge.prizeCurrency)}</dd>
+          <div className="rounded-xl bg-ink-50 p-3 dark:bg-ink-800/60">
+            <dt className="text-[10px] font-bold uppercase tracking-wider text-ink-400">Prize pool</dt>
+            <dd className="mt-0.5 text-lg font-extrabold text-ink-950 dark:text-white">{formatPrize(challenge.prizePool, challenge.prizeCurrency)}</dd>
           </div>
-          <div className="rounded-xl bg-slate-50 p-3 dark:bg-zinc-800/60">
-            <dt className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Deadline</dt>
-            <dd className="mt-0.5 flex items-center gap-1 text-xs font-bold text-slate-700 dark:text-zinc-200">
+          <div className="rounded-xl bg-ink-50 p-3 dark:bg-ink-800/60">
+            <dt className="text-[10px] font-bold uppercase tracking-wider text-ink-400">Deadline</dt>
+            <dd className="mt-0.5 flex items-center gap-1 text-xs font-bold text-ink-700 dark:text-ink-200">
               <CalendarDays size={13} className="shrink-0" /> <span>{deadlineLabel(item) || "To be announced"}</span>
             </dd>
           </div>

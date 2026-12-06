@@ -92,12 +92,12 @@ const ModeCard = ({ title, icon: Icon, active, onClick }: { title: string, icon:
     type="button" onClick={onClick}
     className={cn(
       "flex-1 p-3 sm:p-4 rounded-2xl border-2 transition-all flex flex-col items-center justify-center gap-1.5 text-center group h-20 sm:h-24 relative",
-      active ? "border-sky-500 bg-sky-50 dark:bg-sky-500/10 shadow-sm" : "border-slate-100 dark:border-zinc-800 hover:border-slate-200 dark:hover:border-zinc-700 bg-white dark:bg-zinc-900"
+      active ? "border-brand-500 bg-brand-50 dark:bg-brand-500/10 shadow-sm" : "border-ink-100 dark:border-ink-800 hover:border-ink-200 dark:hover:border-ink-700 bg-white dark:bg-ink-900"
     )}
   >
-    <Icon size={18} className={active ? "text-sky-500" : "text-slate-400 dark:text-zinc-500"} />
-    <span className={cn("text-[10px] sm:text-[11px] font-bold uppercase tracking-wider", active ? "text-sky-900 dark:text-sky-400" : "text-slate-600 dark:text-zinc-400")}>{title}</span>
-    {active && <CheckCircle2 size={12} className="absolute top-2 right-2 text-sky-500" />}
+    <Icon size={18} className={active ? "text-brand-500" : "text-ink-400 dark:text-ink-500"} />
+    <span className={cn("text-[10px] sm:text-[11px] font-bold uppercase tracking-wider", active ? "text-brand-900 dark:text-brand-400" : "text-ink-600 dark:text-ink-400")}>{title}</span>
+    {active && <CheckCircle2 size={12} className="absolute top-2 right-2 text-brand-500" />}
   </button>
 );
 
@@ -546,17 +546,17 @@ export default function PrePitchSetup() {
       />
       <div className="flex items-center justify-between shrink-0 mb-6 mt-2 lg:mt-0">
         <div>
-          <h1 className="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-zinc-100">Pre-Pitch Configuration</h1>
+          <h1 className="text-2xl md:text-3xl font-extrabold text-ink-900 dark:text-ink-100">Pre-Pitch Configuration</h1>
         </div>
-        <div className="flex items-center gap-2 px-3 py-1.5 bg-slate-100 dark:bg-zinc-800 rounded-lg text-xs font-bold text-slate-500">
+        <div className="flex items-center gap-2 px-3 py-1.5 bg-ink-100 dark:bg-ink-800 rounded-lg text-xs font-bold text-ink-500">
           <Clock size={14} /> {duration} Min Session
         </div>
       </div>
 
       {repitch && (
-        <div className="shrink-0 mb-6 px-4 py-3 bg-sky-50 dark:bg-sky-900/10 border border-sky-200 dark:border-sky-900/40 rounded-xl text-sm font-medium text-slate-700 dark:text-zinc-300 flex items-center gap-2 flex-wrap">
-          <span className="font-extrabold text-sky-600 dark:text-sky-400">Re-pitching {repitch.config?.businessName || 'your startup'}</span>
-          <span className="text-slate-400">·</span>
+        <div className="shrink-0 mb-6 px-4 py-3 bg-brand-50 dark:bg-brand-900/10 border border-brand-200 dark:border-brand-900/40 rounded-xl text-sm font-medium text-ink-700 dark:text-ink-300 flex items-center gap-2 flex-wrap">
+          <span className="font-extrabold text-brand-600 dark:text-brand-400">Re-pitching {repitch.config?.businessName || 'your startup'}</span>
+          <span className="text-ink-400">·</span>
           {typeof repitch.previousSession?.overallScore === 'number'
             ? <span>previous score {repitch.previousSession.overallScore}/100 (v1) — the panel will remember your last attempt.</span>
             : <span>same setup as your last attempt.</span>}
@@ -568,8 +568,8 @@ export default function PrePitchSetup() {
         <div className={cn(
           "shrink-0 mb-6 px-4 py-3 border rounded-xl text-sm font-medium flex items-center gap-x-3 gap-y-2 flex-wrap",
           freeLeft > 0
-            ? "bg-sky-50 dark:bg-sky-900/10 border-sky-200 dark:border-sky-900/40 text-slate-700 dark:text-zinc-300"
-            : "bg-amber-50 dark:bg-amber-900/10 border-amber-200 dark:border-amber-900/40 text-amber-800 dark:text-amber-200",
+            ? "bg-brand-50 dark:bg-brand-900/10 border-brand-200 dark:border-brand-900/40 text-ink-700 dark:text-ink-300"
+            : "bg-spot-50 dark:bg-spot-900/10 border-spot-200 dark:border-spot-900/40 text-spot-800 dark:text-spot-200",
         )}>
           <Clock size={14} className="shrink-0" />
           <span className="flex-1 min-w-48">
@@ -577,7 +577,7 @@ export default function PrePitchSetup() {
               ? <>Free plan: <strong>{freeLeft} of {freeSessions.limit} sessions left</strong> · {FREE_SESSION_MINUTES} minutes each</>
               : <>You've used your {freeSessions.limit} free sessions. Subscribe, or get a 1-week pass, to keep practising.</>}
           </span>
-          <Link to="/pricing" className="font-bold text-sky-700 dark:text-sky-300 underline-offset-4 hover:underline">
+          <Link to="/pricing" className="font-bold text-brand-700 dark:text-brand-300 underline-offset-4 hover:underline">
             {freeLeft > 0 ? 'See plans' : 'Choose a plan'}
           </Link>
         </div>
@@ -586,7 +586,7 @@ export default function PrePitchSetup() {
       {/* Req 14: a pitch that has used all its attempts is read/replay/report-only.
           The server decides (canStartNewAttempt); this banner is its message. */}
       {attemptState && !attemptState.canStartNewAttempt && (
-        <div className="shrink-0 mb-6 px-4 py-3 bg-rose-50 dark:bg-rose-900/10 border border-rose-200 dark:border-rose-900/40 rounded-xl text-sm font-medium text-rose-700 dark:text-rose-300 flex items-center gap-2">
+        <div className="shrink-0 mb-6 px-4 py-3 bg-clay-50 dark:bg-clay-900/10 border border-clay-200 dark:border-clay-900/40 rounded-xl text-sm font-medium text-clay-700 dark:text-clay-300 flex items-center gap-2">
           <Lock size={14} className="shrink-0" />
           <span>
             This pitch has used all {attemptState.maxAttempts} attempts. Its
@@ -602,14 +602,14 @@ export default function PrePitchSetup() {
         <div className="lg:col-span-8 flex flex-col gap-6 lg:overflow-y-auto pr-0 lg:pr-2 custom-scrollbar">
 
           {programsLoaded && programs.length > 0 && (
-            <div className="shrink-0 rounded-3xl border border-indigo-200 bg-indigo-50/60 p-4 dark:border-indigo-900/60 dark:bg-indigo-950/20 sm:p-5">
-              <label htmlFor="pitch-program" className="flex items-center gap-2 text-sm font-bold text-slate-800 dark:text-zinc-100"><Building2 size={16} className="text-indigo-600" />Assign this pitch session to a program</label>
-              <select id="pitch-program" value={selectedProgramId} onChange={(event) => { setSelectedProgramId(event.target.value); setShareProgramReplay(false); }} className="mt-3 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-800 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white">
+            <div className="shrink-0 rounded-3xl border border-brand-200 bg-brand-50/60 p-4 dark:border-brand-900/60 dark:bg-brand-950/20 sm:p-5">
+              <label htmlFor="pitch-program" className="flex items-center gap-2 text-sm font-bold text-ink-800 dark:text-ink-100"><Building2 size={16} className="text-brand-600" />Assign this pitch session to a program</label>
+              <select id="pitch-program" value={selectedProgramId} onChange={(event) => { setSelectedProgramId(event.target.value); setShareProgramReplay(false); }} className="mt-3 w-full rounded-xl border border-ink-200 bg-white px-3 py-2.5 text-sm text-ink-800 dark:border-ink-700 dark:bg-ink-900 dark:text-white">
                 <option value="">Personal practice (private)</option>
                 {programs.map((program) => <option key={program.membershipId} value={program.organizationId}>{program.organizationName}{program.cohort ? ` · ${program.cohort}` : ''}</option>)}
               </select>
-              <p className="mt-2 text-xs leading-relaxed text-slate-500 dark:text-zinc-400">Choosing an organization shares this session’s scores, title, date, mode, industry and funding stage with its dashboard while you are a member. Your answers, the written AI feedback, transcripts and saved decks stay private. The recording is shared only if you also tick the box below. You can stop sharing later from the session’s report.</p>
-              <label className={`mt-3 flex items-start gap-2 text-xs leading-relaxed text-slate-600 dark:text-zinc-300 ${selectedProgramId ? 'cursor-pointer' : 'opacity-60'}`}>
+              <p className="mt-2 text-xs leading-relaxed text-ink-500 dark:text-ink-400">Choosing an organization shares this session’s scores, title, date, mode, industry and funding stage with its dashboard while you are a member. Your answers, the written AI feedback, transcripts and saved decks stay private. The recording is shared only if you also tick the box below. You can stop sharing later from the session’s report.</p>
+              <label className={`mt-3 flex items-start gap-2 text-xs leading-relaxed text-ink-600 dark:text-ink-300 ${selectedProgramId ? 'cursor-pointer' : 'opacity-60'}`}>
                 <input type="checkbox" checked={shareProgramReplay} disabled={!selectedProgramId} onChange={(event) => setShareProgramReplay(event.target.checked)} className="mt-0.5" />
                 <span>Share this recording with {programs.find((program) => String(program.organizationId) === selectedProgramId)?.organizationName || "the selected organization"}. This is optional and applies only to this session.</span>
               </label>
@@ -617,17 +617,17 @@ export default function PrePitchSetup() {
           )}
           
           {(businesses.length > 0 || selectedBusinessId || bridgeError) && (
-            <div className="bg-white dark:bg-zinc-900 p-4 sm:p-5 rounded-3xl border border-slate-200 dark:border-zinc-800 shadow-sm shrink-0 space-y-3">
+            <div className="bg-white dark:bg-ink-900 p-4 sm:p-5 rounded-3xl border border-ink-200 dark:border-ink-800 shadow-sm shrink-0 space-y-3">
               {(businesses.length > 0 || selectedBusinessId) && (
                 <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
-                  <label htmlFor="practice-business" className="text-xs font-bold text-slate-700 dark:text-zinc-300 flex items-center gap-1.5 shrink-0">
-                    <Building2 size={14} className="text-sky-500" /> Practise for
+                  <label htmlFor="practice-business" className="text-xs font-bold text-ink-700 dark:text-ink-300 flex items-center gap-1.5 shrink-0">
+                    <Building2 size={14} className="text-brand-500" /> Practise for
                   </label>
                   <select
                     id="practice-business"
                     value={selectedBusinessId}
                     onChange={(event) => chooseBusiness(event.target.value)}
-                    className="w-full sm:flex-1 px-3 py-2 text-sm bg-slate-50 dark:bg-zinc-800 border rounded-xl dark:border-zinc-700 text-slate-700 dark:text-zinc-300 focus:outline-none focus:ring-2 focus:ring-sky-500/20"
+                    className="w-full sm:flex-1 px-3 py-2 text-sm bg-ink-50 dark:bg-ink-800 border rounded-xl dark:border-ink-700 text-ink-700 dark:text-ink-300 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
                   >
                     <option value="">No business (quick practice)</option>
                     {businesses.map((business) => (
@@ -643,8 +643,8 @@ export default function PrePitchSetup() {
               {selectedBusinessId && (
                 <>
                   <div className="space-y-1.5">
-                    <label htmlFor="practice-question" className="text-xs font-bold text-slate-700 dark:text-zinc-300 flex items-center gap-1.5">
-                      <MessageSquareQuote size={14} className="text-sky-500" /> Question to practise (optional)
+                    <label htmlFor="practice-question" className="text-xs font-bold text-ink-700 dark:text-ink-300 flex items-center gap-1.5">
+                      <MessageSquareQuote size={14} className="text-brand-500" /> Question to practise (optional)
                     </label>
                     <textarea
                       id="practice-question"
@@ -653,23 +653,23 @@ export default function PrePitchSetup() {
                       maxLength={PRACTICE_QUESTION_MAX}
                       rows={2}
                       placeholder="e.g. How will you reach your next 100 customers?"
-                      className="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-zinc-800 border rounded-xl resize-none dark:border-zinc-700 dark:text-zinc-100"
+                      className="w-full px-3 py-2 text-sm bg-ink-50 dark:bg-ink-800 border rounded-xl resize-none dark:border-ink-700 dark:text-ink-100"
                     />
                     {currentMode === 'solo' && practiceQuestion.trim() && (
-                      <p className="text-[11px] text-amber-600 dark:text-amber-400">
+                      <p className="text-[11px] text-spot-600 dark:text-spot-400">
                         Solo sessions have no live AI, so this question is only asked in Coach or Panel mode.
                       </p>
                     )}
                   </div>
-                  <p className="flex items-start gap-2 text-[11px] leading-relaxed text-slate-500 dark:text-zinc-400">
-                    <ShieldCheck size={13} className="mt-0.5 shrink-0 text-emerald-500" />
+                  <p className="flex items-start gap-2 text-[11px] leading-relaxed text-ink-500 dark:text-ink-400">
+                    <ShieldCheck size={13} className="mt-0.5 shrink-0 text-positive-500" />
                     Private personal session. Your report, transcript and recording stay private and never appear on your public profile.
                   </p>
                 </>
               )}
 
               {bridgeError && (
-                <p role="alert" className="text-xs font-medium text-rose-600 dark:text-rose-400">{bridgeError}</p>
+                <p role="alert" className="text-xs font-medium text-clay-600 dark:text-clay-400">{bridgeError}</p>
               )}
             </div>
           )}
@@ -681,24 +681,24 @@ export default function PrePitchSetup() {
           </div>
 
           {currentMode !== 'solo' && (
-            <div className="flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+            <div className="flex items-center justify-between gap-4 rounded-2xl border border-ink-200 bg-white p-4 shadow-sm dark:border-ink-800 dark:bg-ink-900">
               <div>
-                <p id="practice-hints-label" className="font-semibold text-slate-800 dark:text-zinc-100">Practice hints</p>
-                <p className="mt-1 max-w-xl text-xs leading-relaxed text-slate-500 dark:text-zinc-400">Optional guidance between questions. Hints are recorded when shown and never change your score or provide a model answer.</p>
+                <p id="practice-hints-label" className="font-semibold text-ink-800 dark:text-ink-100">Practice hints</p>
+                <p className="mt-1 max-w-xl text-xs leading-relaxed text-ink-500 dark:text-ink-400">Optional guidance between questions. Hints are recorded when shown and never change your score or provide a model answer.</p>
               </div>
               <Switch.Root
                 checked={tipsEnabled}
                 onCheckedChange={(checked) => setValue('tipsEnabled', checked, { shouldDirty: true })}
                 aria-labelledby="practice-hints-label"
                 aria-label="Practice hints"
-                className="h-6 w-11 shrink-0 rounded-full bg-slate-300 transition-colors data-[state=checked]:bg-sky-600 dark:bg-zinc-700"
+                className="h-6 w-11 shrink-0 rounded-full bg-ink-300 transition-colors data-[state=checked]:bg-brand-600 dark:bg-ink-700"
               >
                 <Switch.Thumb className="block h-5 w-5 translate-x-0.5 rounded-full bg-white shadow transition-transform data-[state=checked]:translate-x-5" />
               </Switch.Root>
             </div>
           )}
 
-          <div className="bg-white dark:bg-zinc-900 p-4 sm:p-6 rounded-3xl border border-slate-200 dark:border-zinc-800 shadow-sm shrink-0">
+          <div className="bg-white dark:bg-ink-900 p-4 sm:p-6 rounded-3xl border border-ink-200 dark:border-ink-800 shadow-sm shrink-0">
             {/* Two columns, each select stacked full-width inside its column:
                 the old three columns of side-by-side selects squeezed each one
                 to a few characters ("SaaS &", "Pre-S", "10 mi"). At lg the
@@ -707,20 +707,20 @@ export default function PrePitchSetup() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-4">
               <div className="space-y-1.5 col-span-1 sm:col-span-2 lg:col-span-1 xl:col-span-2">
                 <div className="flex justify-between">
-                  <label className="text-xs font-bold text-slate-700 dark:text-zinc-300 flex items-center gap-1.5"><Briefcase size={14} className="text-sky-500"/> Startup Name</label>
-                  {errors.businessName && <span className="text-[10px] text-rose-500 font-bold">{errors.businessName.message}</span>}
+                  <label className="text-xs font-bold text-ink-700 dark:text-ink-300 flex items-center gap-1.5"><Briefcase size={14} className="text-brand-500"/> Startup Name</label>
+                  {errors.businessName && <span className="text-[10px] text-clay-500 font-bold">{errors.businessName.message}</span>}
                 </div>
-                <input {...register('businessName')} type="text" placeholder="e.g. PitchNest AI" className={cn("w-full px-3 py-2 text-sm bg-slate-50 dark:bg-zinc-800 border rounded-xl focus:ring-2 focus:ring-sky-500/20 dark:border-zinc-700 dark:text-zinc-100", errors.businessName && "border-rose-300 focus:ring-rose-500/20")} />
+                <input {...register('businessName')} type="text" placeholder="e.g. PitchNest AI" className={cn("w-full px-3 py-2 text-sm bg-ink-50 dark:bg-ink-800 border rounded-xl focus:ring-2 focus:ring-brand-500/20 dark:border-ink-700 dark:text-ink-100", errors.businessName && "border-clay-300 focus:ring-clay-500/20")} />
               </div>
               <div className="space-y-1.5 col-span-1">
-                <label className="text-xs font-bold text-slate-700 dark:text-zinc-300 flex items-center gap-1.5"><AlignLeft size={14} className="text-sky-500"/> Industry & Persona</label>
+                <label className="text-xs font-bold text-ink-700 dark:text-ink-300 flex items-center gap-1.5"><AlignLeft size={14} className="text-brand-500"/> Industry & Persona</label>
                 <div className="flex flex-col gap-2">
-                  <select {...register('industry')} className="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-zinc-800 border rounded-xl dark:border-zinc-700 text-slate-700 dark:text-zinc-300 focus:outline-none focus:ring-2 focus:ring-sky-500/20">
+                  <select {...register('industry')} className="w-full px-3 py-2 text-sm bg-ink-50 dark:bg-ink-800 border rounded-xl dark:border-ink-700 text-ink-700 dark:text-ink-300 focus:outline-none focus:ring-2 focus:ring-brand-500/20">
                     {withCurrent(INDUSTRY_OPTIONS, industryValue).map((option) => (
                       <option key={option} value={option}>{option}</option>
                     ))}
                   </select>
-                  <select {...register('investorArchetype')} className="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-zinc-800 border rounded-xl dark:border-zinc-700 text-slate-700 dark:text-zinc-300 focus:outline-none focus:ring-2 focus:ring-sky-500/20">
+                  <select {...register('investorArchetype')} className="w-full px-3 py-2 text-sm bg-ink-50 dark:bg-ink-800 border rounded-xl dark:border-ink-700 text-ink-700 dark:text-ink-300 focus:outline-none focus:ring-2 focus:ring-brand-500/20">
                     <option value="Seed Stage - Venture Capital">Seed VC</option>
                     <option value="Angel Investor Group">Angel Group</option>
                     <option value="Growth Stage - Venture Capital">Growth Fund</option>
@@ -732,15 +732,15 @@ export default function PrePitchSetup() {
                     <option value="ESG & Impact Investor">ESG & Impact Investor</option>
                     <option value="Demo Presentation">Demo Presentation</option>
                   </select>
-                  <p className="text-[10px] leading-relaxed text-slate-500 dark:text-zinc-500">
+                  <p className="text-[10px] leading-relaxed text-ink-500 dark:text-ink-500">
                     All panel personas are simulated practice styles and are not affiliated with or endorsed by any investor, fund, accelerator, program or show.
                   </p>
                 </div>
               </div>
               <div className="space-y-1.5 col-span-1">
-                <label className="text-xs font-bold text-slate-700 dark:text-zinc-300 flex items-center gap-1.5"><Clock size={14} className="text-sky-500"/> Funding & Duration</label>
+                <label className="text-xs font-bold text-ink-700 dark:text-ink-300 flex items-center gap-1.5"><Clock size={14} className="text-brand-500"/> Funding & Duration</label>
                 <div className="flex flex-col gap-2">
-                  <select {...register('fundingStage')} className="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-zinc-800 border rounded-xl dark:border-zinc-700 text-slate-700 dark:text-zinc-300 focus:outline-none focus:ring-2 focus:ring-sky-500/20">
+                  <select {...register('fundingStage')} className="w-full px-3 py-2 text-sm bg-ink-50 dark:bg-ink-800 border rounded-xl dark:border-ink-700 text-ink-700 dark:text-ink-300 focus:outline-none focus:ring-2 focus:ring-brand-500/20">
                     {withCurrent(STAGE_OPTIONS, fundingStageValue).map((option) => (
                       <option key={option} value={option}>{option}</option>
                     ))}
@@ -766,7 +766,7 @@ export default function PrePitchSetup() {
                       }
                       setValue('duration', mins, { shouldValidate: true });
                     }}
-                    className="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-zinc-800 border rounded-xl dark:border-zinc-700 text-slate-700 dark:text-zinc-300 focus:outline-none focus:ring-2 focus:ring-sky-500/20"
+                    className="w-full px-3 py-2 text-sm bg-ink-50 dark:bg-ink-800 border rounded-xl dark:border-ink-700 text-ink-700 dark:text-ink-300 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
                   >
                     {durationOptions.map((mins) => {
                       const locked = !allowedDurations.includes(mins);
@@ -781,22 +781,22 @@ export default function PrePitchSetup() {
               </div>
               <div className="space-y-1.5 col-span-1 sm:col-span-2 lg:col-span-1 xl:col-span-2">
                 <div className="flex justify-between">
-                  <label className="text-xs font-bold text-slate-700 dark:text-zinc-300">Elevator Pitch</label>
-                  {errors.description && <span className="text-[10px] text-rose-500 font-bold">{errors.description.message}</span>}
+                  <label className="text-xs font-bold text-ink-700 dark:text-ink-300">Elevator Pitch</label>
+                  {errors.description && <span className="text-[10px] text-clay-500 font-bold">{errors.description.message}</span>}
                 </div>
-                <textarea {...register('description')} placeholder="What do you do? (Min 10 characters)" rows={2} className={cn("w-full px-3 py-2 text-sm bg-slate-50 dark:bg-zinc-800 border rounded-xl resize-none dark:border-zinc-700 dark:text-zinc-100", errors.description && "border-rose-300 focus:ring-rose-500/20")} />
+                <textarea {...register('description')} placeholder="What do you do? (Min 10 characters)" rows={2} className={cn("w-full px-3 py-2 text-sm bg-ink-50 dark:bg-ink-800 border rounded-xl resize-none dark:border-ink-700 dark:text-ink-100", errors.description && "border-clay-300 focus:ring-clay-500/20")} />
               </div>
             </div>
           </div>
 
-          <div className="bg-white dark:bg-zinc-900 p-4 sm:p-6 rounded-3xl border border-slate-200 dark:border-zinc-800 shadow-sm shrink-0 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
+          <div className="bg-white dark:bg-ink-900 p-4 sm:p-6 rounded-3xl border border-ink-200 dark:border-ink-800 shadow-sm shrink-0 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
             <div className="space-y-3">
-              <div className="flex justify-between text-xs font-bold text-slate-700 dark:text-zinc-300"><span>Aggressiveness</span><span className="text-sky-500">{aggressiveness}%</span></div>
-              <input type="range" {...register('aggressiveness', { valueAsNumber: true })} className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-sky-500" />
+              <div className="flex justify-between text-xs font-bold text-ink-700 dark:text-ink-300"><span>Aggressiveness</span><span className="text-brand-500">{aggressiveness}%</span></div>
+              <input type="range" {...register('aggressiveness', { valueAsNumber: true })} className="w-full h-1.5 bg-ink-200 rounded-lg appearance-none cursor-pointer accent-brand-500" />
             </div>
             <div className="space-y-3">
-              <div className="flex justify-between text-xs font-bold text-slate-700 dark:text-zinc-300"><span>Risk Appetite</span><span className="text-indigo-500">{riskAppetite}%</span></div>
-              <input type="range" {...register('riskAppetite', { valueAsNumber: true })} className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-500" />
+              <div className="flex justify-between text-xs font-bold text-ink-700 dark:text-ink-300"><span>Risk Appetite</span><span className="text-brand-500">{riskAppetite}%</span></div>
+              <input type="range" {...register('riskAppetite', { valueAsNumber: true })} className="w-full h-1.5 bg-ink-200 rounded-lg appearance-none cursor-pointer accent-brand-500" />
             </div>
           </div>
 
@@ -808,15 +808,15 @@ export default function PrePitchSetup() {
               { icon: Mic, label: 'Microphone', state: micEnabled, disabled: false, set: (c:boolean) => setValue('micEnabled', c) },
               ...(canScreenShare ? [{ icon: Monitor, label: 'Screen', state: screenShareEnabled, disabled: false, set: toggleScreenShare }] : [])
             ].map((hw, i) => (
-              <div key={i} className={cn("flex-1 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-3.5 sm:p-4 flex items-center justify-between", hw.disabled && "opacity-70")}>
+              <div key={i} className={cn("flex-1 bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-800 rounded-2xl p-3.5 sm:p-4 flex items-center justify-between", hw.disabled && "opacity-70")}>
                 <div className="flex items-center gap-3">
-                  <hw.icon size={18} className={hw.state ? "text-emerald-500" : "text-slate-400"} />
+                  <hw.icon size={18} className={hw.state ? "text-positive-500" : "text-ink-400"} />
                   <span className="text-xs font-bold">{hw.label}</span>
                 </div>
                 {hw.disabled ? (
-                  <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500 bg-slate-100 dark:bg-zinc-800 px-2 py-1 rounded-full">Coming soon</span>
+                  <span className="text-[9px] font-bold uppercase tracking-wider text-ink-400 dark:text-ink-500 bg-ink-100 dark:bg-ink-800 px-2 py-1 rounded-full">Coming soon</span>
                 ) : (
-                  <Switch.Root checked={hw.state} onCheckedChange={(checked) => hw.set(checked)} className="w-8 h-4.5 bg-slate-200 dark:bg-zinc-800 rounded-full relative data-[state=checked]:bg-emerald-500 transition-colors cursor-pointer">
+                  <Switch.Root checked={hw.state} onCheckedChange={(checked) => hw.set(checked)} className="w-8 h-4.5 bg-ink-200 dark:bg-ink-800 rounded-full relative data-[state=checked]:bg-positive-500 transition-colors cursor-pointer">
                     <Switch.Thumb className="block w-3.5 h-3.5 mt-0.5 ml-0.5 bg-white rounded-full transition-transform data-[state=checked]:translate-x-3.5" />
                   </Switch.Root>
                 )}
@@ -828,7 +828,7 @@ export default function PrePitchSetup() {
 
         {/* RIGHT COLUMN: Deck & Submit */}
         <div className="lg:col-span-4 flex flex-col gap-4 min-h-75 lg:min-h-0 min-w-0">
-          <div data-tour="setup-deck" className="flex-1 bg-slate-900 rounded-4xl p-5 md:p-6 flex flex-col text-white min-h-0 min-w-0 overflow-hidden">
+          <div data-tour="setup-deck" className="flex-1 bg-ink-900 rounded-4xl p-5 md:p-6 flex flex-col text-white min-h-0 min-w-0 overflow-hidden">
             <h3 className="text-sm font-bold uppercase tracking-widest text-white/50 mb-4 shrink-0">Select Deck</h3>
             
             <div className="flex-1 overflow-y-auto space-y-2 pr-1 custom-scrollbar min-h-35 lg:min-h-0 min-w-0">
@@ -836,8 +836,8 @@ export default function PrePitchSetup() {
                 <p className="text-xs text-white/40 text-center py-4">No decks found.</p>
               ) : (
                 availableDecks.map((deck) => (
-                  <div key={deck.id} onClick={() => deck.status !== 'DRAFT' && setSelectedDeck(deck)} className={cn("flex items-center gap-3 p-3 rounded-xl cursor-pointer transition-colors border min-w-0", selectedDeck?.id === deck.id ? "bg-sky-500/20 border-sky-500" : "border-white/10 hover:bg-white/5", deck.status === 'DRAFT' && "opacity-60 cursor-not-allowed")}>
-                    <FileText size={16} className={selectedDeck?.id === deck.id ? "text-sky-400" : "text-white/40"} />
+                  <div key={deck.id} onClick={() => deck.status !== 'DRAFT' && setSelectedDeck(deck)} className={cn("flex items-center gap-3 p-3 rounded-xl cursor-pointer transition-colors border min-w-0", selectedDeck?.id === deck.id ? "bg-brand-500/20 border-brand-500" : "border-white/10 hover:bg-white/5", deck.status === 'DRAFT' && "opacity-60 cursor-not-allowed")}>
+                    <FileText size={16} className={selectedDeck?.id === deck.id ? "text-brand-400" : "text-white/40"} />
                     <div className="flex-1 overflow-hidden min-w-0">
                       <p className="text-xs font-bold truncate">{deck.name}</p>
                       <p className="text-[9px] text-white/40">
@@ -845,9 +845,9 @@ export default function PrePitchSetup() {
                       </p>
                     </div>
                     {deck.status === 'DRAFT' ? (
-                      <Loader2 size={14} className="animate-spin text-sky-500" />
+                      <Loader2 size={14} className="animate-spin text-brand-500" />
                     ) : selectedDeck?.id === deck.id ? (
-                      <CheckCircle2 size={14} className="text-sky-500" />
+                      <CheckCircle2 size={14} className="text-brand-500" />
                     ) : null}
                   </div>
                 ))
@@ -867,7 +867,7 @@ export default function PrePitchSetup() {
                   <button
                     type="button"
                     onClick={() => setSelectedDeck(null)}
-                    className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-rose-500/30 text-xs font-bold text-rose-400/80 hover:bg-rose-500/10 hover:text-rose-400 transition-colors cursor-pointer"
+                    className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-clay-500/30 text-xs font-bold text-clay-400/80 hover:bg-clay-500/10 hover:text-clay-400 transition-colors cursor-pointer"
                   >
                     <X size={14} /> Clear
                   </button>
@@ -892,7 +892,7 @@ export default function PrePitchSetup() {
                   isSubmitting ||
                   (attemptState !== null && !attemptState.canStartNewAttempt)
                 }
-                className="w-full py-4 bg-sky-500 text-white font-bold rounded-2xl hover:bg-sky-400 transition-all flex items-center justify-center gap-2 group disabled:opacity-50 cursor-pointer"
+                className="w-full py-4 bg-brand-500 text-white font-bold rounded-2xl hover:bg-brand-400 transition-all flex items-center justify-center gap-2 group disabled:opacity-50 cursor-pointer"
               >
                 {isSubmitting ? (
                   <Loader2 className="animate-spin" size={20} />

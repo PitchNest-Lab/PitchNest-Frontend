@@ -20,7 +20,7 @@ export interface RetryState {
 function RetryError({ error }: { error: RetryState['error'] }) {
   if (!error) return null;
   return (
-    <p className="mt-3 text-sm text-amber-800 dark:text-amber-200" role="alert">
+    <p className="mt-3 text-sm text-spot-800 dark:text-spot-200" role="alert">
       {error === 'limit'
         ? 'This analysis has already been retried the maximum number of times.'
         : error === 'rate'
@@ -65,7 +65,7 @@ export function ProcessingState({ status, exchanges, mode, elapsedLong, checks, 
             <p className={cn('mt-5 text-sm', bodyText)}>
               You can leave this page. Your report will be waiting in <Link to="/archive" className={linkButton}>My Pitches</Link>.
             </p>
-            {elapsedLong && <p className="mt-2 text-sm text-amber-800 dark:text-amber-200">Taking longer than usual — we’ll keep working; check back from My Pitches.</p>}
+            {elapsedLong && <p className="mt-2 text-sm text-spot-800 dark:text-spot-200">Taking longer than usual — we’ll keep working; check back from My Pitches.</p>}
           </div>
         </div>
       </section>
@@ -80,10 +80,10 @@ function Milestone({ state, label, detail }: { state: MilestoneState; label: str
   return (
     <li className="flex items-start gap-3">
       {state === 'done'
-        ? <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+        ? <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-positive-600 dark:text-positive-400" aria-hidden="true" />
         : state === 'active'
-          ? <span className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center" aria-hidden="true"><span className="h-2.5 w-2.5 animate-pulse rounded-full bg-sky-500 motion-reduce:animate-none dark:bg-sky-400" /></span>
-          : <Circle size={18} className="mt-0.5 shrink-0 text-slate-300 dark:text-zinc-600" aria-hidden="true" />}
+          ? <span className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center" aria-hidden="true"><span className="h-2.5 w-2.5 animate-pulse rounded-full bg-brand-500 motion-reduce:animate-none dark:bg-brand-400" /></span>
+          : <Circle size={18} className="mt-0.5 shrink-0 text-ink-300 dark:text-ink-600" aria-hidden="true" />}
       <div>
         <p className={cn('text-sm', state === 'upcoming' ? mutedText : cn('font-semibold', strongText))}>
           {label}<span className="sr-only">{state === 'done' ? ' (done)' : state === 'active' ? ' (in progress)' : ' (not started)'}</span>
@@ -112,7 +112,7 @@ function ReviewedSoFar({ exchanges, mode, status, checks, onUpgrade }: { exchang
             <li key={id}>
               <ListRow exchange={exchange} mode={mode} status={status} numbering={numbering.get(id)} selected={open} priority={false} expanded={open} onClick={() => setOpenId(open ? null : id)} />
               {open && (
-                <div className="mt-2 rounded-xl border border-slate-200/80 p-4 dark:border-zinc-800">
+                <div className="mt-2 rounded-xl border border-ink-200/80 p-4 dark:border-ink-800">
                   <AnswerDetail exchange={exchange} mode={mode} status={status} numbering={numbering.get(id)} retries={[]} priority={false} checks={checks} onUpgrade={onUpgrade} bare />
                 </div>
               )}
@@ -199,7 +199,7 @@ export function SavedAnswers({ exchanges, mode }: { exchanges: Exchange[]; mode:
   return (
     <section className="card px-5 py-4">
       <Disclosure summary={`View your saved answers (${items.length})`}>
-        <ol className="divide-y divide-slate-100 dark:divide-zinc-800">
+        <ol className="divide-y divide-ink-100 dark:divide-ink-800">
           {items.map((exchange) => <SavedAnswer key={exchangeId(exchange)} exchange={exchange} title={exchangeTitle(exchange, mode, numbering.get(exchangeId(exchange)))} />)}
         </ol>
       </Disclosure>
@@ -229,9 +229,9 @@ function SavedAnswer({ exchange, title }: { exchange: Exchange; title: string })
 export function PartialNotice({ sentence, missing, retry }: { sentence: string; missing: string[]; retry: RetryState }) {
   const missingText = missing.length > 1 ? `${missing.slice(0, -1).join(', ')} and ${missing[missing.length - 1]}` : missing[0] ?? '';
   return (
-    <section aria-labelledby="partial-title" className="rounded-2xl border border-amber-200 bg-amber-50/70 p-5 dark:border-amber-900/50 dark:bg-amber-950/20" role="status">
-      <h2 id="partial-title" className="font-sans text-base font-semibold text-amber-950 dark:text-amber-100">Part of the analysis didn’t finish</h2>
-      <p className="mt-1 max-w-3xl text-sm leading-relaxed text-amber-950/80 dark:text-amber-100/80">
+    <section aria-labelledby="partial-title" className="rounded-2xl border border-spot-200 bg-spot-50/70 p-5 dark:border-spot-900/50 dark:bg-spot-950/20" role="status">
+      <h2 id="partial-title" className="font-sans text-base font-semibold text-spot-950 dark:text-spot-100">Part of the analysis didn’t finish</h2>
+      <p className="mt-1 max-w-3xl text-sm leading-relaxed text-spot-950/80 dark:text-spot-100/80">
         {sentence}
         {missingText ? ` ${missingText.charAt(0).toUpperCase()}${missingText.slice(1)} didn’t finish because of a processing problem on our side. It isn’t a judgement of your pitch.` : ''}
       </p>
@@ -240,10 +240,10 @@ export function PartialNotice({ sentence, missing, retry }: { sentence: string; 
           <button type="button" onClick={retry.onRetry} disabled={retry.busy} className="btn-primary px-5 py-2 disabled:cursor-not-allowed disabled:opacity-60">
             <RotateCcw size={15} aria-hidden="true" /> {retry.busy ? 'Starting…' : 'Retry analysis'}
           </button>
-          <p className="text-xs text-amber-950/70 dark:text-amber-100/70">Keeps the answers already reviewed and doesn’t count as a new pitch.</p>
+          <p className="text-xs text-spot-950/70 dark:text-spot-100/70">Keeps the answers already reviewed and doesn’t count as a new pitch.</p>
         </div>
       ) : (
-        <p className="mt-2 text-xs text-amber-950/70 dark:text-amber-100/70">This analysis can’t be retried again. The answers reviewed so far stay available.</p>
+        <p className="mt-2 text-xs text-spot-950/70 dark:text-spot-100/70">This analysis can’t be retried again. The answers reviewed so far stay available.</p>
       )}
       <RetryError error={retry.error} />
     </section>

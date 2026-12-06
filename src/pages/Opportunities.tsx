@@ -77,13 +77,13 @@ export default function Opportunities() {
         <form onSubmit={submitSearch}>
           <label className="relative block">
             <span className="sr-only">Search opportunities</span>
-            <Search size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+            <Search size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-400" />
             <input
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               maxLength={100}
               placeholder="Search by name, organizer or sector, then press Enter"
-              className="w-full rounded-2xl border border-slate-200 bg-white py-3 pl-10 pr-3 text-sm outline-none transition focus:border-indigo-400 focus:ring-4 focus:ring-indigo-500/10 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+              className="w-full rounded-2xl border border-ink-200 bg-white py-3 pl-10 pr-3 text-sm outline-none transition focus:border-brand-400 focus:ring-4 focus:ring-brand-500/10 dark:border-ink-700 dark:bg-ink-900 dark:text-ink-100"
             />
           </label>
         </form>
@@ -100,19 +100,19 @@ export default function Opportunities() {
                 className={cn(
                   "shrink-0 rounded-full border px-3.5 py-2 text-xs font-bold transition",
                   kind === value
-                    ? "border-indigo-600 bg-indigo-600 text-white"
-                    : "border-slate-200 bg-white text-slate-600 hover:border-indigo-200 hover:text-indigo-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300",
+                    ? "border-brand-600 bg-brand-600 text-white"
+                    : "border-ink-200 bg-white text-ink-600 hover:border-brand-200 hover:text-brand-600 dark:border-ink-800 dark:bg-ink-900 dark:text-ink-300",
                 )}
               >
                 {value ? KIND_LABELS[value] : "All types"}
               </button>
             ))}
-            <label className="ml-auto inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-600 dark:text-zinc-300">
+            <label className="ml-auto inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-ink-600 dark:text-ink-300">
               <input
                 type="checkbox"
                 checked={includeClosed}
                 onChange={(event) => setParam("closed", event.target.checked ? "1" : "")}
-                className="accent-indigo-600"
+                className="accent-brand-600"
               />
               Show recently closed
             </label>
@@ -120,20 +120,20 @@ export default function Opportunities() {
 
           <div className="mt-6" aria-live="polite">
             {status === "loading" && (
-              <p className="flex items-center gap-2 py-10 text-sm text-slate-400">
+              <p className="flex items-center gap-2 py-10 text-sm text-ink-400">
                 <Loader2 size={16} className="animate-spin" /> Loading opportunities…
               </p>
             )}
             {status === "error" && (
-              <p className="py-10 text-sm text-slate-500 dark:text-zinc-400">Opportunities couldn't load. Please try again.</p>
+              <p className="py-10 text-sm text-ink-500 dark:text-ink-400">Opportunities couldn't load. Please try again.</p>
             )}
             {status === "ready" && items.length === 0 && (
-              <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-8 text-center dark:border-zinc-800 dark:bg-zinc-900">
-                <CalendarDays size={24} className="mx-auto text-slate-300" />
-                <p className="mt-3 text-sm font-semibold text-slate-700 dark:text-zinc-200">
+              <div className="rounded-2xl border border-dashed border-ink-200 bg-white p-8 text-center dark:border-ink-800 dark:bg-ink-900">
+                <CalendarDays size={24} className="mx-auto text-ink-300" />
+                <p className="mt-3 text-sm font-semibold text-ink-700 dark:text-ink-200">
                   {kind || q ? "Nothing matches those filters right now." : "New opportunities are being curated."}
                 </p>
-                <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400">
+                <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">
                   We only list programmes we can link to an official source. Check back soon.
                 </p>
               </div>
@@ -154,7 +154,7 @@ export default function Opportunities() {
             )}
           </div>
 
-          <p className="mt-10 flex items-start justify-center gap-2 text-center text-[11px] leading-relaxed text-slate-400">
+          <p className="mt-10 flex items-start justify-center gap-2 text-center text-[11px] leading-relaxed text-ink-400">
             <Info size={13} className="mt-0.5 shrink-0" />
             PitchNest lists these opportunities to help founders find them. Unless stated, we are not affiliated with
             the organizers. Always confirm deadlines and eligibility on the official listing.

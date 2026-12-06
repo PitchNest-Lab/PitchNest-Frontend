@@ -1,254 +1,135 @@
-import React, { useEffect, useState, useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import {
-  ArrowRight, Users, ShieldCheck, FileText, Target, TrendingUp, ChevronDown, Zap,
-  Phone, Mail, Menu, X, CheckCircle2, Mic, Keyboard, Lightbulb, Lock, MessageCircle, Trophy, Clock,
+  ArrowRight, Check, ChevronDown, Clock, FileText, History, Keyboard, Lightbulb, Lock,
+  Mic, Target, Users, User, GraduationCap, ClipboardList, UserPlus, BarChart3, ShieldCheck,
 } from 'lucide-react';
 import { motion } from 'motion/react';
 import { cn } from '../lib/utils';
-import { ThemeToggle } from '../components/ThemeToggle';
 import { SmoothScroll } from '../components/landing/SmoothScroll';
 import { SectionReveal } from '../components/landing/SectionReveal';
-import { HeroWords, heroBlock, heroEase } from '../components/landing/HeroWords';
-import { HeroVisual, LivePanelPreview, ReportPreview } from '../components/landing/ProductPreviews';
-import { LogoLink, LogoMark } from '../components/Logo';
+import { AnswerReviewPreview, ConversationPreview, HeroRehearsalPreview, ReadinessPreview } from '../components/landing/Previews';
+import { ArcField } from '../components/brand/Arcs';
+import { SiteFooter, SiteHeader } from '../components/marketing/SiteChrome';
 import { getPlans } from '../lib/plans';
 import { usePublicPrice } from '../hooks/usePublicPrice';
 import { getAuthToken } from '../lib/authStorage';
+import { getScrollOffset } from '../lib/scroll';
 
-/** Rooms founders rehearse for, scrolling under the hero. */
-const ROOMS = [
-  'Pre-seed', 'Seed round', 'Series A', 'Accelerator interview', 'Demo day',
-  'Angel syndicate', 'Grant panel', 'Pitch competition', 'Corporate VC', 'Impact investor',
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+/** Questions founders meet in real rooms (illustrative, not quotes). */
+const PRESSURE_QUESTIONS = [
+  'What does it cost you to win one customer?',
+  'Why hasn’t anyone built this already?',
+  'What happens to the business if you don’t raise this round?',
 ];
 
-const roomFeatures = [
-  { icon: Users, title: 'Three investors at once', desc: 'Or a 1-on-1 coach, or solo.' },
-  { icon: FileText, title: 'Reads your deck', desc: 'Questions from your own slides.' },
-  { icon: TrendingUp, title: 'Remembers your last try', desc: 'Checks your fixes landed.' },
-  { icon: Target, title: 'Ten investor personas', desc: 'Angel to family office.' },
-  { icon: Lightbulb, title: 'Coaching as you go', desc: 'What each question probes.' },
-  { icon: Keyboard, title: 'Speak or type', desc: 'Out loud or by keyboard.' },
+const STEPS = [
+  { title: 'Set the room', body: 'Choose Panel, Coach or Solo, pick the investors you expect and attach your deck if you have one.' },
+  { title: 'Pitch out loud', body: 'Speak naturally. The investors listen, interrupt with follow-ups and test what you claim.' },
+  { title: 'Review and go again', body: 'Get your feedback in minutes, fix the weak answers and re-pitch. The panel remembers your last attempt.' },
 ];
 
-const steps = [
-  { step: '01', title: 'Set up', desc: 'Pick your panel, set how tough it should be and attach your deck.' },
-  { step: '02', title: 'Pitch out loud', desc: 'Speak naturally. The panel listens, interrupts with follow-ups and debates your answers in real time.' },
-  { step: '03', title: 'Review and re-pitch', desc: 'Get a scored report in minutes, fix the gaps and go again. The panel remembers your last attempt.' },
+const ROOM_FEATURES = [
+  { icon: FileText, title: 'Questions from your own deck', body: 'Attach your slides and the panel asks about what is on them.' },
+  { icon: History, title: 'Remembers your last attempt', body: 'Re-pitch and the panel checks whether your fixes landed.' },
+  { icon: Lightbulb, title: 'Optional coaching tips', body: 'See what each question is probing. Tips never change your score.' },
+  { icon: Keyboard, title: 'Speak or type', body: 'Answer out loud, or type when you can’t talk.' },
 ];
 
-/**
- * What a report contains, and WHERE each part appears. The on-screen report
- * gives every plan the verdict, score, delivery analytics, strengths and risks;
- * the prescriptive material lives in the downloadable PDF (a paid feature).
- * Listing PDF items as on-screen would overclaim for every free user.
- */
-const reportGroups = [
-  {
-    title: 'On screen · every plan',
-    items: ['Verdict: invest, watch or decline', 'Scores out of 100', 'Every question asked', 'Strengths and red flags', 'Progress since last time'],
-  },
-  {
-    title: 'In the PDF · paid plans',
-    items: ['Ranked action plan', 'Your toughest questions', 'Competitors and SWOT', 'Filler words and talk ratio'],
-  },
+const MODES = [
+  { icon: Users, name: 'VC Panel', tag: 'Three investors at once', body: 'Marcus, Sarah and Chen question you from different angles and follow up on each other, like a real partner meeting.' },
+  { icon: Target, name: 'Practice Coach', tag: 'One-to-one', body: 'Riley, your coach, works through your pitch with you and tells you what to tighten between questions.' },
+  { icon: User, name: 'Solo Practice', tag: 'Just you', body: 'Deliver your pitch end to end with no interruptions, then get feedback on how it came across.' },
 ];
 
-const whyItems = [
-  { icon: ShieldCheck, title: 'Safe to fail', desc: 'Stumble on the hard questions here, not in front of a partner.' },
-  { icon: TrendingUp, title: 'A number to beat', desc: 'Every re-pitch is measured against your last attempt.' },
-  { icon: Zap, title: 'Feedback in minutes', desc: 'A structured report the moment you finish.' },
-  { icon: Lock, title: 'Private by default', desc: 'Decks, recordings and reports never go public unless you share them.' },
+const PERSONAS = [
+  'Seed VC', 'Angel Group', 'Growth Fund', 'Private Equity', 'Corporate VC',
+  'Family Office', 'ESG & Impact Investor', 'Top Accelerator Partner (simulated)', 'TV Deal Panel (simulated)', 'Demo Presentation',
 ];
 
-const faqs = [
-  { q: "What is PitchNest?", a: "Practise your investor pitch with an AI panel, get feedback, and pitch again." },
-  { q: "How does the panel help?", a: "It asks follow-up questions based on your pitch and scores your answers so you know what to improve." },
-  { q: "Can I upload my pitch deck?", a: "Yes. The panel uses your slides to shape its questions." },
-  { q: "What do I get after a session?", a: "An on-screen scorecard shows your strengths, risks, questions and progress. Paid plans include a downloadable action plan." },
-  { q: "Is there a free plan?", a: "Yes. Try the panel twice, for up to 4 minutes per session, with the full on-screen scorecard. After that, subscribe, or pay for a single week when you have a pitch coming up." },
-  { q: "Are my practice sessions private?", a: "Decks, recordings, transcripts and reports stay private unless you choose to share a report." },
+const ORG_FEATURES = [
+  { icon: UserPlus, title: 'Invite your founders', body: 'Bring a cohort in by email and manage seats in one place.' },
+  { icon: BarChart3, title: 'See practice and progress', body: 'Follow participation and the scores founders choose to share with your program.' },
+  { icon: ClipboardList, title: 'Program forms and reports', body: 'Collect what your program needs and review each founder in detail.' },
+  { icon: ShieldCheck, title: 'Privacy built in', body: 'Answers, transcripts and decks stay private to the founder unless they choose otherwise.' },
 ];
 
-type LandingNavLink =
-  | { href: string; label: string; to?: never }
-  | { href?: never; label: string; to: string };
-
-const navLinks: LandingNavLink[] = [
-  { href: "#room", label: "The panel" },
-  { to: "/opportunities", label: "Opportunity Hub" },
-  { href: "#how-it-works", label: "How it works" },
-  { href: "#your-report", label: "Your report" },
-  { href: "#pricing", label: "Pricing" },
-  { href: "#faq", label: "FAQ" },
+const FAQS = [
+  { q: 'What is PitchNest?', a: 'A place to practise your investor pitch with AI investors, get feedback, and pitch again.' },
+  { q: 'How does the panel help?', a: 'It asks follow-up questions based on your pitch and scores your answers, so you know what to improve.' },
+  { q: 'Can I upload my pitch deck?', a: 'Yes. The panel uses your slides to shape its questions.' },
+  { q: 'What do I get after a session?', a: 'An on-screen report with your scores, strengths, risks and every question asked. Paid plans include a downloadable action plan.' },
+  { q: 'Is there a free plan?', a: 'Yes. Try the panel twice, for up to 4 minutes per session, with the full on-screen report. After that, subscribe, or pay for a single week when you have a pitch coming up.' },
+  { q: 'Are my practice sessions private?', a: 'Decks, recordings, transcripts and reports stay private unless you choose to share a report.' },
 ];
 
 export default function LandingPage() {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [navScrolled, setNavScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const location = useLocation();
+  const [signedIn, setSignedIn] = useState(false);
   const publicPrice = usePublicPrice();
   const plans = useMemo(() => getPlans(publicPrice), [publicPrice]);
 
-  useEffect(() => { if (getAuthToken()) setIsLoggedIn(true); }, []);
+  useEffect(() => { setSignedIn(Boolean(getAuthToken())); }, []);
 
-  // Pre-warm the Render backend so login/signup don't hit a cold start
+  // Pre-warm the backend so sign-in and sign-up don't hit a cold start.
   useEffect(() => { fetch('/api/health').catch(() => {}); }, []);
 
+  // Links like "/#pricing" from other pages land here: scroll to the section.
   useEffect(() => {
-    const onScroll = (e: Event) => {
-      const y = e instanceof CustomEvent ? (e.detail as number) : window.scrollY;
-      setNavScrolled(y > 24);
-    };
-    onScroll(new CustomEvent('init', { detail: window.scrollY }));
-    window.addEventListener('lenis-scroll', onScroll);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('lenis-scroll', onScroll);
-      window.removeEventListener('scroll', onScroll);
-    };
-  }, []);
+    if (!location.hash) return;
+    const target = document.querySelector(location.hash);
+    if (!target) return;
+    const timer = window.setTimeout(() => {
+      if (window.__lenis) window.__lenis.scrollTo(target as HTMLElement, { offset: getScrollOffset(), immediate: true });
+      else window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - getScrollOffset() });
+    }, 60);
+    return () => window.clearTimeout(timer);
+  }, [location.hash]);
 
-  const startHref = isLoggedIn ? '/setup' : '/signup';
+  const startHref = signedIn ? '/setup' : '/signup';
 
   return (
     <SmoothScroll>
-      <div className="min-h-screen bg-white dark:bg-[#09090B] font-sans text-slate-900 dark:text-zinc-100 transition-colors duration-300 overflow-x-hidden">
+      <div className="min-h-screen overflow-x-clip bg-bg-main font-sans text-ink-900 dark:bg-ink-950 dark:text-ink-100">
+        <SiteHeader onLanding />
 
-        {/* ── Navbar ── */}
-        <header className={cn('fixed top-0 left-0 right-0 z-50 nav-glass', navScrolled && 'nav-glass-scrolled')}>
-          <nav className="max-w-295 mx-auto px-5 sm:px-7 h-16 flex justify-between items-center">
-            <LogoLink showText size="md" />
-
-            <div className="hidden lg:flex items-center gap-7">
-              {navLinks.map(link =>
-                link.to ? (
-                  <Link
-                    key={link.to}
-                    to={link.to}
-                    className="text-sm font-medium transition-colors text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100"
-                  >
-                    {link.label}
-                  </Link>
-                ) : (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    className="text-sm font-medium transition-colors text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100"
-                  >
-                    {link.label}
-                  </a>
-                ),
-              )}
-            </div>
-
-            <div className="flex items-center gap-3">
-              <ThemeToggle />
-              <div className="hidden lg:flex items-center gap-3">
-                {isLoggedIn ? (
-                  <Link to="/dashboard" className="btn-primary text-sm px-5 py-2.5">Dashboard</Link>
-                ) : (
-                  <>
-                    <Link to="/login" className="btn-ghost">Log in</Link>
-                    <Link to="/signup" className="btn-primary text-sm px-5 py-2.5">Start free</Link>
-                  </>
-                )}
-              </div>
-              <button
-                className="lg:hidden p-2 text-slate-600 dark:text-zinc-400"
-                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                aria-label="Toggle menu"
-                aria-expanded={isMobileMenuOpen}
-              >
-                {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
-              </button>
-            </div>
-          </nav>
-        </header>
-
-        <div className="h-16" aria-hidden />
-
-        {isMobileMenuOpen && (
-          <div className="lg:hidden fixed top-16 left-0 right-0 nav-glass nav-glass-scrolled z-40 p-5 flex flex-col gap-1 shadow-lg">
-            {navLinks.map(link =>
-              link.to ? (
-                <Link
-                  key={link.to}
-                  to={link.to}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="py-3 text-base font-medium text-slate-600 dark:text-zinc-400 border-b border-slate-100 dark:border-zinc-800/50"
-                >
-                  {link.label}
-                </Link>
-              ) : (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="py-3 text-base font-medium text-slate-600 dark:text-zinc-400 border-b border-slate-100 dark:border-zinc-800/50"
-                >
-                  {link.label}
-                </a>
-              ),
-            )}
-            <div className="flex flex-col gap-3 pt-4">
-              {isLoggedIn ? (
-                <Link to="/dashboard" onClick={() => setIsMobileMenuOpen(false)} className="btn-primary w-full text-center">Dashboard</Link>
-              ) : (
-                <>
-                  <Link to="/login" onClick={() => setIsMobileMenuOpen(false)} className="btn-secondary w-full text-center">Log in</Link>
-                  <Link to="/signup" onClick={() => setIsMobileMenuOpen(false)} className="btn-primary w-full text-center">Start free</Link>
-                </>
-              )}
-            </div>
-          </div>
-        )}
-
-        {/* ── Hero ── */}
-        <section className="relative overflow-hidden">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_60%_at_80%_10%,rgba(99,102,241,0.14),transparent_60%),radial-gradient(40%_40%_at_5%_0%,rgba(255,210,104,0.18),transparent_60%)] dark:bg-[radial-gradient(60%_60%_at_80%_10%,rgba(99,102,241,0.18),transparent_60%),radial-gradient(40%_40%_at_5%_0%,rgba(255,210,104,0.06),transparent_60%)]"
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 -z-10 opacity-[0.4] dark:opacity-[0.15] bg-[linear-gradient(to_right,rgba(100,116,139,0.12)_1px,transparent_1px),linear-gradient(to_bottom,rgba(100,116,139,0.12)_1px,transparent_1px)] bg-size-[64px_64px] mask-[radial-gradient(70%_60%_at_50%_0%,black,transparent_75%)]"
-          />
-
-          <div className="max-w-295 mx-auto px-5 sm:px-7 pt-10 pb-16 sm:pt-16 sm:pb-24 lg:pt-20">
-            <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <main>
+          {/* ── Hero ── */}
+          <section className="relative overflow-hidden">
+            <div aria-hidden="true" className="gradient-mesh pointer-events-none absolute inset-0" />
+            <div className="relative mx-auto grid max-w-6xl items-center gap-16 px-4 pb-24 pt-12 sm:px-6 sm:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:pb-32 lg:pt-20">
               <motion.div
                 initial="hidden"
                 animate="show"
-                variants={{ hidden: {}, show: { transition: { staggerChildren: 0.07, delayChildren: 0.04 } } }}
-                className="lg:col-span-6"
+                variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08 } } }}
               >
-                <motion.div variants={heroBlock} className="mb-6">
-                  <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-slate-200 bg-white/80 px-3.5 py-1.5 text-[12px] font-semibold text-slate-600 shadow-sm backdrop-blur dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-300">
-                    <span className="h-1.5 w-1.5 rounded-full bg-accent-strong animate-pulse" />
-                    Live AI investor panel <span className="text-slate-300 dark:text-zinc-600">·</span> Reads your deck
-                  </span>
-                </motion.div>
-
-                <HeroWords />
-
-                <motion.p variants={heroBlock} className="mt-6 mb-8 text-base sm:text-lg leading-relaxed text-slate-600 dark:text-zinc-400 max-w-xl">
-                  Pitch your deck to three AI investors. Get a clear scorecard and next steps, then re-pitch to measure your progress.
+                <motion.p variants={fadeUp} className="eyebrow">
+                  <span className="h-1.5 w-1.5 rounded-full bg-spot-400" aria-hidden="true" /> AI investor rehearsal
                 </motion.p>
-
-                <motion.div variants={heroBlock} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                  <Link to={startHref} className="btn-primary justify-center px-7 py-3.5 text-base">
-                    Start a free session <ArrowRight size={18} />
+                <motion.h1
+                  variants={fadeUp}
+                  className="mt-5 text-balance font-display text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.035em] text-ink-950 dark:text-ink-50 sm:text-6xl lg:text-[4.25rem]"
+                >
+                  The investor rehearsal room for <span className="relative whitespace-nowrap">founders<HeroUnderline /></span>.
+                </motion.h1>
+                <motion.p variants={fadeUp} className="mt-6 font-display text-xl font-medium tracking-[-0.01em] text-ink-800 dark:text-ink-200 sm:text-2xl">
+                  Practice, get AI feedback, be investor ready.
+                </motion.p>
+                <motion.p variants={fadeUp} className="mt-3 max-w-xl text-base leading-relaxed text-ink-600 dark:text-ink-400 sm:text-lg">
+                  Rehearse your pitch, face challenging investor questions and receive actionable feedback before your next big opportunity.
+                </motion.p>
+                <motion.div variants={fadeUp} className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+                  <Link to={startHref} className="btn-primary px-6 py-3 text-base">
+                    Start practicing <ArrowRight size={18} aria-hidden="true" />
                   </Link>
-                  <Link to="/opportunities" className="btn-secondary justify-center px-7 py-3.5 text-base">
-                    <Trophy size={18} /> Opportunity Hub
-                  </Link>
+                  <a href="#how-it-works" className="btn-secondary px-6 py-3 text-base">See how it works</a>
                 </motion.div>
-
-                <motion.ul variants={heroBlock} className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-500 dark:text-zinc-400">
-                  {['No card needed', '2 free sessions to try it', 'Private by default'].map((item) => (
+                <motion.ul variants={fadeUp} className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-600 dark:text-ink-400">
+                  {['2 free sessions', 'No card needed', 'Private by default'].map((item) => (
                     <li key={item} className="flex items-center gap-1.5">
-                      <CheckCircle2 size={16} className="text-emerald-500" /> {item}
+                      <Check size={15} className="text-brand-600 dark:text-brand-400" aria-hidden="true" /> {item}
                     </li>
                   ))}
                 </motion.ul>
@@ -257,382 +138,381 @@ export default function LandingPage() {
               <motion.div
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.2, ease: heroEase }}
-                className="lg:col-span-6 lg:pl-6"
+                transition={{ duration: 0.8, delay: 0.15, ease: EASE }}
+                className="mx-auto w-full max-w-xl lg:max-w-none"
               >
-                <HeroVisual />
+                <HeroRehearsalPreview />
               </motion.div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* ── Rooms strip ── */}
-        <section aria-label="Rooms you can rehearse for" className="border-y border-slate-100 dark:border-zinc-800/60 bg-slate-50/70 dark:bg-zinc-900/30 py-5">
-          <div className="max-w-295 mx-auto px-5 sm:px-7 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
-            <p className="shrink-0 text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-zinc-500">Rehearse for</p>
-            <div className="mask-fade-x min-w-0 flex-1 overflow-hidden">
-              <div className="flex w-max gap-2.5 animate-marquee">
-                {[...ROOMS, ...ROOMS].map((room, i) => (
-                  <span
-                    key={`${room}-${i}`}
-                    className="whitespace-nowrap rounded-full border border-slate-200 bg-white px-4 py-1.5 text-sm font-medium text-slate-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
-                  >
-                    {room}
-                  </span>
+          {/* ── The problem ── */}
+          <section className="border-y border-ink-200/70 bg-white dark:border-ink-800 dark:bg-ink-900/40" aria-labelledby="problem-title">
+            <div className="mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:py-28">
+              <SectionReveal>
+                <p className="eyebrow">The problem</p>
+                <h2 id="problem-title" className="section-heading mt-4 max-w-lg text-balance">
+                  Your next investor meeting should not be your first real test.
+                </h2>
+              </SectionReveal>
+              <SectionReveal delay={0.08}>
+                <p className="text-lg leading-relaxed text-ink-700 dark:text-ink-300">
+                  Many founders understand their businesses but struggle to communicate their value, respond to challenging
+                  questions and defend their assumptions under pressure.
+                </p>
+                <ul className="mt-8 divide-y divide-ink-200/80 border-y border-ink-200/80 dark:divide-ink-800 dark:border-ink-800">
+                  {PRESSURE_QUESTIONS.map((q) => (
+                    <li key={q} className="flex items-center gap-4 py-4">
+                      <ArcGlyph />
+                      <span className="font-display text-lg font-medium text-ink-900 dark:text-ink-100">{q}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-4 text-sm text-ink-500">Questions like these are where pitches are won or lost.</p>
+              </SectionReveal>
+            </div>
+          </section>
+
+          {/* ── How it works ── */}
+          <section id="how-it-works" className="scroll-mt-16" aria-labelledby="how-title">
+            <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
+              <SectionReveal className="max-w-2xl">
+                <p className="eyebrow">How it works</p>
+                <h2 id="how-title" className="section-heading mt-4">Three steps from uncertain to ready.</h2>
+              </SectionReveal>
+              <ol className="relative mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
+                <div aria-hidden="true" className="absolute left-0 right-0 top-5 hidden h-px bg-ink-200 dark:bg-ink-800 md:block" />
+                {STEPS.map((step, i) => (
+                  <SectionReveal key={step.title} delay={i * 0.08}>
+                    <li className="relative">
+                      <span className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border border-ink-200 bg-bg-main font-display text-base font-semibold text-ink-950 dark:border-ink-700 dark:bg-ink-950 dark:text-ink-50">
+                        {i + 1}
+                      </span>
+                      <h3 className="mt-5 text-xl font-semibold text-ink-950 dark:text-ink-50">{step.title}</h3>
+                      <p className="mt-2 max-w-sm leading-relaxed text-ink-600 dark:text-ink-400">{step.body}</p>
+                    </li>
+                  </SectionReveal>
+                ))}
+              </ol>
+            </div>
+          </section>
+
+          {/* ── Practice before it matters (the room) ── */}
+          <section id="product" className="stage scroll-mt-16" aria-labelledby="room-title">
+            <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:py-28">
+              <SectionReveal>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-spot-300">Practice before it matters</p>
+                <h2 id="room-title" className="mt-4 text-balance font-display text-[1.75rem] font-semibold leading-[1.1] tracking-[-0.03em] text-white sm:text-4xl lg:text-[2.75rem]">
+                  Realistic investor conversations, in a room where mistakes are free.
+                </h2>
+                <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-300">
+                  Practise answering difficult questions, explaining your business and communicating with confidence, out loud,
+                  in real time.
+                </p>
+                <ul className="mt-10 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+                  {ROOM_FEATURES.map((f) => (
+                    <li key={f.title} className="flex gap-3">
+                      <f.icon size={18} className="mt-0.5 shrink-0 text-spot-300" aria-hidden="true" />
+                      <div>
+                        <p className="font-semibold text-white">{f.title}</p>
+                        <p className="mt-1 text-sm leading-relaxed text-ink-400">{f.body}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+                <Link to={startHref} className="btn-accent mt-10 px-6 py-3 text-base">
+                  <Mic size={18} aria-hidden="true" /> Start practicing
+                </Link>
+              </SectionReveal>
+              <SectionReveal delay={0.1}>
+                <ConversationPreview />
+              </SectionReveal>
+            </div>
+          </section>
+
+          {/* ── Prepare for different investors ── */}
+          <section aria-labelledby="investors-title">
+            <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
+              <SectionReveal className="max-w-2xl">
+                <p className="eyebrow">Prepare for different investors</p>
+                <h2 id="investors-title" className="section-heading mt-4">Rehearse for the room you’re actually walking into.</h2>
+                <p className="section-subheading mt-4">
+                  An angel, a growth fund and an accelerator partner listen for different things. Choose how you practise and who
+                  you face.
+                </p>
+              </SectionReveal>
+
+              <div className="mt-14 grid border-y border-ink-200/80 dark:border-ink-800 md:grid-cols-3 md:divide-x md:divide-ink-200/80 md:dark:divide-ink-800">
+                {MODES.map((mode, i) => (
+                  <SectionReveal key={mode.name} delay={i * 0.06} className={cn('py-8 md:px-8', i === 0 && 'md:pl-0', i === 2 && 'md:pr-0', i > 0 && 'border-t border-ink-200/80 dark:border-ink-800 md:border-t-0')}>
+                    <mode.icon size={22} className="text-brand-600 dark:text-brand-400" aria-hidden="true" />
+                    <h3 className="mt-4 text-xl font-semibold text-ink-950 dark:text-ink-50">{mode.name}</h3>
+                    <p className="mt-1 text-sm font-medium text-spot-700 dark:text-spot-300">{mode.tag}</p>
+                    <p className="mt-3 leading-relaxed text-ink-600 dark:text-ink-400">{mode.body}</p>
+                  </SectionReveal>
                 ))}
               </div>
-            </div>
-          </div>
-        </section>
 
-        {/* ── The rehearsal room ── */}
-        <section id="room" className="relative overflow-hidden bg-[#0B1530] py-[clamp(48px,6vw,88px)] text-white scroll-mt-20">
-          <div aria-hidden className="pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full bg-indigo-500/25 blur-3xl" />
-          <div aria-hidden className="pointer-events-none absolute -bottom-32 -left-16 h-80 w-80 rounded-full bg-sky-500/15 blur-3xl" />
-          <div className="relative max-w-295 mx-auto px-5 sm:px-7 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            <SectionReveal>
-              <p className="text-[11px] font-bold uppercase tracking-widest text-accent">The rehearsal room</p>
-              <h2 className="font-display mt-3 text-3xl sm:text-4xl font-semibold leading-tight tracking-tight">
-                A panel that pushes back, so the real room doesn't surprise you
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-white/70 max-w-xl">
-                Find the gaps here, not when a lead is on the line.
-              </p>
-              <ul className="mt-8 grid sm:grid-cols-2 gap-x-6 gap-y-5">
-                {roomFeatures.map((f) => (
-                  <li key={f.title} className="flex gap-3">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10 text-accent">
-                      <f.icon size={17} />
-                    </span>
+              <SectionReveal className="mt-12">
+                <h3 className="font-sans text-sm font-semibold text-ink-900 dark:text-ink-100">Ten investor personas, on every plan</h3>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {PERSONAS.map((p) => (
+                    <li key={p} className="rounded-full border border-ink-200 bg-white px-3.5 py-1.5 text-sm text-ink-700 dark:border-ink-800 dark:bg-ink-900 dark:text-ink-300">{p}</li>
+                  ))}
+                </ul>
+                <p className="mt-4 max-w-2xl text-xs leading-relaxed text-ink-500">
+                  Personas are simulated practice styles. They are not affiliated with or endorsed by any investor, fund,
+                  accelerator, program or show.
+                </p>
+              </SectionReveal>
+            </div>
+          </section>
+
+          {/* ── Strengthen your pitch ── */}
+          <section className="border-y border-ink-200/70 bg-white dark:border-ink-800 dark:bg-ink-900/40" aria-labelledby="strengthen-title">
+            <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:py-28">
+              <SectionReveal className="order-2 lg:order-1">
+                <AnswerReviewPreview />
+              </SectionReveal>
+              <SectionReveal delay={0.08} className="order-1 lg:order-2">
+                <p className="eyebrow">Strengthen your pitch</p>
+                <h2 id="strengthen-title" className="section-heading mt-4">See exactly where an answer fell short, and how to fix it.</h2>
+                <p className="section-subheading mt-4">
+                  Go through every question you were asked. For each answer, see what landed, what was missing, and a stronger way
+                  to say it, built from what you actually said.
+                </p>
+                <ul className="mt-8 space-y-3 text-ink-700 dark:text-ink-300">
+                  {['Question-by-question review', 'A ranked list of what to work on next', 'Re-pitch and measure the change'].map((item) => (
+                    <li key={item} className="flex items-center gap-3"><Check size={17} className="shrink-0 text-brand-600 dark:text-brand-400" aria-hidden="true" />{item}</li>
+                  ))}
+                </ul>
+              </SectionReveal>
+            </div>
+          </section>
+
+          {/* ── Understand your investor readiness ── */}
+          <section aria-labelledby="readiness-title">
+            <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
+              <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16">
+                <SectionReveal>
+                  <p className="eyebrow">Understand your investor readiness</p>
+                  <h2 id="readiness-title" className="section-heading mt-4">Two honest reads: how you pitched, and how ready the business looks.</h2>
+                  <dl className="mt-8 space-y-6">
                     <div>
-                      <p className="text-sm font-semibold text-white">{f.title}</p>
-                      <p className="mt-0.5 text-sm leading-relaxed text-white/60">{f.desc}</p>
+                      <dt className="font-semibold text-ink-950 dark:text-ink-50">Pitch Performance</dt>
+                      <dd className="mt-1 leading-relaxed text-ink-600 dark:text-ink-400">How clearly you communicated, presented and responded during the session.</dd>
                     </div>
-                  </li>
-                ))}
-              </ul>
-              <Link to={startHref} className="btn-accent mt-9 px-6 py-3">
-                <Mic size={17} /> Start a practice session
-              </Link>
-            </SectionReveal>
-
-            <SectionReveal delay={0.1}>
-              <LivePanelPreview />
-            </SectionReveal>
-          </div>
-        </section>
-
-        {/* ── How it works ── */}
-        <section id="how-it-works" className="py-[clamp(48px,6vw,80px)] scroll-mt-20">
-          <div className="max-w-295 mx-auto px-5 sm:px-7">
-            <SectionReveal className="max-w-2xl">
-              <p className="eyebrow">How it works</p>
-              <h2 className="section-heading mt-3">Three steps to investor-ready</h2>
-            </SectionReveal>
-            <div className="relative mt-10 grid md:grid-cols-3 gap-5">
-              <div aria-hidden className="pointer-events-none absolute left-0 right-0 top-9 hidden h-px bg-linear-to-r from-transparent via-slate-200 to-transparent md:block dark:via-zinc-800" />
-              {steps.map((item, i) => (
-                <SectionReveal key={item.step} delay={i * 0.08}>
-                  <div className="card-hover relative h-full p-6">
-                    <span className="gradient-brand flex h-10 w-10 items-center justify-center rounded-xl font-display text-sm font-semibold text-white shadow-lg shadow-indigo-500/20">
-                      {item.step}
-                    </span>
-                    <h3 className="font-display mt-5 text-lg font-semibold">{item.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-zinc-400">{item.desc}</p>
-                  </div>
+                    <div>
+                      <dt className="font-semibold text-ink-950 dark:text-ink-50">Investment Readiness</dt>
+                      <dd className="mt-1 leading-relaxed text-ink-600 dark:text-ink-400">What the session reveals about the strength and preparedness of the business, from an investor’s point of view.</dd>
+                    </div>
+                  </dl>
+                  <p className="mt-8 border-l-2 border-spot-400 pl-4 text-sm leading-relaxed text-ink-600 dark:text-ink-400">
+                    Both are AI-assisted practice assessments to help you prepare. Neither is an investment decision or a
+                    guarantee of funding.
+                  </p>
                 </SectionReveal>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── Your report ── */}
-        <section id="your-report" className="py-[clamp(48px,6vw,80px)] bg-slate-50/80 dark:bg-zinc-900/30 border-y border-slate-100 dark:border-zinc-800/60 scroll-mt-20">
-          <div className="max-w-295 mx-auto px-5 sm:px-7 grid lg:grid-cols-2 gap-12 items-start">
-            <SectionReveal className="order-2 lg:order-1 lg:sticky lg:top-28">
-              <ReportPreview />
-            </SectionReveal>
-            <SectionReveal delay={0.08} className="order-1 lg:order-2">
-              <p className="eyebrow">Your report</p>
-              <h2 className="section-heading mt-3">Walk away with a plan, not just a score</h2>
-              <p className="section-subheading mt-4">
-                A scored report the moment you finish. Re-pitch and see if your fixes landed.
-              </p>
-              <div className="mt-7 grid sm:grid-cols-2 gap-6">
-                {reportGroups.map((group) => (
-                  <div key={group.title}>
-                    <h3 className="font-sans text-[11px] font-bold uppercase tracking-widest text-slate-400 dark:text-zinc-500">{group.title}</h3>
-                    <ul className="mt-3 space-y-2.5">
-                      {group.items.map((item) => (
-                        <li key={item} className="flex gap-2.5 text-sm text-slate-700 dark:text-zinc-200">
-                          <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-indigo-500 dark:text-indigo-400" />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
+                <SectionReveal delay={0.08}>
+                  <ReadinessPreview />
+                </SectionReveal>
               </div>
-            </SectionReveal>
-          </div>
-        </section>
+            </div>
+          </section>
 
-        {/* ── Why it works ── */}
-        <section className="py-[clamp(40px,5vw,64px)]">
-          <div className="max-w-295 mx-auto px-5 sm:px-7 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {whyItems.map((item, i) => (
-              <SectionReveal key={item.title} delay={i * 0.05}>
-                <div className="flex gap-3.5">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent-text dark:bg-accent/10 dark:text-accent">
-                    <item.icon size={18} />
-                  </span>
-                  <div>
-                    <h3 className="font-display text-base font-semibold">{item.title}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-slate-500 dark:text-zinc-400">{item.desc}</p>
-                  </div>
+          {/* ── For organizations ── */}
+          <section id="organizations" className="scroll-mt-16 border-y border-ink-200/70 bg-ink-50 dark:border-ink-800 dark:bg-ink-900/60" aria-labelledby="org-title">
+            <div className="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:py-28">
+              <SectionReveal>
+                <p className="eyebrow"><GraduationCap size={14} aria-hidden="true" /> Built for founder development</p>
+                <h2 id="org-title" className="section-heading mt-4">For accelerators, incubators and entrepreneurship programs.</h2>
+                <p className="section-subheading mt-4">
+                  Give every founder in your cohort a private place to rehearse, and see how their preparation is going before
+                  demo day.
+                </p>
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                  <a href="mailto:pitchnestapp@gmail.com?subject=PitchNest%20for%20our%20program" className="btn-primary">Talk to us about your program</a>
+                  <Link to="/organization-login" className="btn-secondary">Organization sign in</Link>
                 </div>
               </SectionReveal>
-            ))}
-          </div>
-        </section>
+              <div className="grid gap-x-8 gap-y-8 sm:grid-cols-2">
+                {ORG_FEATURES.map((f, i) => (
+                  <SectionReveal key={f.title} delay={i * 0.05}>
+                    <f.icon size={20} className="text-brand-600 dark:text-brand-400" aria-hidden="true" />
+                    <h3 className="mt-3 text-lg font-semibold text-ink-950 dark:text-ink-50">{f.title}</h3>
+                    <p className="mt-1.5 leading-relaxed text-ink-600 dark:text-ink-400">{f.body}</p>
+                  </SectionReveal>
+                ))}
+              </div>
+            </div>
+          </section>
 
-        {/* ── Pricing (condensed; the full matrix lives on /pricing) ── */}
-        <section id="pricing" className="py-[clamp(48px,6vw,80px)] bg-slate-50/80 dark:bg-zinc-900/30 border-y border-slate-100 dark:border-zinc-800/60 scroll-mt-20">
-          <div className="max-w-295 mx-auto px-5 sm:px-7">
-            <SectionReveal className="text-center max-w-2xl mx-auto mb-10">
-              <p className="eyebrow justify-center">Pricing</p>
-              <h2 className="section-heading mt-3">Start free. Upgrade when you're raising.</h2>
-              <p className="section-subheading mx-auto mt-3">
-                Try 2 free pitch sessions with the full on-screen scorecard, or pay for just a week before a big pitch.
-              </p>
-            </SectionReveal>
+          {/* ── Pricing (summary; the full comparison lives on /pricing) ── */}
+          <section id="pricing" className="scroll-mt-16" aria-labelledby="pricing-title">
+            <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
+              <SectionReveal className="mx-auto max-w-2xl text-center">
+                <p className="eyebrow justify-center">Pricing</p>
+                <h2 id="pricing-title" className="section-heading mt-4">Start free. Upgrade when you’re raising.</h2>
+                <p className="section-subheading mx-auto mt-4">
+                  Two free sessions with the full on-screen report, or pay for a single week before a big pitch.
+                </p>
+              </SectionReveal>
 
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8 items-stretch">
-              {plans.map((plan, i) => (
-                <SectionReveal key={plan.name} delay={i * 0.05} className="h-full">
-                  <div
-                    className={cn(
-                      "h-full rounded-2xl border p-6 flex flex-col",
-                      plan.featured
-                        ? "bg-[#0B1530] text-white border-accent/50 shadow-2xl shadow-indigo-900/20"
-                        : "bg-white dark:bg-zinc-900 border-slate-200 dark:border-zinc-800",
-                    )}
-                  >
-                    <div className="flex items-center justify-between mb-1">
-                      <p className={cn("text-sm font-bold", plan.featured ? "text-white" : "text-slate-900 dark:text-zinc-100")}>{plan.name}</p>
-                      {plan.featured && (
-                        <span className="rounded-full bg-accent px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-accent-ink">
-                          Popular
-                        </span>
+              <div className="mt-12 grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {plans.map((plan, i) => (
+                  <SectionReveal key={plan.name} delay={i * 0.05} className="h-full">
+                    <div
+                      className={cn(
+                        'flex h-full flex-col rounded-2xl border p-6',
+                        plan.featured
+                          ? 'stage border-ink-900 shadow-xl'
+                          : 'border-ink-200/80 bg-white dark:border-ink-800 dark:bg-ink-900',
                       )}
-                    </div>
-                    <p className={cn("font-display text-2xl font-semibold mb-1", plan.featured ? "text-accent" : "text-slate-900 dark:text-zinc-100")}>
-                      {plan.price || (plan.id === "enterprise" ? "Custom" : "—")}
-                      {plan.price && plan.priceApprox && (
-                        <>
-                          {" "}
-                          <span className={cn("font-sans text-sm font-medium", plan.featured ? "text-white/50" : "text-slate-400 dark:text-zinc-500")}>
-                            {plan.priceApprox}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <p className={cn('font-semibold', plan.featured ? 'text-white' : 'text-ink-950 dark:text-ink-50')}>{plan.name}</p>
+                        {plan.featured && <span className="rounded-full bg-spot-400 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-ink-950">Popular</span>}
+                      </div>
+                      <p className={cn('tabular mt-3 font-display text-3xl font-semibold tracking-tight', plan.featured ? 'text-white' : 'text-ink-950 dark:text-ink-50')}>
+                        {plan.price || (plan.id === 'enterprise' ? 'Custom' : '—')}
+                        {plan.price && plan.priceApprox && (
+                          <span className={cn('ml-1.5 font-sans text-sm font-medium', plan.featured ? 'text-ink-400' : 'text-ink-500')}>{plan.priceApprox}</span>
+                        )}
+                      </p>
+                      {plan.weekPrice && <p className={cn('mt-1 text-sm font-medium', plan.featured ? 'text-spot-200' : 'text-ink-700 dark:text-ink-300')}>{plan.weekPrice}</p>}
+                      <p className={cn('mt-2 text-sm', plan.featured ? 'text-ink-300' : 'text-ink-600 dark:text-ink-400')}>{plan.tagline}</p>
+                      <ul className={cn('mt-6 space-y-2.5 text-sm', plan.featured ? 'text-ink-200' : 'text-ink-700 dark:text-ink-300')}>
+                        {plan.features.slice(0, 4).map((line) => (
+                          <li key={line} className="flex items-start gap-2">
+                            <Check size={16} className={cn('mt-0.5 shrink-0', plan.featured ? 'text-spot-300' : 'text-brand-600 dark:text-brand-400')} aria-hidden="true" />
+                            {line}
+                          </li>
+                        ))}
+                      </ul>
+                      {/* Announced, not included yet (lib/plans): a clock, not a tick. */}
+                      {plan.comingSoon && plan.comingSoon.length > 0 && (
+                        <div className={cn('mt-4 border-t border-dashed pt-4', plan.featured ? 'border-white/15' : 'border-ink-200 dark:border-ink-700')}>
+                          <ul className={cn('space-y-2 text-sm', plan.featured ? 'text-ink-300' : 'text-ink-600 dark:text-ink-400')}>
+                            {plan.comingSoon.map((line) => (
+                              <li key={line} className="flex items-start gap-2">
+                                <Clock size={15} className="mt-0.5 shrink-0 opacity-70" aria-hidden="true" />
+                                <span>{line} <span className="whitespace-nowrap text-xs opacity-80">(coming soon)</span></span>
+                              </li>
+                            ))}
+                          </ul>
+                          {plan.note && (
+                            <p className={cn('mt-2.5 text-[11px] leading-relaxed', plan.featured ? 'text-ink-400' : 'text-ink-500')}>
+                              <span className="font-semibold">{plan.note.label}:</span> {plan.note.text}
+                            </p>
+                          )}
+                        </div>
+                      )}
+                      <div className="mt-auto pt-7">
+                        {!plan.available ? (
+                          <span className="block w-full cursor-default rounded-xl border border-ink-200 py-2.5 text-center text-sm font-semibold text-ink-500 dark:border-ink-700">
+                            {plan.cta.label}
                           </span>
-                        </>
-                      )}
-                    </p>
-                    {plan.weekPrice && (
-                      <p className={cn("text-xs font-semibold mb-1", plan.featured ? "text-white/80" : "text-slate-600 dark:text-zinc-300")}>{plan.weekPrice}</p>
-                    )}
-                    <p className={cn("text-xs mb-5", plan.featured ? "text-white/60" : "text-slate-500 dark:text-zinc-400")}>{plan.tagline}</p>
-                    <ul className={cn("space-y-2 text-[13px] mb-6", plan.featured ? "text-white/80" : "text-slate-600 dark:text-zinc-400")}>
-                      {plan.features.slice(0, 4).map((line) => (
-                        <li key={line} className="flex items-start gap-2">
-                          <CheckCircle2 size={15} className={cn("shrink-0 mt-0.5", plan.featured ? "text-accent" : "text-emerald-500")} />
-                          {line}
-                        </li>
-                      ))}
-                    </ul>
-                    {/* Announced, not included yet (lib/plans): a clock, not a tick. */}
-                    {plan.comingSoon && plan.comingSoon.length > 0 && (
-                      <div className={cn("-mt-2 mb-6 border-t border-dashed pt-3", plan.featured ? "border-white/20" : "border-slate-200 dark:border-zinc-700")}>
-                        <ul className={cn("space-y-2 text-[13px]", plan.featured ? "text-white/65" : "text-slate-500 dark:text-zinc-400")}>
-                          {plan.comingSoon.map((line) => (
-                            <li key={line} className="flex items-start gap-2">
-                              <Clock size={15} className="mt-0.5 shrink-0 opacity-70" />
-                              <span>{line} <span className="whitespace-nowrap text-[11px] opacity-80">(coming soon)</span></span>
-                            </li>
-                          ))}
-                        </ul>
-                        {plan.note && (
-                          <p className={cn("mt-2.5 text-[10px] leading-relaxed", plan.featured ? "text-white/55" : "text-slate-400 dark:text-zinc-500")}>
-                            <span className="font-bold uppercase tracking-wide">{plan.note.label}:</span> {plan.note.text}
-                          </p>
+                        ) : (
+                          <Link to={plan.cta.href} className={cn('w-full', plan.featured ? 'btn-accent' : 'btn-secondary')}>
+                            {plan.cta.label}
+                          </Link>
                         )}
                       </div>
-                    )}
-                    <div className="mt-auto">
-                      {!plan.available ? (
-                        <span className="block w-full py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 text-center text-xs font-bold text-slate-400 dark:text-zinc-500 cursor-default">
-                          {plan.cta.label}
-                        </span>
-                      ) : (
-                        <Link
-                          to={plan.cta.href}
-                          className={cn(
-                            "block w-full py-2.5 rounded-xl text-center text-xs font-bold transition-colors",
-                            plan.featured
-                              ? "bg-accent text-accent-ink hover:bg-[#FFE19C]"
-                              : "border border-slate-200 dark:border-zinc-700 text-slate-700 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800",
-                          )}
-                        >
-                          {plan.cta.label}
-                        </Link>
-                      )}
                     </div>
-                  </div>
-                </SectionReveal>
-              ))}
-            </div>
-
-            <SectionReveal className="text-center">
-              <Link to="/pricing" className="btn-secondary inline-flex px-6 py-3 text-sm">
-                Compare plans in full <ArrowRight size={16} />
-              </Link>
-            </SectionReveal>
-          </div>
-        </section>
-
-        {/* ── Also included: deliberately secondary until these have real activity ── */}
-        {/* ── FAQ ── */}
-        <section id="faq" className="py-[clamp(48px,6vw,80px)] scroll-mt-20">
-          <div className="max-w-295 mx-auto px-5 sm:px-7 grid lg:grid-cols-12 gap-10 items-start">
-            <SectionReveal className="lg:col-span-4 lg:sticky lg:top-28">
-              <p className="eyebrow">FAQ</p>
-              <h2 className="section-heading mt-3">Questions, answered</h2>
-              <p className="section-subheading mt-3">
-                Can't find what you need? We reply quickly on WhatsApp and email.
-              </p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <a href="https://wa.me/2349058718400" target="_blank" rel="noreferrer" className="btn-secondary px-4 py-2.5">
-                  <MessageCircle size={16} /> WhatsApp
-                </a>
-                <Link to="/support" className="btn-ghost">Support <ArrowRight size={15} /></Link>
+                  </SectionReveal>
+                ))}
               </div>
-            </SectionReveal>
-            <div className="lg:col-span-8 space-y-3">
-              {faqs.map((faq, i) => (
-                <SectionReveal key={faq.q} delay={i * 0.03}>
-                  <FAQItem question={faq.q} answer={faq.a} />
-                </SectionReveal>
-              ))}
-            </div>
-          </div>
-        </section>
 
-        {/* ── Final CTA ── */}
-        <section className="max-w-295 mx-auto px-5 sm:px-7 pb-[clamp(48px,6vw,80px)]">
-          <SectionReveal>
-            <div className="relative overflow-hidden rounded-3xl bg-[#0B1530] px-6 py-12 text-center text-white sm:px-12 sm:py-16">
-              <div aria-hidden className="pointer-events-none absolute -top-24 -right-16 h-72 w-72 rounded-full bg-indigo-500/30 blur-3xl" />
-              <div aria-hidden className="pointer-events-none absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-accent/15 blur-3xl" />
-              <div className="relative mx-auto max-w-2xl">
-                <h2 className="font-display text-3xl sm:text-4xl font-semibold leading-tight">Your next pitch starts here.</h2>
-                <p className="mt-4 text-base leading-relaxed text-white/70">
-                  Face the panel until the hard questions feel easy. Two free sessions to start,
-                  no card needed.
+              <div className="mt-8 text-center">
+                <Link to="/pricing" className="btn-ghost">Compare plans in full <ArrowRight size={16} aria-hidden="true" /></Link>
+              </div>
+            </div>
+          </section>
+
+          {/* ── FAQ ── */}
+          <section id="faq" className="scroll-mt-16 border-t border-ink-200/70 dark:border-ink-800" aria-labelledby="faq-title">
+            <div className="mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:py-28">
+              <div className="lg:col-span-4">
+                <p className="eyebrow">FAQ</p>
+                <h2 id="faq-title" className="section-heading mt-4">Questions, answered.</h2>
+                <p className="mt-4 leading-relaxed text-ink-600 dark:text-ink-400">
+                  Can’t find what you need? <Link to="/support" className="font-semibold text-brand-700 underline-offset-4 hover:underline dark:text-brand-300">Contact support</Link>.
                 </p>
-                <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
-                  <Link to={startHref} className="btn-accent px-7 py-3.5 text-base">
-                    <Mic size={18} /> Start a free session
-                  </Link>
-                </div>
+              </div>
+              <div className="divide-y divide-ink-200/80 border-y border-ink-200/80 dark:divide-ink-800 dark:border-ink-800 lg:col-span-8">
+                {FAQS.map((faq) => <FAQItem key={faq.q} question={faq.q} answer={faq.a} />)}
               </div>
             </div>
-          </SectionReveal>
-        </section>
+          </section>
 
-        {/* ── Footer ── */}
-        <footer className="bg-slate-50 dark:bg-zinc-900/50 py-12 sm:py-16 border-t border-slate-200 dark:border-zinc-800 transition-colors">
-          <div className="max-w-295 mx-auto px-5 sm:px-7 grid grid-cols-2 md:grid-cols-5 gap-8 sm:gap-10">
-            <div className="col-span-2 md:col-span-2">
-              <div className="flex items-center gap-2 mb-4">
-                <LogoMark size="xs" />
-                <span className="text-base font-bold">PitchNest</span>
-              </div>
-              <p className="text-sm text-slate-500 dark:text-zinc-400 leading-relaxed mb-5 max-w-xs">
-                Practise your pitch. Get clear feedback. Improve before the meeting.
+          {/* ── Final call to action ── */}
+          <section className="stage relative overflow-hidden" aria-labelledby="cta-title">
+            <ArcField rings={8} tone="light" className="absolute -bottom-2 left-1/2 w-[900px] max-w-none -translate-x-1/2 opacity-30" />
+            <div className="relative mx-auto max-w-3xl px-4 py-24 text-center sm:px-6 lg:py-32">
+              <h2 id="cta-title" className="text-balance font-display text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-white sm:text-5xl">
+                Your next opportunity deserves your best pitch.
+              </h2>
+              <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-ink-300">
+                Face the panel until the hard questions feel easy. Two free sessions to start, no card needed.
               </p>
-              <div className="flex items-center gap-3">
-                <a href="https://facebook.com/pitchnestapp" target="_blank" rel="noreferrer" className="w-8 h-8 rounded-lg bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 flex items-center justify-center text-slate-500 dark:text-zinc-400 hover:text-blue-600 hover:border-blue-300 dark:hover:border-blue-500 transition-colors" aria-label="Facebook">
-                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" /></svg>
-                </a>
-                <a href="https://instagram.com/pitchnestapp" target="_blank" rel="noreferrer" className="w-8 h-8 rounded-lg bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 flex items-center justify-center text-slate-500 dark:text-zinc-400 hover:text-pink-500 hover:border-pink-300 dark:hover:border-pink-500 transition-colors" aria-label="Instagram">
-                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg>
-                </a>
-                <a href="https://x.com/pitchnestapp" target="_blank" rel="noreferrer" className="w-8 h-8 rounded-lg bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 flex items-center justify-center text-slate-500 dark:text-zinc-400 hover:text-sky-500 hover:border-sky-300 dark:hover:border-sky-500 transition-colors" aria-label="X (Twitter)">
-                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg>
-                </a>
-                <a href="https://wa.me/2349058718400" target="_blank" rel="noreferrer" className="w-8 h-8 rounded-lg bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 flex items-center justify-center text-slate-500 dark:text-zinc-400 hover:text-green-500 hover:border-green-300 dark:hover:border-green-500 transition-colors" aria-label="WhatsApp">
-                  <MessageCircle size={16} />
-                </a>
+              <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                <Link to={startHref} className="btn-accent px-7 py-3.5 text-base">
+                  Start practicing <ArrowRight size={18} aria-hidden="true" />
+                </Link>
+                <span className="flex items-center gap-1.5 text-sm text-ink-400"><Lock size={14} aria-hidden="true" /> Private by default</span>
               </div>
             </div>
+          </section>
+        </main>
 
-            <div>
-              <h4 className="font-bold mb-4 text-sm">Platform</h4>
-              <ul className="space-y-2.5 text-sm text-slate-500 dark:text-zinc-400">
-                <li><a href="#room" className="hover:text-sky-600 dark:hover:text-sky-400">Pitch rehearsal</a></li>
-                <li><Link to="/opportunities" className="hover:text-sky-600 dark:hover:text-sky-400">Opportunity Hub</Link></li>
-                <li><Link to="/pricing" className="hover:text-sky-600 dark:hover:text-sky-400">Pricing</Link></li>
-                <li><a href="#faq" className="hover:text-sky-600 dark:hover:text-sky-400">FAQ</a></li>
-              </ul>
-            </div>
-
-            <div>
-              <h4 className="font-bold mb-4 text-sm">Legal</h4>
-              <ul className="space-y-2.5 text-sm text-slate-500 dark:text-zinc-400">
-                <li><Link to="/privacy" className="hover:text-sky-600 dark:hover:text-sky-400">Privacy Policy</Link></li>
-                <li><Link to="/terms" className="hover:text-sky-600 dark:hover:text-sky-400">Terms of Service</Link></li>
-                <li><Link to="/refunds" className="hover:text-sky-600 dark:hover:text-sky-400">Refunds &amp; Cancellations</Link></li>
-                <li><Link to="/delete-account" className="hover:text-sky-600 dark:hover:text-sky-400">Delete Account</Link></li>
-                <li><Link to="/support" className="hover:text-sky-600 dark:hover:text-sky-400">Support</Link></li>
-              </ul>
-            </div>
-
-            <div>
-              <h4 className="font-bold mb-4 text-sm">Get in touch</h4>
-              <ul className="space-y-2.5 text-sm text-slate-500 dark:text-zinc-400">
-                <li><a href="tel:09058718400" className="hover:text-sky-600 dark:hover:text-sky-400 flex items-center gap-2"><Phone size={14} className="shrink-0" /> 09058718400</a></li>
-                <li><a href="mailto:pitchnestapp@gmail.com" className="hover:text-sky-600 dark:hover:text-sky-400 flex items-center gap-2 break-all"><Mail size={14} className="shrink-0" /> pitchnestapp@gmail.com</a></li>
-                <li><a href="https://wa.me/2349058718400" target="_blank" rel="noreferrer" className="hover:text-green-500 flex items-center gap-2"><MessageCircle size={14} className="shrink-0" /> WhatsApp</a></li>
-              </ul>
-            </div>
-          </div>
-          <div className="max-w-295 mx-auto px-5 sm:px-7 mt-10 sm:mt-14 pt-6 border-t border-slate-200 dark:border-zinc-800 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-slate-400 dark:text-zinc-500">
-            <p>&copy; {new Date().getFullYear()} PitchNest AI. All rights reserved.</p>
-            <p>Applying for Y Combinator Winter 2026</p>
-          </div>
-        </footer>
+        <SiteFooter />
       </div>
     </SmoothScroll>
   );
 }
 
+const fadeUp = {
+  hidden: { opacity: 0, y: 16 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
+};
+
+/** A hand-drawn-feeling arc under the key word, in the spotlight colour. */
+function HeroUnderline() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 300 24" preserveAspectRatio="none" className="absolute -bottom-2 left-0 h-[0.32em] w-full overflow-visible">
+      <path d="M4 18 C 80 4, 220 4, 296 16" fill="none" strokeWidth="6" strokeLinecap="round" className="stroke-spot-400 animate-arc-draw" style={{ ['--arc-length' as string]: 320 }} />
+    </svg>
+  );
+}
+
+/** Small three-arc mark used as a list bullet. */
+function ArcGlyph() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 14" className="h-3.5 w-6 shrink-0" fill="none">
+      <path d="M2 13a10 10 0 0 1 20 0" className="stroke-ink-300 dark:stroke-ink-600" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M6 13a6 6 0 0 1 12 0" className="stroke-ink-400 dark:stroke-ink-500" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M10 13a2 2 0 0 1 4 0" className="stroke-spot-500" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 function FAQItem({ question, answer }: { question: string; answer: string }) {
   const [open, setOpen] = useState(false);
+  const id = `faq-${question.replace(/[^a-z]/gi, '').slice(0, 24)}`;
   return (
-    <div className="card overflow-hidden">
-      <button onClick={() => setOpen(!open)} aria-expanded={open} className="w-full flex items-center justify-between p-5 text-left">
-        <span className="font-display text-sm sm:text-base font-semibold pr-4">{question}</span>
-        <ChevronDown size={18} className={cn("shrink-0 text-slate-400 transition-transform duration-200", open && "rotate-180")} />
-      </button>
-      {open && (
-        <motion.div
-          initial={{ opacity: 0, height: 0 }}
-          animate={{ opacity: 1, height: "auto" }}
-          transition={{ duration: 0.35, ease: heroEase }}
-          className="px-5 pb-5 text-sm leading-relaxed text-slate-500 dark:text-zinc-400"
+    <div>
+      <h3 className="font-sans">
+        <button
+          type="button"
+          onClick={() => setOpen(!open)}
+          aria-expanded={open}
+          aria-controls={id}
+          className="flex w-full items-center justify-between gap-4 py-5 text-left text-base font-semibold text-ink-950 dark:text-ink-50"
         >
-          {answer}
-        </motion.div>
-      )}
+          {question}
+          <ChevronDown size={18} className={cn('shrink-0 text-ink-500 transition-transform duration-200', open && 'rotate-180')} aria-hidden="true" />
+        </button>
+      </h3>
+      <div id={id} hidden={!open} className="pb-5 pr-8 leading-relaxed text-ink-600 dark:text-ink-400">{answer}</div>
     </div>
   );
 }

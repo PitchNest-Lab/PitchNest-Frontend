@@ -33,7 +33,7 @@ const StatCard = ({ title, value, subtitle, trend, progress, tooltip, isLoading 
   <motion.div 
     initial={{ opacity: 0, y: 10 }}
     animate={{ opacity: 1, y: 0 }}
-    className="card p-6 flex flex-col gap-4 relative group dark:bg-zinc-900 dark:border-zinc-800"
+    className="card p-6 flex flex-col gap-4 relative group dark:bg-ink-900 dark:border-ink-800"
   >
     {isLoading ? (
       <div className="space-y-4">
@@ -51,42 +51,42 @@ const StatCard = ({ title, value, subtitle, trend, progress, tooltip, isLoading 
       <>
         <div className="flex justify-between items-start">
           <div className="flex items-center gap-2">
-            <span className="text-sm font-medium text-slate-500 dark:text-zinc-500">{title}</span>
+            <span className="text-sm font-medium text-ink-500 dark:text-ink-500">{title}</span>
             {tooltip && (
               <Tooltip.Root>
                 <Tooltip.Trigger asChild>
-                  <div className="w-4 h-4 rounded-full bg-slate-100 dark:bg-zinc-800 flex items-center justify-center cursor-help">
-                    <span className="text-[10px] font-bold text-slate-400 dark:text-zinc-500">?</span>
+                  <div className="w-4 h-4 rounded-full bg-ink-100 dark:bg-ink-800 flex items-center justify-center cursor-help">
+                    <span className="text-[10px] font-bold text-ink-400 dark:text-ink-500">?</span>
                   </div>
                 </Tooltip.Trigger>
                 <Tooltip.Portal>
                   <Tooltip.Content 
-                    className="bg-slate-900 dark:bg-zinc-800 text-white text-xs px-3 py-2 rounded-lg shadow-xl z-50 max-w-xs border border-white/10"
+                    className="bg-ink-900 dark:bg-ink-800 text-white text-xs px-3 py-2 rounded-lg shadow-xl z-50 max-w-xs border border-white/10"
                     sideOffset={5}
                   >
                     {tooltip}
-                    <Tooltip.Arrow className="fill-slate-900 dark:fill-zinc-800" />
+                    <Tooltip.Arrow className="fill-ink-900 dark:fill-ink-800" />
                   </Tooltip.Content>
                 </Tooltip.Portal>
               </Tooltip.Root>
             )}
           </div>
           {trend && (
-            <span className="flex items-center gap-1 text-xs font-bold text-emerald-500 bg-emerald-50 dark:bg-emerald-900/20 px-2 py-1 rounded-full">
+            <span className="flex items-center gap-1 text-xs font-bold text-positive-500 bg-positive-50 dark:bg-positive-900/20 px-2 py-1 rounded-full">
               <ArrowUpRight size={12} />
               {trend}
             </span>
           )}
         </div>
         <div className="flex items-baseline gap-1">
-          <span className="text-4xl font-bold text-slate-900 dark:text-zinc-100">{value}</span>
-          {subtitle && <span className="text-slate-400 dark:text-zinc-500 font-medium">{subtitle}</span>}
+          <span className="text-4xl font-bold text-ink-900 dark:text-ink-100">{value}</span>
+          {subtitle && <span className="text-ink-400 dark:text-ink-500 font-medium">{subtitle}</span>}
         </div>
         {progress !== undefined && (
           <div className="mt-2">
-            <Progress.Root className="relative overflow-hidden bg-slate-100 dark:bg-zinc-800 rounded-full w-full h-2">
+            <Progress.Root className="relative overflow-hidden bg-ink-100 dark:bg-ink-800 rounded-full w-full h-2">
               <Progress.Indicator 
-                className="bg-sky-500 w-full h-full transition-transform duration-500 ease-[cubic-bezier(0.65, 0, 0.35, 1)]"
+                className="bg-brand-500 w-full h-full transition-transform duration-500 ease-[cubic-bezier(0.65, 0, 0.35, 1)]"
                 style={{ transform: `translateX(-${100 - progress}%)` }}
               />
             </Progress.Root>
@@ -99,14 +99,14 @@ const StatCard = ({ title, value, subtitle, trend, progress, tooltip, isLoading 
 
 const InsightItem = ({ category, time, content, type, isLoading }: { category?: string, time?: string, content?: string, type?: 'vocal' | 'visual' | 'engagement' | string, isLoading?: boolean }) => {
   const colors: Record<string, string> = {
-    vocal: "bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400",
-    visual: "bg-sky-50 dark:bg-sky-900/20 text-sky-600 dark:text-sky-400",
-    engagement: "bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400"
+    vocal: "bg-dusk-50 dark:bg-dusk-900/20 text-dusk-600 dark:text-dusk-400",
+    visual: "bg-brand-50 dark:bg-brand-900/20 text-brand-600 dark:text-brand-400",
+    engagement: "bg-positive-50 dark:bg-positive-900/20 text-positive-600 dark:text-positive-400"
   };
 
   if (isLoading) {
     return (
-      <div className="flex flex-col gap-3 py-4 border-b border-slate-100 dark:border-zinc-800 last:border-0">
+      <div className="flex flex-col gap-3 py-4 border-b border-ink-100 dark:border-ink-800 last:border-0">
         <div className="flex justify-between items-center">
           <Skeleton className="h-5 w-20 rounded" />
           <Skeleton className="h-3 w-12" />
@@ -118,14 +118,14 @@ const InsightItem = ({ category, time, content, type, isLoading }: { category?: 
   }
 
   return (
-    <div className="flex flex-col gap-3 py-4 border-b border-slate-100 dark:border-zinc-800 last:border-0">
+    <div className="flex flex-col gap-3 py-4 border-b border-ink-100 dark:border-ink-800 last:border-0">
       <div className="flex justify-between items-center">
         <span className={cn("text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded", type && colors[type] ? colors[type] : colors.vocal)}>
           {category}
         </span>
-        <span className="text-[10px] text-slate-400 dark:text-zinc-500">{time}</span>
+        <span className="text-[10px] text-ink-400 dark:text-ink-500">{time}</span>
       </div>
-      <p className="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+      <p className="text-sm text-ink-600 dark:text-ink-400 leading-relaxed">
         {content}
       </p>
     </div>
@@ -270,13 +270,13 @@ export default function Analytics() {
         />
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
           <div>
-            <h1 className="text-3xl font-semibold text-slate-900 dark:text-zinc-100 mb-2 tracking-tight">Analytics</h1>
-            <p className="text-slate-500 dark:text-zinc-500">Comprehensive review of your pitching performance and investor readiness.</p>
+            <h1 className="text-3xl font-semibold text-ink-900 dark:text-ink-100 mb-2 tracking-tight">Analytics</h1>
+            <p className="text-ink-500 dark:text-ink-500">Comprehensive review of your pitching performance and investor readiness.</p>
           </div>
           
           <Tabs.Root defaultValue="30d" className="flex flex-col">
-            <Tabs.List className="flex bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 p-1 rounded-xl shadow-sm transition-colors">
-              <Tabs.Trigger value="30d" className="px-4 py-2 text-sm font-bold data-[state=active]:bg-sky-500 data-[state=active]:text-white rounded-lg transition-all cursor-pointer">
+            <Tabs.List className="flex bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-800 p-1 rounded-xl shadow-sm transition-colors">
+              <Tabs.Trigger value="30d" className="px-4 py-2 text-sm font-bold data-[state=active]:bg-brand-500 data-[state=active]:text-white rounded-lg transition-all cursor-pointer">
                 All Time
               </Tabs.Trigger>
             </Tabs.List>
@@ -290,44 +290,44 @@ export default function Analytics() {
           <StatCard isLoading={isLoading} title="Data Status" value={hasAnyScoredData ? "Live" : "Waiting"} trend={hasAnyScoredData ? "Synced" : undefined} tooltip="Completed V1 and V2 assessments are shown in separate trend groups." />
         </div>
 
-        <section className="card p-8 dark:bg-zinc-900 dark:border-zinc-800">
+        <section className="card p-8 dark:bg-ink-900 dark:border-ink-800">
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-6">
             <div>
-              <h2 className="text-lg font-bold text-slate-900 dark:text-zinc-100">Evaluation V2 trends</h2>
-              <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400">
+              <h2 className="text-lg font-bold text-ink-900 dark:text-ink-100">Evaluation V2 trends</h2>
+              <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">
                 {currentV2Cohort
                   ? `Same mode, rubric, stage and evidence coverage · ${MODE_LABELS[sessionModeOf(currentV2Cohort)]} · ${String(currentV2Cohort.assessment_v2?.stageBand || "")}`
                   : "No completed V2 assessments yet."}
               </p>
             </div>
             {currentV2Cohort && (
-              <span className="text-xs text-slate-400">{comparableV2Sessions.length} comparable session{comparableV2Sessions.length === 1 ? "" : "s"}</span>
+              <span className="text-xs text-ink-400">{comparableV2Sessions.length} comparable session{comparableV2Sessions.length === 1 ? "" : "s"}</span>
             )}
           </div>
           {!currentV2Cohort ? (
-            <p className="py-12 text-center text-sm text-slate-400">Complete a V2 assessment to see its separate PP and IR trends.</p>
+            <p className="py-12 text-center text-sm text-ink-400">Complete a V2 assessment to see its separate PP and IR trends.</p>
           ) : (
             <>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-                <div className="rounded-xl bg-slate-50 dark:bg-zinc-800 p-4">
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Average Pitch Performance</p>
-                  <p className="mt-2 text-2xl font-bold text-slate-900 dark:text-zinc-100">{averagePP ?? "—"}{averagePP !== null && <span className="ml-1 text-sm text-slate-400">/100</span>}</p>
+                <div className="rounded-xl bg-ink-50 dark:bg-ink-800 p-4">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-ink-400">Average Pitch Performance</p>
+                  <p className="mt-2 text-2xl font-bold text-ink-900 dark:text-ink-100">{averagePP ?? "—"}{averagePP !== null && <span className="ml-1 text-sm text-ink-400">/100</span>}</p>
                 </div>
-                <div className="rounded-xl bg-slate-50 dark:bg-zinc-800 p-4">
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Average Investment Readiness</p>
-                  <p className="mt-2 text-2xl font-bold text-slate-900 dark:text-zinc-100">{averageIR ?? "—"}{averageIR !== null && <span className="ml-1 text-sm text-slate-400">/100</span>}</p>
+                <div className="rounded-xl bg-ink-50 dark:bg-ink-800 p-4">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-ink-400">Average Investment Readiness</p>
+                  <p className="mt-2 text-2xl font-bold text-ink-900 dark:text-ink-100">{averageIR ?? "—"}{averageIR !== null && <span className="ml-1 text-sm text-ink-400">/100</span>}</p>
                 </div>
               </div>
               <div className="h-64">
                 <ChartFrame>
                   <ResponsiveContainer width="100%" height="100%">
                     <AreaChart data={v2TrendData}>
-                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#F1F5F9" className="dark:stroke-zinc-800" />
-                      <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 10, fontWeight: 600, fill: "#94A3B8" }} />
+                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--color-ink-100)" className="dark:stroke-ink-800" />
+                      <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 10, fontWeight: 600, fill: "var(--color-ink-400)" }} />
                       <YAxis hide domain={[0, 100]} />
                       <RechartsTooltip />
-                      <Area type="monotone" dataKey="pitchPerformance" name="Pitch Performance" stroke="#0EA5E9" fill="#0EA5E9" fillOpacity={0.08} connectNulls={false} />
-                      <Area type="monotone" dataKey="investmentReadiness" name="Investment Readiness" stroke="#8B5CF6" fill="#8B5CF6" fillOpacity={0.06} connectNulls={false} />
+                      <Area type="monotone" dataKey="pitchPerformance" name="Pitch Performance" stroke="var(--color-brand-500)" fill="var(--color-brand-500)" fillOpacity={0.08} connectNulls={false} />
+                      <Area type="monotone" dataKey="investmentReadiness" name="Investment Readiness" stroke="var(--color-spot-500)" fill="var(--color-spot-500)" fillOpacity={0.06} connectNulls={false} />
                     </AreaChart>
                   </ResponsiveContainer>
                 </ChartFrame>
@@ -337,12 +337,12 @@ export default function Analytics() {
         </section>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <motion.div data-tour="analytics-trends" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="lg:col-span-2 card p-8 dark:bg-zinc-900 dark:border-zinc-800">
+          <motion.div data-tour="analytics-trends" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="lg:col-span-2 card p-8 dark:bg-ink-900 dark:border-ink-800">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-10 gap-4">
-              <h3 className="text-lg font-bold text-slate-900 dark:text-zinc-100">Pitch score trends · V1{currentV1Mode ? ` · ${MODE_LABELS[currentV1Mode]}` : ""}</h3>
+              <h3 className="text-lg font-bold text-ink-900 dark:text-ink-100">Pitch score trends · V1{currentV1Mode ? ` · ${MODE_LABELS[currentV1Mode]}` : ""}</h3>
               <div className="flex items-center gap-6">
-                <div className="flex items-center gap-2"><div className="w-3 h-3 rounded-full bg-sky-500" /><span className="text-xs font-medium text-slate-500 dark:text-zinc-500">Overall (v1)</span></div>
-                <div className="flex items-center gap-2"><div className="w-3 h-3 rounded-full bg-indigo-400" /><span className="text-xs font-medium text-slate-500 dark:text-zinc-500">Delivery (v1)</span></div>
+                <div className="flex items-center gap-2"><div className="w-3 h-3 rounded-full bg-brand-500" /><span className="text-xs font-medium text-ink-500 dark:text-ink-500">Overall (v1)</span></div>
+                <div className="flex items-center gap-2"><div className="w-3 h-3 rounded-full bg-brand-400" /><span className="text-xs font-medium text-ink-500 dark:text-ink-500">Delivery (v1)</span></div>
               </div>
             </div>
 
@@ -352,7 +352,7 @@ export default function Analytics() {
                   {[40, 70, 50, 90, 60, 80, 45, 75].map((h, i) => <Skeleton key={i} className="flex-1 rounded-t-lg" style={{ height: `${h}%` }} />)}
                 </div>
               ) : displayChartData.length === 0 ? (
-                <div className="w-full h-full flex flex-col items-center justify-center text-slate-400 dark:text-zinc-600">
+                <div className="w-full h-full flex flex-col items-center justify-center text-ink-400 dark:text-ink-600">
                   <LogoMark size="xl" className="mb-4 opacity-50" />
                   <p className="text-sm font-medium">Complete pitches to see your score trends</p>
                 </div>
@@ -362,15 +362,15 @@ export default function Analytics() {
                   <AreaChart data={displayChartData}>
                     <defs>
                       <linearGradient id="colorReadiness" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#0EA5E9" stopOpacity={0.1}/><stop offset="95%" stopColor="#0EA5E9" stopOpacity={0}/>
+                        <stop offset="5%" stopColor="var(--color-brand-500)" stopOpacity={0.1}/><stop offset="95%" stopColor="var(--color-brand-500)" stopOpacity={0}/>
                       </linearGradient>
                     </defs>
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#F1F5F9" className="dark:stroke-zinc-800" />
-                    <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 10, fontWeight: 600, fill: '#94A3B8' }} dy={10} />
+                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--color-ink-100)" className="dark:stroke-ink-800" />
+                    <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 10, fontWeight: 600, fill: 'var(--color-ink-400)' }} dy={10} />
                     <YAxis hide domain={[0, 100]} />
                     <RechartsTooltip contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }} />
-                    <Area type="monotone" dataKey="readiness" stroke="#0EA5E9" strokeWidth={3} fillOpacity={1} fill="url(#colorReadiness)" />
-                    <Area type="monotone" dataKey="confidence" stroke="#818CF8" strokeWidth={2} strokeDasharray="5 5" fill="transparent" />
+                    <Area type="monotone" dataKey="readiness" stroke="var(--color-brand-500)" strokeWidth={3} fillOpacity={1} fill="url(#colorReadiness)" />
+                    <Area type="monotone" dataKey="confidence" stroke="var(--color-spot-500)" strokeWidth={2} strokeDasharray="5 5" fill="transparent" />
                   </AreaChart>
                   </ResponsiveContainer>
                 </ChartFrame>
@@ -378,13 +378,13 @@ export default function Analytics() {
             </div>
           </motion.div>
 
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="card p-8 dark:bg-zinc-900 dark:border-zinc-800 flex flex-col h-[440px]">
-            <div className="flex items-center gap-2 mb-6"><Sparkles className="text-purple-500" size={20} /><h3 className="text-lg font-bold text-slate-900 dark:text-zinc-100">AI Insights & Trends</h3></div>
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="card p-8 dark:bg-ink-900 dark:border-ink-800 flex flex-col h-[440px]">
+            <div className="flex items-center gap-2 mb-6"><Sparkles className="text-dusk-500" size={20} /><h3 className="text-lg font-bold text-ink-900 dark:text-ink-100">AI Insights & Trends</h3></div>
             <div className="flex flex-col overflow-y-auto flex-1 pr-2 custom-scrollbar">
               {isLoading ? (
                 <><InsightItem isLoading /><InsightItem isLoading /></>
               ) : insights.length === 0 ? (
-                <div className="py-8 text-center text-slate-400 dark:text-zinc-600">
+                <div className="py-8 text-center text-ink-400 dark:text-ink-600">
                   <Sparkles size={32} className="mx-auto mb-3 opacity-50" />
                   <p className="text-sm font-medium">No insights yet. Complete a pitch to get AI feedback.</p>
                 </div>
@@ -396,36 +396,36 @@ export default function Analytics() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="card p-8 dark:bg-zinc-900 dark:border-zinc-800">
-            <h3 className="text-sm font-bold uppercase tracking-widest text-slate-400 dark:text-zinc-500 mb-6">Market Understanding (Scalability · V1)</h3>
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="card p-8 dark:bg-ink-900 dark:border-ink-800">
+            <h3 className="text-sm font-bold uppercase tracking-widest text-ink-400 dark:text-ink-500 mb-6">Market Understanding (Scalability · V1)</h3>
             <div className="flex items-end gap-3 h-40 overflow-visible">
               {isLoading ? (
                 [40, 60, 30, 80, 50].map((_, i) => <Skeleton key={i} className="flex-1 w-full h-full rounded-t-lg" />)
               ) : marketScores.length === 0 ? (
-                <div className="w-full h-full flex items-center justify-center text-slate-400 text-xs font-medium">No data yet</div>
+                <div className="w-full h-full flex items-center justify-center text-ink-400 text-xs font-medium">No data yet</div>
               ) : (
                 marketScores.map((h: number, i: number) => (
-                  <div key={i} className="flex-1 bg-slate-100 dark:bg-zinc-800 rounded-t-lg relative group cursor-pointer h-full flex items-end">
-                    <motion.div initial={{ height: 0 }} animate={{ height: `${h}%` }} transition={{ delay: 0.4 + (i * 0.05), duration: 0.8 }} className={cn("w-full rounded-t-lg transition-all duration-300", i === marketScores.length - 1 ? "bg-sky-500" : "bg-slate-200 dark:bg-zinc-700 group-hover:bg-slate-300")} />
-                    <span className="absolute -top-7 left-1/2 -translate-x-1/2 bg-slate-900 dark:bg-zinc-800 text-white text-[10px] font-bold px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10 shadow-md whitespace-nowrap">{h}/100</span>
+                  <div key={i} className="flex-1 bg-ink-100 dark:bg-ink-800 rounded-t-lg relative group cursor-pointer h-full flex items-end">
+                    <motion.div initial={{ height: 0 }} animate={{ height: `${h}%` }} transition={{ delay: 0.4 + (i * 0.05), duration: 0.8 }} className={cn("w-full rounded-t-lg transition-all duration-300", i === marketScores.length - 1 ? "bg-brand-500" : "bg-ink-200 dark:bg-ink-700 group-hover:bg-ink-300")} />
+                    <span className="absolute -top-7 left-1/2 -translate-x-1/2 bg-ink-900 dark:bg-ink-800 text-white text-[10px] font-bold px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10 shadow-md whitespace-nowrap">{h}/100</span>
                   </div>
                 ))
               )}
             </div>
           </motion.div>
 
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="card p-8 dark:bg-zinc-900 dark:border-zinc-800">
-            <h3 className="text-sm font-bold uppercase tracking-widest text-slate-400 dark:text-zinc-500 mb-6">Technical Depth (Clarity · V1)</h3>
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="card p-8 dark:bg-ink-900 dark:border-ink-800">
+            <h3 className="text-sm font-bold uppercase tracking-widest text-ink-400 dark:text-ink-500 mb-6">Technical Depth (Clarity · V1)</h3>
             <div className="flex items-end gap-3 h-40 overflow-visible">
                {isLoading ? (
                 [40, 60, 30, 80, 50].map((_, i) => <Skeleton key={i} className="flex-1 w-full h-full rounded-t-lg" />)
               ) : techScores.length === 0 ? (
-                <div className="w-full h-full flex items-center justify-center text-slate-400 text-xs font-medium">No data yet</div>
+                <div className="w-full h-full flex items-center justify-center text-ink-400 text-xs font-medium">No data yet</div>
               ) : (
                 techScores.map((h: number, i: number) => (
-                  <div key={i} className="flex-1 bg-slate-100 dark:bg-zinc-800 rounded-t-lg relative group cursor-pointer h-full flex items-end">
-                    <motion.div initial={{ height: 0 }} animate={{ height: `${h}%` }} transition={{ delay: 0.5 + (i * 0.05), duration: 0.8 }} className={cn("w-full rounded-t-lg transition-all duration-300", i === techScores.length - 1 ? "bg-indigo-500" : "bg-slate-200 dark:bg-zinc-700 group-hover:bg-slate-300")} />
-                    <span className="absolute -top-7 left-1/2 -translate-x-1/2 bg-slate-900 dark:bg-zinc-800 text-white text-[10px] font-bold px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10 shadow-md whitespace-nowrap">{h}/100</span>
+                  <div key={i} className="flex-1 bg-ink-100 dark:bg-ink-800 rounded-t-lg relative group cursor-pointer h-full flex items-end">
+                    <motion.div initial={{ height: 0 }} animate={{ height: `${h}%` }} transition={{ delay: 0.5 + (i * 0.05), duration: 0.8 }} className={cn("w-full rounded-t-lg transition-all duration-300", i === techScores.length - 1 ? "bg-brand-500" : "bg-ink-200 dark:bg-ink-700 group-hover:bg-ink-300")} />
+                    <span className="absolute -top-7 left-1/2 -translate-x-1/2 bg-ink-900 dark:bg-ink-800 text-white text-[10px] font-bold px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10 shadow-md whitespace-nowrap">{h}/100</span>
                   </div>
                 ))
               )}

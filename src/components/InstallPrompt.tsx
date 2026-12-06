@@ -83,16 +83,16 @@ export function InstallPrompt() {
   return (
     // Sits above the phone tab bar in AppLayout.
     <div className="fixed bottom-16 inset-x-0 z-50 p-3 lg:hidden pointer-events-none">
-      <div className="pointer-events-auto mx-auto max-w-md bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl shadow-2xl p-4">
+      <div className="pointer-events-auto mx-auto max-w-md bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-800 rounded-2xl shadow-2xl p-4">
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-500/10 text-sky-500 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-500/10 text-brand-500 flex items-center justify-center shrink-0">
             <Download size={18} />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-bold text-slate-900 dark:text-zinc-100">
+            <p className="text-sm font-bold text-ink-900 dark:text-ink-100">
               Add PitchNest to your phone
             </p>
-            <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
+            <p className="text-xs text-ink-500 dark:text-ink-400 mt-0.5">
               Install the app for a faster, full-screen experience.
             </p>
           </div>
@@ -100,22 +100,22 @@ export function InstallPrompt() {
             type="button"
             onClick={dismiss}
             aria-label="Dismiss"
-            className="text-slate-400 hover:text-slate-600 dark:hover:text-zinc-200 shrink-0"
+            className="text-ink-400 hover:text-ink-600 dark:hover:text-ink-200 shrink-0"
           >
             <X size={18} />
           </button>
         </div>
 
         {showIosSteps ? (
-          <div className="mt-3 text-xs text-slate-600 dark:text-zinc-300 space-y-2 border-t border-slate-100 dark:border-zinc-800 pt-3">
+          <div className="mt-3 text-xs text-ink-600 dark:text-ink-300 space-y-2 border-t border-ink-100 dark:border-ink-800 pt-3">
             <p className="flex items-center gap-2">
               <span className="font-bold">1.</span> Tap the Share icon
-              <Share size={14} className="inline text-sky-500" /> in your browser
+              <Share size={14} className="inline text-brand-500" /> in your browser
               bar.
             </p>
             <p className="flex items-center gap-2">
               <span className="font-bold">2.</span> Choose “Add to Home Screen”
-              <Plus size={14} className="inline text-sky-500" />.
+              <Plus size={14} className="inline text-brand-500" />.
             </p>
             <p className="flex items-center gap-2">
               <span className="font-bold">3.</span> Tap “Add”. Done!
@@ -126,14 +126,14 @@ export function InstallPrompt() {
             <button
               type="button"
               onClick={handleInstall}
-              className="flex-1 py-2.5 bg-sky-500 hover:bg-sky-600 text-white text-sm font-bold rounded-xl transition-colors"
+              className="flex-1 py-2.5 bg-brand-500 hover:bg-brand-600 text-white text-sm font-bold rounded-xl transition-colors"
             >
               {isIos() ? "How to install" : "Install app"}
             </button>
             <button
               type="button"
               onClick={dismiss}
-              className="px-4 py-2.5 text-slate-500 dark:text-zinc-400 text-sm font-bold rounded-xl hover:bg-slate-50 dark:hover:bg-zinc-800 transition-colors"
+              className="px-4 py-2.5 text-ink-500 dark:text-ink-400 text-sm font-bold rounded-xl hover:bg-ink-50 dark:hover:bg-ink-800 transition-colors"
             >
               Not now
             </button>

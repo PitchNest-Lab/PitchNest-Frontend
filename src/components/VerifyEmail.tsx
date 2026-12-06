@@ -42,7 +42,7 @@ const steps = [
     label: "Open the email",
     detail: (
       <>
-        from <span className="text-sky-500 font-bold">{SENDER_ADDRESS}</span>{" "}
+        from <span className="text-brand-500 font-bold">{SENDER_ADDRESS}</span>{" "}
         — check spam/promotions if you don't see it
       </>
     ),
@@ -67,15 +67,15 @@ function TokenVerifyingScreen() {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="min-h-screen bg-bg-main dark:bg-[#09090B] flex flex-col items-center justify-center gap-5 transition-colors duration-300"
+      className="min-h-screen bg-bg-main dark:bg-ink-950 flex flex-col items-center justify-center gap-5 transition-colors duration-300"
     >
-      <div className="w-16 h-16 rounded-2xl bg-sky-50 dark:bg-sky-500/10 flex items-center justify-center mb-2">
-        <Loader2 className="text-sky-500 animate-spin" size={32} />
+      <div className="w-16 h-16 rounded-2xl bg-brand-50 dark:bg-brand-500/10 flex items-center justify-center mb-2">
+        <Loader2 className="text-brand-500 animate-spin" size={32} />
       </div>
-      <h2 className="text-xl font-semibold text-slate-800 dark:text-zinc-100">
+      <h2 className="text-xl font-semibold text-ink-800 dark:text-ink-100">
         Verifying your email…
       </h2>
-      <p className="text-sm text-slate-400 dark:text-zinc-500">
+      <p className="text-sm text-ink-400 dark:text-ink-500">
         Hang tight, this takes just a second.
       </p>
     </motion.div>
@@ -97,20 +97,20 @@ function TokenErrorScreen({
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0 }}
-      className="min-h-screen bg-bg-main dark:bg-[#09090B] flex items-center justify-center p-6 transition-colors duration-300"
+      className="min-h-screen bg-bg-main dark:bg-ink-950 flex items-center justify-center p-6 transition-colors duration-300"
     >
-      <div className="w-full max-w-105 card rounded-3xl shadow-2xl shadow-slate-200/50 dark:shadow-black/20 p-8 md:p-10 text-center">
+      <div className="w-full max-w-105 card rounded-3xl shadow-2xl shadow-ink-200/50 dark:shadow-black/20 p-8 md:p-10 text-center">
         <LogoLink showText size="md" className="mb-8 justify-center" />
 
-        <div className="w-16 h-16 rounded-2xl bg-rose-50 dark:bg-rose-500/10 flex items-center justify-center mx-auto mb-5">
-          <XCircle className="text-rose-500" size={32} strokeWidth={1.5} />
+        <div className="w-16 h-16 rounded-2xl bg-clay-50 dark:bg-clay-500/10 flex items-center justify-center mx-auto mb-5">
+          <XCircle className="text-clay-500" size={32} strokeWidth={1.5} />
         </div>
 
-        <h2 className="text-2xl font-semibold text-slate-900 dark:text-zinc-100 mb-2 tracking-tight">
+        <h2 className="text-2xl font-semibold text-ink-900 dark:text-ink-100 mb-2 tracking-tight">
           Link{" "}
           {message.toLowerCase().includes("expire") ? "expired" : "invalid"}
         </h2>
-        <p className="text-sm text-slate-500 dark:text-zinc-400 mb-8 leading-relaxed">
+        <p className="text-sm text-ink-500 dark:text-ink-400 mb-8 leading-relaxed">
           {message}. Request a new verification link below.
         </p>
 
@@ -126,7 +126,7 @@ function TokenErrorScreen({
         <button
           type="button"
           onClick={() => navigate("/signup")}
-          className="w-full flex items-center justify-center gap-2 py-3 border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 hover:bg-slate-100 dark:hover:bg-zinc-700 text-slate-600 dark:text-zinc-300 font-semibold text-sm rounded-xl transition-all duration-150"
+          className="w-full flex items-center justify-center gap-2 py-3 border border-ink-200 dark:border-ink-700 bg-ink-50 dark:bg-ink-800 hover:bg-ink-100 dark:hover:bg-ink-700 text-ink-600 dark:text-ink-300 font-semibold text-sm rounded-xl transition-all duration-150"
         >
           Back to sign up
         </button>
@@ -408,15 +408,15 @@ export default function VerifyEmailPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0 }}
-          className="min-h-[80vh] bg-bg-main dark:bg-[#09090B] flex items-center justify-center p-6 font-sans transition-colors duration-300"
+          className="min-h-[80vh] bg-bg-main dark:bg-ink-950 flex items-center justify-center p-6 font-sans transition-colors duration-300"
         >
-          <div className="w-full max-w-120 card rounded-3xl shadow-2xl shadow-slate-200/50 dark:shadow-black/20 overflow-hidden transition-colors">
+          <div className="w-full max-w-120 card rounded-3xl shadow-2xl shadow-ink-200/50 dark:shadow-black/20 overflow-hidden transition-colors">
             <div className="px-8 md:p-12">
               <LogoLink showText size="md" className="mb-10" />
 
               {/* Sent badge */}
               <div className="flex justify-center mb-5">
-                <span className="inline-flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-bold rounded-full px-3.5 py-1.5">
+                <span className="inline-flex items-center gap-1.5 bg-positive-50 dark:bg-positive-500/10 text-positive-600 dark:text-positive-400 text-xs font-bold rounded-full px-3.5 py-1.5">
                   <CheckCircle size={13} />
                   {deliveryConfirmed
                     ? "Email sent"
@@ -427,14 +427,14 @@ export default function VerifyEmailPage() {
               </div>
 
               {/* Heading */}
-              <h2 className="text-3xl font-semibold text-slate-900 dark:text-zinc-100 mb-2 tracking-tight text-center">
+              <h2 className="text-3xl font-semibold text-ink-900 dark:text-ink-100 mb-2 tracking-tight text-center">
                 {deliveryConfirmed
                   ? "Check your inbox"
                   : hasEmail
                     ? "Enter your code"
                     : "Verify your email"}
               </h2>
-              <p className="text-slate-500 dark:text-zinc-500 text-sm text-center mb-1">
+              <p className="text-ink-500 dark:text-ink-500 text-sm text-center mb-1">
                 {deliveryConfirmed
                   ? "We sent a verification code to"
                   : hasEmail
@@ -442,7 +442,7 @@ export default function VerifyEmailPage() {
                     : "Enter the address you used to sign up, then request a fresh code."}
               </p>
               {deliveryConfirmed ? (
-                <p className="text-sky-500 font-bold text-sm text-center mb-8">
+                <p className="text-brand-500 font-bold text-sm text-center mb-8">
                   {cleanEmail}
                 </p>
               ) : (
@@ -461,7 +461,7 @@ export default function VerifyEmailPage() {
                     }}
                     autoComplete="email"
                     placeholder="you@startup.com"
-                    className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100"
+                    className="w-full rounded-xl border border-ink-200 bg-white px-4 py-3 text-sm text-ink-800 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 dark:border-ink-700 dark:bg-ink-800 dark:text-ink-100"
                   />
                 </div>
               )}
@@ -488,7 +488,7 @@ export default function VerifyEmailPage() {
                         onKeyDown={(e) => handleKeyDown(e, index)}
                         onPaste={handleOtpPaste}
                         onFocus={(e) => e.target.select()}
-                        className="w-11 h-12 sm:w-12 text-center text-xl font-bold border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 rounded-xl focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none text-slate-800 dark:text-zinc-100 transition-all duration-150"
+                        className="w-11 h-12 sm:w-12 text-center text-xl font-bold border border-ink-200 dark:border-ink-700 bg-white dark:bg-ink-800 rounded-xl focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none text-ink-800 dark:text-ink-100 transition-all duration-150"
                       />
                     ))}
                   </div>
@@ -497,20 +497,20 @@ export default function VerifyEmailPage() {
 
               {/* Inline Error Message */}
               {errorMessage && (
-                <p id="verification-error" role="alert" className="text-xs text-rose-500 text-center font-semibold mb-6">
+                <p id="verification-error" role="alert" className="text-xs text-clay-500 text-center font-semibold mb-6">
                   {errorMessage}
                 </p>
               )}
 
               {/* Steps */}
-              {hasEmail && <div className="bg-slate-50 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 rounded-2xl p-5 mb-6 space-y-4">
+              {hasEmail && <div className="bg-ink-50 dark:bg-ink-800 border border-ink-200 dark:border-ink-700 rounded-2xl p-5 mb-6 space-y-4">
                 {steps.map((s) => (
                   <div key={s.num} className="flex items-start gap-3">
-                    <span className="w-6 h-6 min-w-6 rounded-full bg-sky-500 text-white text-[11px] font-bold flex items-center justify-center mt-0.5">
+                    <span className="w-6 h-6 min-w-6 rounded-full bg-brand-500 text-white text-[11px] font-bold flex items-center justify-center mt-0.5">
                       {s.num}
                     </span>
-                    <p className="text-sm text-slate-500 dark:text-zinc-400 leading-relaxed">
-                      <span className="font-bold text-slate-700 dark:text-zinc-200">
+                    <p className="text-sm text-ink-500 dark:text-ink-400 leading-relaxed">
+                      <span className="font-bold text-ink-700 dark:text-ink-200">
                         {s.label}
                       </span>{" "}
                       {s.detail}
@@ -532,11 +532,11 @@ export default function VerifyEmailPage() {
 
               {/* Divider */}
               {isGmail && <div className="flex items-center gap-3 mb-4">
-                <div className="flex-1 h-px bg-slate-200 dark:bg-zinc-700" />
-                <span className="text-[11px] text-slate-400 dark:text-zinc-600">
+                <div className="flex-1 h-px bg-ink-200 dark:bg-ink-700" />
+                <span className="text-[11px] text-ink-400 dark:text-ink-600">
                   or
                 </span>
-                <div className="flex-1 h-px bg-slate-200 dark:bg-zinc-700" />
+                <div className="flex-1 h-px bg-ink-200 dark:bg-ink-700" />
               </div>}
 
               {/* Resend */}
@@ -544,7 +544,7 @@ export default function VerifyEmailPage() {
                 type="button"
                 onClick={handleResend}
                 disabled={resending || timer > 0}
-                className="w-full flex items-center justify-center gap-2 py-3 border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 hover:bg-slate-100 dark:hover:bg-zinc-700 text-slate-600 dark:text-zinc-300 font-semibold text-sm rounded-xl transition-all duration-150 disabled:opacity-60 mb-5"
+                className="w-full flex items-center justify-center gap-2 py-3 border border-ink-200 dark:border-ink-700 bg-ink-50 dark:bg-ink-800 hover:bg-ink-100 dark:hover:bg-ink-700 text-ink-600 dark:text-ink-300 font-semibold text-sm rounded-xl transition-all duration-150 disabled:opacity-60 mb-5"
               >
                 {resending ? (
                   <>
@@ -553,8 +553,8 @@ export default function VerifyEmailPage() {
                   </>
                 ) : timer > 0 ? (
                   <>
-                    <CheckCircle size={15} className="text-emerald-500" />
-                    <span className="text-slate-500">
+                    <CheckCircle size={15} className="text-positive-500" />
+                    <span className="text-ink-500">
                       Resend in {timer}s
                     </span>
                   </>
@@ -567,16 +567,16 @@ export default function VerifyEmailPage() {
               </button>
 
               {/* Footer */}
-              <p className="text-center text-xs text-slate-500 dark:text-zinc-500 mb-3">
+              <p className="text-center text-xs text-ink-500 dark:text-ink-500 mb-3">
                 Wrong email?{" "}
                 <Link
                   to="/signup"
-                  className="text-sky-500 font-bold hover:text-sky-600"
+                  className="text-brand-500 font-bold hover:text-brand-600"
                 >
                   Change email address
                 </Link>
               </p>
-              <p className="flex items-center justify-center gap-1 text-[11px] text-slate-400 dark:text-zinc-600 pb-2">
+              <p className="flex items-center justify-center gap-1 text-[11px] text-ink-400 dark:text-ink-600 pb-2">
                 <Clock size={12} />
                 Link and code expire in 24 hours
               </p>

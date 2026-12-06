@@ -8,10 +8,10 @@ export function OrganizationProtectedRoute({ children }: { children: React.React
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-zinc-950">
+      <div className="min-h-screen flex items-center justify-center bg-ink-50 dark:bg-ink-950">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-12 h-12 border-4 border-sky-500 border-t-transparent rounded-full animate-spin" />
-          <p className="text-sm font-bold text-slate-400 uppercase tracking-widest">
+          <div className="w-12 h-12 border-4 border-brand-500 border-t-transparent rounded-full animate-spin" />
+          <p className="text-sm font-bold text-ink-400 uppercase tracking-widest">
             Authenticating...
           </p>
         </div>

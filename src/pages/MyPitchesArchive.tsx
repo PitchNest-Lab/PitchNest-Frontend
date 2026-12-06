@@ -112,19 +112,19 @@ const PitchRow = ({
   const sharingUnavailable = assessmentVersion === "none" || (assessmentVersion === "v2" && ppScore === null);
 
   return (
-    <div className="group flex items-center gap-3 p-4 sm:p-6 bg-white dark:bg-zinc-900 border border-slate-100 dark:border-zinc-800 rounded-2xl hover:border-sky-200 dark:hover:border-sky-500/50 hover:shadow-lg hover:shadow-sky-50 dark:hover:shadow-none transition-all">
+    <div className="group flex items-center gap-3 p-4 sm:p-6 bg-white dark:bg-ink-900 border border-ink-100 dark:border-ink-800 rounded-2xl hover:border-brand-200 dark:hover:border-brand-500/50 hover:shadow-lg hover:shadow-brand-50 dark:hover:shadow-none transition-all">
       {/* Checkbox */}
       <input
         type="checkbox"
         checked={isSelected}
         onChange={() => onSelectToggle(id)}
-        className="w-4 h-4 rounded border-slate-300 dark:border-zinc-700 text-sky-500 focus:ring-sky-500/25 cursor-pointer accent-sky-500 shrink-0"
+        className="w-4 h-4 rounded border-ink-300 dark:border-ink-700 text-brand-500 focus:ring-brand-500/25 cursor-pointer accent-brand-500 shrink-0"
       />
 
       {/* Play button */}
       <Link
         to={`/report?session=${id}`}
-        className="w-10 h-10 shrink-0 bg-slate-50 dark:bg-zinc-800 rounded-xl flex items-center justify-center text-slate-400 dark:text-zinc-500 group-hover:bg-sky-50 dark:group-hover:bg-sky-900/20 group-hover:text-sky-500 transition-colors"
+        className="w-10 h-10 shrink-0 bg-ink-50 dark:bg-ink-800 rounded-xl flex items-center justify-center text-ink-400 dark:text-ink-500 group-hover:bg-brand-50 dark:group-hover:bg-brand-900/20 group-hover:text-brand-500 transition-colors"
       >
         <Play size={20} fill="currentColor" />
       </Link>
@@ -135,13 +135,13 @@ const PitchRow = ({
       <div className="flex-1 min-w-0 flex flex-col xl:flex-row xl:items-center gap-2 xl:gap-6">
         {/* Name + type */}
         <div className="min-w-0 xl:flex-1">
-          <h3 className="text-sm font-bold text-slate-900 dark:text-zinc-100 truncate">
+          <h3 className="text-sm font-bold text-ink-900 dark:text-ink-100 truncate">
             {name}
           </h3>
           {/* Each badge stays on one line; when space runs out a whole badge
               wraps to the next row instead of its text breaking inside it. */}
           <span className="flex flex-wrap items-center gap-1.5 mt-0.5">
-            <span className="inline-block whitespace-nowrap px-2 py-0.5 border border-violet-500/20 rounded-full text-[10px] font-bold uppercase tracking-widest bg-violet-500/10 text-violet-600 dark:text-violet-400">
+            <span className="inline-block whitespace-nowrap px-2 py-0.5 border border-dusk-500/20 rounded-full text-[10px] font-bold uppercase tracking-widest bg-dusk-500/10 text-dusk-600 dark:text-dusk-400">
               {assessmentVersion === "v2" ? "Evaluation V2" : assessmentVersion === "v1" ? "Evaluation V1" : "Unscored"}
             </span>
             <span
@@ -161,8 +161,8 @@ const PitchRow = ({
               className={cn(
                 "inline-block whitespace-nowrap px-2 py-0.5 border rounded-full text-[10px] font-bold uppercase tracking-widest tabular-nums",
                 attemptsExhausted
-                  ? "bg-rose-500/10 text-rose-600 border-rose-500/25 dark:text-rose-400 dark:border-rose-500/30"
-                  : "bg-slate-500/10 text-slate-500 border-slate-500/20 dark:text-zinc-400",
+                  ? "bg-clay-500/10 text-clay-600 border-clay-500/25 dark:text-clay-400 dark:border-clay-500/30"
+                  : "bg-ink-500/10 text-ink-500 border-ink-500/20 dark:text-ink-400",
               )}
             >
               {attemptsUsed} of {maxAttempts} attempts used
@@ -173,7 +173,7 @@ const PitchRow = ({
               is the standing answer to "which of these are public?".
             */}
             {shareEnabled && (
-              <span className="inline-flex items-center gap-1 whitespace-nowrap px-2 py-0.5 border border-sky-500/20 rounded-full text-[10px] font-bold uppercase tracking-widest bg-sky-500/10 text-sky-600 dark:text-sky-400">
+              <span className="inline-flex items-center gap-1 whitespace-nowrap px-2 py-0.5 border border-brand-500/20 rounded-full text-[10px] font-bold uppercase tracking-widest bg-brand-500/10 text-brand-600 dark:text-brand-400">
                 <Globe size={10} /> Link shared
               </span>
             )}
@@ -185,18 +185,18 @@ const PitchRow = ({
           <div className="flex items-center gap-1.5">
             <Calendar
               size={13}
-              className="text-slate-300 dark:text-zinc-600 shrink-0"
+              className="text-ink-300 dark:text-ink-600 shrink-0"
             />
-            <span className="text-xs text-slate-500 dark:text-zinc-400 font-medium whitespace-nowrap">
+            <span className="text-xs text-ink-500 dark:text-ink-400 font-medium whitespace-nowrap">
               {date}
             </span>
           </div>
           <div className="flex items-center gap-1.5">
             <Clock
               size={13}
-              className="text-slate-300 dark:text-zinc-600 shrink-0"
+              className="text-ink-300 dark:text-ink-600 shrink-0"
             />
-            <span className="text-xs text-slate-500 dark:text-zinc-400 font-medium">
+            <span className="text-xs text-ink-500 dark:text-ink-400 font-medium">
               {duration}
             </span>
           </div>
@@ -204,28 +204,28 @@ const PitchRow = ({
 
         {/* Score bar */}
         {assessmentVersion === "v2" ? (
-          <div className="flex flex-col items-end gap-1 min-w-28 text-[11px] text-slate-500 dark:text-zinc-400">
-            <span>PP <strong className="text-slate-900 dark:text-zinc-100">{ppScore ?? "—"}</strong>{ppDelta !== null && ` (${ppDelta >= 0 ? `+${ppDelta}` : ppDelta})`}</span>
-            <span>IR <strong className="text-slate-900 dark:text-zinc-100">{irScore ?? "—"}</strong>{irDelta !== null && ` (${irDelta >= 0 ? `+${irDelta}` : irDelta})`}</span>
+          <div className="flex flex-col items-end gap-1 min-w-28 text-[11px] text-ink-500 dark:text-ink-400">
+            <span>PP <strong className="text-ink-900 dark:text-ink-100">{ppScore ?? "—"}</strong>{ppDelta !== null && ` (${ppDelta >= 0 ? `+${ppDelta}` : ppDelta})`}</span>
+            <span>IR <strong className="text-ink-900 dark:text-ink-100">{irScore ?? "—"}</strong>{irDelta !== null && ` (${irDelta >= 0 ? `+${irDelta}` : irDelta})`}</span>
           </div>
         ) : (
         <div className="flex items-center gap-2 xl:w-28">
-          <div className="flex-1 h-1.5 bg-slate-100 dark:bg-zinc-800 rounded-full overflow-hidden">
+          <div className="flex-1 h-1.5 bg-ink-100 dark:bg-ink-800 rounded-full overflow-hidden">
             <div
               className={cn(
                 "h-full rounded-full transition-all duration-1000",
                 score >= 80
-                  ? "bg-emerald-500"
+                  ? "bg-positive-500"
                   : score >= 60
-                    ? "bg-sky-500"
+                    ? "bg-brand-500"
                     : score > 0
-                      ? "bg-amber-500"
-                      : "bg-slate-200 dark:bg-zinc-700",
+                      ? "bg-spot-500"
+                      : "bg-ink-200 dark:bg-ink-700",
               )}
               style={{ width: `${score}%` }}
             />
           </div>
-          <span className="text-sm font-bold text-slate-900 dark:text-zinc-100 shrink-0">
+          <span className="text-sm font-bold text-ink-900 dark:text-ink-100 shrink-0">
             {isIncomplete ? "N/A" : score}
           </span>
           {scoreDelta !== null && !isIncomplete && (
@@ -233,8 +233,8 @@ const PitchRow = ({
               className={cn(
                 "text-[10px] font-bold px-1.5 py-0.5 rounded-full shrink-0",
                 scoreDelta >= 0
-                  ? "bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400"
-                  : "bg-rose-50 dark:bg-rose-900/20 text-rose-600 dark:text-rose-400",
+                  ? "bg-positive-50 dark:bg-positive-900/20 text-positive-600 dark:text-positive-400"
+                  : "bg-clay-50 dark:bg-clay-900/20 text-clay-600 dark:text-clay-400",
               )}
             >
               {scoreDelta >= 0 ? `+${scoreDelta}` : scoreDelta}
@@ -248,22 +248,22 @@ const PitchRow = ({
       <div className="flex items-center gap-2 shrink-0 ml-1">
         <Link
           to={`/report?session=${id}`}
-          className="hidden sm:block px-4 py-2 bg-slate-50 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 text-xs font-bold rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-700 transition-colors"
+          className="hidden sm:block px-4 py-2 bg-ink-50 dark:bg-ink-800 text-ink-700 dark:text-ink-300 text-xs font-bold rounded-lg hover:bg-ink-100 dark:hover:bg-ink-700 transition-colors"
         >
           View Report
         </Link>
         <DropdownMenu.Root>
           <DropdownMenu.Trigger asChild>
-            <button aria-label={`Actions for ${name}`} className="p-2 text-slate-400 dark:text-zinc-500 hover:text-slate-600 dark:hover:text-zinc-300 transition-colors">
+            <button aria-label={`Actions for ${name}`} className="p-2 text-ink-400 dark:text-ink-500 hover:text-ink-600 dark:hover:text-ink-300 transition-colors">
               <MoreVertical size={20} />
             </button>
           </DropdownMenu.Trigger>
           <DropdownMenu.Portal>
-            <DropdownMenu.Content className="min-w-40 bg-white dark:bg-zinc-900 rounded-xl shadow-xl border border-slate-100 dark:border-zinc-800 p-2 z-50">
+            <DropdownMenu.Content className="min-w-40 bg-white dark:bg-ink-900 rounded-xl shadow-xl border border-ink-100 dark:border-ink-800 p-2 z-50">
               <DropdownMenu.Item asChild className="outline-none">
                 <Link
                   to={`/report?session=${id}`}
-                  className="flex items-center gap-2 px-3 py-2 text-xs font-bold text-slate-700 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800 rounded-lg cursor-pointer"
+                  className="flex items-center gap-2 px-3 py-2 text-xs font-bold text-ink-700 dark:text-ink-300 hover:bg-ink-50 dark:hover:bg-ink-800 rounded-lg cursor-pointer"
                 >
                   <BarChart3 size={14} /> View Report
                 </Link>
@@ -272,7 +272,7 @@ const PitchRow = ({
               <DropdownMenu.Item asChild className="outline-none">
                 <Link
                   to={`/replay?session=${id}`}
-                  className="flex items-center gap-2 px-3 py-2 text-xs font-bold text-slate-700 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800 rounded-lg cursor-pointer"
+                  className="flex items-center gap-2 px-3 py-2 text-xs font-bold text-ink-700 dark:text-ink-300 hover:bg-ink-50 dark:hover:bg-ink-800 rounded-lg cursor-pointer"
                 >
                   <Play size={14} /> View Replay
                 </Link>
@@ -289,8 +289,8 @@ const PitchRow = ({
                 className={cn(
                   "flex items-center gap-2 px-3 py-2 text-xs font-bold rounded-lg outline-none select-none",
                   shareBusy || isIncomplete || sharingUnavailable
-                    ? "text-slate-400 dark:text-zinc-600 opacity-40 cursor-default"
-                    : "text-slate-700 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800 cursor-pointer",
+                    ? "text-ink-400 dark:text-ink-600 opacity-40 cursor-default"
+                    : "text-ink-700 dark:text-ink-300 hover:bg-ink-50 dark:hover:bg-ink-800 cursor-pointer",
                 )}
               >
                 {shareBusy ? (
@@ -310,19 +310,19 @@ const PitchRow = ({
                 disabled={!canPitchAgain}
                 onSelect={canPitchAgain ? onPitchAgain : undefined}
                 className={cn(
-                  "flex items-center gap-2 px-3 py-2 text-xs font-bold text-sky-600 dark:text-sky-400 rounded-lg outline-none select-none",
+                  "flex items-center gap-2 px-3 py-2 text-xs font-bold text-brand-600 dark:text-brand-400 rounded-lg outline-none select-none",
                   canPitchAgain
-                    ? "hover:bg-sky-50 dark:hover:bg-sky-900/20 cursor-pointer"
+                    ? "hover:bg-brand-50 dark:hover:bg-brand-900/20 cursor-pointer"
                     : "opacity-40 cursor-default",
                 )}
               >
                 <RotateCcw size={14} />{" "}
                 {canPitchAgain ? "Pitch Again" : "No attempts left"}
               </DropdownMenu.Item>
-              <DropdownMenu.Separator className="h-px bg-slate-100 dark:bg-zinc-800 my-1" />
+              <DropdownMenu.Separator className="h-px bg-ink-100 dark:bg-ink-800 my-1" />
               <DropdownMenu.Item
                 onSelect={() => onDelete(id)}
-                className="flex items-center gap-2 px-3 py-2 text-xs font-bold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-900/20 rounded-lg cursor-pointer outline-none"
+                className="flex items-center gap-2 px-3 py-2 text-xs font-bold text-clay-600 hover:bg-clay-50 dark:hover:bg-clay-900/20 rounded-lg cursor-pointer outline-none"
               >
                 <Trash2 size={14} /> Delete
               </DropdownMenu.Item>
@@ -597,10 +597,10 @@ export default function MyPitchesArchive() {
       />
       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-6">
         <div>
-          <h1 className="text-4xl font-bold text-slate-900 dark:text-zinc-100 mb-2">
+          <h1 className="text-4xl font-bold text-ink-900 dark:text-ink-100 mb-2">
             My Pitches
           </h1>
-          <p className="text-slate-500 dark:text-zinc-500">
+          <p className="text-ink-500 dark:text-ink-500">
             Your complete history of AI-powered pitch sessions and analysis.
           </p>
         </div>
@@ -609,7 +609,7 @@ export default function MyPitchesArchive() {
             <button
               onClick={handleDeleteSelected}
               disabled={isDeleting}
-              className="px-4 py-2 bg-rose-600 hover:bg-rose-700 disabled:opacity-50 text-white font-bold rounded-xl text-xs flex items-center gap-2 transition-all shadow-md active:scale-95 cursor-pointer shrink-0"
+              className="px-4 py-2 bg-clay-600 hover:bg-clay-700 disabled:opacity-50 text-white font-bold rounded-xl text-xs flex items-center gap-2 transition-all shadow-md active:scale-95 cursor-pointer shrink-0"
             >
               {isDeleting ? (
                 <Loader2 className="animate-spin" size={14} />
@@ -621,7 +621,7 @@ export default function MyPitchesArchive() {
           )}
           <div className="relative flex-1 sm:flex-initial">
             <Search
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-zinc-500"
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-400 dark:text-ink-500"
               size={18}
             />
             <input
@@ -629,7 +629,7 @@ export default function MyPitchesArchive() {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search pitches..."
-              className="pl-10 pr-4 py-3 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/20 dark:text-zinc-100 min-w-full sm:min-w-75"
+              className="pl-10 pr-4 py-3 bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-800 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:text-ink-100 min-w-full sm:min-w-75"
             />
           </div>
         </div>
@@ -651,8 +651,8 @@ export default function MyPitchesArchive() {
             className={cn(
               "px-4 py-2 rounded-xl text-xs font-bold transition-all border",
               modeFilter === value
-                ? "bg-sky-500 text-white border-sky-500 shadow-md shadow-sky-500/25"
-                : "bg-white dark:bg-zinc-900 text-slate-500 dark:text-zinc-400 border-slate-200 dark:border-zinc-800 hover:border-sky-300 dark:hover:border-sky-500/50",
+                ? "bg-brand-500 text-white border-brand-500 shadow-md shadow-brand-500/25"
+                : "bg-white dark:bg-ink-900 text-ink-500 dark:text-ink-400 border-ink-200 dark:border-ink-800 hover:border-brand-300 dark:hover:border-brand-500/50",
             )}
           >
             {label}
@@ -662,7 +662,7 @@ export default function MyPitchesArchive() {
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
         <div data-tour="pitches-list" className="lg:col-span-3 space-y-4">
-          <div className="hidden sm:flex items-center justify-between px-6 text-[10px] font-bold text-slate-400 dark:text-zinc-500 uppercase tracking-widest">
+          <div className="hidden sm:flex items-center justify-between px-6 text-[10px] font-bold text-ink-400 dark:text-ink-500 uppercase tracking-widest">
             <div className="flex items-center gap-6 flex-1">
               <input
                 type="checkbox"
@@ -671,7 +671,7 @@ export default function MyPitchesArchive() {
                   selectedIds.length === filteredSessions.length
                 }
                 onChange={handleSelectAllToggle}
-                className="w-4 h-4 rounded border-slate-300 dark:border-zinc-700 text-sky-500 focus:ring-sky-500/25 cursor-pointer accent-sky-500 shrink-0"
+                className="w-4 h-4 rounded border-ink-300 dark:border-ink-700 text-brand-500 focus:ring-brand-500/25 cursor-pointer accent-brand-500 shrink-0"
               />
               <div className="w-12" />
               <div className="grid grid-cols-4 flex-1 gap-8">
@@ -692,14 +692,14 @@ export default function MyPitchesArchive() {
                 <Skeleton className="h-20 w-full rounded-2xl" />
               </>
             ) : filteredSessions.length === 0 ? (
-              <div className="p-16 text-center border-2 border-dashed border-slate-200 dark:border-zinc-800 rounded-2xl">
+              <div className="p-16 text-center border-2 border-dashed border-ink-200 dark:border-ink-800 rounded-2xl">
                 <LogoMark size="xl" className="mx-auto mb-4 opacity-40 animate-pulse" />
-                <p className="text-slate-500 dark:text-zinc-500 font-medium mb-4">
+                <p className="text-ink-500 dark:text-ink-500 font-medium mb-4">
                   No pitches found. Start a new boardroom session!
                 </p>
                 <Link
                   to="/setup"
-                  className="px-6 py-2.5 bg-sky-500 text-white font-bold rounded-xl hover:bg-sky-600 transition-all inline-flex items-center gap-2 text-sm shadow-lg shadow-sky-500/25"
+                  className="px-6 py-2.5 bg-brand-500 text-white font-bold rounded-xl hover:bg-brand-600 transition-all inline-flex items-center gap-2 text-sm shadow-lg shadow-brand-500/25"
                 >
                   <Play size={16} fill="currentColor" />
                   Start Pitching
@@ -768,20 +768,20 @@ export default function MyPitchesArchive() {
         </div>
 
         <div className="space-y-8">
-          <div className="card p-8 space-y-8 dark:bg-zinc-900 dark:border-zinc-800">
-            <h3 className="text-lg font-bold text-slate-900 dark:text-zinc-100">
+          <div className="card p-8 space-y-8 dark:bg-ink-900 dark:border-ink-800">
+            <h3 className="text-lg font-bold text-ink-900 dark:text-ink-100">
               Archive Stats
             </h3>
             <div className="space-y-6">
               <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-xl flex items-center justify-center text-sky-500 bg-sky-50 dark:bg-sky-900/20">
+                <div className="w-10 h-10 rounded-xl flex items-center justify-center text-brand-500 bg-brand-50 dark:bg-brand-900/20">
                   <Clock size={20} />
                 </div>
                 <div>
-                  <p className="text-[10px] font-bold text-slate-400 dark:text-zinc-500 uppercase tracking-widest">
+                  <p className="text-[10px] font-bold text-ink-400 dark:text-ink-500 uppercase tracking-widest">
                     Total Pitches
                   </p>
-                  <p className="text-lg font-bold text-slate-900 dark:text-zinc-100">
+                  <p className="text-lg font-bold text-ink-900 dark:text-ink-100">
                     {isLoading
                       ? "—"
                       : `${sessions.length} Session${sessions.length !== 1 ? "s" : ""}`}
@@ -790,14 +790,14 @@ export default function MyPitchesArchive() {
               </div>
 
               <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-xl flex items-center justify-center text-emerald-500 bg-emerald-50 dark:bg-emerald-900/20">
+                <div className="w-10 h-10 rounded-xl flex items-center justify-center text-positive-500 bg-positive-50 dark:bg-positive-900/20">
                   <BarChart3 size={20} />
                 </div>
                 <div>
-                  <p className="text-[10px] font-bold text-slate-400 dark:text-zinc-500 uppercase tracking-widest">
+                  <p className="text-[10px] font-bold text-ink-400 dark:text-ink-500 uppercase tracking-widest">
                     Avg. Pitch Score (v1)
                   </p>
-                  <p className="text-lg font-bold text-slate-900 dark:text-zinc-100">
+                  <p className="text-lg font-bold text-ink-900 dark:text-ink-100">
                     {isLoading ? "—" : `${avgScore}/100`}
                   </p>
                 </div>

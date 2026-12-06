@@ -37,15 +37,15 @@ const TimelineEvent = ({
   <div
     className={cn(
       "relative pl-8 pb-8 last:pb-0 border-l-2 transition-all",
-      active ? "border-sky-500" : "border-slate-100 dark:border-zinc-800",
+      active ? "border-brand-500" : "border-ink-100 dark:border-ink-800",
     )}
   >
     <div
       className={cn(
-        "absolute -left-2.25 top-0 w-4 h-4 rounded-full border-2 bg-white dark:bg-zinc-900 transition-all",
+        "absolute -left-2.25 top-0 w-4 h-4 rounded-full border-2 bg-white dark:bg-ink-900 transition-all",
         active
-          ? "border-sky-500 scale-110"
-          : "border-slate-200 dark:border-zinc-700",
+          ? "border-brand-500 scale-110"
+          : "border-ink-200 dark:border-ink-700",
       )}
     />
     <div className="flex justify-between items-start mb-2">
@@ -53,15 +53,15 @@ const TimelineEvent = ({
         className={cn(
           "text-[10px] font-bold uppercase tracking-widest px-2 py-1 rounded",
           type.includes("INVESTOR")
-            ? "bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400"
+            ? "bg-dusk-50 dark:bg-dusk-900/20 text-dusk-600 dark:text-dusk-400"
             : type.includes("FOUNDER")
-              ? "bg-sky-50 dark:bg-sky-900/20 text-sky-600 dark:text-sky-400"
-              : "bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400",
+              ? "bg-brand-50 dark:bg-brand-900/20 text-brand-600 dark:text-brand-400"
+              : "bg-positive-50 dark:bg-positive-900/20 text-positive-600 dark:text-positive-400",
         )}
       >
         {type}
       </span>
-      <span className="text-[10px] font-bold text-slate-400 dark:text-zinc-500">
+      <span className="text-[10px] font-bold text-ink-400 dark:text-ink-500">
         {time}
       </span>
     </div>
@@ -69,8 +69,8 @@ const TimelineEvent = ({
       className={cn(
         "text-sm leading-relaxed",
         active
-          ? "text-slate-900 dark:text-zinc-100 font-medium"
-          : "text-slate-500 dark:text-zinc-400",
+          ? "text-ink-900 dark:text-ink-100 font-medium"
+          : "text-ink-500 dark:text-ink-400",
       )}
     >
       {content}
@@ -179,27 +179,27 @@ export default function PitchReplayScreen() {
   if (isLoading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[50vh] gap-4">
-        <Loader2 className="animate-spin text-sky-500" size={48} />
-        <p className="text-slate-500 font-medium">Loading session replay...</p>
+        <Loader2 className="animate-spin text-brand-500" size={48} />
+        <p className="text-ink-500 font-medium">Loading session replay...</p>
       </div>
     );
   }
 
   if (!session) {
     return (
-      <div className="p-16 text-center border-2 border-dashed border-slate-200 dark:border-zinc-800 rounded-2xl max-w-2xl mx-auto my-12">
+      <div className="p-16 text-center border-2 border-dashed border-ink-200 dark:border-ink-800 rounded-2xl max-w-2xl mx-auto my-12">
         <Play
           size={48}
-          className="mx-auto text-slate-300 dark:text-zinc-700 mb-4 animate-pulse"
+          className="mx-auto text-ink-300 dark:text-ink-700 mb-4 animate-pulse"
         />
         <h3 className="text-xl font-bold mb-2">No Session Replay Found</h3>
-        <p className="text-slate-500 dark:text-zinc-500 font-medium mb-6">
+        <p className="text-ink-500 dark:text-ink-500 font-medium mb-6">
           Complete your first pitch session to view your timeline replay and
           transcript!
         </p>
         <Link
           to="/setup"
-          className="px-6 py-2.5 bg-sky-500 text-white font-bold rounded-xl hover:bg-sky-600 transition-all inline-flex items-center gap-2 text-sm shadow-lg shadow-sky-500/25"
+          className="px-6 py-2.5 bg-brand-500 text-white font-bold rounded-xl hover:bg-brand-600 transition-all inline-flex items-center gap-2 text-sm shadow-lg shadow-brand-500/25"
         >
           <Play size={16} fill="currentColor" />
           Start Pitching
@@ -246,50 +246,50 @@ export default function PitchReplayScreen() {
       label: "Pitch Performance (V2)",
       value: v2Pp?.score == null ? (v2Pp?.status || "Pending") : `${v2Pp.score}/100 · ${v2Pp.status}`,
       icon: Target,
-      color: "text-sky-500",
+      color: "text-brand-500",
     },
     {
       label: "Investment Readiness (V2)",
       value: v2Ir?.score == null ? (v2Ir?.status || "Pending") : `${v2Ir.score}/100 · ${v2Ir.status}`,
       icon: Sparkles,
-      color: "text-indigo-500",
+      color: "text-brand-500",
     },
     {
       label: "Assessment Status",
       value: assessment?.status || "pending",
       icon: MessageSquare,
-      color: "text-purple-500",
+      color: "text-dusk-500",
     },
     {
       label: "Rated Dimensions",
       value: String(ratedDimensionCount),
       icon: Clock,
-      color: "text-amber-500",
+      color: "text-spot-500",
     },
   ] : [
     {
       label: "Overall (v1)",
       value: isInsufficientData ? "N/A" : `${overallScore}/100`,
       icon: Target,
-      color: "text-sky-500",
+      color: "text-brand-500",
     },
     {
       label: "Delivery",
       value: isInsufficientData ? "N/A" : `${scores.delivery}/100`,
       icon: Sparkles,
-      color: "text-indigo-500",
+      color: "text-brand-500",
     },
     {
       label: "Clarity",
       value: isInsufficientData ? "N/A" : `${scores.clarity}/100`,
       icon: MessageSquare,
-      color: "text-purple-500",
+      color: "text-dusk-500",
     },
     {
       label: "Scalability",
       value: isInsufficientData ? "N/A" : `${scores.scalability}/100`,
       icon: Clock,
-      color: "text-amber-500",
+      color: "text-spot-500",
     },
   ];
 
@@ -306,22 +306,22 @@ export default function PitchReplayScreen() {
         <div className="flex items-center gap-4">
           <Link
             to="/archive"
-            className="p-2 text-slate-400 dark:text-zinc-500 hover:text-slate-600 dark:hover:text-zinc-300 transition-colors"
+            className="p-2 text-ink-400 dark:text-ink-500 hover:text-ink-600 dark:hover:text-ink-300 transition-colors"
           >
             <ChevronLeft size={20} />
           </Link>
-          <div className="flex items-center gap-2 text-xs font-bold text-slate-400 dark:text-zinc-500 uppercase tracking-widest min-w-0">
+          <div className="flex items-center gap-2 text-xs font-bold text-ink-400 dark:text-ink-500 uppercase tracking-widest min-w-0">
             <Link
               to="/archive"
-              className="hover:text-slate-600 dark:hover:text-zinc-300 shrink-0"
+              className="hover:text-ink-600 dark:hover:text-ink-300 shrink-0"
             >
               My Pitches
             </Link>
             <ChevronLeft size={12} className="rotate-180 shrink-0" />
-            <span className="text-slate-900 dark:text-zinc-100 truncate">
+            <span className="text-ink-900 dark:text-ink-100 truncate">
               {businessName}
             </span>
-            <span className="shrink-0 rounded-full bg-violet-500/10 px-2 py-0.5 text-[9px] font-bold tracking-widest text-violet-600 dark:text-violet-400">
+            <span className="shrink-0 rounded-full bg-dusk-500/10 px-2 py-0.5 text-[9px] font-bold tracking-widest text-dusk-600 dark:text-dusk-400">
               {isV2 ? "EVALUATION V2" : "EVALUATION V1"}
             </span>
           </div>
@@ -331,14 +331,14 @@ export default function PitchReplayScreen() {
           <button
             onClick={handleDownloadPDF}
             disabled={isDownloading}
-            className="flex-1 sm:flex-initial px-4 py-2.5 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-zinc-300 font-bold rounded-xl hover:bg-slate-50 dark:hover:bg-zinc-800 transition-all flex items-center justify-center gap-2 text-sm disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex-1 sm:flex-initial px-4 py-2.5 bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-800 text-ink-700 dark:text-ink-300 font-bold rounded-xl hover:bg-ink-50 dark:hover:bg-ink-800 transition-all flex items-center justify-center gap-2 text-sm disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isDownloading ? <Loader2 size={16} className="animate-spin" /> : <Download size={16} />} {isDownloading ? "Generating..." : "Download"}
           </button>
           <Link
             to={`/report?session=${session.id}`}
             data-tour="replay-report"
-            className="flex-1 sm:flex-initial px-4 py-2.5 bg-sky-500 text-white font-bold rounded-xl hover:bg-sky-600 transition-all flex items-center justify-center gap-2 text-sm"
+            className="flex-1 sm:flex-initial px-4 py-2.5 bg-brand-500 text-white font-bold rounded-xl hover:bg-brand-600 transition-all flex items-center justify-center gap-2 text-sm"
           >
             <Share2 size={16} /> View Full Report
           </Link>
@@ -348,18 +348,18 @@ export default function PitchReplayScreen() {
       {/* Insufficient session — tell the same story as the report + PDF:
           too short to score, re-pitch to get the full breakdown. */}
       {isInsufficientData && (
-        <div className="p-5 bg-sky-50 dark:bg-sky-900/10 border border-sky-200 dark:border-sky-900/40 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="p-5 bg-brand-50 dark:bg-brand-900/10 border border-brand-200 dark:border-brand-900/40 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
-            <h3 className="font-extrabold text-slate-900 dark:text-zinc-100 mb-1">
+            <h3 className="font-extrabold text-ink-900 dark:text-ink-100 mb-1">
               {isV2 ? "This V2 assessment could not be scored" : "This pitch was too short to score"}
             </h3>
-            <p className="text-sm text-slate-600 dark:text-zinc-400">
+            <p className="text-sm text-ink-600 dark:text-ink-400">
               {isV2 ? "There wasn't enough assessable evidence to score this session. Its status is shown below." : "There wasn't enough here to grade fairly, so scores and analytics were left out. Re-pitch to get your full report."}
             </p>
           </div>
           <Link
             to="/setup"
-            className="shrink-0 px-6 py-2.5 bg-sky-500 text-white font-bold rounded-xl hover:bg-sky-600 transition-all flex items-center gap-2 text-sm shadow-lg shadow-sky-500/25"
+            className="shrink-0 px-6 py-2.5 bg-brand-500 text-white font-bold rounded-xl hover:bg-brand-600 transition-all flex items-center gap-2 text-sm shadow-lg shadow-brand-500/25"
           >
             <RotateCcw size={16} /> Re-Pitch Now
           </Link>
@@ -373,9 +373,9 @@ export default function PitchReplayScreen() {
               to it; the transcript below is its text mirror. Sessions that
               predate audio capture simply show the notice and fall back to the
               transcript. */}
-          <div className="bg-slate-900 rounded-[28px] sm:rounded-[40px] p-6 sm:p-8 shadow-2xl border border-slate-800 flex flex-col items-center justify-center gap-4 text-center">
-            <div className="w-14 h-14 rounded-full bg-sky-500/15 border border-sky-500/30 flex items-center justify-center">
-              <Mic size={24} className="text-sky-400" />
+          <div className="bg-ink-900 rounded-[28px] sm:rounded-[40px] p-6 sm:p-8 shadow-2xl border border-ink-800 flex flex-col items-center justify-center gap-4 text-center">
+            <div className="w-14 h-14 rounded-full bg-brand-500/15 border border-brand-500/30 flex items-center justify-center">
+              <Mic size={24} className="text-brand-400" />
             </div>
             <div>
               <p className="text-white/85 font-bold text-sm sm:text-base">
@@ -408,9 +408,9 @@ export default function PitchReplayScreen() {
 
           {/* Video area. PitchNest never records founder video (req 1), so this
               placeholder says so plainly instead of implying a video exists. */}
-          <div className="flex items-center justify-center gap-2 rounded-2xl border border-dashed border-slate-200 dark:border-zinc-800 py-4 bg-slate-50/50 dark:bg-zinc-900/30">
-            <Film size={14} className="text-slate-300 dark:text-zinc-600" />
-            <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400 dark:text-zinc-500">
+          <div className="flex items-center justify-center gap-2 rounded-2xl border border-dashed border-ink-200 dark:border-ink-800 py-4 bg-ink-50/50 dark:bg-ink-900/30">
+            <Film size={14} className="text-ink-300 dark:text-ink-600" />
+            <span className="text-[11px] font-bold uppercase tracking-widest text-ink-400 dark:text-ink-500">
               Video not available yet.
             </span>
           </div>
@@ -419,14 +419,14 @@ export default function PitchReplayScreen() {
             {stats.map((stat, i) => (
               <div
                 key={i}
-                className="card p-4 sm:p-6 flex flex-col gap-2 dark:bg-zinc-900 dark:border-zinc-800 shadow-sm border border-slate-100"
+                className="card p-4 sm:p-6 flex flex-col gap-2 dark:bg-ink-900 dark:border-ink-800 shadow-sm border border-ink-100"
               >
-                <span className="text-[10px] font-bold text-slate-400 dark:text-zinc-500 uppercase tracking-widest leading-tight">
+                <span className="text-[10px] font-bold text-ink-400 dark:text-ink-500 uppercase tracking-widest leading-tight">
                   {stat.label}
                 </span>
                 <div className="flex items-center gap-2">
                   <stat.icon className={stat.color} size={16} />
-                  <span className="text-lg sm:text-xl font-bold text-slate-900 dark:text-zinc-100">
+                  <span className="text-lg sm:text-xl font-bold text-ink-900 dark:text-ink-100">
                     {stat.value}
                   </span>
                 </div>
@@ -436,22 +436,22 @@ export default function PitchReplayScreen() {
         </div>
 
         {/* Transcript — full width on mobile, sidebar on desktop */}
-        <div data-tour="replay-transcript" className="card flex flex-col h-100 lg:h-125 overflow-hidden dark:bg-zinc-900 dark:border-zinc-800 shadow-lg border border-slate-100">
-          <div className="p-6 sm:p-8 border-b border-slate-100 dark:border-zinc-800 flex items-center justify-between">
+        <div data-tour="replay-transcript" className="card flex flex-col h-100 lg:h-125 overflow-hidden dark:bg-ink-900 dark:border-ink-800 shadow-lg border border-ink-100">
+          <div className="p-6 sm:p-8 border-b border-ink-100 dark:border-ink-800 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <FileText className="text-sky-500" size={20} />
-              <h3 className="text-lg font-bold text-slate-900 dark:text-zinc-100">
+              <FileText className="text-brand-500" size={20} />
+              <h3 className="text-lg font-bold text-ink-900 dark:text-ink-100">
                 Live Transcript
               </h3>
             </div>
             <span className="flex h-2 w-2 relative">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-sky-500"></span>
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-brand-500"></span>
             </span>
           </div>
           <div className="flex-1 overflow-y-auto p-6 sm:p-8 custom-scrollbar">
             {transcript.length === 0 ? (
-              <div className="text-center text-slate-400 py-12">
+              <div className="text-center text-ink-400 py-12">
                 No transcript logs available for this session.
               </div>
             ) : (
@@ -477,42 +477,42 @@ export default function PitchReplayScreen() {
         </div>
       </div>
 
-      <div className="card p-10 space-y-10 dark:bg-zinc-900 dark:border-zinc-800 shadow-xl border border-slate-100 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-sky-500/5 rounded-full blur-3xl -mr-32 -mt-32" />
+      <div className="card p-10 space-y-10 dark:bg-ink-900 dark:border-ink-800 shadow-xl border border-ink-100 relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-64 h-64 bg-brand-500/5 rounded-full blur-3xl -mr-32 -mt-32" />
 
         <div className="flex items-center gap-2 relative z-10">
-          <Sparkles className="text-sky-500" size={24} />
-          <h3 className="text-2xl font-bold text-slate-900 dark:text-zinc-100">
+          <Sparkles className="text-brand-500" size={24} />
+          <h3 className="text-2xl font-bold text-ink-900 dark:text-ink-100">
             AI Performance Summary
           </h3>
         </div>
 
         <div className="grid md:grid-cols-3 gap-12 relative z-10">
           <div className="md:col-span-2 space-y-4">
-            <p className="text-[10px] font-bold text-slate-400 dark:text-zinc-500 uppercase tracking-widest">
+            <p className="text-[10px] font-bold text-ink-400 dark:text-ink-500 uppercase tracking-widest">
               Executive Overview
             </p>
-            <p className="text-lg text-slate-700 dark:text-zinc-300 leading-relaxed font-medium">
+            <p className="text-lg text-ink-700 dark:text-ink-300 leading-relaxed font-medium">
               {report.summary ||
                 "No performance summary available for this pitch."}
             </p>
           </div>
-          <div className="space-y-4 bg-sky-50 dark:bg-sky-900/10 p-6 rounded-2xl border border-sky-100 dark:border-sky-900/30">
-            <p className="text-[10px] font-bold text-sky-600 dark:text-sky-400 uppercase tracking-widest">
+          <div className="space-y-4 bg-brand-50 dark:bg-brand-900/10 p-6 rounded-2xl border border-brand-100 dark:border-brand-900/30">
+            <p className="text-[10px] font-bold text-brand-600 dark:text-brand-400 uppercase tracking-widest">
               {isV2 ? "Investment Readiness (V2)" : "Readiness (v1 category)"}
             </p>
-            <p className="text-sm text-slate-700 dark:text-zinc-300 leading-relaxed">
+            <p className="text-sm text-ink-700 dark:text-ink-300 leading-relaxed">
               {isV2 ? (
                 v2Ir?.score == null
                   ? `Investment readiness is ${v2Ir?.status || assessment?.status || "pending"} for this assessment.`
-                  : <>Canonical V2 investment readiness: <strong className="text-sky-600">{v2Ir.score}/100</strong> ({v2Ir.status}).</>
+                  : <>Canonical V2 investment readiness: <strong className="text-brand-600">{v2Ir.score}/100</strong> ({v2Ir.status}).</>
               ) : isInsufficientData ? (
                 "This session was too short to score readiness."
               ) : (
                 <>
                   How ready you were for your next investor conversation at your
                   stage, as judged in this session:{" "}
-                  <strong className="text-sky-600">{scores.readiness}/100</strong>.
+                  <strong className="text-brand-600">{scores.readiness}/100</strong>.
                 </>
               )}
             </p>

@@ -47,9 +47,9 @@ function toInput(item: StaffOpportunity): OpportunityInput {
 }
 
 const STATUS_STYLES: Record<OpportunityStatus, string> = {
-  draft: "bg-slate-100 text-slate-600 dark:bg-zinc-800 dark:text-zinc-300",
-  published: "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300",
-  archived: "bg-slate-100 text-slate-400 dark:bg-zinc-800 dark:text-zinc-500",
+  draft: "bg-ink-100 text-ink-600 dark:bg-ink-800 dark:text-ink-300",
+  published: "bg-positive-50 text-positive-700 dark:bg-positive-500/10 dark:text-positive-300",
+  archived: "bg-ink-100 text-ink-400 dark:bg-ink-800 dark:text-ink-500",
 };
 
 /** Staff-only editor for curated opportunities. The API 404s for non-staff. */
@@ -114,9 +114,9 @@ export default function OpportunitiesAdmin() {
   if (status === "forbidden") {
     return (
       <div className="mx-auto max-w-lg px-4 py-20 text-center">
-        <ShieldAlert size={32} className="mx-auto text-slate-300" />
-        <h1 className="mt-4 text-xl font-bold text-slate-900 dark:text-zinc-100">This area isn't available</h1>
-        <p className="mt-2 text-sm text-slate-500 dark:text-zinc-400">Opportunities are curated by PitchNest staff.</p>
+        <ShieldAlert size={32} className="mx-auto text-ink-300" />
+        <h1 className="mt-4 text-xl font-bold text-ink-900 dark:text-ink-100">This area isn't available</h1>
+        <p className="mt-2 text-sm text-ink-500 dark:text-ink-400">Opportunities are curated by PitchNest staff.</p>
       </div>
     );
   }
@@ -125,9 +125,9 @@ export default function OpportunitiesAdmin() {
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Staff</p>
-          <h1 className="mt-1 text-2xl font-extrabold text-slate-950 dark:text-white">Opportunities</h1>
-          <p className="mt-1 text-sm text-slate-500 dark:text-zinc-400">
+          <p className="text-[10px] font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Staff</p>
+          <h1 className="mt-1 text-2xl font-extrabold text-ink-950 dark:text-white">Opportunities</h1>
+          <p className="mt-1 text-sm text-ink-500 dark:text-ink-400">
             Only list programmes with an official source. Re-check each one at least every 30 days.
           </p>
         </div>
@@ -149,10 +149,10 @@ export default function OpportunitiesAdmin() {
       </div>
 
       {editing && (
-        <form onSubmit={(event) => void save(event)} className="mt-6 rounded-2xl border border-indigo-200 bg-white p-5 dark:border-indigo-900/60 dark:bg-zinc-900 sm:p-6">
+        <form onSubmit={(event) => void save(event)} className="mt-6 rounded-2xl border border-brand-200 bg-white p-5 dark:border-brand-900/60 dark:bg-ink-900 sm:p-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-bold text-slate-950 dark:text-white">{editing.id ? "Edit opportunity" : "New opportunity"}</h2>
-            <button type="button" onClick={() => setEditing(null)} className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 dark:hover:bg-zinc-800" aria-label="Close">
+            <h2 className="text-base font-bold text-ink-950 dark:text-white">{editing.id ? "Edit opportunity" : "New opportunity"}</h2>
+            <button type="button" onClick={() => setEditing(null)} className="rounded-lg p-1.5 text-ink-400 hover:bg-ink-100 dark:hover:bg-ink-800" aria-label="Close">
               <X size={17} />
             </button>
           </div>
@@ -191,7 +191,7 @@ export default function OpportunitiesAdmin() {
             <textarea value={editing.input.eligibility} onChange={(e) => set("eligibility", e.target.value)} maxLength={1000} rows={2} className="input-field w-full resize-y text-sm" />
           </Field>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-            <label className="flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-zinc-300">
+            <label className="flex items-center gap-2 text-xs font-semibold text-ink-600 dark:text-ink-300">
               Status
               <select value={editing.input.status} onChange={(e) => set("status", e.target.value as OpportunityStatus)} className="input-field text-sm">
                 <option value="draft">Draft</option>
@@ -203,33 +203,33 @@ export default function OpportunitiesAdmin() {
               {saving && <Loader2 size={15} className="animate-spin" />} Save
             </button>
           </div>
-          {formError && <p className="mt-2 text-sm text-rose-600 dark:text-rose-400" role="alert">{formError}</p>}
+          {formError && <p className="mt-2 text-sm text-clay-600 dark:text-clay-400" role="alert">{formError}</p>}
         </form>
       )}
 
       <div className="mt-6 space-y-3">
         {status === "loading" && (
-          <p className="flex items-center gap-2 py-10 text-sm text-slate-400"><Loader2 size={16} className="animate-spin" /> Loading…</p>
+          <p className="flex items-center gap-2 py-10 text-sm text-ink-400"><Loader2 size={16} className="animate-spin" /> Loading…</p>
         )}
-        {status === "error" && <p className="py-10 text-sm text-rose-600">Opportunities couldn't load.</p>}
+        {status === "error" && <p className="py-10 text-sm text-clay-600">Opportunities couldn't load.</p>}
         {status === "ready" && items.length === 0 && (
-          <p className="py-10 text-sm text-slate-500 dark:text-zinc-400">No opportunities yet. Add the first one.</p>
+          <p className="py-10 text-sm text-ink-500 dark:text-ink-400">No opportunities yet. Add the first one.</p>
         )}
         {status === "ready" &&
           items.map((item) => (
-            <article key={item.id} className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900 sm:p-5">
+            <article key={item.id} className="rounded-2xl border border-ink-200 bg-white p-4 dark:border-ink-800 dark:bg-ink-900 sm:p-5">
               <div className="flex flex-wrap items-center gap-2">
                 <span className={cn("rounded-full px-2.5 py-0.5 text-[11px] font-bold capitalize", STATUS_STYLES[item.status])}>{item.status}</span>
-                <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300">{KIND_LABELS[item.kind]}</span>
+                <span className="rounded-full bg-brand-50 px-2.5 py-0.5 text-[11px] font-bold text-brand-700 dark:bg-brand-950/40 dark:text-brand-300">{KIND_LABELS[item.kind]}</span>
                 <StateBadge opportunity={item} />
                 {item.stale && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-bold text-amber-700 dark:bg-amber-500/10 dark:text-amber-300">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-spot-50 px-2.5 py-0.5 text-[11px] font-bold text-spot-700 dark:bg-spot-500/10 dark:text-spot-300">
                     <AlertTriangle size={11} /> Needs re-check
                   </span>
                 )}
               </div>
-              <h2 className="mt-2 text-sm font-extrabold text-slate-950 dark:text-white">{item.title}</h2>
-              <p className="text-xs text-slate-500 dark:text-zinc-400">
+              <h2 className="mt-2 text-sm font-extrabold text-ink-950 dark:text-white">{item.title}</h2>
+              <p className="text-xs text-ink-500 dark:text-ink-400">
                 {item.organizer}
                 {item.region ? ` · ${item.region}` : ""}
                 {item.lastCheckedAt ? ` · checked ${new Date(item.lastCheckedAt).toLocaleDateString()}` : ""}
@@ -251,7 +251,7 @@ export default function OpportunitiesAdmin() {
                     type="button"
                     disabled={busyId === item.id}
                     onClick={() => void runAction(item, () => updateStaffOpportunityStatus(authFetch, item.id, "published"))}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-emerald-700 disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-positive-600 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-positive-700 disabled:opacity-50"
                   >
                     Publish
                   </button>
@@ -266,7 +266,7 @@ export default function OpportunitiesAdmin() {
                   </button>
                 )}
                 {item.sourceUrl && (
-                  <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 px-2 py-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+                  <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 px-2 py-1.5 text-xs font-semibold text-brand-600 dark:text-brand-400">
                     Source <ExternalLink size={12} />
                   </a>
                 )}
@@ -280,7 +280,7 @@ export default function OpportunitiesAdmin() {
 
 function Field({ label, className, children }: { label: string; className?: string; children: React.ReactNode }) {
   return (
-    <label className={cn("block text-xs font-bold text-slate-600 dark:text-zinc-300", className)}>
+    <label className={cn("block text-xs font-bold text-ink-600 dark:text-ink-300", className)}>
       {label}
       <div className="mt-1.5">{children}</div>
     </label>

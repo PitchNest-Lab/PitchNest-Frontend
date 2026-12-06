@@ -41,23 +41,23 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-zinc-950 p-6">
+        <div className="min-h-screen flex items-center justify-center bg-ink-50 dark:bg-ink-950 p-6">
           <div className="max-w-md w-full text-center">
-            <div className="w-16 h-16 mx-auto mb-6 rounded-2xl bg-red-100 dark:bg-red-900/30 flex items-center justify-center">
-              <AlertTriangle className="w-8 h-8 text-red-500" />
+            <div className="w-16 h-16 mx-auto mb-6 rounded-2xl bg-clay-100 dark:bg-clay-900/30 flex items-center justify-center">
+              <AlertTriangle className="w-8 h-8 text-clay-500" />
             </div>
             
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-zinc-100 mb-3">
+            <h1 className="text-2xl font-bold text-ink-900 dark:text-ink-100 mb-3">
               Something went wrong
             </h1>
-            <p className="text-slate-500 dark:text-zinc-400 mb-8 leading-relaxed">
+            <p className="text-ink-500 dark:text-ink-400 mb-8 leading-relaxed">
               An unexpected error occurred. You can try this screen again or
               return to the home page.
             </p>
 
             {import.meta.env.DEV && this.state.error && (
-              <div className="mb-6 p-4 bg-slate-100 dark:bg-zinc-900 rounded-xl text-left">
-                <p className="text-xs font-mono text-slate-500 dark:text-zinc-500 break-all">
+              <div className="mb-6 p-4 bg-ink-100 dark:bg-ink-900 rounded-xl text-left">
+                <p className="text-xs font-mono text-ink-500 dark:text-ink-500 break-all">
                   {this.state.error.message}
                 </p>
               </div>
@@ -66,13 +66,13 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
             <div className="flex gap-3 justify-center">
               <button
                 onClick={this.handleRetry}
-                className="px-6 py-3 bg-slate-200 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 font-bold rounded-xl hover:bg-slate-300 dark:hover:bg-zinc-700 transition-colors"
+                className="px-6 py-3 bg-ink-200 dark:bg-ink-800 text-ink-700 dark:text-ink-300 font-bold rounded-xl hover:bg-ink-300 dark:hover:bg-ink-700 transition-colors"
               >
                 Try Again
               </button>
               <button
                 onClick={this.handleGoBack}
-                className="px-6 py-3 bg-sky-500 text-white font-bold rounded-xl hover:bg-sky-600 transition-colors"
+                className="px-6 py-3 bg-brand-500 text-white font-bold rounded-xl hover:bg-brand-600 transition-colors"
               >
                 Return home
               </button>

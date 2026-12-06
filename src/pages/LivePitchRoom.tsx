@@ -144,7 +144,7 @@ const VoiceWaveform = ({ isActive }: { isActive?: boolean }) => (
         key={i}
         className={cn(
           "w-1 rounded-full",
-          isActive ? "bg-sky-500" : "bg-slate-200 dark:bg-zinc-800",
+          isActive ? "bg-brand-500" : "bg-ink-200 dark:bg-ink-800",
         )}
         animate={
           isActive ? { height: ["20%", "100%", "20%"] } : { height: "20%" }
@@ -192,8 +192,8 @@ function getPanelistAvatar(name: string): string {
 // Panel-mode only: each panelist's live interest in the deal, pushed by the
 // server as the session unfolds (warming | neutral | cooling | out).
 const INTEREST_DOT: Record<string, string> = {
-  warming: "bg-emerald-500",
-  cooling: "bg-amber-500",
+  warming: "bg-positive-500",
+  cooling: "bg-spot-500",
 };
 
 const AIPanelist = ({
@@ -212,18 +212,18 @@ const AIPanelist = ({
   return (
     <div
       className={cn(
-        "w-full shrink-0 relative overflow-hidden bg-white/80 dark:bg-zinc-900/60 backdrop-blur-md rounded-2xl transition-all duration-500 group flex flex-row items-center gap-3 p-2.5 border",
+        "w-full shrink-0 relative overflow-hidden bg-white/80 dark:bg-ink-900/60 backdrop-blur-md rounded-2xl transition-all duration-500 group flex flex-row items-center gap-3 p-2.5 border",
         isActive
-          ? "border-sky-500 shadow-[0_0_20px_rgba(14,165,233,0.15)] bg-sky-50/50 dark:bg-zinc-800"
-          : "border-slate-200 dark:border-white/5",
+          ? "border-brand-500 shadow-[0_0_20px_rgba(14,165,233,0.15)] bg-brand-50/50 dark:bg-ink-800"
+          : "border-ink-200 dark:border-white/5",
         isOut && "opacity-60",
       )}
     >
       {isActive && (
-        <div className="absolute inset-0 bg-linear-to-r from-sky-500/10 to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-linear-to-r from-brand-500/10 to-transparent pointer-events-none" />
       )}
 
-      <div className="relative w-14 h-14 shrink-0 rounded-xl bg-slate-100 dark:bg-slate-800 overflow-hidden">
+      <div className="relative w-14 h-14 shrink-0 rounded-xl bg-ink-100 dark:bg-ink-800 overflow-hidden">
         <img
           src={getPanelistAvatar(name)}
           alt={name}
@@ -234,15 +234,15 @@ const AIPanelist = ({
           )}
         />
         {isActive && (
-          <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
+          <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-clay-500 animate-pulse" />
         )}
       </div>
 
       <div className="flex-1 min-w-0 relative z-10">
-        <p className="text-[11px] font-bold text-slate-800 dark:text-white uppercase tracking-wider truncate flex items-center gap-1.5">
+        <p className="text-[11px] font-bold text-ink-800 dark:text-white uppercase tracking-wider truncate flex items-center gap-1.5">
           {name}
           {isOut ? (
-            <span className="text-[8px] font-black px-1.5 py-0.5 rounded bg-slate-200 dark:bg-zinc-700 text-slate-500 dark:text-zinc-400 tracking-widest">
+            <span className="text-[8px] font-black px-1.5 py-0.5 rounded bg-ink-200 dark:bg-ink-700 text-ink-500 dark:text-ink-400 tracking-widest">
               OUT
             </span>
           ) : (
@@ -257,7 +257,7 @@ const AIPanelist = ({
             )
           )}
         </p>
-        <span className="text-[9px] font-bold text-sky-600 dark:text-sky-400/80 uppercase tracking-widest">
+        <span className="text-[9px] font-bold text-brand-600 dark:text-brand-400/80 uppercase tracking-widest">
           {role}
         </span>
       </div>
@@ -330,29 +330,29 @@ const VerdictOverlay = ({
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="absolute inset-0 z-90 bg-slate-950/85 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center"
+      className="absolute inset-0 z-90 bg-ink-950/85 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center"
     >
       <div className="mb-4">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-sky-500/20 border border-sky-500/40 rounded-full mb-4">
-          <span className="w-2 h-2 rounded-full bg-sky-400 animate-pulse" />
-          <span className="text-sky-300 text-xs font-bold uppercase tracking-widest">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-brand-500/20 border border-brand-500/40 rounded-full mb-4">
+          <span className="w-2 h-2 rounded-full bg-brand-400 animate-pulse" />
+          <span className="text-brand-300 text-xs font-bold uppercase tracking-widest">
             Panel Verdict
           </span>
         </div>
         <h2 className="text-2xl md:text-3xl font-extrabold text-white mb-1">
           The Panel is Deliberating
         </h2>
-        <p className="text-slate-400 text-sm">
+        <p className="text-ink-400 text-sm">
           Closing in{" "}
-          <span className="text-sky-400 font-bold">{verdictCountdown}s</span>{" "}
+          <span className="text-brand-400 font-bold">{verdictCountdown}s</span>{" "}
           after verdicts
         </p>
       </div>
 
       {isSpeaking && (
-        <div className="flex items-center gap-2 mb-4 px-4 py-2 bg-sky-500/10 border border-sky-500/20 rounded-xl">
+        <div className="flex items-center gap-2 mb-4 px-4 py-2 bg-brand-500/10 border border-brand-500/20 rounded-xl">
           <VoiceWaveform isActive={true} />
-          <span className="text-sky-300 text-xs font-medium">
+          <span className="text-brand-300 text-xs font-medium">
             {activeSpeakerName} is speaking…
           </span>
         </div>
@@ -381,10 +381,10 @@ const VerdictOverlay = ({
                   className={cn(
                     "text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full",
                     vm.verdict === "invest"
-                      ? "bg-emerald-500/20 text-emerald-400"
+                      ? "bg-positive-500/20 text-positive-400"
                       : vm.verdict === "pass"
-                        ? "bg-rose-500/20 text-rose-400"
-                        : "bg-amber-500/20 text-amber-400",
+                        ? "bg-clay-500/20 text-clay-400"
+                        : "bg-spot-500/20 text-spot-400",
                   )}
                 >
                   {vm.verdict === "invest"
@@ -394,14 +394,14 @@ const VerdictOverlay = ({
                       : "◎ Maybe"}
                 </span>
               </div>
-              <p className="text-slate-300 text-xs leading-relaxed">
+              <p className="text-ink-300 text-xs leading-relaxed">
                 {vm.text}
               </p>
             </div>
           </motion.div>
         ))}
         {verdictMessages.length === 0 && (
-          <div className="text-slate-500 text-xs py-4">
+          <div className="text-ink-500 text-xs py-4">
             Waiting for panelists…
           </div>
         )}
@@ -518,22 +518,22 @@ const TipCard = React.memo(({ tip }: { tip: AnswerTip }) => (
     initial={{ opacity: 0, y: 10 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ duration: 0.2, ease: "easeOut" }}
-    className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-2 p-3 pb-20 md:p-5 md:pb-28 text-center bg-slate-950/82 backdrop-blur-sm overflow-y-auto custom-scrollbar"
+    className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-2 p-3 pb-20 md:p-5 md:pb-28 text-center bg-ink-950/82 backdrop-blur-sm overflow-y-auto custom-scrollbar"
   >
-    <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-500/20 border border-sky-500/40 shrink-0">
-      <Lightbulb size={12} className="text-sky-300" />
-      <span className="text-[8px] md:text-[9px] font-bold uppercase tracking-widest text-sky-300">
+    <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-500/20 border border-brand-500/40 shrink-0">
+      <Lightbulb size={12} className="text-brand-300" />
+      <span className="text-[8px] md:text-[9px] font-bold uppercase tracking-widest text-brand-300">
         Answer Tip
       </span>
     </div>
     <h4 className="text-sm md:text-lg font-extrabold text-white leading-tight shrink-0">
       {tip.term}
     </h4>
-    <p className="text-[10px] md:text-xs text-slate-300 leading-snug max-w-xs">
+    <p className="text-[10px] md:text-xs text-ink-300 leading-snug max-w-xs">
       {tip.definition}
     </p>
     <div className="mt-1 pt-2 border-t border-white/10 max-w-xs">
-      <p className="text-[8px] md:text-[9px] font-bold uppercase tracking-widest text-emerald-400 mb-1">
+      <p className="text-[8px] md:text-[9px] font-bold uppercase tracking-widest text-positive-400 mb-1">
         How to answer
       </p>
       <p className="text-[11px] md:text-sm text-white/90 leading-snug font-medium">
@@ -564,7 +564,7 @@ const CameraViewer = React.memo(
   }) => (
     <div
       className={cn(
-        "w-full h-full relative flex items-center justify-center bg-slate-900 overflow-hidden",
+        "w-full h-full relative flex items-center justify-center bg-ink-900 overflow-hidden",
         className,
       )}
     >
@@ -573,8 +573,8 @@ const CameraViewer = React.memo(
         <div className="relative flex items-center justify-center">
           {isUserSpeaking && (
             <>
-              <span className="absolute w-32 h-32 md:w-40 md:h-40 rounded-full bg-emerald-400/20 animate-ping" />
-              <span className="absolute w-28 h-28 md:w-36 md:h-36 rounded-full ring-4 ring-emerald-400/40 animate-pulse" />
+              <span className="absolute w-32 h-32 md:w-40 md:h-40 rounded-full bg-positive-400/20 animate-ping" />
+              <span className="absolute w-28 h-28 md:w-36 md:h-36 rounded-full ring-4 ring-positive-400/40 animate-pulse" />
             </>
           )}
           <UserAvatar
@@ -583,7 +583,7 @@ const CameraViewer = React.memo(
             className={cn(
               "relative w-24 h-24 md:w-28 md:h-28 text-3xl md:text-4xl border-4 transition-all duration-200",
               isUserSpeaking
-                ? "border-emerald-400 shadow-[0_0_45px_rgba(52,211,153,0.55)]"
+                ? "border-positive-400 shadow-[0_0_45px_rgba(52,211,153,0.55)]"
                 : "border-white/15",
             )}
           />
@@ -591,14 +591,14 @@ const CameraViewer = React.memo(
         <span
           className={cn(
             "text-xs font-semibold uppercase tracking-widest transition-colors",
-            isUserSpeaking ? "text-emerald-400" : "text-white/40",
+            isUserSpeaking ? "text-positive-400" : "text-white/40",
           )}
         >
           {isUserSpeaking ? "Listening…" : userName || "You"}
         </span>
       </div>
       {isPitching && (
-        <div className="absolute top-3 right-3 bg-rose-500 px-2.5 py-1 rounded-full text-[8px] font-bold animate-pulse shadow-lg z-10 uppercase tracking-widest text-white">
+        <div className="absolute top-3 right-3 bg-clay-500 px-2.5 py-1 rounded-full text-[8px] font-bold animate-pulse shadow-lg z-10 uppercase tracking-widest text-white">
           Live
         </div>
       )}
@@ -2917,12 +2917,12 @@ export default function LivePitchRoom() {
 
   if (!pitchConfig) {
     return (
-      <div className="h-screen bg-slate-900 text-white flex flex-col items-center justify-center">
-        <AlertTriangle size={64} className="text-rose-500 mb-6" />
+      <div className="h-screen bg-ink-900 text-white flex flex-col items-center justify-center">
+        <AlertTriangle size={64} className="text-clay-500 mb-6" />
         <h2 className="text-3xl font-bold mb-3">Setup Required</h2>
         <Link
           to="/setup"
-          className="px-8 py-4 bg-sky-500 text-white font-bold rounded-2xl shadow-lg"
+          className="px-8 py-4 bg-brand-500 text-white font-bold rounded-2xl shadow-lg"
         >
           Go to Setup
         </Link>
@@ -2935,7 +2935,7 @@ export default function LivePitchRoom() {
   return (
     <div
       ref={rootRef}
-      className="h-screen max-h-screen bg-slate-50 dark:bg-zinc-950 text-slate-800 dark:text-white font-sans flex flex-col relative overflow-hidden transition-colors"
+      className="h-screen max-h-screen bg-ink-50 dark:bg-ink-950 text-ink-800 dark:text-white font-sans flex flex-col relative overflow-hidden transition-colors"
     >
       <FirstTimeTour
         tourKey="live-room"
@@ -2946,19 +2946,19 @@ export default function LivePitchRoom() {
         ]}
       />
       {timerGraceGranted && timerGraceSecondsLeft !== null && (
-        <div className="pointer-events-none absolute left-1/2 top-16 z-90 -translate-x-1/2 rounded-2xl border border-amber-300/40 bg-slate-950/90 px-4 py-3 text-white shadow-xl" role="status" aria-live="assertive">
+        <div className="pointer-events-none absolute left-1/2 top-16 z-90 -translate-x-1/2 rounded-2xl border border-spot-300/40 bg-ink-950/90 px-4 py-3 text-white shadow-xl" role="status" aria-live="assertive">
           <div className="flex items-center gap-3">
             <svg className="h-12 w-12 -rotate-90" viewBox="0 0 44 44" aria-hidden="true">
               <circle cx="22" cy="22" r="18" fill="none" stroke="rgba(255,255,255,0.2)" strokeWidth="3" />
               <circle
-                cx="22" cy="22" r="18" fill="none" stroke="#fbbf24" strokeWidth="3" strokeLinecap="round"
+                cx="22" cy="22" r="18" fill="none" stroke="var(--color-spot-400)" strokeWidth="3" strokeLinecap="round"
                 strokeDasharray="113.1"
                 strokeDashoffset={113.1 * (1 - Math.max(0, timerGraceSecondsLeft) / Math.max(1, timerGraceTotalSeconds))}
               />
             </svg>
             <div>
               <p className="font-semibold">Time’s up — finish your thought</p>
-              <p className="font-mono text-sm text-amber-200">{formatTime(timerGraceSecondsLeft)} remaining</p>
+              <p className="font-mono text-sm text-spot-200">{formatTime(timerGraceSecondsLeft)} remaining</p>
             </div>
           </div>
         </div>
@@ -2967,7 +2967,7 @@ export default function LivePitchRoom() {
         {roomState !== "live" && (
           <motion.div
             exit={{ opacity: 0, scale: 1.1 }}
-            className="absolute inset-0 z-100 bg-slate-900/95 backdrop-blur-xl flex flex-col items-center justify-center"
+            className="absolute inset-0 z-100 bg-ink-900/95 backdrop-blur-xl flex flex-col items-center justify-center"
           >
             {roomState === "waiting" ? (
               <motion.div
@@ -2975,26 +2975,26 @@ export default function LivePitchRoom() {
                 animate={{ opacity: 1, y: 0 }}
                 className="text-center flex flex-col items-center px-6"
               >
-                <div className="w-20 h-20 md:w-24 md:h-24 bg-sky-500/20 text-sky-500 rounded-full flex items-center justify-center mb-5 md:mb-6 border border-sky-500/30">
+                <div className="w-20 h-20 md:w-24 md:h-24 bg-brand-500/20 text-brand-500 rounded-full flex items-center justify-center mb-5 md:mb-6 border border-brand-500/30">
                   <Mic size={40} />
                 </div>
                 <h2 className="text-2xl md:text-3xl font-bold text-white mb-3 md:mb-4">
                   Ready to Pitch?
                 </h2>
-                <p className="text-slate-400 mb-4 max-w-md text-sm md:text-base">
+                <p className="text-ink-400 mb-4 max-w-md text-sm md:text-base">
                   Your microphone will activate securely when you start the
                   session.
                 </p>
-                <div className="flex items-start gap-2.5 mb-6 md:mb-8 max-w-md text-left px-4 py-3 rounded-2xl bg-amber-500/10 border border-amber-500/20">
-                  <Volume2 size={18} className="text-amber-400 shrink-0 mt-0.5" />
-                  <p className="text-amber-200/90 text-xs md:text-sm">
+                <div className="flex items-start gap-2.5 mb-6 md:mb-8 max-w-md text-left px-4 py-3 rounded-2xl bg-spot-500/10 border border-spot-500/20">
+                  <Volume2 size={18} className="text-spot-400 shrink-0 mt-0.5" />
+                  <p className="text-spot-200/90 text-xs md:text-sm">
                     Find a quiet place before you begin — background voices and
                     noise can interfere with how the AI hears your pitch.
                   </p>
                 </div>
                 <button
                   onClick={handleStartClick}
-                  className="px-8 md:px-10 py-3 md:py-4 bg-sky-500 text-white font-bold rounded-2xl hover:bg-sky-600 transition-all text-lg md:text-xl shadow-[0_0_40px_rgba(14,165,233,0.3)] flex items-center gap-3 cursor-pointer"
+                  className="px-8 md:px-10 py-3 md:py-4 bg-brand-500 text-white font-bold rounded-2xl hover:bg-brand-600 transition-all text-lg md:text-xl shadow-[0_0_40px_rgba(14,165,233,0.3)] flex items-center gap-3 cursor-pointer"
                 >
                   <Sparkles size={22} /> Enter Live Room
                 </button>
@@ -3005,30 +3005,30 @@ export default function LivePitchRoom() {
                 animate={{ opacity: 1, y: 0 }}
                 className="text-center flex flex-col items-center px-6"
               >
-                <div className="w-20 h-20 md:w-24 md:h-24 bg-amber-500/20 text-amber-400 rounded-full flex items-center justify-center mb-5 md:mb-6 border border-amber-500/30">
+                <div className="w-20 h-20 md:w-24 md:h-24 bg-spot-500/20 text-spot-400 rounded-full flex items-center justify-center mb-5 md:mb-6 border border-spot-500/30">
                   <Mic size={40} />
                 </div>
                 <h2 className="text-2xl md:text-3xl font-bold text-white mb-3 md:mb-4">
                   Resume your pitch
                 </h2>
-                <p className="text-slate-400 mb-2 max-w-md text-sm md:text-base">
+                <p className="text-ink-400 mb-2 max-w-md text-sm md:text-base">
                   The page reloaded, but your session is still live. Your
                   transcript and timer were saved — pick up right where you left
                   off.
                 </p>
-                <p className="text-amber-300/90 mb-6 md:mb-8 font-mono text-lg">
+                <p className="text-spot-300/90 mb-6 md:mb-8 font-mono text-lg">
                   {formatTime(timeLeft)} remaining
                 </p>
                 <button
                   onClick={handleResumeClick}
-                  className="px-8 md:px-10 py-3 md:py-4 bg-amber-500 text-white font-bold rounded-2xl hover:bg-amber-600 transition-all text-lg md:text-xl shadow-[0_0_40px_rgba(245,158,11,0.3)] flex items-center gap-3 cursor-pointer"
+                  className="px-8 md:px-10 py-3 md:py-4 bg-spot-500 text-white font-bold rounded-2xl hover:bg-spot-600 transition-all text-lg md:text-xl shadow-[0_0_40px_rgba(245,158,11,0.3)] flex items-center gap-3 cursor-pointer"
                 >
                   <Sparkles size={22} /> Resume session
                 </button>
               </motion.div>
             ) : (
               <>
-                <h2 className="text-xl md:text-2xl font-bold text-slate-400 uppercase tracking-widest mb-4 px-4 text-center">
+                <h2 className="text-xl md:text-2xl font-bold text-ink-400 uppercase tracking-widest mb-4 px-4 text-center">
                   Initializing AI Panel
                 </h2>
                 <motion.div
@@ -3036,7 +3036,7 @@ export default function LivePitchRoom() {
                   initial={{ opacity: 0, scale: 0.5 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 1.5 }}
-                  className="text-8xl md:text-9xl font-black text-sky-500 drop-shadow-[0_0_40px_rgba(14,165,233,0.5)]"
+                  className="text-8xl md:text-9xl font-black text-brand-500 drop-shadow-[0_0_40px_rgba(14,165,233,0.5)]"
                 >
                   {countdown === 0 ? "PITCH!" : countdown}
                 </motion.div>
@@ -3047,27 +3047,27 @@ export default function LivePitchRoom() {
       </AnimatePresence>
 
       {/* Header */}
-      <header className="flex shrink-0 items-center justify-between gap-2 border-b border-slate-200 bg-white/80 px-3 py-2 backdrop-blur-md transition-colors dark:border-white/5 dark:bg-zinc-950/50 md:px-6 md:py-3">
+      <header className="flex shrink-0 items-center justify-between gap-2 border-b border-ink-200 bg-white/80 px-3 py-2 backdrop-blur-md transition-colors dark:border-white/5 dark:bg-ink-950/50 md:px-6 md:py-3">
         <div className="flex min-w-0 items-center gap-2 md:gap-4">
           <LogoMark size="sm" />
-          <span className="text-sm md:text-lg font-bold tracking-tight text-slate-900 dark:text-white hidden xs:inline-block">
+          <span className="text-sm md:text-lg font-bold tracking-tight text-ink-900 dark:text-white hidden xs:inline-block">
             PitchNest
           </span>
-          <div className="h-5 w-px bg-slate-200 dark:bg-white/10 mx-1 hidden sm:block" />
+          <div className="h-5 w-px bg-ink-200 dark:bg-white/10 mx-1 hidden sm:block" />
           <ThemeToggle />
-          <div className="h-5 w-px bg-slate-200 dark:bg-white/10 mx-1 hidden sm:block" />
+          <div className="h-5 w-px bg-ink-200 dark:bg-white/10 mx-1 hidden sm:block" />
           <div
             className={cn(
               "flex items-center gap-1.5 px-2 py-1 rounded-full border transition-all",
               isConnected
-                ? "bg-emerald-500/10 text-emerald-500 border-emerald-500/20"
-                : "bg-rose-500/10 text-rose-500 border-rose-500/20",
+                ? "bg-positive-500/10 text-positive-500 border-positive-500/20"
+                : "bg-clay-500/10 text-clay-500 border-clay-500/20",
             )}
           >
             <div
               className={cn(
                 "w-1.5 h-1.5 rounded-full shrink-0",
-                isConnected ? "bg-emerald-500 animate-pulse" : "bg-rose-500",
+                isConnected ? "bg-positive-500 animate-pulse" : "bg-clay-500",
               )}
             />
             <span className="text-[9px] font-bold uppercase tracking-widest hidden sm:inline-block">
@@ -3076,9 +3076,9 @@ export default function LivePitchRoom() {
           </div>
 
           {/* Attempt position for this pitch (req 13). Server-derived. */}
-          <div className="hidden md:flex items-center gap-1.5 px-2 py-1 rounded-full border bg-slate-100 dark:bg-zinc-900 border-slate-200 dark:border-white/10">
-            <Layers size={11} className="text-slate-400 shrink-0" />
-            <span className="text-[9px] font-bold uppercase tracking-widest text-slate-600 dark:text-slate-300 tabular-nums">
+          <div className="hidden md:flex items-center gap-1.5 px-2 py-1 rounded-full border bg-ink-100 dark:bg-ink-900 border-ink-200 dark:border-white/10">
+            <Layers size={11} className="text-ink-400 shrink-0" />
+            <span className="text-[9px] font-bold uppercase tracking-widest text-ink-600 dark:text-ink-300 tabular-nums">
               Attempt {liveAttemptNumber} of {liveAttemptMax}
             </span>
           </div>
@@ -3089,20 +3089,20 @@ export default function LivePitchRoom() {
             "flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-1.5 font-mono text-xs font-bold transition-colors md:text-sm",
             // The last 3 minutes, or the last minute of a short (Free) session.
             timeLeft < ((pitchConfig?.duration || 15) <= 5 ? 60 : 180)
-              ? "bg-rose-500/20 text-rose-500 border-rose-500/50 animate-pulse"
-              : "bg-slate-100 dark:bg-zinc-900 text-slate-800 dark:text-white border-slate-200 dark:border-zinc-850",
+              ? "bg-clay-500/20 text-clay-500 border-clay-500/50 animate-pulse"
+              : "bg-ink-100 dark:bg-ink-900 text-ink-800 dark:text-white border-ink-200 dark:border-zinc-850",
           )}
         >
           <Timer size={12} className="shrink-0" />
           <span className="text-xs">{formatTime(timeLeft)}</span>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2 border-l border-slate-200 pl-2 dark:border-white/10 md:gap-3 md:pl-6">
+        <div className="flex shrink-0 items-center gap-2 border-l border-ink-200 pl-2 dark:border-white/10 md:gap-3 md:pl-6">
           <div className="text-right hidden md:block">
-            <p className="text-sm font-bold text-slate-800 dark:text-white truncate max-w-30">
+            <p className="text-sm font-bold text-ink-800 dark:text-white truncate max-w-30">
               {userData.name}
             </p>
-            <p className="text-[10px] text-slate-400 dark:text-white/40 font-medium">
+            <p className="text-[10px] text-ink-400 dark:text-white/40 font-medium">
               Founder
             </p>
           </div>
@@ -3110,7 +3110,7 @@ export default function LivePitchRoom() {
             <UserAvatar
               name={userData.name}
               avatarUrl={userData.avatarUrl}
-              className="w-8 h-8 md:w-10 md:h-10 text-xs md:text-sm border-2 border-slate-200 dark:border-white/10"
+              className="w-8 h-8 md:w-10 md:h-10 text-xs md:text-sm border-2 border-ink-200 dark:border-white/10"
             />
           </div>
         </div>
@@ -3119,25 +3119,25 @@ export default function LivePitchRoom() {
       {/* ============================================================== */}
       {/* DESKTOP LAYOUT                                                  */}
       {/* ============================================================== */}
-      <div className="hidden lg:flex flex-1 flex-row p-3.5 gap-4 min-h-0 overflow-hidden bg-slate-100/50 dark:bg-zinc-950 transition-colors">
+      <div className="hidden lg:flex flex-1 flex-row p-3.5 gap-4 min-h-0 overflow-hidden bg-ink-100/50 dark:bg-ink-950 transition-colors">
         {/* LEFT COLUMN: AI Panelists */}
-        <div className="w-72 shrink-0 bg-white/70 dark:bg-zinc-900/40 backdrop-blur-xl rounded-3xl p-4 flex flex-col border border-slate-200 dark:border-white/5 shadow-xl dark:shadow-2xl min-h-0 transition-colors">
+        <div className="w-72 shrink-0 bg-white/70 dark:bg-ink-900/40 backdrop-blur-xl rounded-3xl p-4 flex flex-col border border-ink-200 dark:border-white/5 shadow-xl dark:shadow-2xl min-h-0 transition-colors">
           <div className="mb-4 shrink-0">
-            <h3 className="text-xs font-bold text-slate-700 dark:text-white flex items-center gap-2 uppercase tracking-widest">
+            <h3 className="text-xs font-bold text-ink-700 dark:text-white flex items-center gap-2 uppercase tracking-widest">
               {pitchConfig.mode === "solo"
                 ? "Solo Practice"
                 : "AI Investor Panel"}
               {isSpeaking && (
-                <Sparkles className="text-sky-500 animate-pulse" size={14} />
+                <Sparkles className="text-brand-500 animate-pulse" size={14} />
               )}
             </h3>
-            <p className="text-[10px] font-bold text-sky-600 dark:text-sky-400 uppercase mt-1 tracking-wider">
+            <p className="text-[10px] font-bold text-brand-600 dark:text-brand-400 uppercase mt-1 tracking-wider">
               {pitchConfig.mode === "solo"
                 ? "No interruptions"
                 : getArchetypeLabel(pitchConfig.investorArchetype)}
             </p>
             {pitchConfig.mode === "panel" && (
-              <p className="text-[9px] text-slate-500 dark:text-zinc-500 mt-1">
+              <p className="text-[9px] text-ink-500 dark:text-ink-500 mt-1">
                 Simulated practice feedback; no affiliation or endorsement.
               </p>
             )}
@@ -3163,7 +3163,7 @@ export default function LivePitchRoom() {
                 />
               ))}
             {pitchConfig.mode === "solo" && (
-              <div className="p-4 border border-dashed border-slate-200 dark:border-white/10 rounded-2xl text-center text-slate-500 text-xs mt-2">
+              <div className="p-4 border border-dashed border-ink-200 dark:border-white/10 rounded-2xl text-center text-ink-500 text-xs mt-2">
                 AI Interruption Disabled.
                 <br /> Record your pitch uninterrupted.
               </div>
@@ -3174,13 +3174,13 @@ export default function LivePitchRoom() {
         {/* CENTER COLUMN */}
         <div className="flex-1 flex flex-col gap-3.5 min-h-0">
           {/* Main Viewing Area */}
-          <div className="flex-1 relative border border-slate-200 dark:border-white/10 shadow-xl dark:shadow-2xl group/deck rounded-3xl min-h-0 bg-white dark:bg-zinc-900/80 overflow-hidden backdrop-blur-lg transition-colors">
+          <div className="flex-1 relative border border-ink-200 dark:border-white/10 shadow-xl dark:shadow-2xl group/deck rounded-3xl min-h-0 bg-white dark:bg-ink-900/80 overflow-hidden backdrop-blur-lg transition-colors">
             {/* Verdict phase overlay on desktop */}
             {/* Verdict status indicator (inline, not overlay) */}
             {verdictPhase && (
-              <div className="absolute top-4 right-4 z-30 flex items-center gap-2 px-4 py-2 bg-sky-500/20 border border-sky-500/40 rounded-full backdrop-blur-md">
-                <span className="w-2 h-2 rounded-full bg-sky-400 animate-pulse" />
-                <span className="text-sky-300 text-xs font-bold uppercase tracking-widest">
+              <div className="absolute top-4 right-4 z-30 flex items-center gap-2 px-4 py-2 bg-brand-500/20 border border-brand-500/40 rounded-full backdrop-blur-md">
+                <span className="w-2 h-2 rounded-full bg-brand-400 animate-pulse" />
+                <span className="text-brand-300 text-xs font-bold uppercase tracking-widest">
                   {activeSpeakerName
                     ? `${activeSpeakerName} — Verdict`
                     : "Panel Deliberating..."}
@@ -3226,7 +3226,7 @@ export default function LivePitchRoom() {
                 the panel is hearing nothing (req 11). Pinned to the top edge,
                 clear of the slide's fitted area. */}
             {showUnmuteHint && (
-              <div className="absolute top-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 px-4 py-2 bg-rose-500/90 text-white rounded-full shadow-lg backdrop-blur-md">
+              <div className="absolute top-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 px-4 py-2 bg-clay-500/90 text-white rounded-full shadow-lg backdrop-blur-md">
                 <MicOff size={14} className="shrink-0" />
                 <span className="text-[11px] font-bold uppercase tracking-widest">
                   Unmute to speak.
@@ -3242,7 +3242,7 @@ export default function LivePitchRoom() {
             slide. Out here they cannot cover deck content at any window size, and
             the slide keeps the whole area it is given.
           */}
-          <div className="shrink-0 flex items-center justify-between gap-3 flex-wrap bg-white/95 dark:bg-zinc-900/90 backdrop-blur-xl border border-slate-200 dark:border-white/10 p-2 rounded-2xl shadow-xl dark:shadow-2xl transition-colors">
+          <div className="shrink-0 flex items-center justify-between gap-3 flex-wrap bg-white/95 dark:bg-ink-900/90 backdrop-blur-xl border border-ink-200 dark:border-white/10 p-2 rounded-2xl shadow-xl dark:shadow-2xl transition-colors">
             {/* Left group: view controls */}
             <div className="flex items-center gap-2 min-w-0">
               <button
@@ -3255,7 +3255,7 @@ export default function LivePitchRoom() {
                     ? "Show the deck to swap views"
                     : "Swap the main view between your deck and your camera"
                 }
-                className="px-3 h-10 bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 dark:hover:bg-zinc-700 border border-slate-200 dark:border-white/10 rounded-xl text-slate-700 dark:text-white transition-all flex items-center gap-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                className="px-3 h-10 bg-ink-100 dark:bg-ink-800 hover:bg-ink-200 dark:hover:bg-ink-700 border border-ink-200 dark:border-white/10 rounded-xl text-ink-700 dark:text-white transition-all flex items-center gap-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <ArrowRightLeft size={14} />
                 <span className="text-[10px] font-bold uppercase tracking-widest hidden xl:inline">
@@ -3275,8 +3275,8 @@ export default function LivePitchRoom() {
                 className={cn(
                   "px-3 h-10 rounded-xl border transition-all flex items-center gap-2 cursor-pointer",
                   isDeckHidden
-                    ? "bg-sky-500/15 text-sky-600 dark:text-sky-400 border-sky-500/30 hover:bg-sky-500/25"
-                    : "bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-white border-slate-200 dark:border-white/10 hover:bg-slate-200 dark:hover:bg-zinc-700",
+                    ? "bg-brand-500/15 text-brand-600 dark:text-brand-400 border-brand-500/30 hover:bg-brand-500/25"
+                    : "bg-ink-100 dark:bg-ink-800 text-ink-700 dark:text-white border-ink-200 dark:border-white/10 hover:bg-ink-200 dark:hover:bg-ink-700",
                 )}
               >
                 {isDeckHidden ? (
@@ -3311,8 +3311,8 @@ export default function LivePitchRoom() {
                 className={cn(
                   "w-11 h-11 rounded-xl transition-all flex items-center justify-center cursor-pointer",
                   stream && !isCameraMuted
-                    ? "bg-slate-100 dark:bg-zinc-800 text-slate-800 dark:text-white hover:bg-slate-200 dark:hover:bg-zinc-700"
-                    : "bg-rose-500/20 text-rose-500 hover:bg-rose-500/30",
+                    ? "bg-ink-100 dark:bg-ink-800 text-ink-800 dark:text-white hover:bg-ink-200 dark:hover:bg-ink-700"
+                    : "bg-clay-500/20 text-clay-500 hover:bg-clay-500/30",
                 )}
               >
                 {stream && !isCameraMuted ? (
@@ -3331,10 +3331,10 @@ export default function LivePitchRoom() {
                 className={cn(
                   "w-11 h-11 rounded-xl transition-all flex items-center justify-center cursor-pointer",
                   !isMicMuted
-                    ? "bg-sky-500 text-white hover:bg-sky-600 shadow-lg shadow-sky-500/20"
-                    : "bg-rose-500/20 text-rose-500 hover:bg-rose-500/30",
+                    ? "bg-brand-500 text-white hover:bg-brand-600 shadow-lg shadow-brand-500/20"
+                    : "bg-clay-500/20 text-clay-500 hover:bg-clay-500/30",
                   isUserSpeaking && !isMicMuted
-                    ? "ring-4 ring-sky-400/60 shadow-[0_0_20px_rgba(56,189,248,0.5)]"
+                    ? "ring-4 ring-brand-400/60 shadow-[0_0_20px_rgba(56,189,248,0.5)]"
                     : "",
                 )}
               >
@@ -3346,8 +3346,8 @@ export default function LivePitchRoom() {
                   className={cn(
                     "w-11 h-11 rounded-xl transition-all flex items-center justify-center cursor-pointer",
                     isCapturing
-                      ? "bg-emerald-500 text-white shadow-lg shadow-emerald-500/20 hover:bg-emerald-600"
-                      : "bg-slate-100 dark:bg-zinc-800 text-slate-800 dark:text-white hover:bg-slate-200 dark:hover:bg-zinc-700",
+                      ? "bg-positive-500 text-white shadow-lg shadow-positive-500/20 hover:bg-positive-600"
+                      : "bg-ink-100 dark:bg-ink-800 text-ink-800 dark:text-white hover:bg-ink-200 dark:hover:bg-ink-700",
                   )}
                 >
                   {isCapturing ? (
@@ -3366,10 +3366,10 @@ export default function LivePitchRoom() {
                   className={cn(
                     "w-11 h-11 rounded-xl transition-all flex items-center justify-center cursor-pointer",
                     showCoachingTip
-                      ? "bg-amber-400/30 text-amber-500 ring-2 ring-amber-400/40 hover:bg-amber-400/40"
+                      ? "bg-spot-400/30 text-spot-500 ring-2 ring-spot-400/40 hover:bg-spot-400/40"
                       : coachingTipsEnabled
-                        ? "bg-amber-400/15 text-amber-500 hover:bg-amber-400/25"
-                        : "bg-slate-100 dark:bg-zinc-800 text-slate-400 dark:text-zinc-500 hover:bg-slate-200 dark:hover:bg-zinc-700",
+                        ? "bg-spot-400/15 text-spot-500 hover:bg-spot-400/25"
+                        : "bg-ink-100 dark:bg-ink-800 text-ink-400 dark:text-ink-500 hover:bg-ink-200 dark:hover:bg-ink-700",
                   )}
                 >
                   <Lightbulb size={20} />
@@ -3388,8 +3388,8 @@ export default function LivePitchRoom() {
                 className={cn(
                   "w-11 h-11 rounded-xl transition-all flex items-center justify-center cursor-pointer",
                   isFullscreen
-                    ? "bg-sky-500/15 text-sky-600 dark:text-sky-400 hover:bg-sky-500/25"
-                    : "bg-slate-100 dark:bg-zinc-800 text-slate-800 dark:text-white hover:bg-slate-200 dark:hover:bg-zinc-700",
+                    ? "bg-brand-500/15 text-brand-600 dark:text-brand-400 hover:bg-brand-500/25"
+                    : "bg-ink-100 dark:bg-ink-800 text-ink-800 dark:text-white hover:bg-ink-200 dark:hover:bg-ink-700",
                 )}
               >
                 {isFullscreen ? (
@@ -3399,13 +3399,13 @@ export default function LivePitchRoom() {
                 )}
               </button>
 
-              <div className="w-px h-8 bg-slate-200 dark:bg-white/10 mx-1" />
+              <div className="w-px h-8 bg-ink-200 dark:bg-white/10 mx-1" />
               <button
                 onClick={triggerConclusion}
                 disabled={
                   (!isConnected && !isPitching) || isConcluding || verdictPhase
                 }
-                className="px-4 xl:px-6 h-11 bg-rose-500 text-white text-sm font-bold rounded-xl hover:bg-rose-600 transition-all disabled:opacity-50 shadow-lg shadow-rose-500/20 flex items-center justify-center gap-2 cursor-pointer shrink-0"
+                className="px-4 xl:px-6 h-11 bg-clay-500 text-white text-sm font-bold rounded-xl hover:bg-clay-600 transition-all disabled:opacity-50 shadow-lg shadow-clay-500/20 flex items-center justify-center gap-2 cursor-pointer shrink-0"
               >
                 <VolumeX size={18} />
                 <span className="whitespace-nowrap">
@@ -3431,14 +3431,14 @@ export default function LivePitchRoom() {
           {!isFullscreen && (
             <div
               className={cn(
-                "bg-white/70 dark:bg-zinc-900/60 backdrop-blur-xl rounded-3xl p-4 flex flex-col border border-slate-200 dark:border-white/5 shadow-xl dark:shadow-2xl transition-colors",
+                "bg-white/70 dark:bg-ink-900/60 backdrop-blur-xl rounded-3xl p-4 flex flex-col border border-ink-200 dark:border-white/5 shadow-xl dark:shadow-2xl transition-colors",
                 isDeckHidden ? "flex-1 min-h-0" : "h-48 shrink-0",
               )}
             >
-              <div className="flex items-center gap-2 text-slate-500 dark:text-white/50 text-[10px] font-bold uppercase tracking-widest mb-2 shrink-0">
+              <div className="flex items-center gap-2 text-ink-500 dark:text-white/50 text-[10px] font-bold uppercase tracking-widest mb-2 shrink-0">
                 <MessageSquare size={14} /> Chatbox & Transcript
                 {isSpeaking && (
-                  <span className="text-sky-500 dark:text-sky-400 animate-pulse ml-auto font-medium">
+                  <span className="text-brand-500 dark:text-brand-400 animate-pulse ml-auto font-medium">
                     AI is responding...
                   </span>
                 )}
@@ -3448,7 +3448,7 @@ export default function LivePitchRoom() {
                 className="flex-1 overflow-y-auto space-y-4 pr-2 custom-scrollbar mb-3"
               >
                 {messages.length === 0 ? (
-                  <p className="text-slate-400 dark:text-white/30 text-xs text-center mt-4 font-medium tracking-wide">
+                  <p className="text-ink-400 dark:text-white/30 text-xs text-center mt-4 font-medium tracking-wide">
                     {pitchConfig?.mode === "coach"
                       ? "Riley is ready. Start your pitch."
                       : pitchConfig?.mode === "solo"
@@ -3478,8 +3478,8 @@ export default function LivePitchRoom() {
                           className={cn(
                             "p-3.5 text-sm leading-relaxed",
                             m.type === "user"
-                              ? "bg-sky-500 text-white rounded-2xl rounded-tr-sm shadow-md"
-                              : "bg-slate-100 dark:bg-zinc-800 text-slate-800 dark:text-slate-100 rounded-2xl rounded-tl-sm border border-slate-200 dark:border-zinc-700 shadow-sm",
+                              ? "bg-brand-500 text-white rounded-2xl rounded-tr-sm shadow-md"
+                              : "bg-ink-100 dark:bg-ink-800 text-ink-800 dark:text-ink-100 rounded-2xl rounded-tl-sm border border-ink-200 dark:border-ink-700 shadow-sm",
                           )}
                         >
                           {m.text}
@@ -3492,7 +3492,7 @@ export default function LivePitchRoom() {
               <form
                 onSubmit={handleSendChat}
                 className={cn(
-                  "flex items-center gap-3 shrink-0 mt-auto bg-slate-100/50 dark:bg-zinc-950/50 border border-slate-200 dark:border-white/10 rounded-xl p-1.5 shadow-inner",
+                  "flex items-center gap-3 shrink-0 mt-auto bg-ink-100/50 dark:bg-ink-950/50 border border-ink-200 dark:border-white/10 rounded-xl p-1.5 shadow-inner",
                   verdictPhase && "opacity-50 pointer-events-none",
                 )}
               >
@@ -3508,12 +3508,12 @@ export default function LivePitchRoom() {
                       : "Type a message to the panel..."
                   }
                   disabled={verdictPhase}
-                  className="flex-1 bg-transparent border-none focus:ring-0 text-sm text-slate-800 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 px-3 outline-none disabled:cursor-not-allowed"
+                  className="flex-1 bg-transparent border-none focus:ring-0 text-sm text-ink-800 dark:text-white placeholder:text-ink-400 dark:placeholder:text-ink-500 px-3 outline-none disabled:cursor-not-allowed"
                 />
                 <button
                   type="submit"
                   disabled={!isConnected || verdictPhase}
-                  className="px-4 py-2 bg-sky-500 text-white font-bold text-xs uppercase tracking-wider rounded-lg hover:bg-sky-600 transition-colors disabled:opacity-50 shadow-md cursor-pointer"
+                  className="px-4 py-2 bg-brand-500 text-white font-bold text-xs uppercase tracking-wider rounded-lg hover:bg-brand-600 transition-colors disabled:opacity-50 shadow-md cursor-pointer"
                 >
                   Send
                 </button>
@@ -3535,7 +3535,7 @@ export default function LivePitchRoom() {
                 the deck panel (req 8) — with no deck there is nothing to swap. */}
             {!isDeckHidden && (
               <div
-                className="h-36 shrink-0 relative shadow-xl dark:shadow-2xl border-4 border-slate-250 dark:border-white/10 rounded-3xl overflow-hidden bg-white dark:bg-zinc-900 cursor-pointer group transition-transform hover:scale-[1.02]"
+                className="h-36 shrink-0 relative shadow-xl dark:shadow-2xl border-4 border-slate-250 dark:border-white/10 rounded-3xl overflow-hidden bg-white dark:bg-ink-900 cursor-pointer group transition-transform hover:scale-[1.02]"
                 onClick={() =>
                   setMainView((v) => (v === "slide" ? "camera" : "slide"))
                 }
@@ -3577,11 +3577,11 @@ export default function LivePitchRoom() {
             )}
 
             {/* Live Session Monitor */}
-            <div className="bg-white/70 dark:bg-zinc-900/40 backdrop-blur-xl rounded-3xl p-4 border border-slate-200 dark:border-white/5 shadow-xl flex flex-col shrink-0 transition-colors">
-              <div className="flex items-center gap-2 text-slate-500 dark:text-white/50 text-[10px] font-bold uppercase tracking-widest shrink-0 mb-2.5">
+            <div className="bg-white/70 dark:bg-ink-900/40 backdrop-blur-xl rounded-3xl p-4 border border-ink-200 dark:border-white/5 shadow-xl flex flex-col shrink-0 transition-colors">
+              <div className="flex items-center gap-2 text-ink-500 dark:text-white/50 text-[10px] font-bold uppercase tracking-widest shrink-0 mb-2.5">
                 <Activity size={14} /> Live Session Monitor
               </div>
-              <h4 className="text-[11px] font-bold text-slate-700 dark:text-white/80 uppercase tracking-widest mb-3">
+              <h4 className="text-[11px] font-bold text-ink-700 dark:text-white/80 uppercase tracking-widest mb-3">
                 Boardroom Vitals
               </h4>
               <div className="space-y-2.5">
@@ -3612,7 +3612,7 @@ export default function LivePitchRoom() {
                     key={label}
                     className="flex justify-between items-center text-sm"
                   >
-                    <span className="text-slate-500 dark:text-slate-400 font-medium">
+                    <span className="text-ink-500 dark:text-ink-400 font-medium">
                       {label}
                     </span>
                     <span
@@ -3620,11 +3620,11 @@ export default function LivePitchRoom() {
                         "text-[10px] font-bold uppercase tracking-wider",
                         amber
                           ? active
-                            ? "text-amber-500 dark:text-amber-400"
-                            : "text-slate-400 dark:text-slate-500"
+                            ? "text-spot-500 dark:text-spot-400"
+                            : "text-ink-400 dark:text-ink-500"
                           : active
-                            ? "text-emerald-500 dark:text-emerald-450"
-                            : "text-rose-500 dark:text-rose-455",
+                            ? "text-positive-500 dark:text-emerald-450"
+                            : "text-clay-500 dark:text-rose-455",
                       )}
                     >
                       {val}
@@ -3635,13 +3635,13 @@ export default function LivePitchRoom() {
             </div>
 
             {/* Data Chart — live analytics coming soon (placeholder, not fake data) */}
-            <div className="bg-white/70 dark:bg-zinc-900/40 backdrop-blur-xl rounded-3xl p-4 border border-slate-200 dark:border-white/5 flex flex-col shadow-xl min-h-31.25 transition-colors">
-              <h4 className="text-[11px] font-bold text-slate-700 dark:text-white/80 uppercase tracking-widest mb-3">
+            <div className="bg-white/70 dark:bg-ink-900/40 backdrop-blur-xl rounded-3xl p-4 border border-ink-200 dark:border-white/5 flex flex-col shadow-xl min-h-31.25 transition-colors">
+              <h4 className="text-[11px] font-bold text-ink-700 dark:text-white/80 uppercase tracking-widest mb-3">
                 Data Chart
               </h4>
               <div className="flex-1 flex flex-col items-center justify-center gap-2 text-center py-3">
-                <Activity size={22} className="text-slate-300 dark:text-white/20" />
-                <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-white/40">
+                <Activity size={22} className="text-ink-300 dark:text-white/20" />
+                <span className="text-[10px] font-bold uppercase tracking-widest text-ink-400 dark:text-white/40">
                   Coming soon
                 </span>
               </div>
@@ -3653,19 +3653,19 @@ export default function LivePitchRoom() {
       {/* ============================================================== */}
       {/* MOBILE & TABLET LAYOUT                                         */}
       {/* ============================================================== */}
-      <div className="flex lg:hidden flex-1 flex-col min-h-0 overflow-hidden bg-slate-100/50 dark:bg-zinc-950 transition-colors">
+      <div className="flex lg:hidden flex-1 flex-col min-h-0 overflow-hidden bg-ink-100/50 dark:bg-ink-950 transition-colors">
         {/* Tab 1: Room */}
         {activeMobileTab === "room" && (
           <div className="flex-1 flex flex-col min-h-0 p-2 gap-2 overflow-hidden">
             {/* Video + Controls card */}
-            <div className="bg-white/70 dark:bg-zinc-900/40 backdrop-blur-xl border border-slate-200 dark:border-white/5 rounded-2xl p-2 flex flex-col shadow-sm shrink-0">
+            <div className="bg-white/70 dark:bg-ink-900/40 backdrop-blur-xl border border-ink-200 dark:border-white/5 rounded-2xl p-2 flex flex-col shadow-sm shrink-0">
               {/* Screen container */}
-              <div className="w-full h-[42vh] relative border border-slate-200 dark:border-zinc-800 rounded-xl bg-slate-900 overflow-hidden flex items-center justify-center">
+              <div className="w-full h-[42vh] relative border border-ink-200 dark:border-ink-800 rounded-xl bg-ink-900 overflow-hidden flex items-center justify-center">
                 {/* Verdict status badge on mobile */}
                 {verdictPhase && (
-                  <div className="absolute top-2 right-2 z-30 flex items-center gap-1.5 px-3 py-1 bg-sky-500/20 border border-sky-500/40 rounded-full backdrop-blur-md">
-                    <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse" />
-                    <span className="text-sky-300 text-[9px] font-bold uppercase tracking-widest">
+                  <div className="absolute top-2 right-2 z-30 flex items-center gap-1.5 px-3 py-1 bg-brand-500/20 border border-brand-500/40 rounded-full backdrop-blur-md">
+                    <span className="w-1.5 h-1.5 rounded-full bg-brand-400 animate-pulse" />
+                    <span className="text-brand-300 text-[9px] font-bold uppercase tracking-widest">
                       {activeSpeakerName
                         ? `${activeSpeakerName} — Verdict`
                         : "Deliberating..."}
@@ -3713,7 +3713,7 @@ export default function LivePitchRoom() {
                         </div>
                       )}
                       {isPitching && stream && !isCameraMuted && (
-                        <div className="absolute top-1 right-1 bg-rose-500 w-1.5 h-1.5 rounded-full animate-pulse" />
+                        <div className="absolute top-1 right-1 bg-clay-500 w-1.5 h-1.5 rounded-full animate-pulse" />
                       )}
                     </div>
                   </div>
@@ -3765,7 +3765,7 @@ export default function LivePitchRoom() {
                 {/* Req 11: the mic mute is local, so nothing tells the panel the
                     founder is muted. This is what tells the FOUNDER. */}
                 {showUnmuteHint && (
-                  <div className="absolute top-2 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 px-3 py-1.5 bg-rose-500/90 text-white rounded-full shadow-lg backdrop-blur-md">
+                  <div className="absolute top-2 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 px-3 py-1.5 bg-clay-500/90 text-white rounded-full shadow-lg backdrop-blur-md">
                     <MicOff size={11} className="shrink-0" />
                     <span className="text-[9px] font-bold uppercase tracking-widest">
                       Unmute to speak.
@@ -3809,8 +3809,8 @@ export default function LivePitchRoom() {
                   className={cn(
                     "w-10 h-10 rounded-xl transition-all flex items-center justify-center cursor-pointer shrink-0",
                     stream && !isCameraMuted
-                      ? "bg-slate-100 dark:bg-zinc-800 text-slate-800 dark:text-white"
-                      : "bg-rose-500/20 text-rose-500",
+                      ? "bg-ink-100 dark:bg-ink-800 text-ink-800 dark:text-white"
+                      : "bg-clay-500/20 text-clay-500",
                   )}
                 >
                   {stream && !isCameraMuted ? (
@@ -3830,8 +3830,8 @@ export default function LivePitchRoom() {
                   className={cn(
                     "w-10 h-10 rounded-xl transition-all flex items-center justify-center cursor-pointer shrink-0",
                     !isMicMuted
-                      ? "bg-sky-500 text-white shadow-md shadow-sky-500/20"
-                      : "bg-rose-500/20 text-rose-500",
+                      ? "bg-brand-500 text-white shadow-md shadow-brand-500/20"
+                      : "bg-clay-500/20 text-clay-500",
                   )}
                 >
                   {!isMicMuted ? <Mic size={17} /> : <MicOff size={17} />}
@@ -3841,8 +3841,8 @@ export default function LivePitchRoom() {
                   className={cn(
                     "w-10 h-10 rounded-xl transition-all flex items-center justify-center cursor-pointer shrink-0",
                     isCapturing
-                      ? "bg-emerald-500 text-white shadow-lg"
-                      : "bg-slate-100 dark:bg-zinc-800 text-slate-800 dark:text-white",
+                      ? "bg-positive-500 text-white shadow-lg"
+                      : "bg-ink-100 dark:bg-ink-800 text-ink-800 dark:text-white",
                   )}
                 >
                   {isCapturing ? (
@@ -3862,15 +3862,15 @@ export default function LivePitchRoom() {
                       className={cn(
                         "w-10 h-10 rounded-xl transition-all flex items-center justify-center cursor-pointer shrink-0",
                         showCoachingTip
-                          ? "bg-amber-400 text-white shadow-md shadow-amber-400/20"
+                          ? "bg-spot-400 text-white shadow-md shadow-spot-400/20"
                           : coachingTipsEnabled
-                            ? "bg-amber-400/20 text-amber-500"
-                            : "bg-slate-100 dark:bg-zinc-800 text-slate-400 dark:text-zinc-500",
+                            ? "bg-spot-400/20 text-spot-500"
+                            : "bg-ink-100 dark:bg-ink-800 text-ink-400 dark:text-ink-500",
                       )}
                     >
                       <Lightbulb size={17} />
                     </button>
-                    <div className="w-px h-6 bg-slate-200 dark:bg-white/10 mx-1 shrink-0" />
+                    <div className="w-px h-6 bg-ink-200 dark:bg-white/10 mx-1 shrink-0" />
                   </>
                 )}
                 <button
@@ -3880,7 +3880,7 @@ export default function LivePitchRoom() {
                     isConcluding ||
                     verdictPhase
                   }
-                  className="flex-1 min-w-0 h-10 bg-rose-500 text-white text-xs font-bold rounded-xl hover:bg-rose-600 shadow-md flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 px-2"
+                  className="flex-1 min-w-0 h-10 bg-clay-500 text-white text-xs font-bold rounded-xl hover:bg-clay-600 shadow-md flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 px-2"
                 >
                   <VolumeX className="w-4 h-4 shrink-0" />
                   <span className="truncate">
@@ -3895,7 +3895,7 @@ export default function LivePitchRoom() {
                 </button>
               </div>
 
-              <p className="text-center mt-1 text-[8px] text-slate-400 dark:text-zinc-500 font-bold uppercase tracking-widest">
+              <p className="text-center mt-1 text-[8px] text-ink-400 dark:text-ink-500 font-bold uppercase tracking-widest">
                 {mainView === "slide"
                   ? "Tap PIP preview to swap view"
                   : "Tap PIP preview to view deck"}
@@ -3903,17 +3903,17 @@ export default function LivePitchRoom() {
             </div>
 
             {/* Chat messages */}
-            <div className="flex-1 min-h-0 bg-white/70 dark:bg-zinc-900/60 backdrop-blur-xl border border-slate-200 dark:border-zinc-800/50 rounded-2xl p-3 flex flex-col shadow-inner transition-colors overflow-hidden">
-              <div className="flex items-center gap-2 text-slate-500 dark:text-white/50 text-[9px] font-bold uppercase tracking-widest mb-2 shrink-0">
+            <div className="flex-1 min-h-0 bg-white/70 dark:bg-ink-900/60 backdrop-blur-xl border border-ink-200 dark:border-ink-800/50 rounded-2xl p-3 flex flex-col shadow-inner transition-colors overflow-hidden">
+              <div className="flex items-center gap-2 text-ink-500 dark:text-white/50 text-[9px] font-bold uppercase tracking-widest mb-2 shrink-0">
                 <MessageSquare size={12} /> Live Chat & Transcript
                 {/* Attempt position (req 13) — server-derived, same numbers as
                     the desktop header badge. */}
-                <span className="flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-slate-100 dark:bg-zinc-800 border border-slate-200 dark:border-white/10 tabular-nums">
-                  <Layers size={9} className="text-slate-400 shrink-0" />
+                <span className="flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-ink-100 dark:bg-ink-800 border border-ink-200 dark:border-white/10 tabular-nums">
+                  <Layers size={9} className="text-ink-400 shrink-0" />
                   {liveAttemptNumber} of {liveAttemptMax}
                 </span>
                 {isSpeaking && (
-                  <span className="text-sky-500 dark:text-sky-400 animate-pulse ml-auto text-[8px] font-medium">
+                  <span className="text-brand-500 dark:text-brand-400 animate-pulse ml-auto text-[8px] font-medium">
                     AI responding...
                   </span>
                 )}
@@ -3923,7 +3923,7 @@ export default function LivePitchRoom() {
                 className="flex-1 overflow-y-auto space-y-2 pr-1 custom-scrollbar min-h-0"
               >
                 {messages.length === 0 ? (
-                  <p className="text-slate-400 dark:text-white/30 text-[10px] text-center mt-4 font-bold uppercase tracking-wider opacity-60">
+                  <p className="text-ink-400 dark:text-white/30 text-[10px] text-center mt-4 font-bold uppercase tracking-wider opacity-60">
                     {pitchConfig?.mode === "coach"
                       ? "Riley is ready. Start your pitch."
                       : pitchConfig?.mode === "solo"
@@ -3945,7 +3945,7 @@ export default function LivePitchRoom() {
                           m.type === "user" ? "items-end" : "items-start",
                         )}
                       >
-                        <span className="text-[8px] font-bold uppercase text-slate-400 dark:text-white/30 mb-0.5 px-1 tracking-wider">
+                        <span className="text-[8px] font-bold uppercase text-ink-400 dark:text-white/30 mb-0.5 px-1 tracking-wider">
                           {m.speaker ||
                             (m.type === "user" ? userData.name : "Panelist")}
                         </span>
@@ -3953,8 +3953,8 @@ export default function LivePitchRoom() {
                           className={cn(
                             "p-2 text-xs leading-relaxed",
                             m.type === "user"
-                              ? "bg-sky-500 text-white rounded-xl rounded-tr-sm shadow-sm"
-                              : "bg-slate-100 dark:bg-zinc-800 text-slate-800 dark:text-slate-100 rounded-xl rounded-tl-sm border border-slate-200 dark:border-zinc-700 shadow-sm",
+                              ? "bg-brand-500 text-white rounded-xl rounded-tr-sm shadow-sm"
+                              : "bg-ink-100 dark:bg-ink-800 text-ink-800 dark:text-ink-100 rounded-xl rounded-tl-sm border border-ink-200 dark:border-ink-700 shadow-sm",
                           )}
                         >
                           {m.text}
@@ -3966,19 +3966,19 @@ export default function LivePitchRoom() {
               </div>
               <form
                 onSubmit={handleSendChat}
-                className="shrink-0 mt-2 bg-slate-100/50 dark:bg-zinc-950/50 border border-slate-200 dark:border-white/10 rounded-xl p-1 flex items-center gap-2"
+                className="shrink-0 mt-2 bg-ink-100/50 dark:bg-ink-950/50 border border-ink-200 dark:border-white/10 rounded-xl p-1 flex items-center gap-2"
               >
                 <input
                   type="text"
                   value={chatInput}
                   onChange={(e) => setChatInput(e.target.value)}
                   placeholder="Message the panel..."
-                  className="flex-1 bg-transparent border-none focus:ring-0 text-xs text-slate-800 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 px-2 outline-none min-w-0"
+                  className="flex-1 bg-transparent border-none focus:ring-0 text-xs text-ink-800 dark:text-white placeholder:text-ink-400 dark:placeholder:text-ink-500 px-2 outline-none min-w-0"
                 />
                 <button
                   type="submit"
                   disabled={!isConnected}
-                  className="shrink-0 px-3 py-1.5 bg-sky-500 text-white font-bold text-[10px] uppercase tracking-wider rounded hover:bg-sky-600 transition-colors disabled:opacity-50 cursor-pointer shadow-sm"
+                  className="shrink-0 px-3 py-1.5 bg-brand-500 text-white font-bold text-[10px] uppercase tracking-wider rounded hover:bg-brand-600 transition-colors disabled:opacity-50 cursor-pointer shadow-sm"
                 >
                   Send
                 </button>
@@ -3989,23 +3989,23 @@ export default function LivePitchRoom() {
 
         {/* Tab 2: Panelists */}
         {activeMobileTab === "panelists" && (
-          <div className="flex-1 flex flex-col min-h-0 m-2 bg-white/70 dark:bg-zinc-900/40 backdrop-blur-xl border border-slate-200 dark:border-zinc-800/50 rounded-3xl p-4 shadow-xl transition-colors overflow-hidden h-[60vh]">
+          <div className="flex-1 flex flex-col min-h-0 m-2 bg-white/70 dark:bg-ink-900/40 backdrop-blur-xl border border-ink-200 dark:border-ink-800/50 rounded-3xl p-4 shadow-xl transition-colors overflow-hidden h-[60vh]">
             <div className="mb-4 shrink-0">
-              <h3 className="text-xs font-bold text-slate-700 dark:text-white flex items-center gap-2 uppercase tracking-widest">
+              <h3 className="text-xs font-bold text-ink-700 dark:text-white flex items-center gap-2 uppercase tracking-widest">
                 {pitchConfig.mode === "solo"
                   ? "Solo Practice"
                   : "AI Investor Panel"}
                 {isSpeaking && (
-                  <Sparkles className="text-sky-500 animate-pulse" size={14} />
+                  <Sparkles className="text-brand-500 animate-pulse" size={14} />
                 )}
               </h3>
-              <p className="text-[10px] font-bold text-sky-600 dark:text-sky-400 uppercase mt-1 tracking-wider">
+              <p className="text-[10px] font-bold text-brand-600 dark:text-brand-400 uppercase mt-1 tracking-wider">
                 {pitchConfig.mode === "solo"
                   ? "No interruptions"
                   : getArchetypeLabel(pitchConfig.investorArchetype)}
               </p>
               {pitchConfig.mode === "panel" && (
-                <p className="text-[9px] text-slate-500 dark:text-zinc-500 mt-1">
+                <p className="text-[9px] text-ink-500 dark:text-ink-500 mt-1">
                   Simulated practice feedback; no affiliation or endorsement.
                 </p>
               )}
@@ -4033,7 +4033,7 @@ export default function LivePitchRoom() {
                   ))}
                 </div>
               ) : (
-                <div className="p-10 border border-dashed border-slate-200 dark:border-white/10 rounded-2xl text-center text-slate-500 text-xs mt-8">
+                <div className="p-10 border border-dashed border-ink-200 dark:border-white/10 rounded-2xl text-center text-ink-500 text-xs mt-8">
                   AI Interruption Disabled.
                   <br /> Record your pitch uninterrupted.
                 </div>
@@ -4042,12 +4042,12 @@ export default function LivePitchRoom() {
             {/* Verdict messages in panelists tab when verdict phase active */}
             {verdictPhase && (verdictMessages.length > 0 || verdictPreliminary) && (
               <div className="mt-3 shrink-0">
-                <p className="text-[9px] font-bold uppercase tracking-widest text-sky-500 mb-2">
+                <p className="text-[9px] font-bold uppercase tracking-widest text-brand-500 mb-2">
                   {verdictPreliminary ? "Live reactions · preliminary" : "Verdicts"}
                 </p>
                 {verdictPreliminary && preliminaryVerdictText && (
-                  <div className="mb-2 rounded-xl border border-sky-500/20 bg-sky-500/5 p-2 text-[10px] text-slate-600 dark:text-slate-300">
-                    <span className="mr-1 font-bold uppercase tracking-wider text-sky-500">Preliminary</span>
+                  <div className="mb-2 rounded-xl border border-brand-500/20 bg-brand-500/5 p-2 text-[10px] text-ink-600 dark:text-ink-300">
+                    <span className="mr-1 font-bold uppercase tracking-wider text-brand-500">Preliminary</span>
                     {preliminaryVerdictText}
                   </div>
                 )}
@@ -4055,7 +4055,7 @@ export default function LivePitchRoom() {
                   {verdictMessages.map((vm, i) => (
                     <div
                       key={i}
-                      className="flex items-start gap-2 bg-white/50 dark:bg-zinc-800/60 rounded-xl p-2"
+                      className="flex items-start gap-2 bg-white/50 dark:bg-ink-800/60 rounded-xl p-2"
                     >
                       <img
                         src={getPanelistAvatar(vm.speaker)}
@@ -4067,15 +4067,15 @@ export default function LivePitchRoom() {
                           className={cn(
                             "text-[8px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full mr-1",
                             vm.verdict === "invest"
-                              ? "bg-emerald-500/20 text-emerald-500"
+                              ? "bg-positive-500/20 text-positive-500"
                               : vm.verdict === "pass"
-                                ? "bg-rose-500/20 text-rose-500"
-                                : "bg-amber-500/20 text-amber-500",
+                                ? "bg-clay-500/20 text-clay-500"
+                                : "bg-spot-500/20 text-spot-500",
                           )}
                         >
                           {vm.verdict}
                         </span>
-                        <span className="text-[10px] text-slate-600 dark:text-slate-300">
+                        <span className="text-[10px] text-ink-600 dark:text-ink-300">
                           {vm.text}
                         </span>
                       </div>
@@ -4090,11 +4090,11 @@ export default function LivePitchRoom() {
         {/* Tab 4: Vitals */}
         {activeMobileTab === "vitals" && (
           <div className="flex-1 flex flex-col gap-3 overflow-y-auto px-2 pt-2 pb-2 custom-scrollbar min-h-0">
-            <div className="bg-white/70 dark:bg-zinc-900/45 backdrop-blur-xl rounded-3xl p-4 border border-slate-200 dark:border-zinc-850 shadow-xl flex flex-col shrink-0 transition-colors">
-              <div className="flex items-center gap-2 text-slate-500 dark:text-white/50 text-[10px] font-bold uppercase tracking-widest shrink-0 mb-3">
+            <div className="bg-white/70 dark:bg-ink-900/45 backdrop-blur-xl rounded-3xl p-4 border border-ink-200 dark:border-zinc-850 shadow-xl flex flex-col shrink-0 transition-colors">
+              <div className="flex items-center gap-2 text-ink-500 dark:text-white/50 text-[10px] font-bold uppercase tracking-widest shrink-0 mb-3">
                 <Activity size={14} /> Live Session Monitor
               </div>
-              <h4 className="text-[11px] font-bold text-slate-700 dark:text-white/80 uppercase tracking-widest mb-3">
+              <h4 className="text-[11px] font-bold text-ink-700 dark:text-white/80 uppercase tracking-widest mb-3">
                 Boardroom Vitals
               </h4>
               <div className="space-y-3">
@@ -4125,7 +4125,7 @@ export default function LivePitchRoom() {
                     key={label}
                     className="flex justify-between items-center text-sm"
                   >
-                    <span className="text-slate-500 dark:text-slate-455 font-medium">
+                    <span className="text-ink-500 dark:text-slate-455 font-medium">
                       {label}
                     </span>
                     <span
@@ -4133,11 +4133,11 @@ export default function LivePitchRoom() {
                         "text-[10px] font-bold uppercase tracking-wider",
                         amber
                           ? active
-                            ? "text-amber-500 dark:text-amber-400"
-                            : "text-slate-400 dark:text-slate-500"
+                            ? "text-spot-500 dark:text-spot-400"
+                            : "text-ink-400 dark:text-ink-500"
                           : active
-                            ? "text-sky-600 dark:text-sky-400"
-                            : "text-rose-500 dark:text-rose-455",
+                            ? "text-brand-600 dark:text-brand-400"
+                            : "text-clay-500 dark:text-rose-455",
                       )}
                     >
                       {val}
@@ -4148,13 +4148,13 @@ export default function LivePitchRoom() {
             </div>
 
             {/* Data Chart — live analytics coming soon (placeholder, not fake data) */}
-            <div className="bg-white/70 dark:bg-zinc-900/45 backdrop-blur-xl rounded-3xl p-4 border border-slate-200 dark:border-zinc-850 flex flex-col shadow-xl shrink-0 transition-colors">
-              <h4 className="text-[11px] font-bold text-slate-700 dark:text-white/80 uppercase tracking-widest mb-3">
+            <div className="bg-white/70 dark:bg-ink-900/45 backdrop-blur-xl rounded-3xl p-4 border border-ink-200 dark:border-zinc-850 flex flex-col shadow-xl shrink-0 transition-colors">
+              <h4 className="text-[11px] font-bold text-ink-700 dark:text-white/80 uppercase tracking-widest mb-3">
                 Data Chart
               </h4>
               <div className="flex flex-col items-center justify-center gap-2 text-center py-6">
-                <Activity size={22} className="text-slate-300 dark:text-white/20" />
-                <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-white/40">
+                <Activity size={22} className="text-ink-300 dark:text-white/20" />
+                <span className="text-[10px] font-bold uppercase tracking-widest text-ink-400 dark:text-white/40">
                   Coming soon
                 </span>
               </div>
@@ -4166,7 +4166,7 @@ export default function LivePitchRoom() {
       {/* ============================================================== */}
       {/* MOBILE BOTTOM TAB BAR                                          */}
       {/* ============================================================== */}
-      <div className="lg:hidden flex justify-around items-center bg-white dark:bg-zinc-900 border-t border-slate-200 dark:border-zinc-800 py-2.5 px-2 shrink-0 shadow-lg z-30 transition-colors">
+      <div className="lg:hidden flex justify-around items-center bg-white dark:bg-ink-900 border-t border-ink-200 dark:border-ink-800 py-2.5 px-2 shrink-0 shadow-lg z-30 transition-colors">
         {[
           { tab: "room", icon: <Video size={19} />, label: "Room" },
           { tab: "panelists", icon: <Users size={19} />, label: "Panelists" },
@@ -4178,8 +4178,8 @@ export default function LivePitchRoom() {
             className={cn(
               "flex flex-col items-center gap-0.5 cursor-pointer transition-all px-3 py-1",
               activeMobileTab === tab
-                ? "text-sky-500 scale-105"
-                : "text-slate-400 dark:text-zinc-500",
+                ? "text-brand-500 scale-105"
+                : "text-ink-400 dark:text-ink-500",
             )}
           >
             {icon}
@@ -4195,11 +4195,11 @@ export default function LivePitchRoom() {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="absolute inset-0 z-100 bg-linear-to-b from-slate-950 via-slate-900 to-zinc-950 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center"
+            className="absolute inset-0 z-100 bg-linear-to-b from-ink-950 via-ink-900 to-ink-950 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center"
           >
             <div className="relative mb-8">
-              <Loader2 className="animate-spin text-sky-500" size={64} />
-              <div className="absolute inset-0 animate-ping opacity-25 rounded-full border border-sky-400 scale-125" />
+              <Loader2 className="animate-spin text-brand-500" size={64} />
+              <div className="absolute inset-0 animate-ping opacity-25 rounded-full border border-brand-400 scale-125" />
             </div>
             <h2 className="text-2xl md:text-3xl font-extrabold text-white mb-3 tracking-tight">
               {loadingStatus}

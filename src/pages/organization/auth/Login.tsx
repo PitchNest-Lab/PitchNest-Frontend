@@ -95,24 +95,24 @@ function EmailNotVerifiedPopup({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 12 }}
         transition={{ type: "spring", stiffness: 300, damping: 25 }}
-        className="w-full max-w-[420px] card rounded-3xl shadow-2xl shadow-slate-200/50 dark:shadow-black/40 p-8 text-center"
+        className="w-full max-w-[420px] card rounded-3xl shadow-2xl shadow-ink-200/50 dark:shadow-black/40 p-8 text-center"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Icon */}
-        <div className="w-16 h-16 rounded-2xl bg-amber-50 dark:bg-amber-500/10 flex items-center justify-center mx-auto mb-5">
-          <MailCheck className="text-amber-500" size={30} strokeWidth={1.5} />
+        <div className="w-16 h-16 rounded-2xl bg-spot-50 dark:bg-spot-500/10 flex items-center justify-center mx-auto mb-5">
+          <MailCheck className="text-spot-500" size={30} strokeWidth={1.5} />
         </div>
 
         {/* Text */}
-        <h3 className="text-xl font-semibold text-slate-900 dark:text-zinc-100 mb-2 tracking-tight">
+        <h3 className="text-xl font-semibold text-ink-900 dark:text-ink-100 mb-2 tracking-tight">
           Verify your email first
         </h3>
-        <p className="text-sm text-slate-500 dark:text-zinc-400 leading-relaxed mb-1">
+        <p className="text-sm text-ink-500 dark:text-ink-400 leading-relaxed mb-1">
           We sent a verification link to
         </p>
-        <p className="text-sky-500 font-bold text-sm mb-6">{email}</p>
+        <p className="text-brand-500 font-bold text-sm mb-6">{email}</p>
 
-        <p className="text-xs text-slate-400 dark:text-zinc-500 leading-relaxed mb-7">
+        <p className="text-xs text-ink-400 dark:text-ink-500 leading-relaxed mb-7">
           Check your inbox (and spam folder) for the link. Click below to resend
           it and we'll take you straight to the verify screen.
         </p>
@@ -146,7 +146,7 @@ function EmailNotVerifiedPopup({
         <button
           type="button"
           onClick={onClose}
-          className="w-full py-3 text-sm text-slate-400 dark:text-zinc-500 hover:text-slate-600 dark:hover:text-zinc-300 transition-colors"
+          className="w-full py-3 text-sm text-ink-400 dark:text-ink-500 hover:text-ink-600 dark:hover:text-ink-300 transition-colors"
         >
           I'll do it later
         </button>
@@ -261,22 +261,22 @@ export default function LoginPage() {
         )}
       </AnimatePresence>
 
-      <div className="min-h-screen bg-[#FAFBFC] dark:bg-[#09090B] flex items-center justify-center p-6 font-sans transition-colors duration-300">
+      <div className="min-h-screen bg-bg-main dark:bg-ink-950 flex items-center justify-center p-6 font-sans transition-colors duration-300">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="w-full max-w-[1000px] card rounded-3xl shadow-2xl shadow-slate-200/50 dark:shadow-black/20 overflow-hidden flex flex-col lg:flex-row transition-colors"
+          className="w-full max-w-[1000px] card rounded-3xl shadow-2xl shadow-ink-200/50 dark:shadow-black/20 overflow-hidden flex flex-col lg:flex-row transition-colors"
         >
           <div className="flex-1 p-8 md:p-16">
             <LogoLink showText size="md" className="mb-12" />
 
-            <h2 className="text-3xl font-semibold text-slate-900 dark:text-zinc-100 mb-1 tracking-tight w-full py-3">
+            <h2 className="text-3xl font-semibold text-ink-900 dark:text-ink-100 mb-1 tracking-tight w-full py-3">
               Sign in as Organization
             </h2>
 
-            <p className="mb-5 text-sm leading-relaxed text-slate-500 dark:text-zinc-400">
+            <p className="mb-5 text-sm leading-relaxed text-ink-500 dark:text-ink-400">
               Organization workspaces are provisioned by PitchNest; there is no public organization signup. Owners can use Google with the email registered to their workspace or set a password with Forgot password. Invited staff should use their invitation email. Founders should use the{" "}
-              <Link to="/login" className="font-semibold text-sky-600 hover:underline dark:text-sky-400">founder login</Link>.
+              <Link to="/login" className="font-semibold text-brand-600 hover:underline dark:text-brand-400">founder login</Link>.
             </p>
 
             <div className="mb-5">
@@ -285,19 +285,19 @@ export default function LoginPage() {
                 onCredential={onGoogleCredential}
                 onError={setServerError}
               />
-              <p className="mt-2 text-center text-xs text-slate-400 dark:text-zinc-500">
+              <p className="mt-2 text-center text-xs text-ink-400 dark:text-ink-500">
                 Google sign-in works only for an active organization staff email.
               </p>
             </div>
 
             <div className="relative mb-5">
-              <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-slate-200 dark:border-zinc-800" /></div>
-              <div className="relative flex justify-center text-xs text-slate-500 dark:text-zinc-500"><span className="bg-[#FAFBFC] px-3 dark:bg-[#09090B]">or use your organization password</span></div>
+              <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-ink-200 dark:border-ink-800" /></div>
+              <div className="relative flex justify-center text-xs text-ink-500 dark:text-ink-500"><span className="bg-bg-main px-3 dark:bg-ink-950">or use your organization password</span></div>
             </div>
 
             <form className="space-y-4" onSubmit={handleSubmit(onSubmit)}>
               {serverError && (
-                <div id="org-login-server-error" role="alert" className="p-4 bg-rose-50 border border-rose-200 text-rose-600 rounded-lg text-sm font-bold">
+                <div id="org-login-server-error" role="alert" className="p-4 bg-clay-50 border border-clay-200 text-clay-600 rounded-lg text-sm font-bold">
                   {serverError}
                 </div>
               )}
@@ -313,14 +313,14 @@ export default function LoginPage() {
                   aria-describedby={errors.email ? "org-login-email-error" : serverError ? "org-login-server-error" : undefined}
                   placeholder="Email"
                   className={cn(
-                    "w-full px-4 py-3.5 bg-white dark:bg-zinc-900 border rounded-lg focus:outline-none focus:ring-2 transition-all dark:text-zinc-100 placeholder:text-slate-500 dark:placeholder:text-zinc-500",
+                    "w-full px-4 py-3.5 bg-white dark:bg-ink-900 border rounded-lg focus:outline-none focus:ring-2 transition-all dark:text-ink-100 placeholder:text-ink-500 dark:placeholder:text-ink-500",
                     errors.email
-                      ? "border-rose-500 focus:ring-rose-500/20"
-                      : "border-slate-400 dark:border-zinc-600 focus:border-sky-500 focus:ring-sky-500/20",
+                      ? "border-clay-500 focus:ring-clay-500/20"
+                      : "border-ink-400 dark:border-ink-600 focus:border-brand-500 focus:ring-brand-500/20",
                   )}
                 />
                 {errors.email && (
-                  <p id="org-login-email-error" role="alert" className="text-xs font-bold text-rose-500">
+                  <p id="org-login-email-error" role="alert" className="text-xs font-bold text-clay-500">
                     {errors.email.message}
                   </p>
                 )}
@@ -338,10 +338,10 @@ export default function LoginPage() {
                     aria-describedby={errors.password ? "org-login-password-error" : serverError ? "org-login-server-error" : undefined}
                     placeholder="Password"
                     className={cn(
-                      "w-full pl-4 pr-12 py-3.5 bg-white dark:bg-zinc-900 border rounded-lg focus:outline-none focus:ring-2 transition-all dark:text-zinc-100 placeholder:text-slate-500 dark:placeholder:text-zinc-500",
+                      "w-full pl-4 pr-12 py-3.5 bg-white dark:bg-ink-900 border rounded-lg focus:outline-none focus:ring-2 transition-all dark:text-ink-100 placeholder:text-ink-500 dark:placeholder:text-ink-500",
                       errors.password
-                        ? "border-rose-500 focus:ring-rose-500/20"
-                        : "border-slate-400 dark:border-zinc-600 focus:border-sky-500 focus:ring-sky-500/20",
+                        ? "border-clay-500 focus:ring-clay-500/20"
+                        : "border-ink-400 dark:border-ink-600 focus:border-brand-500 focus:ring-brand-500/20",
                     )}
                   />
                   <button
@@ -349,31 +349,31 @@ export default function LoginPage() {
                     onClick={() => setShowPassword(!showPassword)}
                     aria-label={showPassword ? "Hide password" : "Show password"}
                     aria-pressed={showPassword}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors outline-none"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-ink-400 hover:text-ink-600 transition-colors outline-none"
                   >
                     {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
                 </div>
                 {errors.password && (
-                  <p id="org-login-password-error" role="alert" className="text-xs font-bold text-rose-500">
+                  <p id="org-login-password-error" role="alert" className="text-xs font-bold text-clay-500">
                     {errors.password.message}
                   </p>
                 )}
               </div>
 
               <div className="flex items-center justify-between">
-                <label className="flex items-center gap-2 text-sm text-slate-600 dark:text-zinc-400 cursor-pointer select-none">
+                <label className="flex items-center gap-2 text-sm text-ink-600 dark:text-ink-400 cursor-pointer select-none">
                   <input
                     type="checkbox"
                     checked={rememberMe}
                     onChange={(e) => setRememberMe(e.target.checked)}
-                    className="w-4 h-4 accent-sky-600 cursor-pointer"
+                    className="w-4 h-4 accent-brand-600 cursor-pointer"
                   />
                   Keep me logged in
                 </label>
                 <Link
                   to="/organization-forgot-password"
-                  className="text-sm font-bold text-sky-600 dark:text-sky-400 hover:underline"
+                  className="text-sm font-bold text-brand-600 dark:text-brand-400 hover:underline"
                 >
                   Forgot password?
                 </Link>
@@ -383,7 +383,7 @@ export default function LoginPage() {
                 type="submit"
                 disabled={isSubmitting || googleLoading}
                 aria-label={isSubmitting ? "Signing in" : "Sign in as organization"}
-                className="w-full py-3.5 rounded-full bg-sky-600 hover:bg-sky-700 text-white text-base font-semibold flex items-center justify-center transition-colors disabled:opacity-50"
+                className="w-full py-3.5 rounded-full bg-brand-600 hover:bg-brand-700 text-white text-base font-semibold flex items-center justify-center transition-colors disabled:opacity-50"
               >
                 {isSubmitting ? (
                   <><Loader2 className="animate-spin" size={18} aria-hidden="true" /><span className="sr-only">Signing in</span></>
@@ -392,19 +392,19 @@ export default function LoginPage() {
                 )}
               </button>
             </form>
-            <p className="text-center mt-6 text-xs text-slate-500 dark:text-zinc-500 leading-relaxed px-2">
+            <p className="text-center mt-6 text-xs text-ink-500 dark:text-ink-500 leading-relaxed px-2">
               By signing in, you agree to
               PitchNest's{" "}
               <Link
                 to="/terms"
-                className="text-sky-600 dark:text-sky-400 font-semibold hover:underline"
+                className="text-brand-600 dark:text-brand-400 font-semibold hover:underline"
               >
                 Terms of Service
               </Link>{" "}
               and{" "}
               <Link
                 to="/privacy"
-                className="text-sky-600 dark:text-sky-400 font-semibold hover:underline"
+                className="text-brand-600 dark:text-brand-400 font-semibold hover:underline"
               >
                 Privacy Policy
               </Link>
@@ -413,9 +413,9 @@ export default function LoginPage() {
           </div>
 
           {/* Right Side: Image Carousel */}
-          <div className="hidden lg:flex flex-1 gradient-mesh dark:from-zinc-800 dark:to-zinc-900 items-center justify-center p-16 relative overflow-hidden border-l border-slate-100 dark:border-zinc-800">
+          <div className="hidden lg:flex flex-1 gradient-mesh dark:from-ink-800 dark:to-ink-900 items-center justify-center p-16 relative overflow-hidden border-l border-ink-100 dark:border-ink-800">
             <div className="relative z-10 text-center max-w-sm">
-              <div className="rounded-[40px] overflow-hidden shadow-2xl shadow-sky-200 dark:shadow-black/20 border-8 border-white dark:border-zinc-900 mb-8 relative aspect-[3/4]">
+              <div className="rounded-[40px] overflow-hidden shadow-2xl shadow-brand-200 dark:shadow-black/20 border-8 border-white dark:border-ink-900 mb-8 relative aspect-[3/4]">
                 {SLIDES.map((slide, i) => (
                   <img
                     key={i}
@@ -431,10 +431,10 @@ export default function LoginPage() {
                 ))}
               </div>
               <div className="h-24">
-                <h3 className="text-2xl font-bold text-slate-900 dark:text-zinc-100 mb-3">
+                <h3 className="text-2xl font-bold text-ink-900 dark:text-ink-100 mb-3">
                   {SLIDES[currentSlide].title}
                 </h3>
-                <p className="text-slate-500 dark:text-zinc-400 text-sm leading-relaxed">
+                <p className="text-ink-500 dark:text-ink-400 text-sm leading-relaxed">
                   {SLIDES[currentSlide].desc}
                 </p>
               </div>
@@ -450,14 +450,14 @@ export default function LoginPage() {
                       "h-2 rounded-full transition-all outline-none",
                       i === currentSlide
                         ? "w-6 gradient-brand"
-                        : "w-2 bg-slate-200 dark:bg-zinc-700",
+                        : "w-2 bg-ink-200 dark:bg-ink-700",
                     )}
                   />
                 ))}
               </div>
             </div>
-            <div className="absolute top-0 right-0 w-64 h-64 bg-sky-500/10 rounded-full blur-3xl -mr-32 -mt-32 pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl -ml-32 -mb-32 pointer-events-none" />
+            <div className="absolute top-0 right-0 w-64 h-64 bg-brand-500/10 rounded-full blur-3xl -mr-32 -mt-32 pointer-events-none" />
+            <div className="absolute bottom-0 left-0 w-64 h-64 bg-brand-500/10 rounded-full blur-3xl -ml-32 -mb-32 pointer-events-none" />
           </div>
         </motion.div>
       </div>

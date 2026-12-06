@@ -81,7 +81,7 @@ export default function OverviewPanel({
               <TakeawayCard
                 id="went-well-title"
                 title="What went well"
-                icon={<CheckCircle2 size={20} className="text-emerald-600 dark:text-emerald-400" aria-hidden="true" />}
+                icon={<CheckCircle2 size={20} className="text-positive-600 dark:text-positive-400" aria-hidden="true" />}
                 items={wentWell}
                 onOpenAnswer={onOpenAnswer}
               />
@@ -90,7 +90,7 @@ export default function OverviewPanel({
               <TakeawayCard
                 id="priority-title"
                 title="Priority improvement"
-                icon={<Target size={20} className="text-amber-600 dark:text-amber-400" aria-hidden="true" />}
+                icon={<Target size={20} className="text-spot-600 dark:text-spot-400" aria-hidden="true" />}
                 items={priorities}
                 onOpenAnswer={onOpenAnswer}
                 footer={onOpenPlan ? <button type="button" onClick={onOpenPlan} className={linkButton}>See your action plan <ArrowRight size={14} aria-hidden="true" /></button> : undefined}
@@ -121,7 +121,7 @@ function ScoreCard({ card, deliveryItems, breakdownOpen, onToggleBreakdown }: { 
       onClick={onToggleBreakdown}
       aria-expanded={breakdownOpen}
       aria-controls={breakdownId}
-      className={cn('inline-flex shrink-0 items-center gap-1.5 rounded-md text-xs font-semibold text-slate-600 transition-colors hover:text-slate-900 dark:text-zinc-300 dark:hover:text-white', focusRing)}
+      className={cn('inline-flex shrink-0 items-center gap-1.5 rounded-md text-xs font-semibold text-ink-600 transition-colors hover:text-ink-900 dark:text-ink-300 dark:hover:text-white', focusRing)}
     >
       {breakdownOpen ? 'Hide breakdown' : 'View breakdown'}
       <ChevronDown size={15} aria-hidden="true" className={cn('transition-transform motion-reduce:transition-none', breakdownOpen && 'rotate-180')} />
@@ -135,7 +135,7 @@ function ScoreCard({ card, deliveryItems, breakdownOpen, onToggleBreakdown }: { 
           {/* Two lines reserved side by side so both scores line up. */}
           <p className={cn('mt-1 text-sm md:min-h-10', mutedText)}>{card.description}</p>
         </div>
-        {card.state === 'provisional' && <Chip className="bg-amber-50 text-amber-800 dark:bg-amber-900/30 dark:text-amber-200">Provisional</Chip>}
+        {card.state === 'provisional' && <Chip className="bg-spot-50 text-spot-800 dark:bg-spot-900/30 dark:text-spot-200">Provisional</Chip>}
       </div>
 
       {shown ? (
@@ -176,7 +176,7 @@ function Breakdown({ dimensions, deliveryItems }: { dimensions: Row[]; deliveryI
   return (
     <div className="space-y-4">
       {rated.length > 0 && (
-        <ul className="divide-y divide-slate-100 dark:divide-zinc-800">
+        <ul className="divide-y divide-ink-100 dark:divide-ink-800">
           {rated.map((dimension) => {
             const level = Number(dimension.level);
             const tier = TIER_LABELS[safeText(dimension.tier)];
@@ -206,7 +206,7 @@ function Breakdown({ dimensions, deliveryItems }: { dimensions: Row[]; deliveryI
         </div>
       ))}
       {deliveryItems.length > 0 && (
-        <div className="rounded-xl bg-slate-50 p-3 dark:bg-zinc-800/50">
+        <div className="rounded-xl bg-ink-50 p-3 dark:bg-ink-800/50">
           <dl className="grid grid-cols-1 gap-x-6 gap-y-1.5 sm:grid-cols-2">
             {deliveryItems.map(([label, value]) => (
               <div key={label} className="flex justify-between gap-3 text-xs sm:block">

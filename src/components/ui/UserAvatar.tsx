@@ -42,7 +42,7 @@ export function UserAvatar({
         loading="lazy"
         referrerPolicy="no-referrer"
         onError={() => setFailed(true)}
-        className={cn('shrink-0 rounded-full bg-slate-100 object-cover dark:bg-zinc-800', className)}
+        className={cn('shrink-0 rounded-full bg-ink-100 object-cover dark:bg-ink-800', className)}
       />
     );
   }
@@ -51,7 +51,7 @@ export function UserAvatar({
       aria-hidden="true"
       style={size ? { ...style, fontSize: Math.max(10, Math.round(size * 0.38)) } : undefined}
       className={cn(
-        'flex shrink-0 select-none items-center justify-center rounded-full bg-linear-to-br from-indigo-600 to-sky-600 font-semibold leading-none text-white',
+        'flex shrink-0 select-none items-center justify-center rounded-full bg-linear-to-br from-brand-600 to-brand-600 font-semibold leading-none text-white',
         className,
       )}
     >

@@ -465,10 +465,10 @@ export default function EvaluationV2Report({ session, persistenceFailed = false 
   }
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 pb-12 text-slate-900 dark:text-zinc-100">
+    <div className="mx-auto max-w-6xl space-y-6 pb-12 text-ink-900 dark:text-ink-100">
       {persistenceFailed && <SaveFailureBanner />}
       <ReportHeader businessName={businessName} status={assessment ? status : null} offline={offline} meta={meta} details={details} actions={actions} />
-      {downloadError && <p className="text-sm text-amber-800 dark:text-amber-200" role="alert">We couldn’t download the PDF. Please try again.</p>}
+      {downloadError && <p className="text-sm text-spot-800 dark:text-spot-200" role="alert">We couldn’t download the PDF. Please try again.</p>}
       {body}
     </div>
   );

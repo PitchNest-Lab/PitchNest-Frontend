@@ -9,7 +9,7 @@ import { UserAvatar } from "../components/ui/UserAvatar";
 import { fetchFounder, setFounderFollow, FounderApiError, type PublicFounder } from "../api/founders";
 
 function FounderAvatar({ name, url }: { name: string; url: string | null }) {
-  return <UserAvatar name={name} avatarUrl={url} size={96} className="ring-4 ring-white shadow-md dark:ring-zinc-900" />;
+  return <UserAvatar name={name} avatarUrl={url} size={96} className="ring-4 ring-white shadow-md dark:ring-ink-900" />;
 }
 
 /**
@@ -81,7 +81,7 @@ export default function FounderProfile() {
 
   if (status === "loading") {
     return (
-      <div className="flex min-h-[50vh] items-center justify-center text-slate-400">
+      <div className="flex min-h-[50vh] items-center justify-center text-ink-400">
         <Loader2 size={26} className="animate-spin" />
       </div>
     );
@@ -90,14 +90,14 @@ export default function FounderProfile() {
   if (status !== "ready" || !founder) {
     return (
       <div className="mx-auto flex min-h-[55vh] max-w-xl items-center">
-        <div className="w-full rounded-3xl border border-slate-200 bg-white p-8 text-center dark:border-zinc-800 dark:bg-zinc-900 sm:p-10">
-          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-400 dark:bg-zinc-800 dark:text-zinc-500">
+        <div className="w-full rounded-3xl border border-ink-200 bg-white p-8 text-center dark:border-ink-800 dark:bg-ink-900 sm:p-10">
+          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-ink-100 text-ink-400 dark:bg-ink-800 dark:text-ink-500">
             <UserRound size={26} />
           </span>
-          <h1 className="mt-5 text-2xl font-extrabold text-slate-950 dark:text-white">
+          <h1 className="mt-5 text-2xl font-extrabold text-ink-950 dark:text-white">
             {status === "missing" ? "Founder not available" : "We couldn't load this page"}
           </h1>
-          <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-zinc-400">
+          <p className="mt-2 text-sm leading-relaxed text-ink-500 dark:text-ink-400">
             {status === "missing"
               ? "This founder isn't shown publicly right now."
               : "Please try again in a moment."}
@@ -118,13 +118,13 @@ export default function FounderProfile() {
     <div className="mx-auto w-full max-w-5xl space-y-6">
       <Link
         to="/discover"
-        className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:text-slate-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:text-white"
+        className="inline-flex items-center gap-2 rounded-lg border border-ink-200 bg-white px-3 py-1.5 text-xs font-semibold text-ink-600 transition hover:text-ink-900 dark:border-ink-800 dark:bg-ink-900 dark:text-ink-300 dark:hover:text-white"
       >
         <ArrowLeft size={14} /> Back to Discover
       </Link>
 
-      <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
-        <div className="h-24 bg-linear-to-br from-indigo-600 via-violet-600 to-sky-500 sm:h-28" />
+      <section className="overflow-hidden rounded-3xl border border-ink-200 bg-white dark:border-ink-800 dark:bg-ink-900">
+        <div className="h-24 bg-linear-to-br from-brand-600 via-dusk-600 to-brand-500 sm:h-28" />
         <div className="px-5 pb-6 sm:px-7">
           <div className="-mt-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <FounderAvatar name={founder.name} url={founder.avatarUrl} />
@@ -132,7 +132,7 @@ export default function FounderProfile() {
               {founder.viewer.isSelf ? (
                 <Link
                   to="/workspace/businesses"
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition hover:border-indigo-300 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
+                  className="inline-flex items-center gap-2 rounded-xl border border-ink-200 bg-white px-4 py-2 text-sm font-bold text-ink-700 transition hover:border-brand-300 dark:border-ink-700 dark:bg-ink-900 dark:text-ink-200"
                 >
                   <Settings2 size={16} /> Manage visibility
                 </Link>
@@ -145,7 +145,7 @@ export default function FounderProfile() {
                     aria-pressed={following}
                     className={
                       following
-                        ? "inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition hover:border-rose-200 hover:text-rose-600 disabled:opacity-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
+                        ? "inline-flex items-center gap-2 rounded-xl border border-ink-200 bg-white px-4 py-2 text-sm font-bold text-ink-700 transition hover:border-clay-200 hover:text-clay-600 disabled:opacity-50 dark:border-ink-700 dark:bg-ink-900 dark:text-ink-200"
                         : "btn-accent px-4 py-2 text-sm disabled:opacity-50"
                     }
                   >
@@ -161,34 +161,34 @@ export default function FounderProfile() {
               <button
                 type="button"
                 onClick={() => void share()}
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition hover:border-indigo-300 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
+                className="inline-flex items-center gap-2 rounded-xl border border-ink-200 bg-white px-4 py-2 text-sm font-bold text-ink-700 transition hover:border-brand-300 dark:border-ink-700 dark:bg-ink-900 dark:text-ink-200"
               >
                 {copied ? <Check size={16} /> : <Share2 size={16} />} {copied ? "Link copied" : "Share"}
               </button>
             </div>
           </div>
 
-          <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-slate-950 dark:text-white sm:text-3xl">{founder.name}</h1>
-          <p className="mt-1 text-sm text-slate-500 dark:text-zinc-400">Founder on PitchNest · {building}</p>
+          <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-ink-950 dark:text-white sm:text-3xl">{founder.name}</h1>
+          <p className="mt-1 text-sm text-ink-500 dark:text-ink-400">Founder on PitchNest · {building}</p>
           {founder.viewer.isSelf && founder.viewer.followerCount !== null && (
-            <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300">
+            <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700 dark:bg-brand-950/40 dark:text-brand-300">
               {founder.viewer.followerCount} {founder.viewer.followerCount === 1 ? "follower" : "followers"} · only you can see this
             </p>
           )}
-          {message && <p className="mt-3 text-xs text-slate-500 dark:text-zinc-400">{message}</p>}
+          {message && <p className="mt-3 text-xs text-ink-500 dark:text-ink-400">{message}</p>}
         </div>
       </section>
 
       <section>
-        <h2 className="text-lg font-extrabold text-slate-950 dark:text-white">Businesses</h2>
-        <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400">
+        <h2 className="text-lg font-extrabold text-ink-950 dark:text-white">Businesses</h2>
+        <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">
           Published businesses {firstName} chose to appear on.
         </p>
         <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {founder.businesses.map((business) => (
             <div key={business.slug} className="flex flex-col gap-2">
               {business.title && (
-                <p className="truncate px-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">{business.title}</p>
+                <p className="truncate px-1 text-[11px] font-bold uppercase tracking-wider text-ink-400">{business.title}</p>
               )}
               <BusinessCard business={business} headingLevel="h3" />
             </div>

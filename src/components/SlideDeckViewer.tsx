@@ -301,15 +301,15 @@ export const SlideDeckViewer = React.memo(function SlideDeckViewer({
     return (
       <div
         className={cn(
-          "w-full h-full flex flex-col items-center justify-center bg-slate-100 dark:bg-slate-900",
+          "w-full h-full flex flex-col items-center justify-center bg-ink-100 dark:bg-ink-900",
           className,
         )}
       >
         <MonitorOff
           size={40}
-          className="text-slate-400 dark:text-slate-500 opacity-50 mb-2"
+          className="text-ink-400 dark:text-ink-500 opacity-50 mb-2"
         />
-        <p className="text-xs font-bold uppercase tracking-widest text-slate-400 opacity-50">
+        <p className="text-xs font-bold uppercase tracking-widest text-ink-400 opacity-50">
           No deck selected
         </p>
       </div>
@@ -338,7 +338,7 @@ export const SlideDeckViewer = React.memo(function SlideDeckViewer({
   const atEnd = current >= total;
 
   return (
-    <div className={cn("w-full h-full relative bg-slate-950", className)}>
+    <div className={cn("w-full h-full relative bg-ink-950", className)}>
       {/* Slide surface. The visible buffer is always mounted; the spare joins it
           on the first navigation and both stay mounted from then on. */}
       {slots.map((slot, index) =>
@@ -376,9 +376,9 @@ export const SlideDeckViewer = React.memo(function SlideDeckViewer({
 
       {/* Visual loading feedback while the browser initializes the PDF viewer */}
       {isInitialLoading && (
-        <div className="absolute inset-0 z-15 flex flex-col items-center justify-center bg-slate-950/80 backdrop-blur-xs gap-3 pointer-events-none transition-opacity duration-200">
-          <Loader2 size={28} className="animate-spin text-sky-400" />
-          <span className="text-xs font-semibold text-slate-300 tracking-wider">
+        <div className="absolute inset-0 z-15 flex flex-col items-center justify-center bg-ink-950/80 backdrop-blur-xs gap-3 pointer-events-none transition-opacity duration-200">
+          <Loader2 size={28} className="animate-spin text-brand-400" />
+          <span className="text-xs font-semibold text-ink-300 tracking-wider">
             Loading Slide {current}...
           </span>
         </div>
@@ -465,8 +465,8 @@ export const SlideDeckControls = React.memo(function SlideDeckControls({
         aria-label="Previous slide"
         className={cn(
           "rounded-lg flex items-center justify-center transition-colors cursor-pointer",
-          "bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-slate-200",
-          "hover:bg-slate-200 dark:hover:bg-zinc-700",
+          "bg-ink-100 dark:bg-ink-800 text-ink-700 dark:text-ink-200",
+          "hover:bg-ink-200 dark:hover:bg-ink-700",
           "disabled:opacity-40 disabled:cursor-not-allowed",
           compact ? "w-7 h-7" : "w-9 h-9",
         )}
@@ -476,7 +476,7 @@ export const SlideDeckControls = React.memo(function SlideDeckControls({
 
       <span
         className={cn(
-          "font-bold uppercase tracking-widest text-slate-600 dark:text-slate-300 tabular-nums",
+          "font-bold uppercase tracking-widest text-ink-600 dark:text-ink-300 tabular-nums",
           compact ? "text-[9px] px-1" : "text-[11px] px-2",
         )}
         aria-live="polite"
@@ -491,8 +491,8 @@ export const SlideDeckControls = React.memo(function SlideDeckControls({
         aria-label="Next slide"
         className={cn(
           "rounded-lg flex items-center justify-center transition-colors cursor-pointer",
-          "bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-slate-200",
-          "hover:bg-slate-200 dark:hover:bg-zinc-700",
+          "bg-ink-100 dark:bg-ink-800 text-ink-700 dark:text-ink-200",
+          "hover:bg-ink-200 dark:hover:bg-ink-700",
           "disabled:opacity-40 disabled:cursor-not-allowed",
           compact ? "w-7 h-7" : "w-9 h-9",
         )}

@@ -146,10 +146,10 @@ export default function PublicPitch() {
   const score = pitch ? (pitch.assessmentVersion === "v2.0" ? pitch.ppScore : pitch.score) : 0;
   const scoreClass =
     score >= 80
-      ? "text-emerald-600 dark:text-emerald-400"
+      ? "text-positive-600 dark:text-positive-400"
       : score >= 60
-        ? "text-sky-600 dark:text-sky-400"
-        : "text-rose-600 dark:text-rose-400";
+        ? "text-brand-600 dark:text-brand-400"
+        : "text-clay-600 dark:text-clay-400";
   const formattedDate = pitch?.date
     ? new Date(pitch.date).toLocaleDateString("en-US", {
         month: "short",
@@ -159,13 +159,13 @@ export default function PublicPitch() {
     : null;
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#09090B] font-sans text-slate-900 dark:text-zinc-100">
-      <header className="border-b border-slate-200 dark:border-zinc-800/60 bg-white dark:bg-zinc-900">
+    <div className="min-h-screen bg-ink-50 dark:bg-ink-950 font-sans text-ink-900 dark:text-ink-100">
+      <header className="border-b border-ink-200 dark:border-ink-800/60 bg-white dark:bg-ink-900">
         <nav className="max-w-3xl mx-auto px-5 sm:px-6 py-4 flex items-center justify-between gap-4">
           <LogoLink showText size="sm" />
           <Link
             to="/signup"
-            className="text-sm font-bold text-sky-600 dark:text-sky-400 hover:underline"
+            className="text-sm font-bold text-brand-600 dark:text-brand-400 hover:underline"
           >
             Start free
           </Link>
@@ -175,23 +175,23 @@ export default function PublicPitch() {
       <main className="max-w-3xl mx-auto px-5 sm:px-6 py-10 pb-20">
         {status === "loading" && (
           <div className="flex flex-col items-center justify-center gap-3 py-24">
-            <Loader2 className="animate-spin text-sky-500" size={36} />
-            <p className="text-sm text-slate-500 dark:text-zinc-400">Loading shared pitch…</p>
+            <Loader2 className="animate-spin text-brand-500" size={36} />
+            <p className="text-sm text-ink-500 dark:text-ink-400">Loading shared pitch…</p>
           </div>
         )}
 
         {status === "missing" && (
           <div className="py-20 text-center">
-            <ShieldAlert size={40} className="mx-auto mb-4 text-slate-300 dark:text-zinc-700" />
+            <ShieldAlert size={40} className="mx-auto mb-4 text-ink-300 dark:text-ink-700" />
             <h1 className="text-xl font-extrabold mb-2">This pitch isn't available</h1>
-            <p className="text-sm text-slate-500 dark:text-zinc-400 max-w-md mx-auto">
+            <p className="text-sm text-ink-500 dark:text-ink-400 max-w-md mx-auto">
               The link may have been turned off by the founder who shared it, or it may never
               have existed. Shared links are revocable, so a link that worked yesterday can stop
               working today.
             </p>
             <Link
               to="/"
-              className="inline-flex items-center gap-2 mt-6 px-5 py-2.5 rounded-xl bg-sky-500 text-white text-sm font-bold hover:bg-sky-600 transition-colors"
+              className="inline-flex items-center gap-2 mt-6 px-5 py-2.5 rounded-xl bg-brand-500 text-white text-sm font-bold hover:bg-brand-600 transition-colors"
             >
               What is PitchNest? <ArrowRight size={15} />
             </Link>
@@ -200,9 +200,9 @@ export default function PublicPitch() {
 
         {status === "error" && (
           <div className="py-20 text-center">
-            <ShieldAlert size={40} className="mx-auto mb-4 text-amber-400" />
+            <ShieldAlert size={40} className="mx-auto mb-4 text-spot-400" />
             <h1 className="text-xl font-extrabold mb-2">Couldn't load this pitch</h1>
-            <p className="text-sm text-slate-500 dark:text-zinc-400">
+            <p className="text-sm text-ink-500 dark:text-ink-400">
               Something went wrong on our side. Try reloading the page.
             </p>
           </div>
@@ -210,13 +210,13 @@ export default function PublicPitch() {
 
         {status === "ready" && pitch && (
           <>
-            <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-zinc-500 mb-2">
+            <p className="text-[10px] font-bold uppercase tracking-widest text-ink-400 dark:text-ink-500 mb-2">
               Shared pitch card · {isV2 ? "V2" : "V1"}
             </p>
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-3">
               {pitch.businessName}
             </h1>
-            <div className="flex items-center gap-3 text-sm text-slate-500 dark:text-zinc-400 flex-wrap mb-8">
+            <div className="flex items-center gap-3 text-sm text-ink-500 dark:text-ink-400 flex-wrap mb-8">
               {formattedDate && <span>Pitched {formattedDate}</span>}
               <span
                 className={cn(
@@ -229,33 +229,33 @@ export default function PublicPitch() {
             </div>
 
             {/* Score + verdict */}
-            <div className="rounded-3xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-7 sm:p-8 mb-6">
+            <div className="rounded-3xl border border-ink-200 dark:border-ink-800 bg-white dark:bg-ink-900 p-7 sm:p-8 mb-6">
               <div className="flex flex-col sm:flex-row sm:items-center gap-6">
                 <div className="text-center sm:text-left">
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-zinc-500 mb-1">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-ink-400 dark:text-ink-500 mb-1">
                     {isV2 ? "Pitch Performance" : "Overall score (v1)"}
                   </p>
                   <p className={cn("text-6xl font-extrabold leading-none", scoreClass)}>{score}</p>
-                  <p className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 mt-2">
+                  <p className="text-xs font-bold uppercase tracking-wider text-ink-500 dark:text-ink-400 mt-2">
                     {isV2 ? "Practice assessment" : verdictLabel(mode, score)}
                   </p>
                 </div>
                 <div className="flex-1 w-full space-y-3">
                   {pitch.assessmentVersion === "v2.0" ? (
-                    <div className="rounded-2xl bg-sky-50 p-4 dark:bg-sky-950/20">
-                      <p className="text-xs font-bold text-slate-500 dark:text-zinc-400">Investment Readiness</p>
-                      <p className="mt-1 text-2xl font-extrabold text-slate-900 dark:text-white">{pitch.irScore === null ? "Not assessed" : `${pitch.irScore}/100`}</p>
-                      <p className="mt-2 text-xs text-slate-500 dark:text-zinc-400">Separate from Pitch Performance; no combined V2 score.</p>
+                    <div className="rounded-2xl bg-brand-50 p-4 dark:bg-brand-950/20">
+                      <p className="text-xs font-bold text-ink-500 dark:text-ink-400">Investment Readiness</p>
+                      <p className="mt-1 text-2xl font-extrabold text-ink-900 dark:text-white">{pitch.irScore === null ? "Not assessed" : `${pitch.irScore}/100`}</p>
+                      <p className="mt-2 text-xs text-ink-500 dark:text-ink-400">Separate from Pitch Performance; no combined V2 score.</p>
                     </div>
                   ) : SCORE_DIMENSIONS.map((d) => (
                     <div key={d.key}>
-                      <div className="flex justify-between text-xs font-bold text-slate-500 dark:text-zinc-400 mb-1">
+                      <div className="flex justify-between text-xs font-bold text-ink-500 dark:text-ink-400 mb-1">
                         <span>{d.label}</span>
                         <span>{pitch.scores[d.key]}</span>
                       </div>
-                      <div className="h-1.5 rounded-full bg-slate-100 dark:bg-zinc-800 overflow-hidden">
+                      <div className="h-1.5 rounded-full bg-ink-100 dark:bg-ink-800 overflow-hidden">
                         <div
-                          className="h-full rounded-full bg-sky-500"
+                          className="h-full rounded-full bg-brand-500"
                           style={{ width: `${Math.min(100, Math.max(0, pitch.scores[d.key]))}%` }}
                         />
                       </div>
@@ -267,15 +267,15 @@ export default function PublicPitch() {
 
             <div className="grid sm:grid-cols-2 gap-6">
               {pitch.assessmentVersion !== "v2.0" && pitch.strengths.length > 0 && (
-                <div className="rounded-3xl border border-emerald-100 dark:border-emerald-900/30 bg-emerald-50/40 dark:bg-emerald-900/10 p-6">
+                <div className="rounded-3xl border border-positive-100 dark:border-positive-900/30 bg-positive-50/40 dark:bg-positive-900/10 p-6">
                   <h2 className="flex items-center gap-2 text-sm font-extrabold mb-4">
-                    <CheckCircle2 size={16} className="text-emerald-500" /> What landed
+                    <CheckCircle2 size={16} className="text-positive-500" /> What landed
                   </h2>
                   <ul className="space-y-3">
                     {pitch.strengths.map((s, i) => (
                       <li
                         key={i}
-                        className="text-sm text-slate-600 dark:text-zinc-300 leading-relaxed"
+                        className="text-sm text-ink-600 dark:text-ink-300 leading-relaxed"
                       >
                         {s}
                       </li>
@@ -285,18 +285,18 @@ export default function PublicPitch() {
               )}
 
               {pitch.assessmentVersion !== "v2.0" && pitch.fixes.length > 0 && (
-                <div className="rounded-3xl border border-amber-100 dark:border-amber-900/30 bg-amber-50/40 dark:bg-amber-900/10 p-6">
+                <div className="rounded-3xl border border-spot-100 dark:border-spot-900/30 bg-spot-50/40 dark:bg-spot-900/10 p-6">
                   <h2 className="flex items-center gap-2 text-sm font-extrabold mb-4">
-                    <Wrench size={16} className="text-amber-500" /> What to fix next
+                    <Wrench size={16} className="text-spot-500" /> What to fix next
                   </h2>
                   <ul className="space-y-4">
                     {pitch.fixes.map((f, i) => (
                       <li key={i}>
-                        <p className="text-sm font-bold text-slate-800 dark:text-zinc-100">
+                        <p className="text-sm font-bold text-ink-800 dark:text-ink-100">
                           {f.title}
                         </p>
                         {f.desc && (
-                          <p className="text-xs text-slate-500 dark:text-zinc-400 mt-1 leading-relaxed">
+                          <p className="text-xs text-ink-500 dark:text-ink-400 mt-1 leading-relaxed">
                             {f.desc}
                           </p>
                         )}
@@ -307,7 +307,7 @@ export default function PublicPitch() {
               )}
             </div>
 
-            <p className="text-xs text-slate-400 dark:text-zinc-500 mt-8 leading-relaxed">
+            <p className="text-xs text-ink-400 dark:text-ink-500 mt-8 leading-relaxed">
               These practice scores are generated by AI investor personas. They are not an investment
               recommendation or a prediction of a real investor's decision. Only this card is shared;
               the transcript, deck, answers, financial details and full report stay private.
@@ -327,7 +327,7 @@ export default function PublicPitch() {
                 </p>
                 <Link
                   to="/signup"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-white text-indigo-600 font-semibold rounded-xl hover:bg-white/95 transition-all shadow-lg text-sm"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-white text-brand-600 font-semibold rounded-xl hover:bg-white/95 transition-all shadow-lg text-sm"
                 >
                   <Target size={16} /> Start free
                 </Link>

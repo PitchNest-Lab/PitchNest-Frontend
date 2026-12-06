@@ -158,10 +158,10 @@ export default function Community() {
   if (enabled === false) {
     return (
       <div className="mx-auto flex min-h-[55vh] max-w-xl items-center">
-        <div className="w-full rounded-3xl border border-slate-200 bg-white p-8 text-center dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="w-full rounded-3xl border border-ink-200 bg-white p-8 text-center dark:border-ink-800 dark:bg-ink-900">
           <MessagesSquare size={28} className="mx-auto text-accent-text dark:text-accent" />
-          <h1 className="mt-4 text-2xl font-extrabold text-slate-950 dark:text-white">Community is coming soon</h1>
-          <p className="mt-2 text-sm text-slate-500 dark:text-zinc-400">
+          <h1 className="mt-4 text-2xl font-extrabold text-ink-950 dark:text-white">Community is coming soon</h1>
+          <p className="mt-2 text-sm text-ink-500 dark:text-ink-400">
             Founder discussions will open here shortly. In the meantime, explore businesses on Discover.
           </p>
           <Link to="/discover" className="btn-primary mt-6 inline-flex items-center gap-2 px-5 py-2.5 text-sm">
@@ -183,13 +183,13 @@ export default function Community() {
             <form onSubmit={submitSearch} className="flex gap-2">
               <label className="relative min-w-0 flex-1">
                 <span className="sr-only">Search discussions</span>
-                <Search size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                <Search size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-400" />
                 <input
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
                   maxLength={100}
                   placeholder="Search discussions"
-                  className="w-full rounded-2xl border border-slate-200 bg-white py-3 pl-10 pr-3 text-sm outline-none transition focus:border-indigo-400 focus:ring-4 focus:ring-indigo-500/10 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+                  className="w-full rounded-2xl border border-ink-200 bg-white py-3 pl-10 pr-3 text-sm outline-none transition focus:border-brand-400 focus:ring-4 focus:ring-brand-500/10 dark:border-ink-700 dark:bg-ink-900 dark:text-ink-100"
                 />
               </label>
               <button
@@ -214,8 +214,8 @@ export default function Community() {
                 className={cn(
                   "shrink-0 rounded-full border px-3.5 py-2 text-xs font-bold transition",
                   topic === value
-                    ? "border-indigo-600 bg-indigo-600 text-white"
-                    : "border-slate-200 bg-white text-slate-600 hover:border-indigo-200 hover:text-indigo-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300",
+                    ? "border-brand-600 bg-brand-600 text-white"
+                    : "border-ink-200 bg-white text-ink-600 hover:border-brand-200 hover:text-brand-600 dark:border-ink-800 dark:bg-ink-900 dark:text-ink-300",
                 )}
               >
                 {value ? TOPIC_LABELS[value] : "All topics"}
@@ -226,21 +226,21 @@ export default function Community() {
           {composerOpen && (
             <form
               onSubmit={(event) => void submitThread(event)}
-              className="mt-5 rounded-2xl border border-indigo-200 bg-white p-5 dark:border-indigo-900/60 dark:bg-zinc-900 sm:p-6"
+              className="mt-5 rounded-2xl border border-brand-200 bg-white p-5 dark:border-brand-900/60 dark:bg-ink-900 sm:p-6"
             >
               <div className="flex items-center justify-between gap-3">
-                <h2 className="text-base font-bold text-slate-950 dark:text-white">Start a discussion</h2>
+                <h2 className="text-base font-bold text-ink-950 dark:text-white">Start a discussion</h2>
                 <button
                   type="button"
                   onClick={() => setComposerOpen(false)}
-                  className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-zinc-800"
+                  className="rounded-lg p-1.5 text-ink-400 transition hover:bg-ink-100 hover:text-ink-700 dark:hover:bg-ink-800"
                   aria-label="Close"
                 >
                   <X size={17} />
                 </button>
               </div>
               <div className="mt-4 grid gap-3 sm:grid-cols-[180px_minmax(0,1fr)]">
-                <label className="text-xs font-bold text-slate-600 dark:text-zinc-300">
+                <label className="text-xs font-bold text-ink-600 dark:text-ink-300">
                   Topic
                   <select
                     value={draft.topic}
@@ -252,7 +252,7 @@ export default function Community() {
                     ))}
                   </select>
                 </label>
-                <label className="text-xs font-bold text-slate-600 dark:text-zinc-300">
+                <label className="text-xs font-bold text-ink-600 dark:text-ink-300">
                   Question or title
                   <input
                     value={draft.title}
@@ -264,7 +264,7 @@ export default function Community() {
                   />
                 </label>
               </div>
-              <label className="mt-3 block text-xs font-bold text-slate-600 dark:text-zinc-300">
+              <label className="mt-3 block text-xs font-bold text-ink-600 dark:text-ink-300">
                 Context
                 <textarea
                   value={draft.body}
@@ -277,7 +277,7 @@ export default function Community() {
                 />
               </label>
               <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-                <span className="text-[11px] text-slate-400">Be specific and constructive. Up to 3 links.</span>
+                <span className="text-[11px] text-ink-400">Be specific and constructive. Up to 3 links.</span>
                 <button
                   type="submit"
                   disabled={posting || draft.title.trim().length < 5 || draft.body.trim().length < 10}
@@ -286,26 +286,26 @@ export default function Community() {
                   {posting ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} />} Post discussion
                 </button>
               </div>
-              {formError && <p className="mt-2 text-sm text-rose-600 dark:text-rose-400" role="alert">{formError}</p>}
+              {formError && <p className="mt-2 text-sm text-clay-600 dark:text-clay-400" role="alert">{formError}</p>}
             </form>
           )}
 
           <div className="mt-6" aria-live="polite">
             {(status === "loading" || enabled === null) && (
-              <p className="flex items-center gap-2 py-10 text-sm text-slate-400">
+              <p className="flex items-center gap-2 py-10 text-sm text-ink-400">
                 <Loader2 size={16} className="animate-spin" /> Loading discussions…
               </p>
             )}
             {status === "error" && (
-              <p className="py-10 text-sm text-slate-500 dark:text-zinc-400">Discussions couldn't load. Please try again.</p>
+              <p className="py-10 text-sm text-ink-500 dark:text-ink-400">Discussions couldn't load. Please try again.</p>
             )}
             {status === "ready" && threads.length === 0 && (
-              <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-8 text-center dark:border-zinc-800 dark:bg-zinc-900">
-                <MessagesSquare size={24} className="mx-auto text-slate-300" />
-                <p className="mt-3 text-sm font-semibold text-slate-700 dark:text-zinc-200">
+              <div className="rounded-2xl border border-dashed border-ink-200 bg-white p-8 text-center dark:border-ink-800 dark:bg-ink-900">
+                <MessagesSquare size={24} className="mx-auto text-ink-300" />
+                <p className="mt-3 text-sm font-semibold text-ink-700 dark:text-ink-200">
                   {q || topic ? "No discussions match." : "No discussions yet."}
                 </p>
-                <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400">Start one and ask the question you need answered.</p>
+                <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">Start one and ask the question you need answered.</p>
               </div>
             )}
             {status === "ready" && threads.length > 0 && (
@@ -314,19 +314,19 @@ export default function Community() {
                   <li key={thread.id}>
                     <Link
                       to={`/community/${thread.id}`}
-                      className="group block rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-indigo-200 hover:shadow-lg hover:shadow-indigo-500/5 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-indigo-800"
+                      className="group block rounded-2xl border border-ink-200 bg-white p-5 transition hover:border-brand-200 hover:shadow-lg hover:shadow-brand-500/5 dark:border-ink-800 dark:bg-ink-900 dark:hover:border-brand-800"
                     >
                       <div className="flex flex-wrap items-center gap-2 text-[11px]">
-                        <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 font-bold text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300">
+                        <span className="rounded-full bg-brand-50 px-2.5 py-0.5 font-bold text-brand-700 dark:bg-brand-950/40 dark:text-brand-300">
                           {TOPIC_LABELS[thread.topic]}
                         </span>
-                        <span className="text-slate-400">by {thread.author.name}</span>
+                        <span className="text-ink-400">by {thread.author.name}</span>
                       </div>
-                      <h2 className="mt-2 text-base font-extrabold text-slate-950 transition group-hover:text-indigo-600 dark:text-white dark:group-hover:text-indigo-300">
+                      <h2 className="mt-2 text-base font-extrabold text-ink-950 transition group-hover:text-brand-600 dark:text-white dark:group-hover:text-brand-300">
                         {thread.title}
                       </h2>
-                      <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-slate-500 dark:text-zinc-400">{thread.excerpt}</p>
-                      <div className="mt-3 flex items-center gap-4 text-[11px] font-medium text-slate-400">
+                      <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-ink-500 dark:text-ink-400">{thread.excerpt}</p>
+                      <div className="mt-3 flex items-center gap-4 text-[11px] font-medium text-ink-400">
                         <span className="inline-flex items-center gap-1">
                           <MessageSquare size={12} /> {thread.replyCount} {thread.replyCount === 1 ? "reply" : "replies"}
                         </span>

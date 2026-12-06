@@ -149,23 +149,23 @@ export default function CommunityThread() {
   return (
     <PageWithRail>
       <div>
-        <Link to="/community" className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:text-slate-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:text-white">
+        <Link to="/community" className="inline-flex items-center gap-2 rounded-lg border border-ink-200 bg-white px-3 py-1.5 text-xs font-semibold text-ink-600 transition hover:text-ink-900 dark:border-ink-800 dark:bg-ink-900 dark:text-ink-300 dark:hover:text-white">
           <ArrowLeft size={14} /> All discussions
         </Link>
 
         {status === "loading" && (
-          <p className="flex items-center gap-2 py-16 text-sm text-slate-400">
+          <p className="flex items-center gap-2 py-16 text-sm text-ink-400">
             <Loader2 size={16} className="animate-spin" /> Loading discussion…
           </p>
         )}
 
         {(status === "missing" || status === "error") && (
-          <div className="mt-8 rounded-3xl border border-slate-200 bg-white p-8 text-center dark:border-zinc-800 dark:bg-zinc-900">
-            <MessagesSquare size={26} className="mx-auto text-slate-300" />
-            <h1 className="mt-4 text-xl font-extrabold text-slate-950 dark:text-white">
+          <div className="mt-8 rounded-3xl border border-ink-200 bg-white p-8 text-center dark:border-ink-800 dark:bg-ink-900">
+            <MessagesSquare size={26} className="mx-auto text-ink-300" />
+            <h1 className="mt-4 text-xl font-extrabold text-ink-950 dark:text-white">
               {status === "missing" ? "Discussion not available" : "We couldn’t load this discussion"}
             </h1>
-            <p className="mt-2 text-sm text-slate-500 dark:text-zinc-400">
+            <p className="mt-2 text-sm text-ink-500 dark:text-ink-400">
               {status === "missing" ? "It may have been removed." : "Please try again in a moment."}
             </p>
           </div>
@@ -173,32 +173,32 @@ export default function CommunityThread() {
 
         {status === "ready" && thread && (
           <>
-            <article className="mt-5 rounded-2xl border border-slate-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900 sm:p-7">
-              <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300">
+            <article className="mt-5 rounded-2xl border border-ink-200 bg-white p-6 dark:border-ink-800 dark:bg-ink-900 sm:p-7">
+              <span className="rounded-full bg-brand-50 px-2.5 py-0.5 text-[11px] font-bold text-brand-700 dark:bg-brand-950/40 dark:text-brand-300">
                 {TOPIC_LABELS[thread.topic]}
               </span>
-              <h1 className="mt-3 text-2xl font-extrabold leading-tight text-slate-950 dark:text-white sm:text-3xl">{thread.title}</h1>
+              <h1 className="mt-3 text-2xl font-extrabold leading-tight text-ink-950 dark:text-white sm:text-3xl">{thread.title}</h1>
               <div className="mt-4 flex items-center gap-3">
                 <Avatar name={thread.author.name} url={thread.author.avatarUrl} />
                 <div className="text-xs">
-                  <p className="font-bold text-slate-800 dark:text-zinc-200">{thread.author.name}</p>
-                  <p className="text-slate-400">{formatDate(thread.createdAt)}</p>
+                  <p className="font-bold text-ink-800 dark:text-ink-200">{thread.author.name}</p>
+                  <p className="text-ink-400">{formatDate(thread.createdAt)}</p>
                 </div>
               </div>
-              <p className="mt-5 whitespace-pre-wrap break-words text-sm leading-7 text-slate-700 dark:text-zinc-300">{thread.body}</p>
-              <div className="mt-5 flex flex-wrap items-center gap-4 border-t border-slate-100 pt-4 text-[11px] font-semibold text-slate-400 dark:border-zinc-800">
+              <p className="mt-5 whitespace-pre-wrap break-words text-sm leading-7 text-ink-700 dark:text-ink-300">{thread.body}</p>
+              <div className="mt-5 flex flex-wrap items-center gap-4 border-t border-ink-100 pt-4 text-[11px] font-semibold text-ink-400 dark:border-ink-800">
                 <span className="inline-flex items-center gap-1">
                   <MessageSquare size={12} /> {thread.replyCount} {thread.replyCount === 1 ? "reply" : "replies"}
                 </span>
                 {thread.viewerIsAuthor ? (
-                  <button type="button" onClick={() => void deleteThread()} className="inline-flex items-center gap-1 transition hover:text-rose-600">
+                  <button type="button" onClick={() => void deleteThread()} className="inline-flex items-center gap-1 transition hover:text-clay-600">
                     <Trash2 size={12} /> Remove
                   </button>
                 ) : (
                   <button
                     type="button"
                     onClick={() => openReport({ entityType: "thread", entityId: thread.id, label: "this discussion" })}
-                    className="inline-flex items-center gap-1 transition hover:text-rose-600"
+                    className="inline-flex items-center gap-1 transition hover:text-clay-600"
                   >
                     <Flag size={12} /> Report
                   </button>
@@ -207,30 +207,30 @@ export default function CommunityThread() {
             </article>
 
             <section id="replies" aria-labelledby="replies-heading" className="mt-6 scroll-mt-24">
-              <h2 id="replies-heading" className="text-sm font-bold text-slate-950 dark:text-white">Replies</h2>
+              <h2 id="replies-heading" className="text-sm font-bold text-ink-950 dark:text-white">Replies</h2>
               {replies.length === 0 ? (
-                <p className="mt-3 text-sm italic text-slate-400 dark:text-zinc-500">No replies yet. Share what worked for you.</p>
+                <p className="mt-3 text-sm italic text-ink-400 dark:text-ink-500">No replies yet. Share what worked for you.</p>
               ) : (
                 <ul className="mt-3 space-y-3">
                   {replies.map((reply) => (
-                    <li key={reply.id} className="flex gap-3 rounded-2xl border border-slate-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+                    <li key={reply.id} className="flex gap-3 rounded-2xl border border-ink-200 bg-white p-4 dark:border-ink-800 dark:bg-ink-900">
                       <Avatar name={reply.author.name} url={reply.author.avatarUrl} />
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-x-2 text-[11px]">
-                          <span className="font-bold text-slate-800 dark:text-zinc-200">{reply.author.name}</span>
-                          <span className="text-slate-400">{formatDate(reply.createdAt)}</span>
+                          <span className="font-bold text-ink-800 dark:text-ink-200">{reply.author.name}</span>
+                          <span className="text-ink-400">{formatDate(reply.createdAt)}</span>
                         </div>
-                        <p className="mt-1 whitespace-pre-wrap break-words text-sm leading-relaxed text-slate-700 dark:text-zinc-300">{reply.body}</p>
-                        <div className="mt-2 text-[11px] font-semibold text-slate-400">
+                        <p className="mt-1 whitespace-pre-wrap break-words text-sm leading-relaxed text-ink-700 dark:text-ink-300">{reply.body}</p>
+                        <div className="mt-2 text-[11px] font-semibold text-ink-400">
                           {reply.viewerIsAuthor ? (
-                            <button type="button" onClick={() => void deleteReply(reply)} className="inline-flex items-center gap-1 transition hover:text-rose-600">
+                            <button type="button" onClick={() => void deleteReply(reply)} className="inline-flex items-center gap-1 transition hover:text-clay-600">
                               <Trash2 size={12} /> Remove
                             </button>
                           ) : (
                             <button
                               type="button"
                               onClick={() => openReport({ entityType: "reply", entityId: reply.id, label: "this reply" })}
-                              className="inline-flex items-center gap-1 transition hover:text-rose-600"
+                              className="inline-flex items-center gap-1 transition hover:text-clay-600"
                             >
                               <Flag size={12} /> Report
                             </button>
@@ -253,7 +253,7 @@ export default function CommunityThread() {
               )}
 
               {user ? (
-                <form onSubmit={(event) => void submitReply(event)} className="mt-5 rounded-2xl border border-slate-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+                <form onSubmit={(event) => void submitReply(event)} className="mt-5 rounded-2xl border border-ink-200 bg-white p-4 dark:border-ink-800 dark:bg-ink-900">
                   <label htmlFor="reply-draft" className="sr-only">Your reply</label>
                   <textarea
                     id="reply-draft"
@@ -265,7 +265,7 @@ export default function CommunityThread() {
                     placeholder="Share a specific, practical answer"
                   />
                   <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-[11px] text-slate-400">{REPLY_MAX - draft.length} characters left · up to 2 links</span>
+                    <span className="text-[11px] text-ink-400">{REPLY_MAX - draft.length} characters left · up to 2 links</span>
                     <button
                       type="submit"
                       disabled={posting || draft.trim().length < 2}
@@ -274,11 +274,11 @@ export default function CommunityThread() {
                       {posting ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} />} Reply
                     </button>
                   </div>
-                  {formError && <p className="mt-2 text-sm text-rose-600 dark:text-rose-400" role="alert">{formError}</p>}
+                  {formError && <p className="mt-2 text-sm text-clay-600 dark:text-clay-400" role="alert">{formError}</p>}
                 </form>
               ) : (
-                <p className="mt-5 rounded-2xl border border-dashed border-slate-200 p-4 text-sm text-slate-500 dark:border-zinc-700 dark:text-zinc-400">
-                  <Link to="/login" state={{ from: { pathname: location.pathname } }} className="font-bold text-indigo-600 dark:text-indigo-400">
+                <p className="mt-5 rounded-2xl border border-dashed border-ink-200 p-4 text-sm text-ink-500 dark:border-ink-700 dark:text-ink-400">
+                  <Link to="/login" state={{ from: { pathname: location.pathname } }} className="font-bold text-brand-600 dark:text-brand-400">
                     Log in
                   </Link>{" "}
                   to reply.

@@ -191,16 +191,16 @@ export function BusinessDiscussion({
       ref={sectionRef}
       id="discussion"
       aria-labelledby="discussion-heading"
-      className="min-w-0 rounded-2xl border border-slate-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900 sm:p-7"
+      className="min-w-0 rounded-2xl border border-ink-200 bg-white p-6 dark:border-ink-800 dark:bg-ink-900 sm:p-7"
     >
       <div className="eyebrow">
         <MessageSquare size={15} />
         <span>Discussion</span>
       </div>
-      <h2 id="discussion-heading" className="mt-3 text-xl font-extrabold text-slate-950 dark:text-white">
+      <h2 id="discussion-heading" className="mt-3 text-xl font-extrabold text-ink-950 dark:text-white">
         Questions and feedback
       </h2>
-      <p className="mt-1.5 break-words text-sm leading-relaxed text-slate-500 dark:text-zinc-400">
+      <p className="mt-1.5 break-words text-sm leading-relaxed text-ink-500 dark:text-ink-400">
         Ask {businessName} a specific question or share practical feedback. Keep it constructive.
       </p>
 
@@ -208,7 +208,7 @@ export function BusinessDiscussion({
         <form onSubmit={(event) => void submit(event)} className="mt-5">
           {pitchAvailable && (
             <fieldset className="mb-3">
-              <legend className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">Feedback on the pitch</legend>
+              <legend className="mb-2 text-[11px] font-bold uppercase tracking-wider text-ink-400">Feedback on the pitch</legend>
               <div className="flex flex-wrap gap-1.5">
                 <button
                   type="button"
@@ -216,8 +216,8 @@ export function BusinessDiscussion({
                   aria-pressed={category === null}
                   className={`rounded-full border px-3 py-1 text-xs font-bold transition ${
                     category === null
-                      ? "border-indigo-600 bg-indigo-600 text-white"
-                      : "border-slate-200 text-slate-600 hover:border-indigo-300 dark:border-zinc-700 dark:text-zinc-300"
+                      ? "border-brand-600 bg-brand-600 text-white"
+                      : "border-ink-200 text-ink-600 hover:border-brand-300 dark:border-ink-700 dark:text-ink-300"
                   }`}
                 >
                   General comment
@@ -230,8 +230,8 @@ export function BusinessDiscussion({
                     aria-pressed={category === option}
                     className={`rounded-full border px-3 py-1 text-xs font-bold transition ${
                       category === option
-                        ? "border-indigo-600 bg-indigo-600 text-white"
-                        : "border-slate-200 text-slate-600 hover:border-indigo-300 dark:border-zinc-700 dark:text-zinc-300"
+                        ? "border-brand-600 bg-brand-600 text-white"
+                        : "border-ink-200 text-ink-600 hover:border-brand-300 dark:border-ink-700 dark:text-ink-300"
                     }`}
                   >
                     {FEEDBACK_LABELS[option]}
@@ -252,7 +252,7 @@ export function BusinessDiscussion({
             placeholder={category ? FEEDBACK_PROMPTS[category] : "What evidence shows customers will pay for this?"}
           />
           <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
-            <span className={`text-[11px] ${remaining < 50 ? "text-amber-600" : "text-slate-400"}`}>
+            <span className={`text-[11px] ${remaining < 50 ? "text-spot-600" : "text-ink-400"}`}>
               {remaining} characters left · up to 2 links
             </span>
             <button
@@ -263,14 +263,14 @@ export function BusinessDiscussion({
               {posting ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} />} Post
             </button>
           </div>
-          {formError && <p className="mt-2 text-sm text-rose-600 dark:text-rose-400" role="alert">{formError}</p>}
+          {formError && <p className="mt-2 text-sm text-clay-600 dark:text-clay-400" role="alert">{formError}</p>}
         </form>
       ) : (
-        <div className="mt-5 rounded-xl border border-dashed border-slate-200 p-4 text-sm text-slate-500 dark:border-zinc-700 dark:text-zinc-400">
+        <div className="mt-5 rounded-xl border border-dashed border-ink-200 p-4 text-sm text-ink-500 dark:border-ink-700 dark:text-ink-400">
           <Link
             to="/login"
             state={{ from: { pathname: location.pathname } }}
-            className="font-bold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400"
+            className="font-bold text-brand-600 hover:text-brand-700 dark:text-brand-400"
           >
             Log in
           </Link>{" "}
@@ -279,45 +279,45 @@ export function BusinessDiscussion({
       )}
 
       {practiseError && (
-        <p className="mt-4 text-sm text-rose-600 dark:text-rose-400" role="alert">{practiseError}</p>
+        <p className="mt-4 text-sm text-clay-600 dark:text-clay-400" role="alert">{practiseError}</p>
       )}
 
       <div className="mt-6" aria-live="polite">
         {status === "loading" && (
-          <p className="flex items-center gap-2 py-6 text-sm text-slate-400">
+          <p className="flex items-center gap-2 py-6 text-sm text-ink-400">
             <Loader2 size={16} className="animate-spin" /> Loading comments…
           </p>
         )}
         {status === "error" && (
-          <p className="py-6 text-sm text-slate-500 dark:text-zinc-400">
+          <p className="py-6 text-sm text-ink-500 dark:text-ink-400">
             Comments couldn't load.{" "}
-            <button type="button" onClick={() => void load()} className="font-bold text-indigo-600 dark:text-indigo-400">
+            <button type="button" onClick={() => void load()} className="font-bold text-brand-600 dark:text-brand-400">
               Try again
             </button>
           </p>
         )}
         {status === "ready" && comments.length === 0 && (
-          <p className="py-6 text-sm italic text-slate-400 dark:text-zinc-500">
+          <p className="py-6 text-sm italic text-ink-400 dark:text-ink-500">
             No questions yet. Be the first to ask something useful.
           </p>
         )}
         {status === "ready" && comments.length > 0 && (
-          <ul className="divide-y divide-slate-100 dark:divide-zinc-800">
+          <ul className="divide-y divide-ink-100 dark:divide-ink-800">
             {comments.map((comment) => (
               <li key={comment.id} className="flex gap-3 py-4">
                 <UserAvatar name={comment.author.name} avatarUrl={comment.author.avatarUrl} size={36} />
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                    <span className="text-sm font-bold text-slate-900 dark:text-zinc-100">{comment.author.name}</span>
+                    <span className="text-sm font-bold text-ink-900 dark:text-ink-100">{comment.author.name}</span>
                     {comment.author.isBusinessMember && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-positive-50 px-2 py-0.5 text-[10px] font-bold text-positive-700 dark:bg-positive-500/10 dark:text-positive-300">
                         <BadgeCheck size={11} /> Team
                       </span>
                     )}
                     <FeedbackBadge category={comment.category} onPitch={comment.onPitch} />
-                    <span className="text-[11px] text-slate-400">{relativeTime(comment.createdAt)}</span>
+                    <span className="text-[11px] text-ink-400">{relativeTime(comment.createdAt)}</span>
                   </div>
-                  <p className="mt-1 whitespace-pre-wrap break-words text-sm leading-relaxed text-slate-700 dark:text-zinc-300">
+                  <p className="mt-1 whitespace-pre-wrap break-words text-sm leading-relaxed text-ink-700 dark:text-ink-300">
                     {comment.body}
                   </p>
                   <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -326,7 +326,7 @@ export function BusinessDiscussion({
                         type="button"
                         onClick={() => void practise(comment.id)}
                         disabled={practisingId !== null}
-                        className="inline-flex items-center gap-1 rounded-lg bg-indigo-50 px-2 py-1 text-[11px] font-bold text-indigo-700 transition hover:bg-indigo-100 disabled:opacity-60 dark:bg-indigo-950/40 dark:text-indigo-300 dark:hover:bg-indigo-950/70"
+                        className="inline-flex items-center gap-1 rounded-lg bg-brand-50 px-2 py-1 text-[11px] font-bold text-brand-700 transition hover:bg-brand-100 disabled:opacity-60 dark:bg-brand-950/40 dark:text-brand-300 dark:hover:bg-brand-950/70"
                       >
                         {practisingId === comment.id ? <Loader2 size={12} className="animate-spin" /> : <Mic size={12} />}
                         Practise this question
@@ -337,7 +337,7 @@ export function BusinessDiscussion({
                         type="button"
                         onClick={() => void remove(comment)}
                         disabled={removingId === comment.id}
-                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-400 transition hover:text-rose-600 disabled:opacity-50"
+                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-ink-400 transition hover:text-clay-600 disabled:opacity-50"
                       >
                         <Trash2 size={12} /> Remove
                       </button>
@@ -346,7 +346,7 @@ export function BusinessDiscussion({
                       <button
                         type="button"
                         onClick={() => onReport({ entityType: "comment", slug, commentId: comment.id, label: "this comment" })}
-                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-400 transition hover:text-rose-600"
+                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-ink-400 transition hover:text-clay-600"
                       >
                         <Flag size={12} /> Report
                       </button>

@@ -69,9 +69,9 @@ const CARD_PLAN: Record<"founder" | "pro", PaidPlan> = { founder: "prep", pro: "
 const RANK: Record<string, number> = { free: 0, prep: 1, pro: 2 };
 
 function Cell({ value }: { value: string | boolean }) {
-  if (value === true) return <Check size={16} className="mx-auto text-emerald-500" aria-label="Included" />;
-  if (value === false) return <Minus size={16} className="mx-auto text-slate-300 dark:text-zinc-700" aria-label="Not included" />;
-  return <span className="text-xs font-medium text-slate-600 dark:text-zinc-400">{value}</span>;
+  if (value === true) return <Check size={16} className="mx-auto text-positive-500" aria-label="Included" />;
+  if (value === false) return <Minus size={16} className="mx-auto text-ink-300 dark:text-ink-700" aria-label="Not included" />;
+  return <span className="text-xs font-medium text-ink-600 dark:text-ink-400">{value}</span>;
 }
 
 export default function PricingPage() {
@@ -184,11 +184,11 @@ export default function PricingPage() {
   const ctaFor = (plan: Plan) => {
     const buttonBase =
       "flex w-full items-center justify-center gap-2 rounded-full py-2.5 text-sm font-semibold transition-colors";
-    const quiet = cn(buttonBase, "border border-slate-200 text-slate-400 dark:border-zinc-700 dark:text-zinc-500 cursor-default");
+    const quiet = cn(buttonBase, "border border-ink-200 text-ink-400 dark:border-ink-700 dark:text-ink-500 cursor-default");
 
     if (plan.id === "free") {
       if (!signedIn) {
-        return <Link to="/signup" className={cn(buttonBase, "border border-slate-200 bg-white text-slate-800 hover:bg-slate-50 dark:border-zinc-700 dark:bg-transparent dark:text-zinc-100 dark:hover:bg-zinc-800")}>Start free</Link>;
+        return <Link to="/signup" className={cn(buttonBase, "border border-ink-200 bg-white text-ink-800 hover:bg-ink-50 dark:border-ink-700 dark:bg-transparent dark:text-ink-100 dark:hover:bg-ink-800")}>Start free</Link>;
       }
       if (!loaded) return <span className={quiet}>Loading…</span>;
       return <span className={quiet}>{currentPlan === "free" ? "Your current plan" : "Included"}</span>;
@@ -202,8 +202,8 @@ export default function PricingPage() {
     const action = cn(
       buttonBase,
       featured
-        ? "bg-linear-to-r from-indigo-600 to-sky-600 text-white shadow-md shadow-sky-600/25 hover:brightness-110"
-        : "border border-indigo-200 bg-white text-indigo-700 hover:bg-indigo-50 dark:border-indigo-500/40 dark:bg-transparent dark:text-indigo-200 dark:hover:bg-indigo-500/10",
+        ? "bg-linear-to-r from-brand-600 to-brand-600 text-white shadow-md shadow-brand-600/25 hover:brightness-110"
+        : "border border-brand-200 bg-white text-brand-700 hover:bg-brand-50 dark:border-brand-500/40 dark:bg-transparent dark:text-brand-200 dark:hover:bg-brand-500/10",
     );
     const label =
       withCode && quote
@@ -292,8 +292,8 @@ export default function PricingPage() {
   const cards = plans.filter((p) => p.id !== "enterprise");
 
   return (
-    <div className="gradient-mesh min-h-screen font-sans text-slate-900 dark:text-zinc-100">
-      <header className="border-b border-slate-100 dark:border-zinc-800/60">
+    <div className="gradient-mesh min-h-screen font-sans text-ink-900 dark:text-ink-100">
+      <header className="border-b border-ink-100 dark:border-ink-800/60">
         <nav className="mx-auto flex h-16 max-w-295 items-center justify-between px-5 sm:px-7">
           <LogoLink showText size="md" />
           <div className="flex items-center gap-3">
@@ -303,7 +303,7 @@ export default function PricingPage() {
                 type="button"
                 onClick={close}
                 aria-label="Close plans"
-                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-ink-500 transition-colors hover:bg-ink-100 hover:text-ink-900 dark:text-ink-400 dark:hover:bg-ink-800 dark:hover:text-ink-100"
               >
                 <X size={20} />
               </button>
@@ -323,7 +323,7 @@ export default function PricingPage() {
           <h1 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
             {freeMonths > 0 ? `Get your first ${freeMonths === 1 ? "month" : `${freeMonths} months`} free` : "Choose your plan"}
           </h1>
-          <p className="mx-auto mt-3 max-w-xl text-sm text-slate-500 dark:text-zinc-400 sm:text-base">
+          <p className="mx-auto mt-3 max-w-xl text-sm text-ink-500 dark:text-ink-400 sm:text-base">
             {freeMonths > 0
               ? `Subscribe to any plan and we add ${freeMonthsLabel(freeMonths).replace(" free", "")} on top. Choose automatic renewal or a one-time payment.`
               : "Pay for a week when you have a pitch coming up, or subscribe monthly or yearly. Subscriptions renew by card or by a one-time payment whenever you are ready."}
@@ -331,7 +331,7 @@ export default function PricingPage() {
         </div>
 
         {/* Discount code: shown only while staff have a code switched on. */}
-        {codesOn && <div className="mx-auto mb-8 max-w-xl rounded-2xl border border-slate-200 bg-white/80 p-4 dark:border-zinc-800 dark:bg-zinc-900/70">
+        {codesOn && <div className="mx-auto mb-8 max-w-xl rounded-2xl border border-ink-200 bg-white/80 p-4 dark:border-ink-800 dark:bg-ink-900/70">
           <form
             className="flex flex-col gap-2 sm:flex-row sm:items-end"
             onSubmit={(event) => {
@@ -339,7 +339,7 @@ export default function PricingPage() {
               setAppliedCode(codeInput.trim().toUpperCase());
             }}
           >
-            <label className="flex-1 text-xs font-bold text-slate-600 dark:text-zinc-300">
+            <label className="flex-1 text-xs font-bold text-ink-600 dark:text-ink-300">
               <span className="flex items-center gap-1.5"><Tag size={13} /> Discount code</span>
               <input
                 value={codeInput}
@@ -355,12 +355,12 @@ export default function PricingPage() {
             </button>
           </form>
           {appliedCode && (
-            <label className="mt-3 flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-zinc-300">
+            <label className="mt-3 flex items-center gap-2 text-xs font-semibold text-ink-600 dark:text-ink-300">
               Apply code to
               <select
                 value={discountPlan}
                 onChange={(event) => setDiscountPlan(event.target.value as PaidPlan)}
-                className="cursor-pointer rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs dark:border-zinc-700 dark:bg-zinc-900"
+                className="cursor-pointer rounded-lg border border-ink-200 bg-white px-2.5 py-1.5 text-xs dark:border-ink-700 dark:bg-ink-900"
               >
                 <option value="prep">Founder</option>
                 <option value="pro">Pro Founder</option>
@@ -368,15 +368,15 @@ export default function PricingPage() {
             </label>
           )}
           {!signedIn && appliedCode && (
-            <p className="mt-2 text-xs text-slate-600 dark:text-zinc-300">
-              <Link to="/login" state={{ from: location }} className="font-bold text-indigo-600 underline-offset-2 hover:underline dark:text-indigo-400">Log in</Link>
+            <p className="mt-2 text-xs text-ink-600 dark:text-ink-300">
+              <Link to="/login" state={{ from: location }} className="font-bold text-brand-600 underline-offset-2 hover:underline dark:text-brand-400">Log in</Link>
               {" or "}
-              <Link to="/signup" className="font-bold text-indigo-600 underline-offset-2 hover:underline dark:text-indigo-400">create a free account</Link>
+              <Link to="/signup" className="font-bold text-brand-600 underline-offset-2 hover:underline dark:text-brand-400">create a free account</Link>
               {` to use ${appliedCode}.`}
             </p>
           )}
           {signedIn && codeApplies && quote && (
-            <p className="mt-2 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+            <p className="mt-2 text-xs font-semibold text-positive-700 dark:text-positive-400">
               {quote.code}: {quote.percentOff}% off your first {termPeriod(term)} of {discountPlanLabel},{" "}
               {formatMoney(quote.amount, quote.currency)} instead of {formatMoney(quote.listAmount, quote.currency)}. It is a one-time
               payment{term === "weekly" ? " and doesn't renew." : "; you renew manually at the normal price."}
@@ -384,13 +384,13 @@ export default function PricingPage() {
             </p>
           )}
           {signedIn && codeError && !checkingCode && (
-            <p className="mt-2 text-xs font-semibold text-rose-600 dark:text-rose-400" role="alert">{codeError}</p>
+            <p className="mt-2 text-xs font-semibold text-clay-600 dark:text-clay-400" role="alert">{codeError}</p>
           )}
         </div>}
 
         {/* Billing period and currency */}
         <div className="mb-10 flex flex-wrap items-center justify-center gap-3">
-          <div role="radiogroup" aria-label="Billing period" className="inline-flex rounded-full border border-slate-200 bg-white/70 p-1 dark:border-zinc-800 dark:bg-zinc-900/70">
+          <div role="radiogroup" aria-label="Billing period" className="inline-flex rounded-full border border-ink-200 bg-white/70 p-1 dark:border-ink-800 dark:bg-ink-900/70">
             {(["weekly", "monthly", "annual"] as const).map((option) => (
               <button
                 key={option}
@@ -401,24 +401,24 @@ export default function PricingPage() {
                 className={cn(
                   "cursor-pointer rounded-full px-5 py-2 text-sm font-medium transition-colors",
                   term === option
-                    ? "bg-indigo-50 font-semibold text-indigo-700 shadow-sm dark:bg-indigo-500/20 dark:text-indigo-100"
-                    : "text-slate-500 hover:text-slate-800 dark:text-zinc-400 dark:hover:text-zinc-200",
+                    ? "bg-brand-50 font-semibold text-brand-700 shadow-sm dark:bg-brand-500/20 dark:text-brand-100"
+                    : "text-ink-500 hover:text-ink-800 dark:text-ink-400 dark:hover:text-ink-200",
                 )}
               >
                 {option === "weekly" ? "1 week" : option === "monthly" ? "Monthly" : "Yearly"}
                 {option === "annual" && annualSaving > 0 && (
-                  <span className="ml-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">Save {annualSaving}%</span>
+                  <span className="ml-1.5 text-xs font-semibold text-positive-600 dark:text-positive-400">Save {annualSaving}%</span>
                 )}
               </button>
             ))}
           </div>
           {currencies.length > 1 && (
-            <label className="inline-flex items-center gap-2 text-sm text-slate-500 dark:text-zinc-400">
+            <label className="inline-flex items-center gap-2 text-sm text-ink-500 dark:text-ink-400">
               Currency
               <select
                 value={shownCurrency}
                 onChange={(event) => setPreferredCurrency(event.target.value)}
-                className="cursor-pointer rounded-full border border-slate-200 bg-white/70 px-3 py-2 text-sm font-medium text-slate-800 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-100"
+                className="cursor-pointer rounded-full border border-ink-200 bg-white/70 px-3 py-2 text-sm font-medium text-ink-800 dark:border-ink-800 dark:bg-ink-900/70 dark:text-ink-100"
               >
                 {currencies.map((code) => (
                   <option key={code} value={code}>
@@ -429,7 +429,7 @@ export default function PricingPage() {
             </label>
           )}
           {billingModes.length > 1 && (
-            <div role="radiogroup" aria-label="Renewal option" className="inline-flex rounded-full border border-slate-200 bg-white/70 p-1 dark:border-zinc-800 dark:bg-zinc-900/70">
+            <div role="radiogroup" aria-label="Renewal option" className="inline-flex rounded-full border border-ink-200 bg-white/70 p-1 dark:border-ink-800 dark:bg-ink-900/70">
               {billingModes.map((mode) => (
                 <button
                   key={mode}
@@ -440,8 +440,8 @@ export default function PricingPage() {
                   className={cn(
                     "cursor-pointer rounded-full px-4 py-2 text-sm font-medium transition-colors",
                     billingMode === mode
-                      ? "bg-indigo-50 font-semibold text-indigo-700 shadow-sm dark:bg-indigo-500/20 dark:text-indigo-100"
-                      : "text-slate-500 hover:text-slate-800 dark:text-zinc-400 dark:hover:text-zinc-200",
+                      ? "bg-brand-50 font-semibold text-brand-700 shadow-sm dark:bg-brand-500/20 dark:text-brand-100"
+                      : "text-ink-500 hover:text-ink-800 dark:text-ink-400 dark:hover:text-ink-200",
                   )}
                 >
                   {mode === "auto_renew" ? "Automatic renewal" : "Manual renewal"}
@@ -450,7 +450,7 @@ export default function PricingPage() {
             </div>
           )}
         </div>
-        <p className="mx-auto -mt-5 mb-8 max-w-xl text-center text-xs text-slate-500 dark:text-zinc-400">
+        <p className="mx-auto -mt-5 mb-8 max-w-xl text-center text-xs text-ink-500 dark:text-ink-400">
           {term === "weekly"
             ? "A 1-week pass is one payment for 7 days of the plan. It never renews; buy another week whenever you need one."
             : billingMode === "auto_renew"
@@ -476,12 +476,12 @@ export default function PricingPage() {
                   // On a phone the offer card leads; side by side it sits last.
                   featured && "order-first md:order-none",
                   featured
-                    ? "border-indigo-300 bg-linear-to-b from-indigo-50 to-white shadow-xl shadow-indigo-500/10 dark:border-indigo-500/40 dark:from-indigo-950/60 dark:to-zinc-900/80 dark:shadow-none"
-                    : "border-slate-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/60",
+                    ? "border-brand-300 bg-linear-to-b from-brand-50 to-white shadow-xl shadow-brand-500/10 dark:border-brand-500/40 dark:from-brand-950/60 dark:to-ink-900/80 dark:shadow-none"
+                    : "border-ink-200 bg-white dark:border-ink-800 dark:bg-ink-900/60",
                 )}
               >
                 <div className="flex h-6 items-center justify-between gap-2">
-                  <p className="text-sm font-medium text-slate-700 dark:text-zinc-300">{plan.name}</p>
+                  <p className="text-sm font-medium text-ink-700 dark:text-ink-300">{plan.name}</p>
                   {(featured || withCode) && (
                     <span className="inline-flex items-center gap-1 rounded-full bg-accent px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-accent-ink">
                       {withCode ? <><Tag size={11} /> {quote!.percentOff}% off</> : cardFreeMonths > 0 ? <><Gift size={11} /> {freeMonthsLabel(cardFreeMonths)}</> : "Most popular"}
@@ -489,19 +489,19 @@ export default function PricingPage() {
                   )}
                 </div>
                 <h2 className="mt-4 text-2xl font-semibold tracking-tight">{plan.headline}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-zinc-400 md:min-h-[4.5rem]">
+                <p className="mt-2 text-sm leading-relaxed text-ink-500 dark:text-ink-400 md:min-h-[4.5rem]">
                   {DESCRIPTIONS[plan.id as "free" | "founder" | "pro"]}
                 </p>
 
                 <div className="mt-5 flex flex-wrap items-baseline gap-x-1.5">
                   <span className="text-4xl font-semibold tracking-tight">{price.amount}</span>
                   {price.approx && (
-                    <span className="text-lg font-medium text-slate-400 dark:text-zinc-500" title="Value in US dollars at today's exchange rate">
+                    <span className="text-lg font-medium text-ink-400 dark:text-ink-500" title="Value in US dollars at today's exchange rate">
                       {price.approx}
                     </span>
                   )}
-                  <span className="text-sm text-slate-500 dark:text-zinc-400">{price.unit}</span>
-                  {price.was && <span className="text-xs text-slate-400 dark:text-zinc-500">{price.was}</span>}
+                  <span className="text-sm text-ink-500 dark:text-ink-400">{price.unit}</span>
+                  {price.was && <span className="text-xs text-ink-400 dark:text-ink-500">{price.was}</span>}
                 </div>
                 <p className="mt-1 h-5 text-xs font-semibold text-accent-text dark:text-accent">
                   {withCode
@@ -514,21 +514,21 @@ export default function PricingPage() {
                 <div className="mt-6 flex-1">
                   <ul className="space-y-3">
                     {plan.features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-2.5 text-sm text-slate-700 dark:text-zinc-300">
-                        <Check size={16} className={cn("mt-0.5 shrink-0", featured ? "text-indigo-600 dark:text-indigo-300" : "text-sky-600/70 dark:text-sky-400/70")} />
+                      <li key={feature} className="flex items-start gap-2.5 text-sm text-ink-700 dark:text-ink-300">
+                        <Check size={16} className={cn("mt-0.5 shrink-0", featured ? "text-brand-600 dark:text-brand-300" : "text-brand-600/70 dark:text-brand-400/70")} />
                         <span>{feature}</span>
                       </li>
                     ))}
                   </ul>
                   {/* Announced, not included yet: a clock, not a tick, and the note under it. */}
                   {plan.comingSoon && plan.comingSoon.length > 0 && (
-                    <ul className="mt-4 space-y-3 border-t border-dashed border-slate-200 pt-4 dark:border-zinc-700">
+                    <ul className="mt-4 space-y-3 border-t border-dashed border-ink-200 pt-4 dark:border-ink-700">
                       {plan.comingSoon.map((item) => (
-                        <li key={item} className="flex items-start gap-2.5 text-sm text-slate-500 dark:text-zinc-400">
-                          <Clock size={16} className="mt-0.5 shrink-0 text-slate-400 dark:text-zinc-500" />
+                        <li key={item} className="flex items-start gap-2.5 text-sm text-ink-500 dark:text-ink-400">
+                          <Clock size={16} className="mt-0.5 shrink-0 text-ink-400 dark:text-ink-500" />
                           <span>
                             {item}{" "}
-                            <span className="ml-0.5 whitespace-nowrap rounded-full border border-slate-200 px-1.5 py-0.5 text-[10px] font-semibold text-slate-500 dark:border-zinc-700 dark:text-zinc-400">
+                            <span className="ml-0.5 whitespace-nowrap rounded-full border border-ink-200 px-1.5 py-0.5 text-[10px] font-semibold text-ink-500 dark:border-ink-700 dark:text-ink-400">
                               Coming soon
                             </span>
                           </span>
@@ -537,14 +537,14 @@ export default function PricingPage() {
                     </ul>
                   )}
                   {plan.note && (
-                    <p className="mt-3 text-[11px] leading-relaxed text-slate-500 dark:text-zinc-400">
-                      <span className="font-bold uppercase tracking-wide text-slate-600 dark:text-zinc-300">{plan.note.label}:</span>{" "}
+                    <p className="mt-3 text-[11px] leading-relaxed text-ink-500 dark:text-ink-400">
+                      <span className="font-bold uppercase tracking-wide text-ink-600 dark:text-ink-300">{plan.note.label}:</span>{" "}
                       {plan.note.text}
                     </p>
                   )}
                 </div>
 
-                <p className="mt-6 text-[11px] leading-relaxed text-slate-400 dark:text-zinc-500">
+                <p className="mt-6 text-[11px] leading-relaxed text-ink-400 dark:text-ink-500">
                   {plan.id === "free"
                     ? "No card needed. Two 4-minute sessions to try the panel."
                     : recurring && term === "weekly"
@@ -561,34 +561,34 @@ export default function PricingPage() {
         </div>
 
         {converted && (
-          <p className="mx-auto mb-8 max-w-xl text-center text-xs text-slate-500 dark:text-zinc-400">
+          <p className="mx-auto mb-8 max-w-xl text-center text-xs text-ink-500 dark:text-ink-400">
             The ≈ figure beside each price in {currencyName(shownCurrency)} is its value in US dollars at today's exchange rate.
             A plan keeps the amount you subscribed at for as long as it renews.
           </p>
         )}
 
-        <p className="mb-16 flex flex-wrap items-center justify-center gap-1.5 text-center text-sm text-slate-500 dark:text-zinc-400">
-          <Users size={16} className="text-slate-400" />
+        <p className="mb-16 flex flex-wrap items-center justify-center gap-1.5 text-center text-sm text-ink-500 dark:text-ink-400">
+          <Users size={16} className="text-ink-400" />
           Running an accelerator, hub or cohort?
-          <Link to="/support" className="font-semibold text-slate-900 underline underline-offset-4 hover:text-indigo-700 dark:text-zinc-100 dark:hover:text-indigo-300">
+          <Link to="/support" className="font-semibold text-ink-900 underline underline-offset-4 hover:text-brand-700 dark:text-ink-100 dark:hover:text-brand-300">
             See Hubs & Accelerators
           </Link>
         </p>
 
         {/* Full comparison */}
         <h2 className="mb-3 text-base font-semibold">Compare plans in detail</h2>
-        <p className="mb-2 text-xs text-slate-500 dark:text-zinc-400 sm:hidden">
+        <p className="mb-2 text-xs text-ink-500 dark:text-ink-400 sm:hidden">
           Swipe sideways to compare every plan. Feature names stay pinned on the left.
         </p>
-        <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/60">
+        <div className="overflow-x-auto rounded-2xl border border-ink-200 bg-white dark:border-ink-800 dark:bg-ink-900/60">
           <table className="w-full min-w-[760px] text-sm">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50 dark:border-zinc-800 dark:bg-zinc-900/60">
-                <th scope="col" className="sticky left-0 z-20 min-w-44 bg-slate-50 px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-slate-500 dark:bg-zinc-900 dark:text-zinc-400">Feature</th>
-                <th scope="col" className="w-28 px-4 py-3 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Free</th>
-                <th scope="col" className="w-28 px-4 py-3 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Founder</th>
-                <th scope="col" className="w-32 px-4 py-3 text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">Pro Founder</th>
-                <th scope="col" className="w-32 px-4 py-3 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Hubs & Accelerators</th>
+              <tr className="border-b border-ink-200 bg-ink-50 dark:border-ink-800 dark:bg-ink-900/60">
+                <th scope="col" className="sticky left-0 z-20 min-w-44 bg-ink-50 px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-ink-500 dark:bg-ink-900 dark:text-ink-400">Feature</th>
+                <th scope="col" className="w-28 px-4 py-3 text-xs font-bold uppercase tracking-wider text-ink-500 dark:text-ink-400">Free</th>
+                <th scope="col" className="w-28 px-4 py-3 text-xs font-bold uppercase tracking-wider text-ink-500 dark:text-ink-400">Founder</th>
+                <th scope="col" className="w-32 px-4 py-3 text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-brand-300">Pro Founder</th>
+                <th scope="col" className="w-32 px-4 py-3 text-xs font-bold uppercase tracking-wider text-ink-500 dark:text-ink-400">Hubs & Accelerators</th>
               </tr>
             </thead>
             <tbody>
@@ -596,14 +596,14 @@ export default function PricingPage() {
                 <tr
                   key={row.label}
                   className={cn(
-                    "border-b border-slate-100 last:border-0 dark:border-zinc-800/60",
-                    i % 2 === 1 && "bg-slate-50/40 dark:bg-zinc-900/30",
+                    "border-b border-ink-100 last:border-0 dark:border-ink-800/60",
+                    i % 2 === 1 && "bg-ink-50/40 dark:bg-ink-900/30",
                   )}
                 >
-                  <th scope="row" className={cn("sticky left-0 z-10 min-w-44 px-4 py-3 text-left font-medium text-slate-700 dark:text-zinc-300", i % 2 === 1 ? "bg-slate-50 dark:bg-zinc-900" : "bg-white dark:bg-zinc-900")}>{row.label}</th>
+                  <th scope="row" className={cn("sticky left-0 z-10 min-w-44 px-4 py-3 text-left font-medium text-ink-700 dark:text-ink-300", i % 2 === 1 ? "bg-ink-50 dark:bg-ink-900" : "bg-white dark:bg-ink-900")}>{row.label}</th>
                   <td className="px-4 py-3 text-center"><Cell value={row.free} /></td>
                   <td className="px-4 py-3 text-center"><Cell value={row.founder} /></td>
-                  <td className="bg-indigo-50/40 px-4 py-3 text-center dark:bg-indigo-500/5"><Cell value={row.pro} /></td>
+                  <td className="bg-brand-50/40 px-4 py-3 text-center dark:bg-brand-500/5"><Cell value={row.pro} /></td>
                   <td className="px-4 py-3 text-center"><Cell value={row.enterprise} /></td>
                 </tr>
               ))}
@@ -611,7 +611,7 @@ export default function PricingPage() {
           </table>
         </div>
 
-        <p className="mt-4 text-xs text-slate-400 dark:text-zinc-500">
+        <p className="mt-4 text-xs text-ink-400 dark:text-ink-500">
           New accounts start on the Free plan: two sessions of four minutes each, and every report you generate
           stays readable. Upgrade, or buy a 1-week pass, whenever you need more sessions, longer sessions, the PDF
           report or the Pro tools. Hubs & Accelerators is priced custom per seat or cohort.
@@ -619,23 +619,23 @@ export default function PricingPage() {
 
         {/* Roadmap — deliberately OUTSIDE the comparison table, so nothing here
             sits in a column next to a price. */}
-        <section className="mt-8 rounded-2xl border border-dashed border-slate-300 p-6 dark:border-zinc-700 sm:p-7">
+        <section className="mt-8 rounded-2xl border border-dashed border-ink-300 p-6 dark:border-ink-700 sm:p-7">
           <div className="mb-2 flex items-center gap-2">
-            <Hammer size={15} className="text-slate-400 dark:text-zinc-500" />
-            <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+            <Hammer size={15} className="text-ink-400 dark:text-ink-500" />
+            <h2 className="text-xs font-extrabold uppercase tracking-wider text-ink-500 dark:text-ink-400">
               In development — not included in any plan
             </h2>
           </div>
-          <p className="mb-5 max-w-2xl text-xs text-slate-500 dark:text-zinc-400">
+          <p className="mb-5 max-w-2xl text-xs text-ink-500 dark:text-ink-400">
             None of this is built yet, none of it is purchasable, and nothing on this page charges you for it.
           </p>
           <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
             {IN_DEVELOPMENT.map((f) => (
               <li key={f.label} className="flex items-start gap-2.5">
-                <Sparkles size={14} className="mt-0.5 shrink-0 text-slate-300 dark:text-zinc-600" />
+                <Sparkles size={14} className="mt-0.5 shrink-0 text-ink-300 dark:text-ink-600" />
                 <div>
-                  <p className="text-xs font-bold text-slate-700 dark:text-zinc-300">{f.label}</p>
-                  <p className="text-xs text-slate-500 dark:text-zinc-400">{f.blurb}</p>
+                  <p className="text-xs font-bold text-ink-700 dark:text-ink-300">{f.label}</p>
+                  <p className="text-xs text-ink-500 dark:text-ink-400">{f.blurb}</p>
                 </div>
               </li>
             ))}
@@ -643,14 +643,14 @@ export default function PricingPage() {
         </section>
       </main>
 
-      <footer className="mt-10 border-t border-slate-100 dark:border-zinc-800/60">
-        <div className="mx-auto flex max-w-295 flex-col items-center justify-between gap-3 px-5 py-6 text-xs text-slate-400 dark:text-zinc-500 sm:flex-row sm:px-7">
+      <footer className="mt-10 border-t border-ink-100 dark:border-ink-800/60">
+        <div className="mx-auto flex max-w-295 flex-col items-center justify-between gap-3 px-5 py-6 text-xs text-ink-400 dark:text-ink-500 sm:flex-row sm:px-7">
           <span>© {new Date().getFullYear()} PitchNest · Payments by Flutterwave</span>
           <div className="flex gap-4">
-            <Link to="/privacy" className="hover:text-sky-600 dark:hover:text-sky-400">Privacy</Link>
-            <Link to="/terms" className="hover:text-sky-600 dark:hover:text-sky-400">Terms</Link>
-            <Link to="/refunds" className="hover:text-sky-600 dark:hover:text-sky-400">Refunds</Link>
-            <Link to="/support" className="hover:text-sky-600 dark:hover:text-sky-400">Support</Link>
+            <Link to="/privacy" className="hover:text-brand-600 dark:hover:text-brand-400">Privacy</Link>
+            <Link to="/terms" className="hover:text-brand-600 dark:hover:text-brand-400">Terms</Link>
+            <Link to="/refunds" className="hover:text-brand-600 dark:hover:text-brand-400">Refunds</Link>
+            <Link to="/support" className="hover:text-brand-600 dark:hover:text-brand-400">Support</Link>
           </div>
         </div>
       </footer>

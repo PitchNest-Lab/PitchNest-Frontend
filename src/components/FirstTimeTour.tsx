@@ -249,27 +249,27 @@ export function FirstTimeTour({
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.2 }}
-            className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl shadow-2xl p-5"
+            className="bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-800 rounded-2xl shadow-2xl p-5"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between mb-3">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-50 dark:bg-sky-500/10 text-sky-600 dark:text-sky-400 text-[10px] font-bold uppercase tracking-widest">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400 text-[10px] font-bold uppercase tracking-widest">
                 <Sparkles size={12} /> {eyebrow}
               </span>
               <button
                 type="button"
                 onClick={finish}
                 aria-label="Skip"
-                className="text-slate-400 hover:text-slate-600 dark:hover:text-zinc-200"
+                className="text-ink-400 hover:text-ink-600 dark:hover:text-ink-200"
               >
                 <X size={18} />
               </button>
             </div>
 
-            <h3 className="text-base font-extrabold text-slate-900 dark:text-zinc-100 mb-1.5">
+            <h3 className="text-base font-extrabold text-ink-900 dark:text-ink-100 mb-1.5">
               {step.title}
             </h3>
-            <p className="text-sm text-slate-500 dark:text-zinc-400 leading-relaxed">
+            <p className="text-sm text-ink-500 dark:text-ink-400 leading-relaxed">
               {step.body}
             </p>
 
@@ -280,8 +280,8 @@ export function FirstTimeTour({
                   className={
                     "h-1.5 rounded-full transition-all " +
                     (i === index
-                      ? "w-6 bg-sky-500"
-                      : "w-1.5 bg-slate-200 dark:bg-zinc-700")
+                      ? "w-6 bg-brand-500"
+                      : "w-1.5 bg-ink-200 dark:bg-ink-700")
                   }
                 />
               ))}
@@ -291,7 +291,7 @@ export function FirstTimeTour({
               <button
                 type="button"
                 onClick={finish}
-                className="text-xs font-bold text-slate-400 dark:text-zinc-500 hover:text-slate-600 dark:hover:text-zinc-300"
+                className="text-xs font-bold text-ink-400 dark:text-ink-500 hover:text-ink-600 dark:hover:text-ink-300"
               >
                 Skip
               </button>
@@ -300,7 +300,7 @@ export function FirstTimeTour({
                   <button
                     type="button"
                     onClick={() => setIndex((i) => i - 1)}
-                    className="px-3 py-2 rounded-xl text-sm font-bold text-slate-600 dark:text-zinc-300 hover:bg-slate-50 dark:hover:bg-zinc-800 flex items-center gap-1"
+                    className="px-3 py-2 rounded-xl text-sm font-bold text-ink-600 dark:text-ink-300 hover:bg-ink-50 dark:hover:bg-ink-800 flex items-center gap-1"
                   >
                     <ChevronLeft size={16} /> Back
                   </button>
@@ -308,7 +308,7 @@ export function FirstTimeTour({
                 <button
                   type="button"
                   onClick={() => (isLast ? finish() : setIndex((i) => i + 1))}
-                  className="px-5 py-2 rounded-xl text-sm font-bold bg-sky-500 hover:bg-sky-600 text-white shadow-md flex items-center gap-1"
+                  className="px-5 py-2 rounded-xl text-sm font-bold bg-brand-500 hover:bg-brand-600 text-white shadow-md flex items-center gap-1"
                 >
                   {isLast ? "Got it" : "Next"}
                   {!isLast && <ChevronRight size={16} />}

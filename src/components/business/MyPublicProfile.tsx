@@ -53,17 +53,17 @@ export function MyPublicProfile({
   };
 
   return (
-    <div className="mt-4 rounded-xl border border-slate-200 p-3.5 dark:border-zinc-700">
+    <div className="mt-4 rounded-xl border border-ink-200 p-3.5 dark:border-ink-700">
       <label className="flex items-start gap-2.5">
         <input
           type="checkbox"
           checked={consent}
           onChange={(event) => setConsent(event.target.checked)}
-          className="mt-0.5 h-4 w-4 accent-indigo-600"
+          className="mt-0.5 h-4 w-4 accent-brand-600"
         />
         <span>
-          <span className="block text-xs font-bold text-slate-800 dark:text-zinc-100">Show me on the public profile</span>
-          <span className="mt-0.5 block text-[11px] leading-snug text-slate-500 dark:text-zinc-400">
+          <span className="block text-xs font-bold text-ink-800 dark:text-ink-100">Show me on the public profile</span>
+          <span className="mt-0.5 block text-[11px] leading-snug text-ink-500 dark:text-ink-400">
             Your name, photo and title appear on this business's public page while it's published. Turn it off any time.
           </span>
         </span>
@@ -75,7 +75,7 @@ export function MyPublicProfile({
           maxLength={80}
           placeholder="Your title, e.g. Co-founder & CEO"
           aria-label="Your public title"
-          className="mt-3 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 outline-none focus:border-indigo-400 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+          className="mt-3 w-full rounded-lg border border-ink-200 bg-white px-3 py-2 text-xs text-ink-900 outline-none focus:border-brand-400 dark:border-ink-700 dark:bg-ink-900 dark:text-ink-100"
         />
       )}
       <div className="mt-3 flex items-center gap-3">
@@ -83,16 +83,16 @@ export function MyPublicProfile({
           type="button"
           disabled={!dirty || saving}
           onClick={() => void save()}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-indigo-700 disabled:opacity-40"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-brand-700 disabled:opacity-40"
         >
           {saving && <Loader2 size={12} className="animate-spin" />} Save
         </button>
-        {message && <span className="text-[11px] text-slate-500 dark:text-zinc-400">{message}</span>}
+        {message && <span className="text-[11px] text-ink-500 dark:text-ink-400">{message}</span>}
       </div>
       {member.publicDisplayConsent && member.founderHandle && businessPublished && (
         <Link
           to={`/founders/${encodeURIComponent(member.founderHandle)}`}
-          className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-bold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400"
+          className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-bold text-brand-600 hover:text-brand-700 dark:text-brand-400"
         >
           <ExternalLink size={12} /> View your founder page
         </Link>

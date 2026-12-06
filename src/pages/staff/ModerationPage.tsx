@@ -118,9 +118,9 @@ export default function ModerationPage() {
   if (status === "forbidden") {
     return (
       <div className="mx-auto max-w-lg px-4 py-20 text-center">
-        <ShieldAlert size={32} className="mx-auto text-slate-300" />
-        <h1 className="mt-4 text-xl font-bold text-slate-900 dark:text-zinc-100">Moderation isn't available</h1>
-        <p className="mt-2 text-sm text-slate-500 dark:text-zinc-400">This area is restricted to PitchNest moderators.</p>
+        <ShieldAlert size={32} className="mx-auto text-ink-300" />
+        <h1 className="mt-4 text-xl font-bold text-ink-900 dark:text-ink-100">Moderation isn't available</h1>
+        <p className="mt-2 text-sm text-ink-500 dark:text-ink-400">This area is restricted to PitchNest moderators.</p>
       </div>
     );
   }
@@ -129,9 +129,9 @@ export default function ModerationPage() {
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Staff</p>
-          <h1 className="mt-1 text-2xl font-extrabold text-slate-950 dark:text-white">Moderation</h1>
-          <p className="mt-1 text-sm text-slate-500 dark:text-zinc-400">
+          <p className="text-[10px] font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Staff</p>
+          <h1 className="mt-1 text-2xl font-extrabold text-ink-950 dark:text-white">Moderation</h1>
+          <p className="mt-1 text-sm text-ink-500 dark:text-ink-400">
             Reports from Discover and Community. Every action is recorded in an audit log.
           </p>
         </div>
@@ -149,7 +149,7 @@ export default function ModerationPage() {
         </div>
       </div>
 
-      <div className="mt-6 flex gap-1 border-b border-slate-200 dark:border-zinc-800" role="tablist">
+      <div className="mt-6 flex gap-1 border-b border-ink-200 dark:border-ink-800" role="tablist">
         {TABS.map(({ value, label }) => (
           <button
             key={value}
@@ -160,8 +160,8 @@ export default function ModerationPage() {
             className={cn(
               "border-b-2 px-4 py-2.5 text-sm font-semibold transition",
               tab === value
-                ? "border-indigo-600 text-indigo-700 dark:border-indigo-400 dark:text-indigo-300"
-                : "border-transparent text-slate-500 hover:text-slate-800 dark:text-zinc-400 dark:hover:text-zinc-200",
+                ? "border-brand-600 text-brand-700 dark:border-brand-400 dark:text-brand-300"
+                : "border-transparent text-ink-500 hover:text-ink-800 dark:text-ink-400 dark:hover:text-ink-200",
             )}
           >
             {label}
@@ -171,16 +171,16 @@ export default function ModerationPage() {
 
       <div className="mt-6 space-y-4">
         {status === "loading" && (
-          <p className="flex items-center gap-2 py-10 text-sm text-slate-400">
+          <p className="flex items-center gap-2 py-10 text-sm text-ink-400">
             <Loader2 size={16} className="animate-spin" /> Loading reports…
           </p>
         )}
         {status === "error" && (
-          <p className="py-10 text-sm text-rose-600" role="alert">{error}</p>
+          <p className="py-10 text-sm text-clay-600" role="alert">{error}</p>
         )}
         {status === "ready" && reports.length === 0 && (
-          <p className="flex items-center gap-2 py-10 text-sm text-slate-500 dark:text-zinc-400">
-            <CheckCircle2 size={16} className="text-emerald-500" /> Nothing here.
+          <p className="flex items-center gap-2 py-10 text-sm text-ink-500 dark:text-ink-400">
+            <CheckCircle2 size={16} className="text-positive-500" /> Nothing here.
           </p>
         )}
         {status === "ready" &&
@@ -201,53 +201,53 @@ export default function ModerationPage() {
             return (
               <article
                 key={report.id}
-                className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900"
+                className="rounded-2xl border border-ink-200 bg-white p-5 dark:border-ink-800 dark:bg-ink-900"
               >
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:bg-zinc-800 dark:text-zinc-300">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-ink-100 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-ink-600 dark:bg-ink-800 dark:text-ink-300">
                     <EntityIcon size={11} />
                     {report.entityType === "thread" ? "discussion" : report.entityType}
                   </span>
-                  <span className="rounded-full bg-rose-50 px-2.5 py-1 text-[10px] font-bold text-rose-700 dark:bg-rose-500/10 dark:text-rose-300">
+                  <span className="rounded-full bg-clay-50 px-2.5 py-1 text-[10px] font-bold text-clay-700 dark:bg-clay-500/10 dark:text-clay-300">
                     {REPORT_REASON_LABELS[report.reason] ?? report.reason}
                   </span>
                   {report.openReportsForEntity > 1 && (
-                    <span className="rounded-full bg-amber-50 px-2.5 py-1 text-[10px] font-bold text-amber-700 dark:bg-amber-500/10 dark:text-amber-300">
+                    <span className="rounded-full bg-spot-50 px-2.5 py-1 text-[10px] font-bold text-spot-700 dark:bg-spot-500/10 dark:text-spot-300">
                       {report.openReportsForEntity} open reports on this item
                     </span>
                   )}
-                  <span className="ml-auto text-[11px] text-slate-400">{formatDate(report.createdAt)}</span>
+                  <span className="ml-auto text-[11px] text-ink-400">{formatDate(report.createdAt)}</span>
                 </div>
 
                 {report.business && (
-                  <p className="mt-3 text-sm text-slate-600 dark:text-zinc-300">
+                  <p className="mt-3 text-sm text-ink-600 dark:text-ink-300">
                     Business:{" "}
                     {report.business.status === "published" ? (
-                      <Link to={`/businesses/${report.business.slug}`} className="font-bold text-indigo-600 hover:underline dark:text-indigo-400" target="_blank" rel="noreferrer">
+                      <Link to={`/businesses/${report.business.slug}`} className="font-bold text-brand-600 hover:underline dark:text-brand-400" target="_blank" rel="noreferrer">
                         {report.business.name}
                       </Link>
                     ) : (
                       <span className="font-bold">{report.business.name}</span>
                     )}{" "}
-                    <span className="text-xs text-slate-400">({report.business.status})</span>
+                    <span className="text-xs text-ink-400">({report.business.status})</span>
                   </p>
                 )}
 
                 {report.community && (
                   <>
-                    <p className="mt-3 text-sm text-slate-600 dark:text-zinc-300">
+                    <p className="mt-3 text-sm text-ink-600 dark:text-ink-300">
                       Discussion:{" "}
                       {report.community.threadId ? (
-                        <Link to={`/community/${report.community.threadId}`} className="font-bold text-indigo-600 hover:underline dark:text-indigo-400" target="_blank" rel="noreferrer">
+                        <Link to={`/community/${report.community.threadId}`} className="font-bold text-brand-600 hover:underline dark:text-brand-400" target="_blank" rel="noreferrer">
                           {report.community.threadTitle || "Untitled discussion"}
                         </Link>
                       ) : (
                         <span className="font-bold">{report.community.threadTitle || "Discussion no longer available"}</span>
                       )}
                     </p>
-                    <blockquote className="mt-3 whitespace-pre-wrap break-words rounded-xl border-l-4 border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 dark:border-zinc-700 dark:bg-zinc-800/50 dark:text-zinc-300">
-                      {report.community.body || <em className="text-slate-400">Content no longer available</em>}
-                      <span className="mt-1 block text-[11px] text-slate-400">
+                    <blockquote className="mt-3 whitespace-pre-wrap break-words rounded-xl border-l-4 border-ink-200 bg-ink-50 px-4 py-3 text-sm text-ink-700 dark:border-ink-700 dark:bg-ink-800/50 dark:text-ink-300">
+                      {report.community.body || <em className="text-ink-400">Content no longer available</em>}
+                      <span className="mt-1 block text-[11px] text-ink-400">
                         {report.entityType === "thread" ? "Discussion" : "Reply"} status: {report.community.status}
                       </span>
                     </blockquote>
@@ -255,28 +255,28 @@ export default function ModerationPage() {
                 )}
 
                 {report.pitch && (
-                  <blockquote className="mt-3 whitespace-pre-wrap break-words rounded-xl border-l-4 border-indigo-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 dark:border-indigo-900 dark:bg-zinc-800/50 dark:text-zinc-300">
-                    {report.pitch.headline && <strong className="block text-slate-900 dark:text-zinc-100">{report.pitch.headline}</strong>}
-                    {report.pitch.body || <em className="text-slate-400">Pitch no longer available</em>}
-                    <span className="mt-1 block text-[11px] text-slate-400">Pitch status: {report.pitch.status}</span>
+                  <blockquote className="mt-3 whitespace-pre-wrap break-words rounded-xl border-l-4 border-brand-200 bg-ink-50 px-4 py-3 text-sm text-ink-700 dark:border-brand-900 dark:bg-ink-800/50 dark:text-ink-300">
+                    {report.pitch.headline && <strong className="block text-ink-900 dark:text-ink-100">{report.pitch.headline}</strong>}
+                    {report.pitch.body || <em className="text-ink-400">Pitch no longer available</em>}
+                    <span className="mt-1 block text-[11px] text-ink-400">Pitch status: {report.pitch.status}</span>
                   </blockquote>
                 )}
 
                 {report.comment && (
-                  <blockquote className="mt-3 whitespace-pre-wrap break-words rounded-xl border-l-4 border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 dark:border-zinc-700 dark:bg-zinc-800/50 dark:text-zinc-300">
-                    {report.comment.body || <em className="text-slate-400">Comment no longer available</em>}
-                    <span className="mt-1 block text-[11px] text-slate-400">Comment status: {report.comment.status}</span>
+                  <blockquote className="mt-3 whitespace-pre-wrap break-words rounded-xl border-l-4 border-ink-200 bg-ink-50 px-4 py-3 text-sm text-ink-700 dark:border-ink-700 dark:bg-ink-800/50 dark:text-ink-300">
+                    {report.comment.body || <em className="text-ink-400">Comment no longer available</em>}
+                    <span className="mt-1 block text-[11px] text-ink-400">Comment status: {report.comment.status}</span>
                   </blockquote>
                 )}
 
                 {report.details && (
-                  <p className="mt-3 text-sm text-slate-500 dark:text-zinc-400">
-                    <span className="font-semibold text-slate-700 dark:text-zinc-300">Reporter's note:</span> {report.details}
+                  <p className="mt-3 text-sm text-ink-500 dark:text-ink-400">
+                    <span className="font-semibold text-ink-700 dark:text-ink-300">Reporter's note:</span> {report.details}
                   </p>
                 )}
                 {report.resolutionNote && (
-                  <p className="mt-2 text-sm text-slate-500 dark:text-zinc-400">
-                    <span className="font-semibold text-slate-700 dark:text-zinc-300">Moderator note:</span> {report.resolutionNote}
+                  <p className="mt-2 text-sm text-ink-500 dark:text-ink-400">
+                    <span className="font-semibold text-ink-700 dark:text-ink-300">Moderator note:</span> {report.resolutionNote}
                   </p>
                 )}
 
@@ -287,7 +287,7 @@ export default function ModerationPage() {
                         type="button"
                         disabled={busyId === report.id}
                         onClick={() => void act(report, "hide")}
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-rose-700 disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-clay-600 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-clay-700 disabled:opacity-50"
                       >
                         <EyeOff size={14} /> Hide {ENTITY_LABELS[report.entityType]}
                       </button>
@@ -311,7 +311,7 @@ export default function ModerationPage() {
                       <RotateCcw size={14} /> Restore {ENTITY_LABELS[report.entityType]}
                     </button>
                   )}
-                  {busyId === report.id && <Loader2 size={16} className="animate-spin self-center text-slate-400" />}
+                  {busyId === report.id && <Loader2 size={16} className="animate-spin self-center text-ink-400" />}
                 </div>
               </article>
             );

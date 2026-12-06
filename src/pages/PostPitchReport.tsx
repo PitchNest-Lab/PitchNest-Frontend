@@ -72,7 +72,7 @@ export default function PostPitchReport() {
         message={error === 'not_found'
           ? 'This saved session could not be found or is no longer available.'
           : 'Your saved report could not be reached. Check your connection and try again.'}
-        action={error === 'load_failed' ? <button type="button" onClick={() => setAttempt((value) => value + 1)} className="rounded-xl bg-sky-600 px-4 py-2 font-semibold text-white hover:bg-sky-700">Try again</button> : undefined}
+        action={error === 'load_failed' ? <button type="button" onClick={() => setAttempt((value) => value + 1)} className="rounded-xl bg-brand-600 px-4 py-2 font-semibold text-white hover:bg-brand-700">Try again</button> : undefined}
       /></>
     );
   }
@@ -88,7 +88,7 @@ export default function PostPitchReport() {
   return (
     <>
       {v2IsCurrent && (
-        <div className="mx-auto mt-5 max-w-6xl rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-100" role="note">
+        <div className="mx-auto mt-5 max-w-6xl rounded-xl border border-spot-300 bg-spot-50 px-4 py-3 text-sm text-spot-950 dark:border-spot-900 dark:bg-spot-950/40 dark:text-spot-100" role="note">
           Scored with an earlier version of PitchNest (v1). These scores aren’t comparable with newer reports.
         </div>
       )}
@@ -98,10 +98,10 @@ export default function PostPitchReport() {
 }
 function ReportRouteState({ title, message, busy = false, action }: { title: string; message: string; busy?: boolean; action?: React.ReactNode }) {
   return (
-    <main className="mx-auto my-16 max-w-2xl rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm dark:border-zinc-800 dark:bg-zinc-950" aria-live={busy ? 'polite' : undefined}>
-      {busy && <div className="mx-auto mb-4 h-8 w-8 animate-spin rounded-full border-4 border-sky-500 border-r-transparent" aria-hidden="true" />}
-      <h1 className="text-2xl font-bold text-slate-900 dark:text-white">{title}</h1>
-      <p className="mt-3 text-slate-600 dark:text-zinc-300">{message}</p>
+    <main className="mx-auto my-16 max-w-2xl rounded-2xl border border-ink-200 bg-white p-8 text-center shadow-sm dark:border-ink-800 dark:bg-ink-950" aria-live={busy ? 'polite' : undefined}>
+      {busy && <div className="mx-auto mb-4 h-8 w-8 animate-spin rounded-full border-4 border-brand-500 border-r-transparent" aria-hidden="true" />}
+      <h1 className="text-2xl font-bold text-ink-900 dark:text-white">{title}</h1>
+      <p className="mt-3 text-ink-600 dark:text-ink-300">{message}</p>
       {action && <div className="mt-5">{action}</div>}
     </main>
   );

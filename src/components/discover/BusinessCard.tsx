@@ -21,7 +21,7 @@ function initials(name: string) {
 }
 
 function Tag({ children }: { children: React.ReactNode }) {
-  return <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-bold text-slate-600 dark:bg-zinc-800 dark:text-zinc-300">{children}</span>;
+  return <span className="rounded-full bg-ink-100 px-2.5 py-1 text-[10px] font-bold text-ink-600 dark:bg-ink-800 dark:text-ink-300">{children}</span>;
 }
 
 export function BusinessCard({
@@ -36,9 +36,9 @@ export function BusinessCard({
   return (
     <Link
       to={`/businesses/${business.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition duration-200 hover:-translate-y-1 hover:border-indigo-200 hover:shadow-xl hover:shadow-indigo-500/10 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-indigo-800"
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-ink-200 bg-white transition duration-200 hover:-translate-y-1 hover:border-brand-200 hover:shadow-xl hover:shadow-brand-500/10 dark:border-ink-800 dark:bg-ink-900 dark:hover:border-brand-800"
     >
-      <div className="relative h-24 overflow-hidden bg-gradient-to-br from-indigo-600 via-violet-600 to-sky-500 p-4">
+      <div className="relative h-24 overflow-hidden bg-gradient-to-br from-brand-600 via-dusk-600 to-brand-500 p-4">
         {business.coverUrl ? (
           <>
             <img
@@ -69,14 +69,14 @@ export function BusinessCard({
       <div className="flex flex-1 flex-col p-5">
           <div className="flex min-w-0 items-start justify-between gap-3">
           <div className="flex min-w-0 flex-wrap items-center gap-2">
-            <Heading className="min-w-0 break-words text-lg font-extrabold text-slate-950 transition group-hover:text-indigo-600 dark:text-white dark:group-hover:text-indigo-300">
+            <Heading className="min-w-0 break-words text-lg font-extrabold text-ink-950 transition group-hover:text-brand-600 dark:text-white dark:group-hover:text-brand-300">
               {business.name}
             </Heading>
             {business.isExample && <ExampleBadge />}
           </div>
-          <ArrowRight size={17} className="mt-1 shrink-0 text-slate-300 transition group-hover:translate-x-1 group-hover:text-indigo-500 dark:text-zinc-600" />
+          <ArrowRight size={17} className="mt-1 shrink-0 text-ink-300 transition group-hover:translate-x-1 group-hover:text-brand-500 dark:text-ink-600" />
         </div>
-        <p className="mt-2 line-clamp-3 break-words text-sm leading-relaxed text-slate-500 dark:text-zinc-400">
+        <p className="mt-2 line-clamp-3 break-words text-sm leading-relaxed text-ink-500 dark:text-ink-400">
           {business.tagline || "Explore this founder-approved business profile."}
         </p>
         <div className="mt-auto flex flex-wrap gap-2 pt-5">
@@ -84,7 +84,7 @@ export function BusinessCard({
           {business.stage && <Tag>{business.stage}</Tag>}
         </div>
         {(business.region || business.engagement) && (
-          <div className="mt-4 flex items-center justify-between gap-3 border-t border-slate-100 pt-3 text-[11px] font-medium text-slate-400 dark:border-zinc-800">
+          <div className="mt-4 flex items-center justify-between gap-3 border-t border-ink-100 pt-3 text-[11px] font-medium text-ink-400 dark:border-ink-800">
             <span className="flex min-w-0 items-center gap-1.5">
               {business.region && <><MapPin size={12} className="shrink-0" /> <span className="truncate">{business.region}</span></>}
             </span>
@@ -109,13 +109,13 @@ export function BusinessCard({
 
 export function BusinessCardSkeleton() {
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-zinc-800 dark:bg-zinc-900" aria-hidden>
-      <div className="h-24 animate-pulse bg-slate-200 dark:bg-zinc-800" />
+    <div className="overflow-hidden rounded-2xl border border-ink-200 bg-white dark:border-ink-800 dark:bg-ink-900" aria-hidden>
+      <div className="h-24 animate-pulse bg-ink-200 dark:bg-ink-800" />
       <div className="space-y-3 p-5">
-        <div className="h-5 w-2/3 animate-pulse rounded bg-slate-200 dark:bg-zinc-800" />
-        <div className="h-3 w-full animate-pulse rounded bg-slate-100 dark:bg-zinc-800/70" />
-        <div className="h-3 w-4/5 animate-pulse rounded bg-slate-100 dark:bg-zinc-800/70" />
-        <div className="flex gap-2 pt-5"><div className="h-6 w-20 animate-pulse rounded-full bg-slate-100 dark:bg-zinc-800" /><div className="h-6 w-16 animate-pulse rounded-full bg-slate-100 dark:bg-zinc-800" /></div>
+        <div className="h-5 w-2/3 animate-pulse rounded bg-ink-200 dark:bg-ink-800" />
+        <div className="h-3 w-full animate-pulse rounded bg-ink-100 dark:bg-ink-800/70" />
+        <div className="h-3 w-4/5 animate-pulse rounded bg-ink-100 dark:bg-ink-800/70" />
+        <div className="flex gap-2 pt-5"><div className="h-6 w-20 animate-pulse rounded-full bg-ink-100 dark:bg-ink-800" /><div className="h-6 w-16 animate-pulse rounded-full bg-ink-100 dark:bg-ink-800" /></div>
       </div>
     </div>
   );

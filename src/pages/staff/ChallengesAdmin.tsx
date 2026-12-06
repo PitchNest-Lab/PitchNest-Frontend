@@ -6,13 +6,13 @@ import { createStaffChallenge, fetchStaffChallenges, formatPrize, PHASE_LABELS, 
 import { cn } from "../../lib/utils";
 
 export const CHALLENGE_STATUS_STYLES: Record<StaffChallenge["status"], string> = {
-  draft: "bg-slate-100 text-slate-600 dark:bg-zinc-800 dark:text-zinc-300",
-  published: "bg-sky-50 text-sky-700 dark:bg-sky-500/10 dark:text-sky-300",
-  open: "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300",
-  closed: "bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300",
-  judging: "bg-violet-50 text-violet-700 dark:bg-violet-500/10 dark:text-violet-300",
-  completed: "bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300",
-  cancelled: "bg-rose-50 text-rose-700 dark:bg-rose-500/10 dark:text-rose-300",
+  draft: "bg-ink-100 text-ink-600 dark:bg-ink-800 dark:text-ink-300",
+  published: "bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-300",
+  open: "bg-positive-50 text-positive-700 dark:bg-positive-500/10 dark:text-positive-300",
+  closed: "bg-spot-50 text-spot-700 dark:bg-spot-500/10 dark:text-spot-300",
+  judging: "bg-dusk-50 text-dusk-700 dark:bg-dusk-500/10 dark:text-dusk-300",
+  completed: "bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-300",
+  cancelled: "bg-clay-50 text-clay-700 dark:bg-clay-500/10 dark:text-clay-300",
 };
 
 export function StaffNav({ current }: { current: "moderation" | "opportunities" | "analytics" | "challenges" }) {
@@ -81,9 +81,9 @@ export default function ChallengesAdmin() {
   if (status === "forbidden") {
     return (
       <div className="mx-auto max-w-lg px-4 py-20 text-center">
-        <ShieldAlert size={32} className="mx-auto text-slate-300" />
-        <h1 className="mt-4 text-xl font-bold text-slate-900 dark:text-zinc-100">This area isn't available</h1>
-        <p className="mt-2 text-sm text-slate-500 dark:text-zinc-400">Challenges are managed by PitchNest staff.</p>
+        <ShieldAlert size={32} className="mx-auto text-ink-300" />
+        <h1 className="mt-4 text-xl font-bold text-ink-900 dark:text-ink-100">This area isn't available</h1>
+        <p className="mt-2 text-sm text-ink-500 dark:text-ink-400">Challenges are managed by PitchNest staff.</p>
       </div>
     );
   }
@@ -92,9 +92,9 @@ export default function ChallengesAdmin() {
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Staff</p>
-          <h1 className="mt-1 text-2xl font-extrabold text-slate-950 dark:text-white">Challenges</h1>
-          <p className="mt-1 text-sm text-slate-500 dark:text-zinc-400">
+          <p className="text-[10px] font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Staff</p>
+          <h1 className="mt-1 text-2xl font-extrabold text-ink-950 dark:text-white">Challenges</h1>
+          <p className="mt-1 text-sm text-ink-500 dark:text-ink-400">
             Competitions PitchNest runs itself: rules, entries, judging and winners.
           </p>
         </div>
@@ -105,12 +105,12 @@ export default function ChallengesAdmin() {
           </button>
         </div>
       </div>
-      {error && <p className="mt-4 text-sm text-rose-600" role="alert">{error}</p>}
+      {error && <p className="mt-4 text-sm text-clay-600" role="alert">{error}</p>}
 
       <div className="mt-6 space-y-3">
-        {status === "loading" && <p className="flex items-center gap-2 py-10 text-sm text-slate-400"><Loader2 size={16} className="animate-spin" /> Loading…</p>}
-        {status === "error" && <p className="py-10 text-sm text-rose-600">Challenges couldn't load. If this is a new environment, run migration 0038 first.</p>}
-        {status === "ready" && items.length === 0 && <p className="py-10 text-sm text-slate-500 dark:text-zinc-400">No challenges yet.</p>}
+        {status === "loading" && <p className="flex items-center gap-2 py-10 text-sm text-ink-400"><Loader2 size={16} className="animate-spin" /> Loading…</p>}
+        {status === "error" && <p className="py-10 text-sm text-clay-600">Challenges couldn't load. If this is a new environment, run migration 0038 first.</p>}
+        {status === "ready" && items.length === 0 && <p className="py-10 text-sm text-ink-500 dark:text-ink-400">No challenges yet.</p>}
         {status === "ready" && items.map((item) => {
           const pool = item.prizes.reduce((sum, prize) => sum + prize.amount, 0);
           const pending = item.confirmations.filter((c) => !c.confirmed).length;
@@ -118,24 +118,24 @@ export default function ChallengesAdmin() {
             <Link
               key={item.id}
               to={`/staff/challenges/${item.id}`}
-              className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-indigo-300 dark:border-zinc-800 dark:bg-zinc-900 sm:flex-row sm:items-center sm:p-5"
+              className="flex flex-col gap-3 rounded-2xl border border-ink-200 bg-white p-4 transition hover:border-brand-300 dark:border-ink-800 dark:bg-ink-900 sm:flex-row sm:items-center sm:p-5"
             >
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-indigo-600 to-sky-500">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-brand-600 to-brand-500">
                 {item.imageUrl ? <img src={item.imageUrl} alt="" className="h-full w-full object-cover" /> : <Trophy size={20} className="text-accent" />}
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className={cn("rounded-full px-2.5 py-0.5 text-[11px] font-bold capitalize", CHALLENGE_STATUS_STYLES[item.status])}>{item.status}</span>
-                  {item.phase !== "draft" && <span className="text-[11px] font-semibold text-slate-400">Founders see "{PHASE_LABELS[item.phase]}"</span>}
+                  {item.phase !== "draft" && <span className="text-[11px] font-semibold text-ink-400">Founders see "{PHASE_LABELS[item.phase]}"</span>}
                   {pending > 0 && item.status === "draft" && (
-                    <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-bold text-amber-700 dark:bg-amber-500/10 dark:text-amber-300">
+                    <span className="rounded-full bg-spot-50 px-2.5 py-0.5 text-[11px] font-bold text-spot-700 dark:bg-spot-500/10 dark:text-spot-300">
                       {pending} part{pending === 1 ? "" : "s"} of the rules to confirm
                     </span>
                   )}
-                  {item.resultsPublishedAt && <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700">Results published</span>}
+                  {item.resultsPublishedAt && <span className="rounded-full bg-brand-50 px-2.5 py-0.5 text-[11px] font-bold text-brand-700">Results published</span>}
                 </div>
-                <h2 className="mt-1 truncate text-base font-extrabold text-slate-950 dark:text-white">{item.title}</h2>
-                <p className="mt-0.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500 dark:text-zinc-400">
+                <h2 className="mt-1 truncate text-base font-extrabold text-ink-950 dark:text-white">{item.title}</h2>
+                <p className="mt-0.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-500 dark:text-ink-400">
                   <span>{formatPrize(pool, item.prizeCurrency)} prize pool</span>
                   {item.submissionDeadline && (
                     <span className="inline-flex items-center gap-1"><CalendarDays size={12} /> Deadline {new Date(item.submissionDeadline).toLocaleString()}</span>

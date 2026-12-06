@@ -29,11 +29,11 @@ export function PageHero({
   return (
     <section
       className={cn(
-        "relative overflow-hidden rounded-3xl border border-indigo-100 bg-gradient-to-br from-white via-indigo-50/70 to-sky-50 p-6 dark:border-indigo-950/60 dark:from-zinc-900 dark:via-indigo-950/20 dark:to-sky-950/20 sm:p-8",
+        "relative overflow-hidden rounded-3xl border border-brand-100 bg-gradient-to-br from-white via-brand-50/70 to-brand-50 p-6 dark:border-brand-950/60 dark:from-ink-900 dark:via-brand-950/20 dark:to-brand-950/20 sm:p-8",
         className,
       )}
     >
-      <div className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full bg-indigo-300/20 blur-3xl dark:bg-indigo-600/10" />
+      <div className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full bg-brand-300/20 blur-3xl dark:bg-brand-600/10" />
       <div className="pointer-events-none absolute -bottom-20 left-1/3 h-40 w-40 rounded-full bg-accent/20 blur-3xl dark:bg-accent/5" />
       <div className="relative">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -41,9 +41,9 @@ export function PageHero({
             <p className="eyebrow">
               {Icon && <Icon size={14} />} {eyebrow}
             </p>
-            <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-950 dark:text-white sm:text-3xl">{title}</h1>
+            <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-ink-950 dark:text-white sm:text-3xl">{title}</h1>
             {description && (
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-zinc-400">{description}</p>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-600 dark:text-ink-400">{description}</p>
             )}
           </div>
           {actions && <div className="flex shrink-0 flex-wrap gap-2">{actions}</div>}
@@ -71,13 +71,13 @@ export function SectionTitle({
   return (
     <div className="flex items-end justify-between gap-4">
       <div className="min-w-0">
-        <Heading className="text-lg font-extrabold text-slate-950 dark:text-white sm:text-xl">{title}</Heading>
-        {description && <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400">{description}</p>}
+        <Heading className="text-lg font-extrabold text-ink-950 dark:text-white sm:text-xl">{title}</Heading>
+        {description && <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">{description}</p>}
       </div>
       {to && (
         <Link
           to={to}
-          className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-indigo-600 transition hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300"
+          className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-brand-600 transition hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300"
         >
           {linkLabel} <ArrowRight size={14} />
         </Link>

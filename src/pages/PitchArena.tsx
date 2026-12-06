@@ -81,10 +81,10 @@ export default function PitchArena() {
   if (enabled === false) {
     return (
       <div className="mx-auto flex min-h-[55vh] max-w-xl items-center">
-        <div className="w-full rounded-3xl border border-slate-200 bg-white p-8 text-center dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="w-full rounded-3xl border border-ink-200 bg-white p-8 text-center dark:border-ink-800 dark:bg-ink-900">
           <Presentation size={28} className="mx-auto text-accent-text dark:text-accent" />
-          <h1 className="mt-4 text-2xl font-extrabold text-slate-950 dark:text-white">Pitch Arena is coming soon</h1>
-          <p className="mt-2 text-sm text-slate-500 dark:text-zinc-400">
+          <h1 className="mt-4 text-2xl font-extrabold text-ink-950 dark:text-white">Pitch Arena is coming soon</h1>
+          <p className="mt-2 text-sm text-ink-500 dark:text-ink-400">
             Founders will share short pitches here for structured feedback. In the meantime, explore businesses on Discover.
           </p>
           <Link to="/discover" className="btn-primary mt-6 inline-flex items-center gap-2 px-5 py-2.5 text-sm">
@@ -110,8 +110,8 @@ export default function PitchArena() {
         </span>
         <div className="min-w-0 flex-1">
           <p className="eyebrow">The 60-second clarity pitch</p>
-          <h2 className="mt-1 text-base font-extrabold text-slate-950 dark:text-white">Who are your customers? What problem do you solve? Why now?</h2>
-          <p className="mt-1 text-xs text-slate-600 dark:text-zinc-400">
+          <h2 className="mt-1 text-base font-extrabold text-ink-950 dark:text-white">Who are your customers? What problem do you solve? Why now?</h2>
+          <p className="mt-1 text-xs text-ink-600 dark:text-ink-400">
             Answer those three in a short written pitch and ask the community for one kind of feedback. Publishing is always optional.
           </p>
         </div>
@@ -129,20 +129,20 @@ export default function PitchArena() {
           description="Newest first. Open a pitch to give structured feedback."
         />
         {(status === "loading" || enabled === null) && (
-          <p className="flex items-center gap-2 py-10 text-sm text-slate-400">
+          <p className="flex items-center gap-2 py-10 text-sm text-ink-400">
             <Loader2 size={16} className="animate-spin" /> Loading pitches…
           </p>
         )}
         {enabled && status === "error" && (
-          <p className="py-10 text-sm text-slate-500 dark:text-zinc-400">Pitches couldn't load. Please try again.</p>
+          <p className="py-10 text-sm text-ink-500 dark:text-ink-400">Pitches couldn't load. Please try again.</p>
         )}
         {enabled && status === "ready" && pitches.length === 0 && (
-          <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-8 text-center dark:border-zinc-800 dark:bg-zinc-900">
-            <Presentation size={24} className="mx-auto text-slate-300" />
-            <p className="mt-3 text-sm font-semibold text-slate-700 dark:text-zinc-200">No public pitches yet.</p>
-            <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400">
+          <div className="rounded-2xl border border-dashed border-ink-200 bg-white p-8 text-center dark:border-ink-800 dark:bg-ink-900">
+            <Presentation size={24} className="mx-auto text-ink-300" />
+            <p className="mt-3 text-sm font-semibold text-ink-700 dark:text-ink-200">No public pitches yet.</p>
+            <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">
               Founders can publish one from their{" "}
-              <Link to="/workspace/businesses" className="font-bold text-indigo-600 dark:text-indigo-400">business workspace</Link>.
+              <Link to="/workspace/businesses" className="font-bold text-brand-600 dark:text-brand-400">business workspace</Link>.
             </p>
           </div>
         )}
@@ -152,16 +152,16 @@ export default function PitchArena() {
               <li key={pitch.business.slug}>
                 <Link
                   to={`/businesses/${encodeURIComponent(pitch.business.slug)}#pitch`}
-                  className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-indigo-200 hover:shadow-lg hover:shadow-indigo-500/5 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-indigo-800"
+                  className="group flex h-full flex-col rounded-2xl border border-ink-200 bg-white p-5 transition hover:border-brand-200 hover:shadow-lg hover:shadow-brand-500/5 dark:border-ink-800 dark:bg-ink-900 dark:hover:border-brand-800"
                 >
                   <div className="flex items-center gap-2.5">
                     <BusinessInitials name={pitch.business.name} slug={pitch.business.slug} size="sm" />
                     <div className="min-w-0 flex-1">
                       <p className="flex min-w-0 items-center gap-1.5">
-                        <span className="truncate text-xs font-bold text-slate-800 dark:text-zinc-200">{pitch.business.name}</span>
+                        <span className="truncate text-xs font-bold text-ink-800 dark:text-ink-200">{pitch.business.name}</span>
                         {pitch.business.isExample && <ExampleBadge />}
                       </p>
-                      <p className="flex items-center gap-1 truncate text-[10px] text-slate-400">
+                      <p className="flex items-center gap-1 truncate text-[10px] text-ink-400">
                         {pitch.business.industry}
                         {pitch.business.region && <><MapPin size={10} className="ml-1" /> {pitch.business.region}</>}
                       </p>
@@ -170,16 +170,16 @@ export default function PitchArena() {
                       Public pitch
                     </span>
                   </div>
-                  <h3 className="mt-3 text-base font-extrabold leading-snug text-slate-950 transition group-hover:text-indigo-600 dark:text-white dark:group-hover:text-indigo-300">
+                  <h3 className="mt-3 text-base font-extrabold leading-snug text-ink-950 transition group-hover:text-brand-600 dark:text-white dark:group-hover:text-brand-300">
                     {pitch.headline}
                   </h3>
-                  <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-500 dark:text-zinc-400">{pitch.excerpt}</p>
+                  <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-ink-500 dark:text-ink-400">{pitch.excerpt}</p>
                   {pitch.feedbackAsk && (
-                    <p className="mt-3 rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-600 dark:bg-zinc-800/60 dark:text-zinc-300">
+                    <p className="mt-3 rounded-lg bg-ink-50 px-3 py-2 text-xs text-ink-600 dark:bg-ink-800/60 dark:text-ink-300">
                       <span className="font-bold">Wants feedback on:</span> {pitch.feedbackAsk}
                     </p>
                   )}
-                  <div className="mt-auto flex items-center justify-between gap-3 pt-4 text-[11px] font-medium text-slate-400">
+                  <div className="mt-auto flex items-center justify-between gap-3 pt-4 text-[11px] font-medium text-ink-400">
                     <span className="inline-flex items-center gap-1">
                       <MessageSquarePlus size={12} /> {pitch.feedbackCount} feedback
                     </span>
@@ -202,10 +202,10 @@ export default function PitchArena() {
         )}
       </section>
 
-      <p className="flex items-start gap-2 rounded-2xl border border-slate-200 bg-white p-4 text-xs leading-relaxed text-slate-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
-        <Lock size={14} className="mt-0.5 shrink-0 text-slate-400" />
+      <p className="flex items-start gap-2 rounded-2xl border border-ink-200 bg-white p-4 text-xs leading-relaxed text-ink-600 dark:border-ink-800 dark:bg-ink-900 dark:text-ink-400">
+        <Lock size={14} className="mt-0.5 shrink-0 text-ink-400" />
         <span>
-          <strong className="text-slate-800 dark:text-zinc-200">Privacy rule:</strong> a private rehearsal, transcript, deck, AI score or recording
+          <strong className="text-ink-800 dark:text-ink-200">Privacy rule:</strong> a private rehearsal, transcript, deck, AI score or recording
           never reaches Pitch Arena. A pitch appears here only after its founder writes it, previews it and agrees to publish it.
         </span>
       </p>

@@ -88,24 +88,24 @@ const RecentPitchItem = ({
         type="checkbox"
         checked={isSelected}
         onChange={() => onSelectToggle(id)}
-        className="w-4 h-4 rounded border-slate-300 dark:border-zinc-700 text-sky-500 focus:ring-sky-500/25 cursor-pointer accent-sky-500 shrink-0"
+        className="w-4 h-4 rounded border-ink-300 dark:border-ink-700 text-brand-500 focus:ring-brand-500/25 cursor-pointer accent-brand-500 shrink-0"
       />
 
       {/* Play icon */}
       <Link
         to={`/report?session=${id}`}
-        className="w-10 h-10 shrink-0 bg-slate-50 dark:bg-zinc-800 rounded-xl flex items-center justify-center text-slate-400 dark:text-zinc-500 group-hover:bg-sky-50 dark:group-hover:bg-sky-900/20 group-hover:text-sky-500 transition-colors"
+        className="w-10 h-10 shrink-0 bg-ink-50 dark:bg-ink-800 rounded-xl flex items-center justify-center text-ink-400 dark:text-ink-500 group-hover:bg-brand-50 dark:group-hover:bg-brand-900/20 group-hover:text-brand-500 transition-colors"
       >
         <Play size={18} fill="currentColor" />
       </Link>
 
       {/* Name + date — grows to fill space */}
       <div className="flex-1 min-w-0">
-        <p className="text-sm font-bold text-slate-900 dark:text-zinc-100 truncate">
+        <p className="text-sm font-bold text-ink-900 dark:text-ink-100 truncate">
           {name}
         </p>
         {/* Req 13: attempt status visible at a glance on the dashboard too. */}
-        <p className="text-[10px] text-slate-400 dark:text-zinc-500 font-medium">
+        <p className="text-[10px] text-ink-400 dark:text-ink-500 font-medium">
           {date} · {modeLabel} · {assessmentVersion === "v2" ? "Evaluation V2" : assessmentVersion === "v1" ? "Evaluation V1" : "Unscored"} · {attemptsUsed} of {maxAttempts} attempts used
         </p>
       </div>
@@ -113,12 +113,12 @@ const RecentPitchItem = ({
       {/* Score bar — hidden on smallest screens */}
       <div className="hidden sm:flex flex-col items-end shrink-0">
         {assessmentVersion === "v2" ? (
-          <div className="text-[10px] text-slate-500 dark:text-zinc-400 text-right leading-5 whitespace-nowrap">
-            <div>PP <strong className="text-slate-800 dark:text-zinc-200">{ppScore ?? "—"}</strong></div>
-            <div>IR <strong className="text-slate-800 dark:text-zinc-200">{irScore ?? "—"}</strong></div>
+          <div className="text-[10px] text-ink-500 dark:text-ink-400 text-right leading-5 whitespace-nowrap">
+            <div>PP <strong className="text-ink-800 dark:text-ink-200">{ppScore ?? "—"}</strong></div>
+            <div>IR <strong className="text-ink-800 dark:text-ink-200">{irScore ?? "—"}</strong></div>
           </div>
         ) : isIncomplete ? (
-          <div className="flex items-center gap-1.5 text-slate-400">
+          <div className="flex items-center gap-1.5 text-ink-400">
             <AlertCircle size={14} />
             <span className="text-[10px] font-bold uppercase tracking-widest">
               N/A
@@ -126,20 +126,20 @@ const RecentPitchItem = ({
           </div>
         ) : (
           <div className="flex items-center gap-2">
-            <div className="w-14 h-1.5 bg-slate-100 dark:bg-zinc-800 rounded-full overflow-hidden">
+            <div className="w-14 h-1.5 bg-ink-100 dark:bg-ink-800 rounded-full overflow-hidden">
               <div
                 className={cn(
                   "h-full transition-all duration-1000",
                   score >= 80
-                    ? "bg-emerald-500"
+                    ? "bg-positive-500"
                     : score >= 60
-                      ? "bg-sky-500"
-                      : "bg-amber-500",
+                      ? "bg-brand-500"
+                      : "bg-spot-500",
                 )}
                 style={{ width: `${score}%` }}
               />
             </div>
-            <span className="text-xs font-bold text-slate-700 dark:text-zinc-300">
+            <span className="text-xs font-bold text-ink-700 dark:text-ink-300">
               {score}
             </span>
           </div>
@@ -154,7 +154,7 @@ const RecentPitchItem = ({
       {attemptsExhausted ? (
         <Link
           to={`/replay?session=${id}`}
-          className="shrink-0 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-900/20 text-amber-600 dark:text-amber-400 text-[10px] font-bold whitespace-nowrap hover:bg-amber-100 dark:hover:bg-amber-900/40 transition-colors"
+          className="shrink-0 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-spot-50 dark:bg-spot-900/20 text-spot-600 dark:text-spot-400 text-[10px] font-bold whitespace-nowrap hover:bg-spot-100 dark:hover:bg-spot-900/40 transition-colors"
         >
           <Play size={10} fill="currentColor" /> Replay Report
         </Link>
@@ -163,12 +163,12 @@ const RecentPitchItem = ({
           className={cn(
             "shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-full whitespace-nowrap",
             status === "Investor Ready"
-              ? "bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400"
+              ? "bg-positive-50 dark:bg-positive-900/20 text-positive-600 dark:text-positive-400"
               : status === "Good Progress"
-                ? "bg-sky-50 dark:bg-sky-900/20 text-sky-600 dark:text-sky-400"
+                ? "bg-brand-50 dark:bg-brand-900/20 text-brand-600 dark:text-brand-400"
                 : status === "Incomplete"
-                  ? "bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400"
-                  : "bg-amber-50 dark:bg-amber-900/20 text-amber-600 dark:text-amber-400",
+                  ? "bg-ink-100 dark:bg-ink-800 text-ink-500 dark:text-ink-400"
+                  : "bg-spot-50 dark:bg-spot-900/20 text-spot-600 dark:text-spot-400",
           )}
         >
           {status}
@@ -178,7 +178,7 @@ const RecentPitchItem = ({
       {/* Arrow link */}
       <Link
         to={`/report?session=${id}`}
-        className="shrink-0 p-1.5 text-slate-300 dark:text-zinc-600 hover:text-sky-500 dark:hover:text-sky-400 transition-colors"
+        className="shrink-0 p-1.5 text-ink-300 dark:text-ink-600 hover:text-brand-500 dark:hover:text-brand-400 transition-colors"
       >
         <ChevronRight size={16} />
       </Link>
@@ -208,12 +208,12 @@ const InsightCard = ({
     )}
   >
     <div className="flex items-center gap-2 mb-3">
-      <Icon size={18} className="dark:text-zinc-400" />
-      <h4 className="text-sm font-bold text-slate-900 dark:text-zinc-100">
+      <Icon size={18} className="dark:text-ink-400" />
+      <h4 className="text-sm font-bold text-ink-900 dark:text-ink-100">
         {title}
       </h4>
     </div>
-    <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
+    <p className="text-xs text-ink-600 dark:text-ink-400 leading-relaxed">
       "{content}"
     </p>
   </div>
@@ -325,8 +325,8 @@ export default function Dashboard() {
       title: "Latest AI Feedback",
       content: latestReport.summary,
       icon: Sparkles,
-      color: "border-sky-500 bg-sky-50/30",
-      darkColor: "dark:border-sky-500 dark:bg-sky-500/5",
+      color: "border-brand-500 bg-brand-50/30",
+      darkColor: "dark:border-brand-500 dark:bg-brand-500/5",
     });
   }
   if (latestReport?.strengths?.[0]) {
@@ -334,8 +334,8 @@ export default function Dashboard() {
       title: "Key Strength",
       content: latestReport.strengths[0],
       icon: Target,
-      color: "border-indigo-500 bg-indigo-50/30",
-      darkColor: "dark:border-indigo-500 dark:bg-indigo-500/5",
+      color: "border-brand-500 bg-brand-50/30",
+      darkColor: "dark:border-brand-500 dark:bg-brand-500/5",
     });
   }
 
@@ -363,7 +363,7 @@ export default function Dashboard() {
           <Link
             to="/setup"
             data-tour="dashboard-start"
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-white text-indigo-600 text-sm font-semibold rounded-xl shadow-lg hover:bg-white/95 transition-all"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-white text-brand-600 text-sm font-semibold rounded-xl shadow-lg hover:bg-white/95 transition-all"
           >
             <LogoMark size="xs" className="w-4 h-4" />
             Start New Pitch
@@ -390,7 +390,7 @@ export default function Dashboard() {
             suffix: sessionScores.length > 0 ? "/100" : "",
             trend: "",
             icon: BarChart3,
-            color: "text-sky-500",
+            color: "text-brand-500",
           },
           {
             label: "Total Pitches",
@@ -398,7 +398,7 @@ export default function Dashboard() {
             suffix: "Sessions",
             trend: "",
             icon: Target,
-            color: "text-indigo-500",
+            color: "text-brand-500",
           },
           {
             label: "Best Score (v1)",
@@ -406,7 +406,7 @@ export default function Dashboard() {
             suffix: "",
             trend: "",
             icon: CheckCircle2,
-            color: "text-emerald-500",
+            color: "text-positive-500",
           },
           {
             label: "AI Improvements",
@@ -414,7 +414,7 @@ export default function Dashboard() {
             suffix: totalPitches > 0 ? "Pending Action" : "Your first pitch",
             trend: "",
             icon: Sparkles,
-            color: "text-amber-500",
+            color: "text-spot-500",
           },
         ].map((stat, i) => (
           <motion.div
@@ -438,20 +438,20 @@ export default function Dashboard() {
             ) : (
               <>
                 <div className="flex justify-between items-start mb-4">
-                  <span className="text-xs font-semibold text-slate-400 dark:text-zinc-500 uppercase tracking-wider">
+                  <span className="text-xs font-semibold text-ink-400 dark:text-ink-500 uppercase tracking-wider">
                     {stat.label}
                   </span>
                   <stat.icon className={stat.color} size={20} />
                 </div>
                 <div className="flex items-baseline gap-2">
-                  <span className="text-3xl font-semibold text-slate-900 dark:text-zinc-100">
+                  <span className="text-3xl font-semibold text-ink-900 dark:text-ink-100">
                     {stat.value}
                   </span>
-                  <span className="text-xs font-bold text-slate-400 dark:text-zinc-500">
+                  <span className="text-xs font-bold text-ink-400 dark:text-ink-500">
                     {stat.suffix}
                   </span>
                   {stat.trend && (
-                    <span className="text-[10px] font-bold text-emerald-500 ml-auto">
+                    <span className="text-[10px] font-bold text-positive-500 ml-auto">
                       {stat.trend}
                     </span>
                   )}
@@ -467,14 +467,14 @@ export default function Dashboard() {
         <div data-tour="dashboard-recent" className="lg:col-span-2 space-y-6">
           <div className="flex justify-between items-center">
             <div className="flex items-center gap-4">
-              <h3 className="text-xl font-semibold text-slate-900 dark:text-zinc-100 tracking-tight">
+              <h3 className="text-xl font-semibold text-ink-900 dark:text-ink-100 tracking-tight">
                 Recent Pitches
               </h3>
               {selectedIds.length > 0 && (
                 <button
                   onClick={handleDeleteSelected}
                   disabled={isDeleting}
-                  className="px-3.5 py-1.5 bg-rose-600 hover:bg-rose-700 disabled:opacity-50 text-white font-bold rounded-xl text-xs flex items-center gap-1.5 transition-all shadow-md active:scale-95 cursor-pointer"
+                  className="px-3.5 py-1.5 bg-clay-600 hover:bg-clay-700 disabled:opacity-50 text-white font-bold rounded-xl text-xs flex items-center gap-1.5 transition-all shadow-md active:scale-95 cursor-pointer"
                 >
                   {isDeleting ? (
                     <Loader2 className="animate-spin" size={12} />
@@ -487,7 +487,7 @@ export default function Dashboard() {
             </div>
             <Link
               to="/archive"
-              className="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 flex items-center gap-1"
+              className="text-sm font-semibold text-brand-600 dark:text-brand-400 hover:text-brand-700 flex items-center gap-1"
             >
               View All
               <ChevronRight size={16} />
@@ -500,9 +500,9 @@ export default function Dashboard() {
                 <Skeleton className="h-20 w-full rounded-2xl" />
               </>
             ) : recentSessions.length === 0 ? (
-              <div className="p-12 text-center border-2 border-dashed border-slate-200 dark:border-zinc-800 rounded-2xl">
+              <div className="p-12 text-center border-2 border-dashed border-ink-200 dark:border-ink-800 rounded-2xl">
                 <LogoMark size="xl" className="mx-auto mb-4 opacity-40" />
-                <p className="text-slate-500 dark:text-zinc-500 font-medium mb-4">
+                <p className="text-ink-500 dark:text-ink-500 font-medium mb-4">
                   No pitches yet. Start your first session!
                 </p>
                 <Link
@@ -552,8 +552,8 @@ export default function Dashboard() {
         {/* Dynamic AI Insights */}
         <div className="space-y-6">
           <div className="flex items-center gap-2">
-            <Sparkles className="text-sky-500" size={20} />
-            <h3 className="text-xl font-semibold text-slate-900 dark:text-zinc-100 tracking-tight">
+            <Sparkles className="text-brand-500" size={20} />
+            <h3 className="text-xl font-semibold text-ink-900 dark:text-ink-100 tracking-tight">
               AI Insights
             </h3>
           </div>
@@ -564,12 +564,12 @@ export default function Dashboard() {
                 <Skeleton className="h-32 w-full rounded-2xl" />
               </>
             ) : insights.length === 0 ? (
-              <div className="p-8 text-center border-2 border-dashed border-slate-200 dark:border-zinc-800 rounded-2xl">
+              <div className="p-8 text-center border-2 border-dashed border-ink-200 dark:border-ink-800 rounded-2xl">
                 <Sparkles
                   size={32}
-                  className="mx-auto text-slate-300 dark:text-zinc-700 mb-3"
+                  className="mx-auto text-ink-300 dark:text-ink-700 mb-3"
                 />
-                <p className="text-slate-500 dark:text-zinc-500 text-sm font-medium">
+                <p className="text-ink-500 dark:text-ink-500 text-sm font-medium">
                   Complete your first pitch to see AI insights here.
                 </p>
               </div>
@@ -589,7 +589,7 @@ export default function Dashboard() {
             )}
 
             {/* MVP: analytics coming soon — restore Link to /analytics when re-enabled */}
-            <div className="w-full py-4 bg-slate-50 dark:bg-zinc-800/30 text-slate-400 dark:text-zinc-500 font-semibold rounded-2xl flex items-center justify-between px-6 select-none cursor-default">
+            <div className="w-full py-4 bg-ink-50 dark:bg-ink-800/30 text-ink-400 dark:text-ink-500 font-semibold rounded-2xl flex items-center justify-between px-6 select-none cursor-default">
               <span className="flex items-center gap-2">
                 <BarChart3 size={16} />
                 Deep analytics — coming soon

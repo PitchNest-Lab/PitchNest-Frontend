@@ -155,28 +155,28 @@ export const UpgradeProvider: React.FC<{ children: React.ReactNode }> = ({ child
           {/* Above the live room's grading screen (z-100): a free session's end opens this over it. */}
           <Dialog.Overlay className="fixed inset-0 z-110 bg-black/60 backdrop-blur-sm data-[state=open]:animate-in data-[state=open]:fade-in" />
           <Dialog.Content
-            className="fixed left-1/2 top-1/2 z-110 max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl focus:outline-none dark:border-zinc-800 dark:bg-zinc-900"
+            className="fixed left-1/2 top-1/2 z-110 max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border border-ink-200 bg-white p-6 shadow-2xl focus:outline-none dark:border-ink-800 dark:bg-ink-900"
             aria-describedby="upgrade-lead"
           >
-            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-50 dark:bg-sky-500/10">
-              <Sparkles className="text-sky-500" size={24} strokeWidth={1.8} />
+            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 dark:bg-brand-500/10">
+              <Sparkles className="text-brand-500" size={24} strokeWidth={1.8} />
             </div>
 
-            <Dialog.Title className="mb-2 pr-8 text-xl font-bold tracking-tight text-slate-900 dark:text-zinc-100">
+            <Dialog.Title className="mb-2 pr-8 text-xl font-bold tracking-tight text-ink-900 dark:text-ink-100">
               {copy.title}
             </Dialog.Title>
             <Dialog.Description
               id="upgrade-lead"
-              className="mb-5 text-sm leading-relaxed text-slate-500 dark:text-zinc-400"
+              className="mb-5 text-sm leading-relaxed text-ink-500 dark:text-ink-400"
             >
               {copy.lead}
             </Dialog.Description>
 
             <ul className="mb-6 space-y-2">
               {BENEFITS.map((b) => (
-                <li key={b} className="flex items-center gap-2.5 text-sm text-slate-700 dark:text-zinc-300">
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-50 dark:bg-emerald-500/10">
-                    <Check size={12} className="text-emerald-600 dark:text-emerald-400" strokeWidth={3} />
+                <li key={b} className="flex items-center gap-2.5 text-sm text-ink-700 dark:text-ink-300">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-positive-50 dark:bg-positive-500/10">
+                    <Check size={12} className="text-positive-600 dark:text-positive-400" strokeWidth={3} />
                   </span>
                   {b}
                 </li>
@@ -190,7 +190,7 @@ export const UpgradeProvider: React.FC<{ children: React.ReactNode }> = ({ child
                     type="button"
                     disabled={starting !== null}
                     onClick={() => void buy("weekly")}
-                    className={`${buttonBase} border border-sky-200 text-sky-700 hover:bg-sky-50 dark:border-sky-500/40 dark:text-sky-200 dark:hover:bg-sky-500/10`}
+                    className={`${buttonBase} border border-brand-200 text-brand-700 hover:bg-brand-50 dark:border-brand-500/40 dark:text-brand-200 dark:hover:bg-brand-500/10`}
                   >
                     <span className="flex items-center gap-2">
                       {starting === "weekly" && <Loader2 size={16} className="animate-spin" />}
@@ -203,7 +203,7 @@ export const UpgradeProvider: React.FC<{ children: React.ReactNode }> = ({ child
                   type="button"
                   disabled={starting !== null}
                   onClick={() => void buy("monthly")}
-                  className={`${buttonBase} bg-sky-500 text-white hover:bg-sky-600`}
+                  className={`${buttonBase} bg-brand-500 text-white hover:bg-brand-600`}
                 >
                   <span className="flex items-center gap-2">
                     {starting === "monthly" && <Loader2 size={16} className="animate-spin" />}
@@ -221,7 +221,7 @@ export const UpgradeProvider: React.FC<{ children: React.ReactNode }> = ({ child
                  privacy and support pages publish. */
               <a
                 href={`mailto:${CONTACT_EMAIL}?subject=Upgrade%20to%20PitchNest%20Pro`}
-                className="flex w-full items-center justify-center rounded-xl bg-sky-500 py-3 text-sm font-bold text-white transition-colors hover:bg-sky-600"
+                className="flex w-full items-center justify-center rounded-xl bg-brand-500 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-600"
               >
                 Contact us to upgrade
               </a>
@@ -231,14 +231,14 @@ export const UpgradeProvider: React.FC<{ children: React.ReactNode }> = ({ child
               <Link
                 to="/pricing"
                 onClick={() => setOpen(false)}
-                className="font-semibold text-sky-700 underline-offset-4 hover:underline dark:text-sky-300"
+                className="font-semibold text-brand-700 underline-offset-4 hover:underline dark:text-brand-300"
               >
                 Compare plans
               </Link>
               <Dialog.Close asChild>
                 <button
                   type="button"
-                  className="rounded-lg px-3 py-1.5 font-semibold text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:text-zinc-400 dark:hover:bg-zinc-800"
+                  className="rounded-lg px-3 py-1.5 font-semibold text-ink-500 transition-colors hover:bg-ink-100 hover:text-ink-700 dark:text-ink-400 dark:hover:bg-ink-800"
                 >
                   Not now
                 </button>
@@ -249,7 +249,7 @@ export const UpgradeProvider: React.FC<{ children: React.ReactNode }> = ({ child
               <button
                 type="button"
                 aria-label="Close"
-                className="absolute right-4 top-4 rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 dark:text-zinc-500 dark:hover:bg-zinc-800"
+                className="absolute right-4 top-4 rounded-lg p-1.5 text-ink-400 transition-colors hover:bg-ink-100 hover:text-ink-600 dark:text-ink-500 dark:hover:bg-ink-800"
               >
                 <X size={18} />
               </button>

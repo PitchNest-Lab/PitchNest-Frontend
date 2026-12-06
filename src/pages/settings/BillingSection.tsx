@@ -43,7 +43,7 @@ export default function BillingSection() {
       <>
         <SectionHeader title="Billing" description="Your plan and payments." />
         <div className="flex min-h-[30vh] items-center justify-center" role="status" aria-label="Loading">
-          <Loader2 size={20} className="animate-spin text-slate-400" />
+          <Loader2 size={20} className="animate-spin text-ink-400" />
         </div>
       </>
     );
@@ -86,10 +86,10 @@ export default function BillingSection() {
             <Gift size={20} />
           </span>
           <div className="flex-1">
-            <p className="text-sm font-semibold text-slate-900 dark:text-zinc-100">
+            <p className="text-sm font-semibold text-ink-900 dark:text-ink-100">
               Your first subscription comes with {freeMonthsLabel(info.offer.freeMonths)}
             </p>
-            <p className="mt-0.5 text-xs text-slate-600 dark:text-zinc-400">
+            <p className="mt-0.5 text-xs text-ink-600 dark:text-ink-400">
               Pay for any plan and we add the extra time on top. It renews at the normal price after that, and you can cancel any time.
             </p>
           </div>
@@ -100,30 +100,30 @@ export default function BillingSection() {
       <SettingsGroup title="Current plan">
         <div className="p-5">
           <div className="flex items-center gap-2.5">
-            <h2 className="text-lg font-semibold text-slate-900 dark:text-zinc-100">
+            <h2 className="text-lg font-semibold text-ink-900 dark:text-ink-100">
               {paid ? planName(info.plan) : info.isTrial ? 'Pro trial' : 'Free'}
             </h2>
             {badge && (
-              <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600 dark:bg-zinc-800 dark:text-zinc-300">
+              <span className="rounded-full bg-ink-100 px-2.5 py-0.5 text-xs font-semibold text-ink-600 dark:bg-ink-800 dark:text-ink-300">
                 {badge}
               </span>
             )}
           </div>
-          <p className="mt-1 text-sm text-slate-600 dark:text-zinc-400">{status}</p>
+          <p className="mt-1 text-sm text-ink-600 dark:text-ink-400">{status}</p>
           {sub?.lastPaymentStatus === 'failed' && sub.autoRenew && (
-            <p className="mt-2 text-sm text-amber-600 dark:text-amber-400">
+            <p className="mt-2 text-sm text-spot-600 dark:text-spot-400">
               The latest renewal attempt was declined. Flutterwave may retry automatically; update your card or contact support if it continues.
             </p>
           )}
           {paid && info.expiresAt && renewing && (
-            <p className="mt-1 text-xs text-slate-400 dark:text-zinc-500">Paid through {formatDate(info.expiresAt)}.</p>
+            <p className="mt-1 text-xs text-ink-400 dark:text-ink-500">Paid through {formatDate(info.expiresAt)}.</p>
           )}
 
           {features.length > 0 && (
             <ul className="mt-4 grid gap-2 sm:grid-cols-2">
               {features.map((feature) => (
-                <li key={feature} className="flex items-start gap-2 text-sm text-slate-600 dark:text-zinc-400">
-                  <Check size={15} className="mt-0.5 shrink-0 text-emerald-500" /> {feature}
+                <li key={feature} className="flex items-start gap-2 text-sm text-ink-600 dark:text-ink-400">
+                  <Check size={15} className="mt-0.5 shrink-0 text-positive-500" /> {feature}
                 </li>
               ))}
             </ul>
@@ -146,23 +146,23 @@ export default function BillingSection() {
             )}
           </div>
           {notice && (
-            <p className={notice.tone === 'ok' ? 'mt-3 text-sm text-emerald-600 dark:text-emerald-400' : 'mt-3 text-sm text-rose-600'}>
+            <p className={notice.tone === 'ok' ? 'mt-3 text-sm text-positive-600 dark:text-positive-400' : 'mt-3 text-sm text-clay-600'}>
               {notice.text}
             </p>
           )}
         </div>
       </SettingsGroup>
 
-      <p className="px-1 text-xs leading-relaxed text-slate-400 dark:text-zinc-500">
+      <p className="px-1 text-xs leading-relaxed text-ink-400 dark:text-ink-500">
         Payments are handled by Flutterwave. Automatic plans renew by card until you cancel; manual plans and
         1-week passes never charge again without your approval. Either way, you keep what you've paid for.
       </p>
 
       {confirming && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="cancel-title">
-          <div className="w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-zinc-800 dark:bg-zinc-900">
-            <h2 id="cancel-title" className="text-lg font-semibold text-slate-900 dark:text-zinc-100">Cancel your subscription?</h2>
-            <p className="mt-2 text-sm text-slate-500 dark:text-zinc-400">
+          <div className="w-full max-w-sm rounded-2xl border border-ink-200 bg-white p-6 shadow-2xl dark:border-ink-800 dark:bg-ink-900">
+            <h2 id="cancel-title" className="text-lg font-semibold text-ink-900 dark:text-ink-100">Cancel your subscription?</h2>
+            <p className="mt-2 text-sm text-ink-500 dark:text-ink-400">
               You won't be charged again. You keep {planName(info.plan)} until {formatDate(info.expiresAt)}, then your account
               moves to Free. Your reports stay readable.
             </p>
@@ -174,7 +174,7 @@ export default function BillingSection() {
                 type="button"
                 onClick={confirmCancel}
                 disabled={cancelling}
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-rose-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-rose-700 disabled:opacity-50"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-clay-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-clay-700 disabled:opacity-50"
               >
                 {cancelling ? <Loader2 size={16} className="animate-spin" /> : 'Cancel subscription'}
               </button>

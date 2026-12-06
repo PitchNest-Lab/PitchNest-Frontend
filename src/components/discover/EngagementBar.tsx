@@ -61,7 +61,7 @@ export function EngagementBar({ slug, engagement, onChange }: EngagementBarProps
   if (isMember) {
     return (
       <div className="flex flex-wrap items-center gap-2">
-        <p className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-600 dark:border-zinc-700 dark:bg-zinc-800/60 dark:text-zinc-300">
+        <p className="flex items-center gap-2 rounded-xl border border-ink-200 bg-ink-50 px-3.5 py-2 text-xs font-semibold text-ink-600 dark:border-ink-700 dark:bg-ink-800/60 dark:text-ink-300">
           <Building2 size={14} /> Your business. Members can't support or follow it.
         </p>
       </div>
@@ -82,8 +82,8 @@ export function EngagementBar({ slug, engagement, onChange }: EngagementBarProps
           className={cn(
             "inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-bold transition disabled:cursor-wait",
             supports
-              ? "bg-accent text-accent-ink hover:bg-[#FFE19C]"
-              : "border border-slate-200 bg-white text-slate-700 hover:border-accent-strong hover:bg-accent-soft dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-accent/50 dark:hover:bg-accent/10",
+              ? "bg-accent text-accent-ink hover:bg-spot-300"
+              : "border border-ink-200 bg-white text-ink-700 hover:border-accent-strong hover:bg-accent-soft dark:border-ink-700 dark:bg-ink-900 dark:text-ink-200 dark:hover:border-accent/50 dark:hover:bg-accent/10",
           )}
         >
           {pending === "support" ? <Loader2 size={16} className="animate-spin" /> : <ArrowBigUp size={17} />}
@@ -98,8 +98,8 @@ export function EngagementBar({ slug, engagement, onChange }: EngagementBarProps
           className={cn(
             "inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-bold transition disabled:cursor-wait",
             follows
-              ? "bg-indigo-600 text-white hover:bg-indigo-700"
-              : "border border-slate-200 bg-white text-slate-700 hover:border-indigo-300 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200",
+              ? "bg-brand-600 text-white hover:bg-brand-700"
+              : "border border-ink-200 bg-white text-ink-700 hover:border-brand-300 dark:border-ink-700 dark:bg-ink-900 dark:text-ink-200",
           )}
         >
           {pending === "follow" ? (
@@ -113,7 +113,7 @@ export function EngagementBar({ slug, engagement, onChange }: EngagementBarProps
         </button>
       </div>
       {error && (
-        <p className="text-xs font-medium text-rose-600 dark:text-rose-400" role="alert">{error}</p>
+        <p className="text-xs font-medium text-clay-600 dark:text-clay-400" role="alert">{error}</p>
       )}
     </div>
   );
@@ -124,7 +124,7 @@ export function EngagementCounts({ engagement }: { engagement: BusinessEngagemen
   return (
     <div className="space-y-0.5">
       <Counts engagement={engagement} />
-      <p className="text-[11px] leading-relaxed text-slate-400 dark:text-zinc-500">
+      <p className="text-[11px] leading-relaxed text-ink-400 dark:text-ink-500">
         Support is encouragement from the community. It is not an investment signal.
       </p>
     </div>
@@ -134,7 +134,7 @@ export function EngagementCounts({ engagement }: { engagement: BusinessEngagemen
 function Counts({ engagement }: { engagement: BusinessEngagement }) {
   const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
   return (
-    <p className="text-xs font-medium text-slate-500 dark:text-zinc-400">
+    <p className="text-xs font-medium text-ink-500 dark:text-ink-400">
       {plural(engagement.supportCount, "supporter", "supporters")} ·{" "}
       {plural(engagement.followerCount, "follower", "followers")} ·{" "}
       {plural(engagement.commentCount, "comment", "comments")}

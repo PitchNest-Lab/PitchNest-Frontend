@@ -343,20 +343,20 @@ export const OUTCOME_LABELS: Record<string, string> = {
 };
 
 export const OUTCOME_STYLES: Record<string, string> = {
-  interested: 'bg-emerald-50 text-emerald-800 ring-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-200 dark:ring-emerald-900',
-  follow_up: 'bg-sky-50 text-sky-800 ring-sky-200 dark:bg-sky-950/40 dark:text-sky-200 dark:ring-sky-900',
-  more_evidence: 'bg-amber-50 text-amber-900 ring-amber-200 dark:bg-amber-950/40 dark:text-amber-200 dark:ring-amber-900',
-  not_aligned: 'bg-slate-100 text-slate-700 ring-slate-200 dark:bg-zinc-800 dark:text-zinc-200 dark:ring-zinc-700',
-  not_ready: 'bg-orange-50 text-orange-900 ring-orange-200 dark:bg-orange-950/40 dark:text-orange-200 dark:ring-orange-900',
-  insufficient_information: 'bg-slate-100 text-slate-700 ring-slate-200 dark:bg-zinc-800 dark:text-zinc-200 dark:ring-zinc-700',
+  interested: 'bg-positive-50 text-positive-800 ring-positive-200 dark:bg-positive-950/40 dark:text-positive-200 dark:ring-positive-900',
+  follow_up: 'bg-brand-50 text-brand-800 ring-brand-200 dark:bg-brand-950/40 dark:text-brand-200 dark:ring-brand-900',
+  more_evidence: 'bg-spot-50 text-spot-900 ring-spot-200 dark:bg-spot-950/40 dark:text-spot-200 dark:ring-spot-900',
+  not_aligned: 'bg-ink-100 text-ink-700 ring-ink-200 dark:bg-ink-800 dark:text-ink-200 dark:ring-ink-700',
+  not_ready: 'bg-spot-50 text-spot-900 ring-spot-200 dark:bg-spot-950/40 dark:text-spot-200 dark:ring-spot-900',
+  insufficient_information: 'bg-ink-100 text-ink-700 ring-ink-200 dark:bg-ink-800 dark:text-ink-200 dark:ring-ink-700',
 };
 
 /** Initial-avatar tones already used for the panel elsewhere in the product (landing previews). */
 export const INVESTOR_TONES: Record<string, string> = {
-  Marcus: 'bg-indigo-500',
-  Sarah: 'bg-sky-500',
-  Chen: 'bg-emerald-500',
-  Riley: 'bg-violet-500',
+  Marcus: 'bg-brand-500',
+  Sarah: 'bg-brand-500',
+  Chen: 'bg-positive-500',
+  Riley: 'bg-dusk-500',
 };
 
 export const LIVE_SIGNAL_LABELS: Record<string, string> = {

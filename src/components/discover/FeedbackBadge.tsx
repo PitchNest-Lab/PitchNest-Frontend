@@ -8,7 +8,7 @@ export function FeedbackBadge({ category, onPitch }: { category?: CommentCategor
   if (!category && !onPitch) return null;
   const parts = [onPitch ? "Pitch" : null, category ? FEEDBACK_LABELS[category] : null].filter(Boolean);
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-sky-50 px-2 py-0.5 text-[10px] font-bold text-sky-700 dark:bg-sky-500/10 dark:text-sky-300">
+    <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-bold text-brand-700 dark:bg-brand-500/10 dark:text-brand-300">
       {onPitch && <Presentation size={10} />}
       {parts.join(" · ")}
     </span>

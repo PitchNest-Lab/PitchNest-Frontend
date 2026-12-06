@@ -104,17 +104,17 @@ export default function Onboarding() {
       case 1:
         return (
           <div className="flex-1 flex flex-col justify-center h-full">
-            <h2 className="text-3xl font-bold text-slate-900 dark:text-zinc-100 mb-3">
+            <h2 className="text-3xl font-bold text-ink-900 dark:text-ink-100 mb-3">
               Welcome aboard, {user?.name?.split(" ")[0] || "Founder"}! 👋
             </h2>
-            <p className="text-slate-500 dark:text-zinc-400 text-lg mb-8 leading-relaxed">
+            <p className="text-ink-500 dark:text-ink-400 text-lg mb-8 leading-relaxed">
               Let's get your AI environment set up. What is the name of the
               startup or project you are pitching?
             </p>
 
             <div className="relative">
               <Building2
-                className="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400"
+                className="absolute left-5 top-1/2 -translate-y-1/2 text-ink-400"
                 size={20}
               />
               <input
@@ -125,7 +125,7 @@ export default function Onboarding() {
                   setFormData({ ...formData, startupName: e.target.value })
                 }
                 placeholder="e.g. EcoStream SaaS"
-                className="w-full pl-14 pr-6 py-5 bg-slate-50 dark:bg-zinc-800/50 border-2 border-slate-100 dark:border-zinc-800 rounded-2xl focus:outline-none focus:border-sky-500 focus:bg-white dark:focus:bg-zinc-900 transition-all dark:text-zinc-100 text-lg font-medium"
+                className="w-full pl-14 pr-6 py-5 bg-ink-50 dark:bg-ink-800/50 border-2 border-ink-100 dark:border-ink-800 rounded-2xl focus:outline-none focus:border-brand-500 focus:bg-white dark:focus:bg-ink-900 transition-all dark:text-ink-100 text-lg font-medium"
               />
             </div>
 
@@ -133,7 +133,7 @@ export default function Onboarding() {
               <button
                 onClick={handleNext}
                 disabled={!formData.startupName.trim()}
-                className="px-8 py-4 bg-sky-500 text-white font-bold rounded-2xl hover:bg-sky-600 transition-all flex items-center gap-2 group disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-8 py-4 bg-brand-500 text-white font-bold rounded-2xl hover:bg-brand-600 transition-all flex items-center gap-2 group disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 Continue{" "}
                 <ChevronRight
@@ -147,10 +147,10 @@ export default function Onboarding() {
       case 2:
         return (
           <div className="flex-1 flex flex-col justify-center h-full">
-            <h2 className="text-3xl font-bold text-slate-900 dark:text-zinc-100 mb-3">
+            <h2 className="text-3xl font-bold text-ink-900 dark:text-ink-100 mb-3">
               Select your Industry
             </h2>
-            <p className="text-slate-500 dark:text-zinc-400 text-lg mb-8 leading-relaxed">
+            <p className="text-ink-500 dark:text-ink-400 text-lg mb-8 leading-relaxed">
               This helps our AI Panel ask the right technical and market-sizing
               questions.
             </p>
@@ -185,8 +185,8 @@ export default function Onboarding() {
                     className={cn(
                       "p-5 rounded-2xl border-2 text-left transition-all font-bold",
                       selected
-                        ? "border-sky-500 bg-sky-50 dark:bg-sky-500/10 text-sky-600 dark:text-sky-400"
-                        : "border-slate-100 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 text-slate-600 dark:text-zinc-300",
+                        ? "border-brand-500 bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400"
+                        : "border-ink-100 dark:border-ink-800 hover:border-ink-300 dark:hover:border-ink-700 text-ink-600 dark:text-ink-300",
                     )}
                   >
                     {ind}
@@ -206,21 +206,21 @@ export default function Onboarding() {
                 }}
                 maxLength={80}
                 placeholder="Type your industry (e.g. Climate Tech, EdTech, Logistics)"
-                className="mt-4 w-full px-4 py-3 rounded-2xl border-2 border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:outline-none focus:border-sky-500 transition-colors"
+                className="mt-4 w-full px-4 py-3 rounded-2xl border-2 border-ink-200 dark:border-ink-700 bg-white dark:bg-ink-900 text-ink-900 dark:text-ink-100 focus:outline-none focus:border-brand-500 transition-colors"
               />
             )}
 
             <div className="mt-8 flex justify-between mt-auto pt-8">
               <button
                 onClick={() => setStep(1)}
-                className="px-6 py-4 text-slate-500 font-bold hover:text-slate-800 dark:hover:text-white transition-colors"
+                className="px-6 py-4 text-ink-500 font-bold hover:text-ink-800 dark:hover:text-white transition-colors"
               >
                 Back
               </button>
               <button
                 onClick={handleNext}
                 disabled={!formData.industry}
-                className="px-8 py-4 bg-sky-500 text-white font-bold rounded-2xl hover:bg-sky-600 transition-all flex items-center gap-2 group disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-8 py-4 bg-brand-500 text-white font-bold rounded-2xl hover:bg-brand-600 transition-all flex items-center gap-2 group disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 Continue{" "}
                 <ChevronRight
@@ -234,10 +234,10 @@ export default function Onboarding() {
       case 3:
         return (
           <div className="flex-1 flex flex-col justify-center h-full">
-            <h2 className="text-3xl font-bold text-slate-900 dark:text-zinc-100 mb-3">
+            <h2 className="text-3xl font-bold text-ink-900 dark:text-ink-100 mb-3">
               Select your Funding Stage
             </h2>
-            <p className="text-slate-500 dark:text-zinc-400 text-lg mb-8 leading-relaxed">
+            <p className="text-ink-500 dark:text-ink-400 text-lg mb-8 leading-relaxed">
               This guides the AI investors' expectations on traction, revenue,
               and scaling.
             </p>
@@ -253,8 +253,8 @@ export default function Onboarding() {
                     className={cn(
                       "p-5 rounded-2xl border-2 text-left transition-all font-bold text-sm",
                       formData.fundingStage === stage
-                        ? "border-sky-500 bg-sky-50 dark:bg-sky-500/10 text-sky-600 dark:text-sky-400"
-                        : "border-slate-100 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700 text-slate-600 dark:text-zinc-300",
+                        ? "border-brand-500 bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400"
+                        : "border-ink-100 dark:border-ink-800 hover:border-ink-300 dark:hover:border-ink-700 text-ink-600 dark:text-ink-300",
                     )}
                   >
                     {stage}
@@ -266,14 +266,14 @@ export default function Onboarding() {
             <div className="mt-8 flex justify-between mt-auto pt-8">
               <button
                 onClick={() => setStep(2)}
-                className="px-6 py-4 text-slate-500 font-bold hover:text-slate-800 dark:hover:text-white transition-colors"
+                className="px-6 py-4 text-ink-500 font-bold hover:text-ink-800 dark:hover:text-white transition-colors"
               >
                 Back
               </button>
               <button
                 onClick={handleNext}
                 disabled={!formData.fundingStage}
-                className="px-8 py-4 bg-sky-500 text-white font-bold rounded-2xl hover:bg-sky-600 transition-all flex items-center gap-2 group disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-8 py-4 bg-brand-500 text-white font-bold rounded-2xl hover:bg-brand-600 transition-all flex items-center gap-2 group disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 Continue{" "}
                 <ChevronRight
@@ -287,10 +287,10 @@ export default function Onboarding() {
       case 4:
         return (
           <div className="flex-1 flex flex-col justify-center h-full">
-            <h2 className="text-3xl font-bold text-slate-900 dark:text-zinc-100 mb-3">
+            <h2 className="text-3xl font-bold text-ink-900 dark:text-ink-100 mb-3">
               What is your primary goal?
             </h2>
-            <p className="text-slate-500 dark:text-zinc-400 text-lg mb-8 leading-relaxed">
+            <p className="text-ink-500 dark:text-ink-400 text-lg mb-8 leading-relaxed">
               We'll tailor your dashboard analytics based on what matters most
               to you right now.
             </p>
@@ -322,16 +322,16 @@ export default function Onboarding() {
                   className={cn(
                     "w-full p-5 rounded-2xl border-2 flex items-center gap-5 transition-all text-left group",
                     formData.goal === goal.id
-                      ? "border-sky-500 bg-sky-50 dark:bg-sky-500/10"
-                      : "border-slate-100 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700",
+                      ? "border-brand-500 bg-brand-50 dark:bg-brand-500/10"
+                      : "border-ink-100 dark:border-ink-800 hover:border-ink-300 dark:hover:border-ink-700",
                   )}
                 >
                   <div
                     className={cn(
                       "w-12 h-12 rounded-xl flex items-center justify-center shrink-0 transition-colors",
                       formData.goal === goal.id
-                        ? "bg-sky-500 text-white"
-                        : "bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400",
+                        ? "bg-brand-500 text-white"
+                        : "bg-ink-100 dark:bg-ink-800 text-ink-500 dark:text-ink-400",
                     )}
                   >
                     <goal.icon size={20} />
@@ -341,18 +341,18 @@ export default function Onboarding() {
                       className={cn(
                         "font-bold text-base mb-1",
                         formData.goal === goal.id
-                          ? "text-sky-700 dark:text-sky-400"
-                          : "text-slate-900 dark:text-zinc-100",
+                          ? "text-brand-700 dark:text-brand-400"
+                          : "text-ink-900 dark:text-ink-100",
                       )}
                     >
                       {goal.title}
                     </h4>
-                    <p className="text-xs text-slate-500 dark:text-zinc-400">
+                    <p className="text-xs text-ink-500 dark:text-ink-400">
                       {goal.desc}
                     </p>
                   </div>
                   {formData.goal === goal.id && (
-                    <CheckCircle2 className="ml-auto text-sky-500" size={24} />
+                    <CheckCircle2 className="ml-auto text-brand-500" size={24} />
                   )}
                 </button>
               ))}
@@ -361,14 +361,14 @@ export default function Onboarding() {
             <div className="mt-8 flex justify-between mt-auto pt-8">
               <button
                 onClick={() => setStep(3)}
-                className="px-6 py-4 text-slate-500 font-bold hover:text-slate-800 dark:hover:text-white transition-colors"
+                className="px-6 py-4 text-ink-500 font-bold hover:text-ink-800 dark:hover:text-white transition-colors"
               >
                 Back
               </button>
               <button
                 onClick={handleFinish}
                 disabled={!formData.goal || isSubmitting}
-                className="px-8 py-4 bg-sky-500 text-white font-bold rounded-2xl hover:bg-sky-600 transition-all flex items-center gap-2 group disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-8 py-4 bg-brand-500 text-white font-bold rounded-2xl hover:bg-brand-600 transition-all flex items-center gap-2 group disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isSubmitting ? "Setting up..." : "Enter Workspace"}
                 {!isSubmitting && (
@@ -387,16 +387,16 @@ export default function Onboarding() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-zinc-950 flex flex-col items-center p-6 font-sans transition-colors duration-300 relative overflow-y-auto">
+    <div className="min-h-screen bg-ink-50 dark:bg-ink-950 flex flex-col items-center p-6 font-sans transition-colors duration-300 relative overflow-y-auto">
       {/* Background Glow */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden flex items-center justify-center">
-        <div className="w-[800px] h-[800px] bg-sky-500/10 rounded-full blur-[120px] opacity-50" />
+        <div className="w-[800px] h-[800px] bg-brand-500/10 rounded-full blur-[120px] opacity-50" />
       </div>
 
       {/* Skip button, tucked into the corner so it doesn't crowd the logo on mobile. */}
       <button
         onClick={handleSkip}
-        className="absolute top-4 right-4 sm:top-8 sm:right-8 text-slate-400 hover:text-slate-900 dark:hover:text-white text-xs sm:text-sm font-bold transition-colors z-20"
+        className="absolute top-4 right-4 sm:top-8 sm:right-8 text-ink-400 hover:text-ink-900 dark:hover:text-white text-xs sm:text-sm font-bold transition-colors z-20"
       >
         Skip Onboarding
       </button>
@@ -415,11 +415,11 @@ export default function Onboarding() {
           {[1, 2, 3, 4].map((i) => (
             <div
               key={i}
-              className="h-1.5 flex-1 rounded-full overflow-hidden bg-slate-200 dark:bg-zinc-800"
+              className="h-1.5 flex-1 rounded-full overflow-hidden bg-ink-200 dark:bg-ink-800"
             >
               <div
                 className={cn(
-                  "h-full bg-sky-500 transition-all duration-500",
+                  "h-full bg-brand-500 transition-all duration-500",
                   step >= i ? "w-full" : "w-0",
                 )}
               />
@@ -428,7 +428,7 @@ export default function Onboarding() {
         </div>
 
         {/* Main Card */}
-        <div className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-[40px] p-8 md:p-12 shadow-2xl shadow-slate-200 dark:shadow-none overflow-hidden relative flex-1 flex flex-col">
+        <div className="bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-800 rounded-[40px] p-8 md:p-12 shadow-2xl shadow-ink-200 dark:shadow-none overflow-hidden relative flex-1 flex flex-col">
           <AnimatePresence mode="wait">
             <motion.div
               key={step} // key change replays Framer Motion's exit/initial animations

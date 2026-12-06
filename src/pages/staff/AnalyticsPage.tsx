@@ -89,9 +89,9 @@ export default function AnalyticsPage() {
   if (status === "forbidden") {
     return (
       <div className="mx-auto max-w-lg px-4 py-20 text-center">
-        <ShieldAlert size={32} className="mx-auto text-slate-300" />
-        <h1 className="mt-4 text-xl font-bold text-slate-900 dark:text-zinc-100">This area isn't available</h1>
-        <p className="mt-2 text-sm text-slate-500 dark:text-zinc-400">Analytics are restricted to PitchNest staff.</p>
+        <ShieldAlert size={32} className="mx-auto text-ink-300" />
+        <h1 className="mt-4 text-xl font-bold text-ink-900 dark:text-ink-100">This area isn't available</h1>
+        <p className="mt-2 text-sm text-ink-500 dark:text-ink-400">Analytics are restricted to PitchNest staff.</p>
       </div>
     );
   }
@@ -100,9 +100,9 @@ export default function AnalyticsPage() {
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Staff</p>
-          <h1 className="mt-1 text-2xl font-extrabold text-slate-950 dark:text-white">Ecosystem analytics</h1>
-          <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-500 dark:text-zinc-400">
+          <p className="text-[10px] font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Staff</p>
+          <h1 className="mt-1 text-2xl font-extrabold text-ink-950 dark:text-white">Ecosystem analytics</h1>
+          <p className="mt-1 flex items-center gap-1.5 text-sm text-ink-500 dark:text-ink-400">
             <Lock size={13} /> Aggregate counts only. Events never contain anything people typed.
           </p>
         </div>
@@ -113,7 +113,7 @@ export default function AnalyticsPage() {
         </div>
       </div>
 
-      <div className="mt-6 flex gap-1 rounded-xl border border-slate-200 bg-white p-1 dark:border-zinc-800 dark:bg-zinc-900 sm:inline-flex" role="radiogroup" aria-label="Date range">
+      <div className="mt-6 flex gap-1 rounded-xl border border-ink-200 bg-white p-1 dark:border-ink-800 dark:bg-ink-900 sm:inline-flex" role="radiogroup" aria-label="Date range">
         {RANGES.map((range) => (
           <button
             key={range}
@@ -123,7 +123,7 @@ export default function AnalyticsPage() {
             onClick={() => setDays(range)}
             className={cn(
               "flex-1 rounded-lg px-4 py-1.5 text-xs font-bold transition sm:flex-none",
-              days === range ? "bg-indigo-600 text-white" : "text-slate-500 hover:text-slate-800 dark:text-zinc-400",
+              days === range ? "bg-brand-600 text-white" : "text-ink-500 hover:text-ink-800 dark:text-ink-400",
             )}
           >
             Last {range} days
@@ -132,33 +132,33 @@ export default function AnalyticsPage() {
       </div>
 
       {status === "loading" && (
-        <p className="flex items-center gap-2 py-10 text-sm text-slate-400"><Loader2 size={16} className="animate-spin" /> Loading…</p>
+        <p className="flex items-center gap-2 py-10 text-sm text-ink-400"><Loader2 size={16} className="animate-spin" /> Loading…</p>
       )}
-      {status === "error" && <p className="py-10 text-sm text-rose-600">Analytics couldn't load.</p>}
+      {status === "error" && <p className="py-10 text-sm text-clay-600">Analytics couldn't load.</p>}
 
       {status === "ready" && (
         <div className="mt-6 grid gap-5 md:grid-cols-2">
           {EVENT_GROUPS.map((group) => (
-            <section key={group.title} className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
-              <h2 className="flex items-center gap-2 text-sm font-bold text-slate-950 dark:text-white">
-                <BarChart3 size={15} className="text-indigo-500" /> {group.title}
+            <section key={group.title} className="rounded-2xl border border-ink-200 bg-white p-5 dark:border-ink-800 dark:bg-ink-900">
+              <h2 className="flex items-center gap-2 text-sm font-bold text-ink-950 dark:text-white">
+                <BarChart3 size={15} className="text-brand-500" /> {group.title}
               </h2>
               <table className="mt-3 w-full text-left text-xs">
                 <thead>
-                  <tr className="text-[10px] uppercase tracking-wider text-slate-400">
+                  <tr className="text-[10px] uppercase tracking-wider text-ink-400">
                     <th className="py-1.5 font-semibold">Event</th>
                     <th className="py-1.5 text-right font-semibold">Total</th>
                     <th className="py-1.5 text-right font-semibold">People</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-zinc-800">
+                <tbody className="divide-y divide-ink-100 dark:divide-ink-800">
                   {group.events.map(([name, label]) => {
                     const row = rows.get(name);
                     return (
                       <tr key={name}>
-                        <td className="py-2 pr-2 font-medium text-slate-700 dark:text-zinc-300">{label}</td>
-                        <td className="py-2 text-right font-bold tabular-nums text-slate-950 dark:text-white">{row?.total ?? 0}</td>
-                        <td className="py-2 text-right tabular-nums text-slate-500 dark:text-zinc-400" title="Distinct signed-in accounts">
+                        <td className="py-2 pr-2 font-medium text-ink-700 dark:text-ink-300">{label}</td>
+                        <td className="py-2 text-right font-bold tabular-nums text-ink-950 dark:text-white">{row?.total ?? 0}</td>
+                        <td className="py-2 text-right tabular-nums text-ink-500 dark:text-ink-400" title="Distinct signed-in accounts">
                           {row?.uniqueUsers ?? 0}
                         </td>
                       </tr>
@@ -170,7 +170,7 @@ export default function AnalyticsPage() {
           ))}
         </div>
       )}
-      <p className="mt-6 text-[11px] text-slate-400">
+      <p className="mt-6 text-[11px] text-ink-400">
         "People" counts distinct signed-in accounts. Visitors who are signed out, or whose browser sends Do Not Track,
         are counted only in totals or not at all.
       </p>

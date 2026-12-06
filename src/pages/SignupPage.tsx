@@ -108,23 +108,23 @@ function EmailNotVerifiedPopup({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 12 }}
         transition={{ type: "spring", stiffness: 300, damping: 25 }}
-        className="w-full max-w-105 card rounded-3xl shadow-2xl shadow-slate-200/50 dark:shadow-black/40 p-8 text-center"
+        className="w-full max-w-105 card rounded-3xl shadow-2xl shadow-ink-200/50 dark:shadow-black/40 p-8 text-center"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Icon */}
-        <div className="w-16 h-16 rounded-2xl bg-amber-50 dark:bg-amber-500/10 flex items-center justify-center mx-auto mb-5">
-          <MailCheck className="text-amber-500" size={30} strokeWidth={1.5} />
+        <div className="w-16 h-16 rounded-2xl bg-spot-50 dark:bg-spot-500/10 flex items-center justify-center mx-auto mb-5">
+          <MailCheck className="text-spot-500" size={30} strokeWidth={1.5} />
         </div>
 
-        <h3 className="text-xl font-semibold text-slate-900 dark:text-zinc-100 mb-2 tracking-tight">
+        <h3 className="text-xl font-semibold text-ink-900 dark:text-ink-100 mb-2 tracking-tight">
           Account already exists
         </h3>
-        <p className="text-sm text-slate-500 dark:text-zinc-400 leading-relaxed mb-1">
+        <p className="text-sm text-ink-500 dark:text-ink-400 leading-relaxed mb-1">
           This email is registered but not verified yet
         </p>
-        <p className="text-sky-500 font-bold text-sm mb-6">{email}</p>
+        <p className="text-brand-500 font-bold text-sm mb-6">{email}</p>
 
-        <p className="text-xs text-slate-400 dark:text-zinc-500 leading-relaxed mb-7">
+        <p className="text-xs text-ink-400 dark:text-ink-500 leading-relaxed mb-7">
           Check your inbox for the original link, or click below to get a fresh
           one and verify your account.
         </p>
@@ -157,7 +157,7 @@ function EmailNotVerifiedPopup({
         {/* Go to login instead */}
         <Link
           to="/login"
-          className="w-full flex items-center justify-center py-3 text-sm text-slate-500 dark:text-zinc-400 hover:text-sky-500 dark:hover:text-sky-400 font-semibold transition-colors"
+          className="w-full flex items-center justify-center py-3 text-sm text-ink-500 dark:text-ink-400 hover:text-brand-500 dark:hover:text-brand-400 font-semibold transition-colors"
           onClick={onClose}
         >
           Already verified? Log in instead
@@ -166,7 +166,7 @@ function EmailNotVerifiedPopup({
         <button
           type="button"
           onClick={onClose}
-          className="w-full py-2 text-xs text-slate-400 dark:text-zinc-600 hover:text-slate-500 transition-colors mt-1"
+          className="w-full py-2 text-xs text-ink-400 dark:text-ink-600 hover:text-ink-500 transition-colors mt-1"
         >
           Dismiss
         </button>
@@ -302,10 +302,10 @@ export default function SignupPage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-60 flex flex-col items-center justify-center bg-white/80 dark:bg-zinc-950/80 backdrop-blur-sm"
+            className="fixed inset-0 z-60 flex flex-col items-center justify-center bg-white/80 dark:bg-ink-950/80 backdrop-blur-sm"
           >
-            <div className="w-12 h-12 border-4 border-sky-500 border-t-transparent rounded-full animate-spin" />
-            <p className="mt-4 text-sm font-semibold text-slate-600 dark:text-zinc-400">
+            <div className="w-12 h-12 border-4 border-brand-500 border-t-transparent rounded-full animate-spin" />
+            <p className="mt-4 text-sm font-semibold text-ink-600 dark:text-ink-400">
               Signing up with Google…
             </p>
           </motion.div>
@@ -323,36 +323,36 @@ export default function SignupPage() {
         )}
       </AnimatePresence>
 
-      <div className="min-h-screen bg-bg-main dark:bg-[#09090B] flex items-center justify-center p-6 font-sans transition-colors duration-300">
+      <div className="min-h-screen bg-bg-main dark:bg-ink-950 flex items-center justify-center p-6 font-sans transition-colors duration-300">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="w-full max-w-250 card rounded-3xl shadow-2xl shadow-slate-200/50 dark:shadow-black/20 overflow-hidden flex flex-col lg:flex-row transition-colors"
+          className="w-full max-w-250 card rounded-3xl shadow-2xl shadow-ink-200/50 dark:shadow-black/20 overflow-hidden flex flex-col lg:flex-row transition-colors"
         >
           <div className="flex-1 p-8 md:p-12">
             <LogoLink showText size="md" className="mb-10" />
 
-            <h2 className="text-4xl font-semibold text-slate-900 dark:text-zinc-100 mb-8 tracking-tight">
+            <h2 className="text-4xl font-semibold text-ink-900 dark:text-ink-100 mb-8 tracking-tight">
               Join PitchNest
             </h2>
 
             <div className="space-y-4">
               {organizationInvite && (
-                <div className="rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-xs leading-relaxed text-sky-900 dark:border-sky-900/60 dark:bg-sky-950/30 dark:text-sky-200">
+                <div className="rounded-xl border border-brand-200 bg-brand-50 px-4 py-3 text-xs leading-relaxed text-brand-900 dark:border-brand-900/60 dark:bg-brand-950/30 dark:text-brand-200">
                   You are joining an organization program. After you verify your email,
                   submit the organization’s forms and choose whether a pitch session belongs
                   to that program. PitchNest transcripts, saved decks, and recordings are not
                   automatically shared with the organization.
-                  <Link to={`/login?organizationInvite=${encodeURIComponent(organizationInvite)}`} className="mt-2 block font-bold text-sky-700 underline dark:text-sky-300">Already have a PitchNest account? Sign in to join.</Link>
+                  <Link to={`/login?organizationInvite=${encodeURIComponent(organizationInvite)}`} className="mt-2 block font-bold text-brand-700 underline dark:text-brand-300">Already have a PitchNest account? Sign in to join.</Link>
                 </div>
               )}
               {serverError && (
-                <div id="signup-server-error" role="alert" className="p-3.5 bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/50 text-rose-600 dark:text-rose-400 rounded-xl text-sm font-semibold flex items-center justify-between gap-3">
+                <div id="signup-server-error" role="alert" className="p-3.5 bg-clay-50 dark:bg-clay-950/30 border border-clay-200 dark:border-clay-900/50 text-clay-600 dark:text-clay-400 rounded-xl text-sm font-semibold flex items-center justify-between gap-3">
                   <span>{serverError}</span>
                   {(serverError.toLowerCase().includes("log in") || serverError.toLowerCase().includes("already exists")) && (
                     <Link
                       to="/login"
-                      className="px-3 py-1.5 bg-rose-600 text-white rounded-lg text-xs font-bold hover:bg-rose-700 transition-colors shrink-0"
+                      className="px-3 py-1.5 bg-clay-600 text-white rounded-lg text-xs font-bold hover:bg-clay-700 transition-colors shrink-0"
                     >
                       Log in →
                     </Link>
@@ -390,10 +390,10 @@ export default function SignupPage() {
 
             <div className="relative my-6">
               <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-slate-200 dark:border-zinc-800"></div>
+                <div className="w-full border-t border-ink-200 dark:border-ink-800"></div>
               </div>
-              <div className="relative flex justify-center text-sm text-slate-500 dark:text-zinc-500">
-                <span className="bg-white dark:bg-zinc-900 px-4">or</span>
+              <div className="relative flex justify-center text-sm text-ink-500 dark:text-ink-500">
+                <span className="bg-white dark:bg-ink-900 px-4">or</span>
               </div>
             </div>
 
@@ -409,14 +409,14 @@ export default function SignupPage() {
                   aria-describedby={errors.name ? "signup-name-error" : serverError ? "signup-server-error" : undefined}
                   placeholder="Name"
                   className={cn(
-                    "w-full px-4 py-3.5 bg-white dark:bg-zinc-900 border rounded-lg focus:outline-none focus:ring-2 transition-all dark:text-zinc-100 placeholder:text-slate-500 dark:placeholder:text-zinc-500",
+                    "w-full px-4 py-3.5 bg-white dark:bg-ink-900 border rounded-lg focus:outline-none focus:ring-2 transition-all dark:text-ink-100 placeholder:text-ink-500 dark:placeholder:text-ink-500",
                     errors.name
-                      ? "border-rose-500 focus:ring-rose-500/20"
-                      : "border-slate-400 dark:border-zinc-600 focus:border-sky-500 focus:ring-sky-500/20",
+                      ? "border-clay-500 focus:ring-clay-500/20"
+                      : "border-ink-400 dark:border-ink-600 focus:border-brand-500 focus:ring-brand-500/20",
                   )}
                 />
                 {errors.name && (
-                  <p id="signup-name-error" role="alert" className="text-xs font-bold text-rose-500">
+                  <p id="signup-name-error" role="alert" className="text-xs font-bold text-clay-500">
                     {errors.name.message}
                   </p>
                 )}
@@ -433,14 +433,14 @@ export default function SignupPage() {
                   aria-describedby={errors.email ? "signup-email-error" : serverError ? "signup-server-error" : undefined}
                   placeholder="Email"
                   className={cn(
-                    "w-full px-4 py-3.5 bg-white dark:bg-zinc-900 border rounded-lg focus:outline-none focus:ring-2 transition-all dark:text-zinc-100 placeholder:text-slate-500 dark:placeholder:text-zinc-500",
+                    "w-full px-4 py-3.5 bg-white dark:bg-ink-900 border rounded-lg focus:outline-none focus:ring-2 transition-all dark:text-ink-100 placeholder:text-ink-500 dark:placeholder:text-ink-500",
                     errors.email
-                      ? "border-rose-500 focus:ring-rose-500/20"
-                      : "border-slate-400 dark:border-zinc-600 focus:border-sky-500 focus:ring-sky-500/20",
+                      ? "border-clay-500 focus:ring-clay-500/20"
+                      : "border-ink-400 dark:border-ink-600 focus:border-brand-500 focus:ring-brand-500/20",
                   )}
                 />
                 {errors.email && (
-                  <p id="signup-email-error" role="alert" className="text-xs font-bold text-rose-500">
+                  <p id="signup-email-error" role="alert" className="text-xs font-bold text-clay-500">
                     {errors.email.message}
                   </p>
                 )}
@@ -458,10 +458,10 @@ export default function SignupPage() {
                     aria-describedby={errors.password ? "signup-password-error" : undefined}
                     placeholder="Create password"
                     className={cn(
-                      "w-full pl-4 pr-12 py-3.5 bg-white dark:bg-zinc-900 border rounded-lg focus:outline-none focus:ring-2 transition-all dark:text-zinc-100 placeholder:text-slate-500 dark:placeholder:text-zinc-500",
+                      "w-full pl-4 pr-12 py-3.5 bg-white dark:bg-ink-900 border rounded-lg focus:outline-none focus:ring-2 transition-all dark:text-ink-100 placeholder:text-ink-500 dark:placeholder:text-ink-500",
                       errors.password
-                        ? "border-rose-500 focus:ring-rose-500/20"
-                        : "border-slate-400 dark:border-zinc-600 focus:border-sky-500 focus:ring-sky-500/20",
+                        ? "border-clay-500 focus:ring-clay-500/20"
+                        : "border-ink-400 dark:border-ink-600 focus:border-brand-500 focus:ring-brand-500/20",
                     )}
                   />
                   <button
@@ -469,13 +469,13 @@ export default function SignupPage() {
                     onClick={() => setShowPassword(!showPassword)}
                     aria-label={showPassword ? "Hide password" : "Show password"}
                     aria-pressed={showPassword}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 outline-none"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-ink-400 hover:text-ink-600 outline-none"
                   >
                     {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
                 </div>
                 {errors.password && (
-                  <p id="signup-password-error" role="alert" className="text-xs font-bold text-rose-500">
+                  <p id="signup-password-error" role="alert" className="text-xs font-bold text-clay-500">
                     {errors.password.message}
                   </p>
                 )}
@@ -493,10 +493,10 @@ export default function SignupPage() {
                     aria-describedby={errors.confirmPassword ? "signup-confirm-password-error" : undefined}
                     placeholder="Confirm password"
                     className={cn(
-                      "w-full pl-4 pr-12 py-3.5 bg-white dark:bg-zinc-900 border rounded-lg focus:outline-none focus:ring-2 transition-all dark:text-zinc-100 placeholder:text-slate-500 dark:placeholder:text-zinc-500",
+                      "w-full pl-4 pr-12 py-3.5 bg-white dark:bg-ink-900 border rounded-lg focus:outline-none focus:ring-2 transition-all dark:text-ink-100 placeholder:text-ink-500 dark:placeholder:text-ink-500",
                       errors.confirmPassword
-                        ? "border-rose-500 focus:ring-rose-500/20"
-                        : "border-slate-400 dark:border-zinc-600 focus:border-sky-500 focus:ring-sky-500/20",
+                        ? "border-clay-500 focus:ring-clay-500/20"
+                        : "border-ink-400 dark:border-ink-600 focus:border-brand-500 focus:ring-brand-500/20",
                     )}
                   />
                   <button
@@ -504,7 +504,7 @@ export default function SignupPage() {
                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                     aria-label={showConfirmPassword ? "Hide confirmed password" : "Show confirmed password"}
                     aria-pressed={showConfirmPassword}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 outline-none"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-ink-400 hover:text-ink-600 outline-none"
                   >
                     {showConfirmPassword ? (
                       <EyeOff size={18} />
@@ -514,46 +514,46 @@ export default function SignupPage() {
                   </button>
                 </div>
                 {errors.confirmPassword && (
-                  <p id="signup-confirm-password-error" role="alert" className="text-xs font-bold text-rose-500">
+                  <p id="signup-confirm-password-error" role="alert" className="text-xs font-bold text-clay-500">
                     {errors.confirmPassword.message}
                   </p>
                 )}
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="signup-role" className="text-xs font-bold text-slate-700 dark:text-zinc-300">
+                <label htmlFor="signup-role" className="text-xs font-bold text-ink-700 dark:text-ink-300">
                   I am a...
                 </label>
                 <div className="relative">
                   <select
                     {...register("role")}
                     id="signup-role"
-                    className="w-full pl-4 pr-10 py-3.5 bg-white dark:bg-zinc-900 border border-slate-400 dark:border-zinc-600 rounded-lg focus:outline-none focus:ring-2 focus:border-sky-500 focus:ring-sky-500/20 transition-all appearance-none cursor-pointer dark:text-zinc-100"
+                    className="w-full pl-4 pr-10 py-3.5 bg-white dark:bg-ink-900 border border-ink-400 dark:border-ink-600 rounded-lg focus:outline-none focus:ring-2 focus:border-brand-500 focus:ring-brand-500/20 transition-all appearance-none cursor-pointer dark:text-ink-100"
                   >
                     <option value="Founder">Founder</option>
                     <option value="Investor">Investor</option>
                     <option value="Advisor">Advisor</option>
                   </select>
                   <ChevronDown
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-ink-400 pointer-events-none"
                     size={16}
                   />
                 </div>
               </div>
 
-              <p className="text-xs text-slate-500 dark:text-zinc-500 leading-relaxed pt-2">
+              <p className="text-xs text-ink-500 dark:text-ink-500 leading-relaxed pt-2">
                 By clicking Sign up or Sign up with Google, you agree to
                 PitchNest's{" "}
                 <Link
                   to="/terms"
-                  className="text-sky-600 dark:text-sky-400 font-semibold hover:underline"
+                  className="text-brand-600 dark:text-brand-400 font-semibold hover:underline"
                 >
                   Terms of Service
                 </Link>{" "}
                 and{" "}
                 <Link
                   to="/privacy"
-                  className="text-sky-600 dark:text-sky-400 font-semibold hover:underline"
+                  className="text-brand-600 dark:text-brand-400 font-semibold hover:underline"
                 >
                   Privacy Policy
                 </Link>
@@ -564,7 +564,7 @@ export default function SignupPage() {
                 type="submit"
                 disabled={isSubmitting}
                 aria-label={isSubmitting ? "Creating account" : "Sign up"}
-                className="w-full py-3.5 rounded-full bg-sky-600 hover:bg-sky-700 text-white text-base font-semibold flex items-center justify-center transition-colors disabled:opacity-50"
+                className="w-full py-3.5 rounded-full bg-brand-600 hover:bg-brand-700 text-white text-base font-semibold flex items-center justify-center transition-colors disabled:opacity-50"
               >
                 {isSubmitting ? (
                   <><Loader2 className="animate-spin" size={18} aria-hidden="true" /><span className="sr-only">Creating account</span></>
@@ -574,11 +574,11 @@ export default function SignupPage() {
               </button>
             </form>
 
-            <p className="text-center mt-6 text-sm text-slate-500 dark:text-zinc-500">
+            <p className="text-center mt-6 text-sm text-ink-500 dark:text-ink-500">
               Already on PitchNest?{" "}
               <Link
                 to="/login"
-                className="text-sky-600 dark:text-sky-400 font-semibold hover:underline"
+                className="text-brand-600 dark:text-brand-400 font-semibold hover:underline"
               >
                 Sign in
               </Link>
@@ -586,9 +586,9 @@ export default function SignupPage() {
           </div>
 
           {/* Right Side Carousel */}
-          <div className="hidden lg:flex flex-1 bg-sky-50 dark:bg-zinc-800 flex-col items-center justify-center p-12 relative overflow-hidden">
+          <div className="hidden lg:flex flex-1 bg-brand-50 dark:bg-ink-800 flex-col items-center justify-center p-12 relative overflow-hidden">
             <div className="relative z-10 w-full max-w-sm">
-              <div className="rounded-4xl overflow-hidden shadow-2xl border-8 border-white dark:border-zinc-900 mb-8 relative aspect-4/5 bg-slate-100">
+              <div className="rounded-4xl overflow-hidden shadow-2xl border-8 border-white dark:border-ink-900 mb-8 relative aspect-4/5 bg-ink-100">
                 <div
                   className="flex w-full h-full transition-transform duration-700 ease-in-out"
                   style={{ transform: `translateX(-${currentSlide * 100}%)` }}
@@ -606,10 +606,10 @@ export default function SignupPage() {
               </div>
 
               <div className="h-24 text-center">
-                <h3 className="text-xl font-bold text-slate-900 dark:text-zinc-100 mb-2 transition-all duration-300">
+                <h3 className="text-xl font-bold text-ink-900 dark:text-ink-100 mb-2 transition-all duration-300">
                   {SLIDES[currentSlide].title}
                 </h3>
-                <p className="text-slate-500 dark:text-zinc-400 text-sm leading-relaxed transition-all duration-300">
+                <p className="text-ink-500 dark:text-ink-400 text-sm leading-relaxed transition-all duration-300">
                   {SLIDES[currentSlide].desc}
                 </p>
               </div>
@@ -625,15 +625,15 @@ export default function SignupPage() {
                     className={cn(
                       "h-2 rounded-full transition-all duration-300 outline-none",
                       i === currentSlide
-                        ? "w-8 bg-sky-500"
-                        : "w-2 bg-sky-200 dark:bg-zinc-700 hover:bg-sky-300",
+                        ? "w-8 bg-brand-500"
+                        : "w-2 bg-brand-200 dark:bg-ink-700 hover:bg-brand-300",
                     )}
                   />
                 ))}
               </div>
             </div>
-            <div className="absolute top-0 right-0 w-64 h-64 bg-sky-500/10 rounded-full blur-3xl -mr-32 -mt-32 pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl -ml-32 -mb-32 pointer-events-none" />
+            <div className="absolute top-0 right-0 w-64 h-64 bg-brand-500/10 rounded-full blur-3xl -mr-32 -mt-32 pointer-events-none" />
+            <div className="absolute bottom-0 left-0 w-64 h-64 bg-brand-500/10 rounded-full blur-3xl -ml-32 -mb-32 pointer-events-none" />
           </div>
         </motion.div>
       </div>

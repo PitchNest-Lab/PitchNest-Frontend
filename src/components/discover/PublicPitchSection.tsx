@@ -31,39 +31,39 @@ export function PublicPitchSection({
     <section
       id="pitch"
       aria-labelledby="pitch-heading"
-      className="min-w-0 scroll-mt-24 rounded-2xl border border-indigo-200 bg-white p-6 shadow-sm dark:border-indigo-900/50 dark:bg-zinc-900 sm:p-7"
+      className="min-w-0 scroll-mt-24 rounded-2xl border border-brand-200 bg-white p-6 shadow-sm dark:border-brand-900/50 dark:bg-ink-900 sm:p-7"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="eyebrow">
           <Presentation size={15} />
           <span>Public pitch</span>
         </div>
-        <span className="text-[11px] text-slate-400">
+        <span className="text-[11px] text-ink-400">
           {pitch.publishedAt ? `Published ${formatDate(pitch.publishedAt)}` : ""}
           {pitch.version > 1 ? ` · version ${pitch.version}` : ""}
         </span>
       </div>
-      <h2 id="pitch-heading" className="mt-3 text-xl font-extrabold leading-snug text-slate-950 dark:text-white sm:text-2xl">
+      <h2 id="pitch-heading" className="mt-3 text-xl font-extrabold leading-snug text-ink-950 dark:text-white sm:text-2xl">
         {pitch.headline}
       </h2>
-      <p className="mt-3 whitespace-pre-wrap break-words text-sm leading-relaxed text-slate-700 dark:text-zinc-300 sm:text-base">
+      <p className="mt-3 whitespace-pre-wrap break-words text-sm leading-relaxed text-ink-700 dark:text-ink-300 sm:text-base">
         {pitch.body}
       </p>
 
       {pitch.feedbackAsk && (
-        <div className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 dark:border-amber-900/40 dark:bg-amber-950/20">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">
+        <div className="mt-5 rounded-xl border border-spot-200 bg-spot-50 p-4 dark:border-spot-900/40 dark:bg-spot-950/20">
+          <p className="text-[10px] font-bold uppercase tracking-wider text-spot-700 dark:text-spot-300">
             {businessName} wants feedback on
           </p>
-      <p className="mt-1 break-words text-sm font-medium text-slate-800 dark:text-zinc-200">{pitch.feedbackAsk}</p>
+      <p className="mt-1 break-words text-sm font-medium text-ink-800 dark:text-ink-200">{pitch.feedbackAsk}</p>
         </div>
       )}
 
       {feedbackEnabled && (
-        <div className="mt-5 border-t border-slate-100 pt-5 dark:border-zinc-800">
-          <p className="flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-zinc-300">
+        <div className="mt-5 border-t border-ink-100 pt-5 dark:border-ink-800">
+          <p className="flex items-center gap-1.5 text-xs font-bold text-ink-600 dark:text-ink-300">
             <MessageSquarePlus size={14} /> Give structured feedback
-            <span className="font-normal text-slate-400">· {pitch.feedbackCount} so far</span>
+            <span className="font-normal text-ink-400">· {pitch.feedbackCount} so far</span>
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             {FEEDBACK_CATEGORIES.map((category) => (
@@ -71,7 +71,7 @@ export function PublicPitchSection({
                 key={category}
                 type="button"
                 onClick={() => onGiveFeedback(category)}
-                className="rounded-xl border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-indigo-950/30"
+                className="rounded-xl border border-ink-200 px-3 py-1.5 text-xs font-bold text-ink-700 transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700 dark:border-ink-700 dark:text-ink-300 dark:hover:bg-brand-950/30"
               >
                 {FEEDBACK_LABELS[category]}
               </button>
@@ -80,7 +80,7 @@ export function PublicPitchSection({
           <button
             type="button"
             onClick={onReport}
-            className="mt-4 inline-flex items-center gap-1 text-[11px] font-semibold text-slate-400 transition hover:text-rose-600"
+            className="mt-4 inline-flex items-center gap-1 text-[11px] font-semibold text-ink-400 transition hover:text-clay-600"
           >
             <Flag size={12} /> Report this pitch
           </button>

@@ -115,7 +115,7 @@ export default function PrivacyPolicy() {
           <button
             type="button"
             onClick={openCookieChoices}
-            className="font-medium text-sky-600 dark:text-sky-400 hover:underline"
+            className="font-medium text-brand-600 dark:text-brand-400 hover:underline"
           >
             Change your cookie choice
           </button>

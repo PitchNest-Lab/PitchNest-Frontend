@@ -78,32 +78,32 @@ export function TrialEndedNotice() {
   };
 
   return (
-    <div className="relative bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 sm:p-6">
+    <div className="relative bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-800 rounded-2xl p-5 sm:p-6">
       <button
         onClick={dismiss}
         aria-label="Dismiss"
-        className="absolute top-4 right-4 p-1.5 text-slate-400 dark:text-zinc-500 hover:text-slate-600 dark:hover:text-zinc-300 rounded-lg transition-colors"
+        className="absolute top-4 right-4 p-1.5 text-ink-400 dark:text-ink-500 hover:text-ink-600 dark:hover:text-ink-300 rounded-lg transition-colors"
       >
         <X size={16} />
       </button>
 
       <div className="pr-8">
-        <h3 className="text-sm font-bold text-slate-900 dark:text-zinc-100 mb-1.5">
+        <h3 className="text-sm font-bold text-ink-900 dark:text-ink-100 mb-1.5">
           Your free trial has ended
         </h3>
-        <p className="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed mb-3">
+        <p className="text-sm text-ink-600 dark:text-ink-400 leading-relaxed mb-3">
           Your account is on the free plan now: two free live sessions of four minutes each, with
           every readiness report readable on screen — the score, the radar, your strengths and your
           risks. Unlimited sessions, pitches of 10 to 40 minutes, the downloadable PDF, the written
           action plan, and live market research in the panel are the paid features that have switched off.
         </p>
-        <p className="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed mb-4">
+        <p className="text-sm text-ink-600 dark:text-ink-400 leading-relaxed mb-4">
           Nothing was deleted. Every pitch you recorded is still in your archive with its transcript
           and report, and any link you shared still works.
         </p>
         <Link
           to="/pricing"
-          className="inline-flex items-center gap-1.5 text-sm font-bold text-sky-600 dark:text-sky-400 hover:underline"
+          className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-600 dark:text-brand-400 hover:underline"
         >
           See what Pro adds <ArrowRight size={14} />
         </Link>

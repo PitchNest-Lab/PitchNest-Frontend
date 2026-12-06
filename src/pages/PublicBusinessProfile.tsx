@@ -41,7 +41,7 @@ import { UserAvatar } from "../components/ui/UserAvatar";
 
 /** A consenting member's photo, or their initials if they have none. */
 function TeamAvatar({ name, url }: { name: string; url: string | null }) {
-  return <UserAvatar name={name} avatarUrl={url} size={40} className="ring-1 ring-slate-200 dark:ring-zinc-700" />;
+  return <UserAvatar name={name} avatarUrl={url} size={40} className="ring-1 ring-ink-200 dark:ring-ink-700" />;
 }
 import { fetchPublicPitch, type FeedbackCategory, type PublicPitch } from "../api/pitches";
 import { ReportDialog, type ReportTarget } from "../components/discover/ReportDialog";
@@ -275,7 +275,7 @@ export default function PublicBusinessProfile() {
   if (status === "loading") {
     return (
       <div className="flex min-h-[55vh] items-center justify-center">
-        <div className="text-center text-slate-400 dark:text-zinc-500">
+        <div className="text-center text-ink-400 dark:text-ink-500">
           <Loader2 size={28} className="mx-auto animate-spin" />
           <p className="mt-3 text-sm font-medium">Loading public profile…</p>
         </div>
@@ -286,14 +286,14 @@ export default function PublicBusinessProfile() {
   if (status !== "ready" || !business) {
     return (
       <div className="mx-auto flex min-h-[55vh] max-w-xl items-center">
-        <div className="w-full rounded-3xl border border-slate-200 bg-white p-8 text-center dark:border-zinc-800 dark:bg-zinc-900 sm:p-10">
-          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-400 dark:bg-zinc-800 dark:text-zinc-500">
+        <div className="w-full rounded-3xl border border-ink-200 bg-white p-8 text-center dark:border-ink-800 dark:bg-ink-900 sm:p-10">
+          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-ink-100 text-ink-400 dark:bg-ink-800 dark:text-ink-500">
             <Building2 size={26} />
           </span>
-          <h1 className="mt-5 text-2xl font-extrabold text-slate-950 dark:text-white">
+          <h1 className="mt-5 text-2xl font-extrabold text-ink-950 dark:text-white">
             {status === "missing" ? "Business not available" : "We couldn't load this profile"}
           </h1>
-          <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-zinc-400">
+          <p className="mt-2 text-sm leading-relaxed text-ink-500 dark:text-ink-400">
             {status === "missing" ? "This profile may be private, unpublished, or no longer available." : error}
           </p>
           <Link to="/discover" className="btn-primary mt-6 inline-flex items-center gap-2 px-5 py-2.5 text-sm">
@@ -310,14 +310,14 @@ export default function PublicBusinessProfile() {
     <div className="mx-auto w-full max-w-5xl min-w-0 space-y-5">
       <Link
         to="/discover"
-        className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:text-slate-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:text-white"
+        className="inline-flex items-center gap-2 rounded-lg border border-ink-200 bg-white px-3 py-1.5 text-xs font-semibold text-ink-600 transition hover:text-ink-900 dark:border-ink-800 dark:bg-ink-900 dark:text-ink-300 dark:hover:text-white"
       >
         <ArrowLeft size={14} /> Back to Discover
       </Link>
 
-      <section className="min-w-0 overflow-hidden rounded-3xl border border-slate-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+      <section className="min-w-0 overflow-hidden rounded-3xl border border-ink-200 bg-white dark:border-ink-800 dark:bg-ink-900">
         {business.coverUrl && (
-          <div className="h-36 bg-slate-100 dark:bg-zinc-800 sm:h-52">
+          <div className="h-36 bg-ink-100 dark:bg-ink-800 sm:h-52">
             <img src={business.coverUrl} alt="" decoding="async" className="h-full w-full object-cover" />
           </div>
         )}
@@ -328,15 +328,15 @@ export default function PublicBusinessProfile() {
             slug={business.slug}
             logoUrl={business.logoUrl}
             size={business.coverUrl ? "xl" : "lg"}
-            className={business.coverUrl ? "-mt-16 w-fit rounded-3xl ring-4 ring-white dark:ring-zinc-900 sm:-mt-20" : ""}
+            className={business.coverUrl ? "-mt-16 w-fit rounded-3xl ring-4 ring-white dark:ring-ink-900 sm:-mt-20" : ""}
           />
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="min-w-0 break-words text-2xl font-extrabold tracking-tight text-slate-950 dark:text-white sm:text-3xl">{business.name}</h1>
+              <h1 className="min-w-0 break-words text-2xl font-extrabold tracking-tight text-ink-950 dark:text-white sm:text-3xl">{business.name}</h1>
               {business.isExample ? (
                 <ExampleBadge className="px-2.5 py-1" />
               ) : (
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-bold text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300">
+                <span className="inline-flex items-center gap-1 rounded-full bg-positive-50 px-2.5 py-1 text-[10px] font-bold text-positive-700 dark:bg-positive-500/10 dark:text-positive-300">
                   <CheckCircle2 size={11} /> Founder published
                 </span>
               )}
@@ -346,42 +346,42 @@ export default function PublicBusinessProfile() {
                 </span>
               )}
             </div>
-            <p className="mt-1.5 break-words text-sm leading-relaxed text-slate-600 dark:text-zinc-300 sm:text-base">{business.tagline}</p>
+            <p className="mt-1.5 break-words text-sm leading-relaxed text-ink-600 dark:text-ink-300 sm:text-base">{business.tagline}</p>
             {business.isExample && (
-              <p className="mt-2 break-words rounded-lg bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-800 dark:bg-amber-500/10 dark:text-amber-200">
+              <p className="mt-2 break-words rounded-lg bg-spot-50 px-3 py-2 text-xs leading-relaxed text-spot-800 dark:bg-spot-500/10 dark:text-spot-200">
                 This is an example profile. It shows what a complete PitchNest business page looks like; the business, its people and its activity are illustrative.
               </p>
             )}
             <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px] font-semibold">
-              <span className="rounded-md bg-indigo-50 px-2 py-0.5 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300">
+              <span className="rounded-md bg-brand-50 px-2 py-0.5 text-brand-700 dark:bg-brand-950/40 dark:text-brand-300">
                 {titleCase(business.businessType)}
               </span>
               {business.industry && (
-                <span className="rounded-md bg-slate-100 px-2 py-0.5 text-slate-600 dark:bg-zinc-800 dark:text-zinc-300">{business.industry}</span>
+                <span className="rounded-md bg-ink-100 px-2 py-0.5 text-ink-600 dark:bg-ink-800 dark:text-ink-300">{business.industry}</span>
               )}
               {business.stage && (
-                <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-slate-600 dark:bg-zinc-800 dark:text-zinc-300">
+                <span className="inline-flex items-center gap-1 rounded-md bg-ink-100 px-2 py-0.5 text-ink-600 dark:bg-ink-800 dark:text-ink-300">
                   <Sparkles size={11} /> {business.stage}
                 </span>
               )}
               {business.region && (
-                <span className="inline-flex items-center gap-1 text-slate-400"><MapPin size={12} /> {business.region}</span>
+                <span className="inline-flex items-center gap-1 text-ink-400"><MapPin size={12} /> {business.region}</span>
               )}
               {business.publishedAt && (
-                <span className="inline-flex items-center gap-1 text-slate-400"><ShieldCheck size={12} /> Published {formatDate(business.publishedAt)}</span>
+                <span className="inline-flex items-center gap-1 text-ink-400"><ShieldCheck size={12} /> Published {formatDate(business.publishedAt)}</span>
               )}
             </div>
           </div>
         </div>
 
-        <div className="mt-5 flex flex-wrap items-start gap-2 border-t border-slate-100 pt-5 dark:border-zinc-800">
+        <div className="mt-5 flex flex-wrap items-start gap-2 border-t border-ink-100 pt-5 dark:border-ink-800">
           {engagementEnabled && engagement && (
             <EngagementBar slug={business.slug} engagement={engagement} onChange={setEngagement} />
           )}
           <button
             type="button"
             onClick={() => void share()}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition hover:border-indigo-300 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
+            className="inline-flex items-center gap-2 rounded-xl border border-ink-200 bg-white px-4 py-2 text-sm font-bold text-ink-700 transition hover:border-brand-300 dark:border-ink-700 dark:bg-ink-900 dark:text-ink-200"
           >
             {shared ? <Check size={16} /> : <Share2 size={16} />} {shared ? "Link copied" : "Share"}
           </button>
@@ -390,14 +390,14 @@ export default function PublicBusinessProfile() {
               href={business.websiteUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition hover:border-indigo-300 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
+              className="inline-flex items-center gap-2 rounded-xl border border-ink-200 bg-white px-4 py-2 text-sm font-bold text-ink-700 transition hover:border-brand-300 dark:border-ink-700 dark:bg-ink-900 dark:text-ink-200"
             >
               Website <ExternalLink size={15} />
             </a>
           )}
           <Link
             to={founder ? "/setup" : "/signup"}
-            className="inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-bold text-slate-500 transition hover:text-indigo-600 dark:text-zinc-400 dark:hover:text-indigo-300"
+            className="inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-bold text-ink-500 transition hover:text-brand-600 dark:text-ink-400 dark:hover:text-brand-300"
           >
             <Mic size={15} /> Practise your own pitch
           </Link>
@@ -415,7 +415,7 @@ export default function PublicBusinessProfile() {
           id="profile-tabs"
           role="tablist"
           aria-label="Profile sections"
-          className="custom-scrollbar -mx-1 flex scroll-mt-24 gap-1 overflow-x-auto overscroll-x-contain border-b border-slate-200 px-1 dark:border-zinc-800"
+          className="custom-scrollbar -mx-1 flex scroll-mt-24 gap-1 overflow-x-auto overscroll-x-contain border-b border-ink-200 px-1 dark:border-ink-800"
         >
           {tabs.map((tab) => {
             const active = tab.id === activeTab;
@@ -431,8 +431,8 @@ export default function PublicBusinessProfile() {
                 className={cn(
                   "relative shrink-0 whitespace-nowrap px-4 py-3 text-sm transition",
                   active
-                    ? "font-bold text-slate-950 after:absolute after:inset-x-3 after:-bottom-px after:h-[3px] after:rounded-full after:bg-accent-strong dark:text-white dark:after:bg-accent"
-                    : "font-semibold text-slate-500 hover:text-slate-800 dark:text-zinc-400 dark:hover:text-zinc-200",
+                    ? "font-bold text-ink-950 after:absolute after:inset-x-3 after:-bottom-px after:h-[3px] after:rounded-full after:bg-accent-strong dark:text-white dark:after:bg-accent"
+                    : "font-semibold text-ink-500 hover:text-ink-800 dark:text-ink-400 dark:hover:text-ink-200",
                 )}
               >
                 {tab.label}
@@ -454,8 +454,8 @@ export default function PublicBusinessProfile() {
           </div>
 
           <aside className="space-y-4">
-            <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
-              <h2 className="text-sm font-bold text-slate-950 dark:text-white">Business details</h2>
+            <section className="rounded-2xl border border-ink-200 bg-white p-5 dark:border-ink-800 dark:bg-ink-900">
+              <h2 className="text-sm font-bold text-ink-950 dark:text-white">Business details</h2>
               <dl className="mt-4 space-y-4">
                 <Detail label="Type" value={titleCase(business.businessType)} />
                 <Detail label="Industry" value={business.industry} />
@@ -465,8 +465,8 @@ export default function PublicBusinessProfile() {
             </section>
 
             {business.team?.length > 0 && (
-              <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
-                <h2 className="text-sm font-bold text-slate-950 dark:text-white">Team</h2>
+              <section className="rounded-2xl border border-ink-200 bg-white p-5 dark:border-ink-800 dark:bg-ink-900">
+                <h2 className="text-sm font-bold text-ink-950 dark:text-white">Team</h2>
                 <ul className="mt-4 space-y-3">
                   {business.team.map((member, index) => (
                     <li key={`${member.name}-${index}`} className="group relative flex items-center gap-3">
@@ -475,16 +475,16 @@ export default function PublicBusinessProfile() {
                         {member.handle ? (
                           <Link
                             to={`/founders/${encodeURIComponent(member.handle)}`}
-                            className="block truncate text-sm font-semibold text-slate-900 outline-none after:absolute after:inset-0 group-hover:text-indigo-600 focus-visible:underline dark:text-zinc-100 dark:group-hover:text-indigo-300"
+                            className="block truncate text-sm font-semibold text-ink-900 outline-none after:absolute after:inset-0 group-hover:text-brand-600 focus-visible:underline dark:text-ink-100 dark:group-hover:text-brand-300"
                           >
                             {member.name}
                           </Link>
                         ) : (
-                          <p className="truncate text-sm font-semibold text-slate-900 dark:text-zinc-100">{member.name}</p>
+                          <p className="truncate text-sm font-semibold text-ink-900 dark:text-ink-100">{member.name}</p>
                         )}
-                        {member.title && <p className="truncate text-xs text-slate-500 dark:text-zinc-400">{member.title}</p>}
+                        {member.title && <p className="truncate text-xs text-ink-500 dark:text-ink-400">{member.title}</p>}
                       </div>
-                      {member.handle && <ArrowRight size={14} className="ml-auto shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-indigo-500 dark:text-zinc-600" />}
+                      {member.handle && <ArrowRight size={14} className="ml-auto shrink-0 text-ink-300 transition group-hover:translate-x-0.5 group-hover:text-brand-500 dark:text-ink-600" />}
                     </li>
                   ))}
                 </ul>
@@ -499,37 +499,37 @@ export default function PublicBusinessProfile() {
               >
                 <Presentation size={18} className="shrink-0 text-accent-text dark:text-accent" />
                 <span className="min-w-0 flex-1">
-                  <span className="block text-xs font-bold text-slate-900 dark:text-zinc-100">Read their public pitch</span>
-                  <span className="block truncate text-[11px] text-slate-500 dark:text-zinc-400">{pitch.headline}</span>
+                  <span className="block text-xs font-bold text-ink-900 dark:text-ink-100">Read their public pitch</span>
+                  <span className="block truncate text-[11px] text-ink-500 dark:text-ink-400">{pitch.headline}</span>
                 </span>
-                <ArrowRight size={14} className="shrink-0 text-slate-400" />
+                <ArrowRight size={14} className="shrink-0 text-ink-400" />
               </button>
             )}
 
-            <section className="rounded-2xl border border-indigo-200 bg-indigo-50 p-5 dark:border-indigo-900/50 dark:bg-indigo-950/20">
+            <section className="rounded-2xl border border-brand-200 bg-brand-50 p-5 dark:border-brand-900/50 dark:bg-brand-950/20">
               <div className="flex items-start gap-3">
-                <ShieldCheck size={19} className="mt-0.5 shrink-0 text-indigo-600 dark:text-indigo-400" />
+                <ShieldCheck size={19} className="mt-0.5 shrink-0 text-brand-600 dark:text-brand-400" />
                 <div>
                   {business.isExample ? (
                     <>
-                      <h2 className="text-sm font-bold text-slate-950 dark:text-white">Example profile</h2>
-                      <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-zinc-400">Written by PitchNest to show what a complete business page looks like. Real businesses are listed before examples on Discover.</p>
+                      <h2 className="text-sm font-bold text-ink-950 dark:text-white">Example profile</h2>
+                      <p className="mt-1.5 text-xs leading-relaxed text-ink-600 dark:text-ink-400">Written by PitchNest to show what a complete business page looks like. Real businesses are listed before examples on Discover.</p>
                     </>
                   ) : (
                     <>
-                      <h2 className="text-sm font-bold text-slate-950 dark:text-white">Founder-controlled profile</h2>
-                      <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-zinc-400">This page contains only business information reviewed and published by an authorized workspace member.</p>
+                      <h2 className="text-sm font-bold text-ink-950 dark:text-white">Founder-controlled profile</h2>
+                      <p className="mt-1.5 text-xs leading-relaxed text-ink-600 dark:text-ink-400">This page contains only business information reviewed and published by an authorized workspace member.</p>
                     </>
                   )}
                 </div>
               </div>
             </section>
 
-            <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-50 text-sky-600 dark:bg-sky-950/30 dark:text-sky-300"><Users size={17} /></div>
-              <h2 className="mt-3 text-sm font-bold text-slate-950 dark:text-white">Building something too?</h2>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-500 dark:text-zinc-400">Create a private profile, practice your pitch, and publish when you're ready.</p>
-              <Link to={founder ? "/workspace/businesses?new=1" : "/signup"} className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400">
+            <section className="rounded-2xl border border-ink-200 bg-white p-5 dark:border-ink-800 dark:bg-ink-900">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-950/30 dark:text-brand-300"><Users size={17} /></div>
+              <h2 className="mt-3 text-sm font-bold text-ink-950 dark:text-white">Building something too?</h2>
+              <p className="mt-1.5 text-xs leading-relaxed text-ink-500 dark:text-ink-400">Create a private profile, practice your pitch, and publish when you're ready.</p>
+              <Link to={founder ? "/workspace/businesses?new=1" : "/signup"} className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-brand-600 hover:text-brand-700 dark:text-brand-400">
                 Showcase your business <ArrowRight size={14} />
               </Link>
             </section>
@@ -538,7 +538,7 @@ export default function PublicBusinessProfile() {
               <button
                 type="button"
                 onClick={() => openReport({ entityType: "business", slug: business.slug, label: "this profile" })}
-                className="inline-flex items-center gap-1.5 px-1 text-xs font-semibold text-slate-400 transition hover:text-rose-600"
+                className="inline-flex items-center gap-1.5 px-1 text-xs font-semibold text-ink-400 transition hover:text-clay-600"
               >
                 <Flag size={13} /> Report this profile
               </button>
@@ -564,10 +564,10 @@ export default function PublicBusinessProfile() {
               onReport={() => openReport({ entityType: "pitch", slug: business.slug, label: "this pitch" })}
             />
           ) : (
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center dark:border-zinc-700 dark:bg-zinc-900/70">
-              <Presentation size={24} className="mx-auto text-slate-300" />
-              <p className="mt-3 text-sm font-semibold text-slate-700 dark:text-zinc-200">No public pitch shared</p>
-              <p className="mx-auto mt-1 max-w-md text-xs text-slate-500 dark:text-zinc-400">
+            <div className="rounded-2xl border border-dashed border-ink-300 bg-white p-8 text-center dark:border-ink-700 dark:bg-ink-900/70">
+              <Presentation size={24} className="mx-auto text-ink-300" />
+              <p className="mt-3 text-sm font-semibold text-ink-700 dark:text-ink-200">No public pitch shared</p>
+              <p className="mx-auto mt-1 max-w-md text-xs text-ink-500 dark:text-ink-400">
                 {business.name} hasn't published a pitch. You can still explore the profile, support them, and ask questions.
               </p>
             </div>
@@ -609,10 +609,10 @@ function ProfileSection({
   compact?: boolean;
 }) {
   return (
-    <section className="min-w-0 rounded-2xl border border-slate-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900">
+    <section className="min-w-0 rounded-2xl border border-ink-200 bg-white p-6 dark:border-ink-800 dark:bg-ink-900">
       <p className="eyebrow"><Icon size={14} /> {eyebrow}</p>
-      <h2 className="mt-2.5 text-lg font-extrabold text-slate-950 dark:text-white">{title}</h2>
-      <p className={`mt-2.5 whitespace-pre-wrap break-words text-sm leading-7 ${value ? "text-slate-600 dark:text-zinc-300" : "italic text-slate-400 dark:text-zinc-600"}`}>
+      <h2 className="mt-2.5 text-lg font-extrabold text-ink-950 dark:text-white">{title}</h2>
+      <p className={`mt-2.5 whitespace-pre-wrap break-words text-sm leading-7 ${value ? "text-ink-600 dark:text-ink-300" : "italic text-ink-400 dark:text-ink-600"}`}>
         {value || (compact ? "Not shared yet." : "This business has not shared this part of its story yet.")}
       </p>
     </section>
@@ -621,9 +621,9 @@ function ProfileSection({
 
 function Detail({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3 last:border-0 last:pb-0 dark:border-zinc-800">
-      <dt className="shrink-0 text-xs font-medium text-slate-400">{label}</dt>
-      <dd className="min-w-0 max-w-[68%] break-words text-right text-xs font-bold text-slate-700 dark:text-zinc-200">{value || "Not shared"}</dd>
+    <div className="flex items-start justify-between gap-3 border-b border-ink-100 pb-3 last:border-0 last:pb-0 dark:border-ink-800">
+      <dt className="shrink-0 text-xs font-medium text-ink-400">{label}</dt>
+      <dd className="min-w-0 max-w-[68%] break-words text-right text-xs font-bold text-ink-700 dark:text-ink-200">{value || "Not shared"}</dd>
     </div>
   );
 }

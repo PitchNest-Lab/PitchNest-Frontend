@@ -21,7 +21,7 @@ import { cn } from '../../lib/utils';
 import { UserAvatar } from '../ui/UserAvatar';
 
 const itemClass =
-  'flex cursor-pointer items-center gap-3 rounded-lg px-2.5 py-2 text-sm text-slate-700 outline-none transition-colors data-[highlighted]:bg-indigo-50 data-[highlighted]:text-indigo-700 dark:text-zinc-200 dark:data-[highlighted]:bg-indigo-950/40 dark:data-[highlighted]:text-indigo-200';
+  'flex cursor-pointer items-center gap-3 rounded-lg px-2.5 py-2 text-sm text-ink-700 outline-none transition-colors data-[highlighted]:bg-brand-50 data-[highlighted]:text-brand-700 dark:text-ink-200 dark:data-[highlighted]:bg-brand-950/40 dark:data-[highlighted]:text-brand-200';
 
 /**
  * The account block at the foot of the sidebar: who is signed in and on which
@@ -62,17 +62,17 @@ export function AccountMenu({
         <DropdownMenu.Trigger asChild>
           <button
             type="button"
-            className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-2 py-2 text-left outline-none transition-colors hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-indigo-500/40 data-[state=open]:bg-indigo-50 dark:hover:bg-zinc-800/50 dark:data-[state=open]:bg-indigo-950/40"
+            className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-2 py-2 text-left outline-none transition-colors hover:bg-ink-50 focus-visible:ring-2 focus-visible:ring-brand-500/40 data-[state=open]:bg-brand-50 dark:hover:bg-ink-800/50 dark:data-[state=open]:bg-brand-950/40"
             aria-label={`Account menu for ${name}`}
           >
             <UserAvatar name={name} avatarUrl={avatarUrl} size={34} />
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-sm font-semibold text-slate-900 dark:text-zinc-100">{name}</span>
-              <span className="block truncate text-xs text-slate-500 dark:text-zinc-400">
+              <span className="block truncate text-sm font-semibold text-ink-900 dark:text-ink-100">{name}</span>
+              <span className="block truncate text-xs text-ink-500 dark:text-ink-400">
                 {loaded ? planStatusLine(info) : ' '}
               </span>
             </span>
-            <ChevronsUpDown size={15} className="shrink-0 text-slate-400 dark:text-zinc-500" />
+            <ChevronsUpDown size={15} className="shrink-0 text-ink-400 dark:text-ink-500" />
           </button>
         </DropdownMenu.Trigger>
 
@@ -81,16 +81,16 @@ export function AccountMenu({
             side="top"
             align="start"
             sideOffset={8}
-            className="z-[60] w-[min(var(--radix-dropdown-menu-trigger-width),calc(100vw-1rem))] max-w-[calc(100vw-1rem)] min-w-0 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xl outline-none dark:border-zinc-800 dark:bg-zinc-900"
+            className="z-[60] w-[min(var(--radix-dropdown-menu-trigger-width),calc(100vw-1rem))] max-w-[calc(100vw-1rem)] min-w-0 rounded-2xl border border-ink-200 bg-white p-1.5 shadow-xl outline-none dark:border-ink-800 dark:bg-ink-900"
           >
             <div className="flex items-center gap-2.5 px-2.5 pb-2.5 pt-2">
               <UserAvatar name={name} avatarUrl={avatarUrl} size={36} />
               <div className="min-w-0">
-                <p className="truncate text-sm font-semibold text-slate-900 dark:text-zinc-100">{name}</p>
-                {email && <p className="truncate text-xs text-slate-500 dark:text-zinc-400">{email}</p>}
+                <p className="truncate text-sm font-semibold text-ink-900 dark:text-ink-100">{name}</p>
+                {email && <p className="truncate text-xs text-ink-500 dark:text-ink-400">{email}</p>}
               </div>
             </div>
-            <DropdownMenu.Separator className="my-1 h-px bg-slate-100 dark:bg-zinc-800" />
+            <DropdownMenu.Separator className="my-1 h-px bg-ink-100 dark:bg-ink-800" />
 
             <DropdownMenu.Item className={itemClass} onSelect={() => go(planItem.path)}>
               <planItem.icon size={17} className={cn(!paid && 'text-accent-strong')} />
@@ -103,17 +103,17 @@ export function AccountMenu({
               <Settings size={17} /> Settings
             </DropdownMenu.Item>
 
-            <DropdownMenu.Separator className="my-1 h-px bg-slate-100 dark:bg-zinc-800" />
+            <DropdownMenu.Separator className="my-1 h-px bg-ink-100 dark:bg-ink-800" />
 
             <DropdownMenu.Sub>
-              <DropdownMenu.SubTrigger className={cn(itemClass, 'data-[state=open]:bg-indigo-50 data-[state=open]:text-indigo-700 dark:data-[state=open]:bg-indigo-950/40 dark:data-[state=open]:text-indigo-200')}>
+              <DropdownMenu.SubTrigger className={cn(itemClass, 'data-[state=open]:bg-brand-50 data-[state=open]:text-brand-700 dark:data-[state=open]:bg-brand-950/40 dark:data-[state=open]:text-brand-200')}>
                 <LifeBuoy size={17} /> Help
-                <ChevronRight size={15} className="ml-auto text-slate-400" />
+                <ChevronRight size={15} className="ml-auto text-ink-400" />
               </DropdownMenu.SubTrigger>
               <DropdownMenu.Portal>
                 <DropdownMenu.SubContent
                   sideOffset={6}
-                  className="z-[60] min-w-52 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xl outline-none dark:border-zinc-800 dark:bg-zinc-900"
+                  className="z-[60] min-w-52 rounded-2xl border border-ink-200 bg-white p-1.5 shadow-xl outline-none dark:border-ink-800 dark:bg-ink-900"
                 >
                   <DropdownMenu.Item className={itemClass} onSelect={() => go('/support')}>
                     <MessageCircleQuestion size={17} /> Help & support
