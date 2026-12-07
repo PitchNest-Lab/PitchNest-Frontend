@@ -58,6 +58,38 @@ export function updateStoredUser(user: unknown): void {
   }
 }
 
+// The ticket signup returns to this browser. Verification sends it back so the
+// password typed at signup is kept; without it the server asks the founder to
+// set a password after verifying. Kept in localStorage because the emailed link
+// usually opens in a new tab. Codes and links last 24 hours, so does this.
+const SIGNUP_TICKET_KEY = "pn_signup_ticket";
+const SIGNUP_TICKET_TTL_MS = 24 * 60 * 60 * 1000;
+
+export function rememberSignupTicket(ticket: unknown): void {
+  if (typeof ticket !== "string" || !/^[a-f0-9]{64}$/i.test(ticket)) return;
+  try {
+    localStorage.setItem(SIGNUP_TICKET_KEY, JSON.stringify({ ticket, at: Date.now() }));
+  } catch {
+    // Without storage the founder verifies and then sets a password by email.
+  }
+}
+
+export function getSignupTicket(): string | null {
+  try {
+    const saved = JSON.parse(localStorage.getItem(SIGNUP_TICKET_KEY) || "null");
+    if (!saved || typeof saved.ticket !== "string" || Date.now() - Number(saved.at) > SIGNUP_TICKET_TTL_MS) return null;
+    return saved.ticket;
+  } catch {
+    return null;
+  }
+}
+
+export function forgetSignupTicket(): void {
+  try {
+    localStorage.removeItem(SIGNUP_TICKET_KEY);
+  } catch {}
+}
+
 export function clearAuthSession(): void {
   try {
     localStorage.removeItem(TOKEN_KEY);

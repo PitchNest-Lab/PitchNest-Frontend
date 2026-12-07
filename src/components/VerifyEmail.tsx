@@ -12,7 +12,9 @@ import { AnimatePresence } from "framer-motion";
 import { AuthHeading, AuthShell, authError, authLabel, authLink } from "./auth/AuthShell";
 import { cn } from "../lib/utils";
 import {
+  forgetSignupTicket,
   getAuthToken,
+  getSignupTicket,
   getStoredUser,
   storeAuthSession,
   updateStoredUser,
@@ -126,7 +128,9 @@ export default function VerifyEmailPage() {
   const verifyToken = (token: string, isManual: boolean = false) => {
     setStatus("verifying");
     setErrorMessage("");
-    fetch(`/api/auth/verify-email?token=${token}`)
+    // The signup ticket travels in a header, not the URL, so it stays out of logs.
+    const ticket = getSignupTicket();
+    fetch(`/api/auth/verify-email?token=${token}`, ticket ? { headers: { "X-Signup-Ticket": ticket } } : undefined)
       .then((r) => {
         if (!r.ok) {
           return r.json().then((data) => {
@@ -140,6 +144,7 @@ export default function VerifyEmailPage() {
           // The emailed-link path proves ownership via the high-entropy token,
           // so the server returns a session token on both "verified" and
           // "already verified" — store it and route via the server's redirectTo.
+          forgetSignupTicket();
           storeAuthSession(data.user, data.token, false);
           window.location.replace(afterVerification(data.redirectTo));
         } else if (data.alreadyVerified) {
@@ -181,11 +186,12 @@ export default function VerifyEmailPage() {
     fetch("/api/auth/verify-email-otp", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: cleanEmail, code }),
+      body: JSON.stringify({ email: cleanEmail, code, ticket: getSignupTicket() ?? undefined }),
     })
       .then((r) => r.json().then((data) => ({ ok: r.ok, data })))
       .then(({ ok, data }) => {
         if (ok && data.message === "Email verified successfully" && data.token) {
+          forgetSignupTicket();
           storeAuthSession(data.user, data.token, false);
           window.location.replace(afterVerification(data.redirectTo));
         } else if (ok && data.alreadyVerified) {

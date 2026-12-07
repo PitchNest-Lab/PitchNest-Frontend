@@ -11,6 +11,7 @@ import {
   clearAuthSession,
   getAuthToken,
   getStoredUser,
+  rememberSignupTicket,
   storeAuthSession,
   updateStoredToken,
   updateStoredUser,
@@ -275,6 +276,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const data = await res.json();
     if (!res.ok) throw new Error(data.message || data.error || "Signup failed");
     if (organizationInviteToken) Cookies.remove("organizationInvite");
+    rememberSignupTicket(data?.verificationTicket);
 
     // Signup no longer logs the user in: the backend requires email
     // verification first and returns NO token (requiresVerification: true).
