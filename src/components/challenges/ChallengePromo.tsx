@@ -127,7 +127,7 @@ export function ChallengePromo() {
               className="mx-auto max-h-[62vh] w-full object-contain"
             />
           ) : (
-            <div className="gradient-brand flex flex-col items-center px-6 py-10 text-center text-white">
+            <div className="stage flex flex-col items-center px-6 py-10 text-center text-white">
               <Trophy size={40} className="text-accent" />
               <p className="mt-4 text-2xl font-semibold">{promo.title}</p>
               <p className="mt-1 text-sm font-semibold text-white/80">{promo.tagline}</p>

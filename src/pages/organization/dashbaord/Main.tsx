@@ -855,10 +855,9 @@ const OrganizationDashboard: React.FC = () => {
           className={`
             fixed lg:sticky top-0 left-0 z-50 lg:z-0
             w-64 shrink-0 h-screen
-            border-r border-ink-200/80 dark:border-ink-800/80
-            bg-white/95 dark:bg-ink-950/95 lg:bg-white dark:lg:bg-ink-950
-            backdrop-blur-xl
-            flex flex-col px-4 py-6
+            border-r border-ink-200/80 dark:border-ink-800
+            bg-bg-main dark:bg-ink-950
+            flex flex-col px-3 py-5
             transition-transform duration-300 ease-in-out
             ${isMobileMenuOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}
           `}
@@ -868,11 +867,11 @@ const OrganizationDashboard: React.FC = () => {
             <div className="flex items-center gap-3">
               <LogoMark size="sm" />
               <div className="flex items-center gap-2">
-                <span className="font-display font-semibold text-lg tracking-tight text-ink-900 dark:text-ink-100">
+                <span className="font-display text-base font-semibold tracking-[-0.03em] text-ink-950 dark:text-ink-50">
                   PitchNest
                 </span>
-                <span className="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-brand-50 dark:bg-brand-950/40 text-brand-600 dark:text-brand-400 border border-brand-200/50 dark:border-brand-800/50 font-sans">
-                  Org
+                <span className="rounded-md border border-ink-200 px-1.5 py-0.5 font-sans text-[10px] font-semibold text-ink-600 dark:border-ink-700 dark:text-ink-300">
+                  Organization
                 </span>
               </div>
             </div>
@@ -895,10 +894,11 @@ const OrganizationDashboard: React.FC = () => {
                     setActive(item.key);
                     setIsMobileMenuOpen(false);
                   }}
-                  className={`group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-colors text-left ${
+                  aria-current={isActive ? "page" : undefined}
+                  className={`group flex items-center gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors ${
                     isActive
-                      ? "bg-brand-50 dark:bg-brand-950/30 text-brand-600 dark:text-brand-400 font-semibold"
-                      : "text-ink-500 dark:text-ink-400 hover:bg-ink-50 dark:hover:bg-ink-800/50 hover:text-ink-700 dark:hover:text-ink-200 font-medium"
+                      ? "bg-white font-semibold text-ink-950 shadow-xs ring-1 ring-ink-200/80 dark:bg-ink-900 dark:text-ink-50 dark:ring-ink-800 [&>svg]:text-brand-600 dark:[&>svg]:text-brand-400"
+                      : "font-medium text-ink-600 hover:bg-ink-100/70 hover:text-ink-950 dark:text-ink-400 dark:hover:bg-ink-900/70 dark:hover:text-ink-100"
                   }`}
                 >
                   {item.icon}
@@ -916,7 +916,7 @@ const OrganizationDashboard: React.FC = () => {
               }}
               className={`flex-1 min-w-0 flex items-center gap-3 p-2 rounded-xl text-left transition-colors ${
                 active === "organization"
-                  ? "bg-brand-50 dark:bg-brand-950/40"
+                  ? "bg-white ring-1 ring-ink-200/80 dark:bg-ink-900 dark:ring-ink-800"
                   : "hover:bg-ink-100/70 dark:hover:bg-ink-800/50"
               }`}
             >
@@ -936,7 +936,8 @@ const OrganizationDashboard: React.FC = () => {
                 navigate("/organization-login");
               }}
               title="Sign out"
-              className="p-2.5 rounded-xl text-ink-400 hover:text-clay-600 hover:bg-clay-50 dark:hover:bg-clay-950/30 transition-colors"
+              aria-label="Sign out"
+              className="rounded-lg p-2.5 text-ink-500 transition-colors hover:bg-clay-50 hover:text-clay-700 dark:hover:bg-clay-950/30 dark:hover:text-clay-300"
             >
               <LogOut className="w-4 h-4" />
             </button>

@@ -153,16 +153,16 @@ export const UpgradeProvider: React.FC<{ children: React.ReactNode }> = ({ child
       <Dialog.Root open={open} onOpenChange={setOpen}>
         <Dialog.Portal>
           {/* Above the live room's grading screen (z-100): a free session's end opens this over it. */}
-          <Dialog.Overlay className="fixed inset-0 z-110 bg-black/60 backdrop-blur-sm data-[state=open]:animate-in data-[state=open]:fade-in" />
+          <Dialog.Overlay className="fixed inset-0 z-110 bg-ink-950/60 data-[state=open]:animate-in data-[state=open]:fade-in" />
           <Dialog.Content
             className="fixed left-1/2 top-1/2 z-110 max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border border-ink-200 bg-white p-6 shadow-xl focus:outline-none dark:border-ink-800 dark:bg-ink-900"
             aria-describedby="upgrade-lead"
           >
-            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 dark:bg-brand-500/10">
-              <Sparkles className="text-brand-500" size={24} strokeWidth={1.8} />
+            <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-spot-100 dark:bg-spot-400/10">
+              <Sparkles className="text-spot-700 dark:text-spot-300" size={22} strokeWidth={1.8} aria-hidden="true" />
             </div>
 
-            <Dialog.Title className="mb-2 pr-8 text-xl font-bold tracking-tight text-ink-900 dark:text-ink-100">
+            <Dialog.Title className="mb-2 pr-8 font-display text-xl font-semibold tracking-[-0.02em] text-ink-950 dark:text-ink-50">
               {copy.title}
             </Dialog.Title>
             <Dialog.Description

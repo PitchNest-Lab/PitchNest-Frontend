@@ -334,10 +334,10 @@ const VerdictOverlay = ({
                   )}
                 >
                   {vm.verdict === "invest"
-                    ? "✓ Invest"
+                    ? "Invest"
                     : vm.verdict === "pass"
-                      ? "✗ Pass"
-                      : "◎ Maybe"}
+                      ? "Pass"
+                      : "Maybe"}
                 </span>
               </div>
               <p className="text-ink-300 text-xs leading-relaxed">

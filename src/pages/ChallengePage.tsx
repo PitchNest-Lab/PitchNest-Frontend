@@ -41,7 +41,15 @@ import {
   type PublicChallenge,
 } from "../api/challenges";
 
-const MEDALS = ["🥇", "🥈", "🥉"];
+/** A place badge in brand colours (first place in the spotlight). */
+function PlaceBadge({ place, className = "" }: { place: number; className?: string }) {
+  const tone = place === 1 ? "bg-spot-400 text-ink-950" : place === 2 ? "bg-ink-200 text-ink-800 dark:bg-ink-700 dark:text-ink-100" : "bg-clay-100 text-clay-800 dark:bg-clay-900/50 dark:text-clay-200";
+  return (
+    <span aria-hidden="true" className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-display text-lg font-semibold ${tone} ${className}`}>
+      {place}
+    </span>
+  );
+}
 
 function useCountdown(deadline: string | null) {
   const [now, setNow] = useState(() => Date.now());
@@ -390,7 +398,7 @@ export default function ChallengePage() {
         <div className="mt-3 grid gap-3 sm:grid-cols-3">
           {challenge.prizes.map((prize) => (
             <div key={prize.place} className="rounded-2xl border border-ink-200 bg-white p-4 text-center dark:border-ink-800 dark:bg-ink-900">
-              <p className="text-2xl" aria-hidden="true">{MEDALS[prize.place - 1] ?? "🏅"}</p>
+              <PlaceBadge place={prize.place} className="mx-auto" />
               <p className="mt-1 text-xs font-bold uppercase tracking-wider text-ink-500 dark:text-ink-400">{placeLabel(prize.place)}</p>
               <p className="mt-1 text-2xl font-semibold text-ink-950 dark:text-white">{formatPrize(prize.amount, challenge.prizeCurrency)}</p>
             </div>
@@ -506,7 +514,7 @@ export default function ChallengePage() {
           <ol className="mt-4 space-y-3">
             {challenge.results.map((result) => (
               <li key={result.place} className="flex flex-wrap items-center gap-3 rounded-2xl bg-ink-50 p-4 dark:bg-ink-800/60">
-                <span className="text-2xl" aria-hidden="true">{MEDALS[result.place - 1] ?? "🏅"}</span>
+                <PlaceBadge place={result.place} />
                 <div className="min-w-0 flex-1">
                   <p className="text-xs font-bold uppercase tracking-wider text-ink-500 dark:text-ink-400">{placeLabel(result.place)}</p>
                   <p className="text-base font-semibold text-ink-950 dark:text-white">
