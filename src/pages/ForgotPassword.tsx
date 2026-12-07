@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Mail, ArrowLeft } from 'lucide-react';
+import { ArrowLeft, MailCheck } from 'lucide-react';
+import { AuthHeading, AuthShell, authError, authLabel } from '../components/auth/AuthShell';
 
 export default function ForgotPassword() {
   const location = useLocation();
@@ -29,37 +30,46 @@ export default function ForgotPassword() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-ink-50 dark:bg-ink-950 px-4">
-      <div className="w-full max-w-md bg-white dark:bg-ink-900 rounded-2xl shadow-lg p-8 border border-ink-100 dark:border-ink-800">
-        <Link to={loginPath} className="inline-flex items-center gap-2 text-sm text-ink-500 hover:text-ink-900 dark:hover:text-white mb-6">
-          <ArrowLeft size={14} /> Back to login
-        </Link>
-        <div className="flex items-center gap-3 mb-6">
-          <div className="w-10 h-10 bg-brand-500 rounded-xl flex items-center justify-center">
-            <Mail className="text-white w-5 h-5" />
-          </div>
-          <div>
-            <h1 className="text-xl font-bold text-ink-900 dark:text-white">{organizationAccount ? 'Recover organization access' : 'Forgot password?'}</h1>
-            <p className="text-sm text-ink-500">We'll send a reset link to your email if an account is eligible.</p>
-          </div>
+    <AuthShell panel={organizationAccount ? 'organization' : 'founder'}>
+      <Link to={loginPath} className="mb-8 inline-flex w-fit items-center gap-2 text-sm font-medium text-ink-600 hover:text-ink-950 dark:text-ink-400 dark:hover:text-ink-50">
+        <ArrowLeft size={15} aria-hidden="true" /> Back to sign in
+      </Link>
+      <AuthHeading title={organizationAccount ? 'Recover organization access' : 'Reset your password'}>
+        Enter your email and we’ll send a reset link if an account is eligible.
+      </AuthHeading>
+      {status === 'success' ? (
+        <div role="status" className="flex gap-3 rounded-xl border border-positive-200 bg-positive-50 p-4 text-sm leading-relaxed text-positive-800 dark:border-positive-800 dark:bg-positive-900/20 dark:text-positive-300">
+          <MailCheck size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
+          <span>{message || 'Check your inbox for the reset link.'}</span>
         </div>
-        {status === 'success' ? (
-          <div role="status" className="p-4 bg-positive-50 dark:bg-positive-900/20 border border-positive-200 dark:border-positive-800 rounded-xl text-sm text-positive-700 dark:text-positive-400">{message}</div>
-        ) : (
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <label htmlFor="forgot-password-email" className="sr-only">Email address</label>
-            <input id="forgot-password-email" type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="Your email address"
-              autoComplete="email" aria-invalid={status === 'error'} aria-describedby={status === 'error' ? 'forgot-password-error' : undefined}
-              className="w-full px-4 py-3 bg-ink-50 dark:bg-ink-800 border border-ink-200 dark:border-ink-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:text-white" required />
-            {status === 'error' && <p id="forgot-password-error" role="alert" className="text-sm text-clay-500">{message}</p>}
-            <button type="submit" disabled={status === 'loading'}
-              aria-label={status === 'loading' ? 'Sending reset link' : 'Send reset link'}
-              className="w-full py-3 bg-brand-500 hover:bg-brand-600 text-white rounded-xl font-semibold text-sm transition-colors disabled:opacity-50">
-              {status === 'loading' ? 'Sending...' : 'Send reset link'}
-            </button>
-          </form>
-        )}
-      </div>
-    </div>
+      ) : (
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label htmlFor="forgot-password-email" className={authLabel}>Email</label>
+            <input
+              id="forgot-password-email"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@company.com"
+              autoComplete="email"
+              aria-invalid={status === 'error'}
+              aria-describedby={status === 'error' ? 'forgot-password-error' : undefined}
+              className="input-field py-3"
+              required
+            />
+            {status === 'error' && <p id="forgot-password-error" role="alert" className={authError}>{message}</p>}
+          </div>
+          <button
+            type="submit"
+            disabled={status === 'loading'}
+            aria-label={status === 'loading' ? 'Sending reset link' : 'Send reset link'}
+            className="btn-primary w-full py-3 text-base"
+          >
+            {status === 'loading' ? 'Sending…' : 'Send reset link'}
+          </button>
+        </form>
+      )}
+    </AuthShell>
   );
 }

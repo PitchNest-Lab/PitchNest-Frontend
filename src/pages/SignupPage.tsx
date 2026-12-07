@@ -9,7 +9,7 @@ import {
   RefreshCw,
   CheckCircle,
 } from "lucide-react";
-import { LogoLink } from "../components/Logo";
+import { AuthDivider, AuthHeading, AuthShell, authAlert, authError, authLabel, authLink } from "../components/auth/AuthShell";
 import { motion, AnimatePresence } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -38,27 +38,6 @@ const signupSchema = z
   });
 
 type SignupFormValues = z.infer<typeof signupSchema>;
-
-const SLIDES = [
-  {
-    image:
-      "/assets/heroImage.jpeg",
-    title: "The AI Pitch Deck Evolution",
-    desc: "Join 500+ founders using PitchNest to refine their narratives with real-time AI feedback.",
-  },
-  {
-    image:
-      "/assets/heroImage.jpeg",
-    title: "Nail Your Delivery",
-    desc: "Practice with multimodal AI investors that simulate high-pressure venture capital environments.",
-  },
-  {
-    image:
-      "/assets/heroImage.jpeg",
-    title: "Actionable Insights",
-    desc: "Get deep analytics on your pacing, clarity, and scalability after every single session.",
-  },
-];
 
 // ─── Reusable Email Not Verified Popup ──────────────────────────────────────
 function EmailNotVerifiedPopup({
@@ -182,7 +161,6 @@ export default function SignupPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
   const [serverError, setServerError] = useState("");
-  const [currentSlide, setCurrentSlide] = useState(0);
 
   // Unverified popup state
   const [showUnverifiedPopup, setShowUnverifiedPopup] = useState(false);
@@ -232,14 +210,6 @@ export default function SignupPage() {
     });
     return () => { cancelled = true; };
   }, [authLoading, authFetch, navigate, organizationInvite, user?.accountType, user?.id]);
-
-  useEffect(() => {
-    const timer = setInterval(
-      () => setCurrentSlide((prev) => (prev + 1) % SLIDES.length),
-      4000,
-    );
-    return () => clearInterval(timer);
-  }, []);
 
   const {
     register,
@@ -323,18 +293,11 @@ export default function SignupPage() {
         )}
       </AnimatePresence>
 
-      <div className="min-h-screen bg-bg-main dark:bg-ink-950 flex items-center justify-center p-6 font-sans transition-colors duration-300">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="w-full max-w-250 card rounded-3xl shadow-2xl shadow-ink-200/50 dark:shadow-black/20 overflow-hidden flex flex-col lg:flex-row transition-colors"
-        >
-          <div className="flex-1 p-8 md:p-12">
-            <LogoLink showText size="md" className="mb-10" />
-
-            <h2 className="text-4xl font-semibold text-ink-900 dark:text-ink-100 mb-8 tracking-tight">
-              Join PitchNest
-            </h2>
+      <AuthShell>
+            <AuthHeading title="Create your account">
+              Already on PitchNest?{" "}
+              <Link to="/login" className={authLink}>Sign in</Link>
+            </AuthHeading>
 
             <div className="space-y-4">
               {organizationInvite && (
@@ -347,14 +310,14 @@ export default function SignupPage() {
                 </div>
               )}
               {serverError && (
-                <div id="signup-server-error" role="alert" className="p-3.5 bg-clay-50 dark:bg-clay-950/30 border border-clay-200 dark:border-clay-900/50 text-clay-600 dark:text-clay-400 rounded-xl text-sm font-semibold flex items-center justify-between gap-3">
+                <div id="signup-server-error" role="alert" className={cn(authAlert, "flex items-center justify-between gap-3")}>
                   <span>{serverError}</span>
                   {(serverError.toLowerCase().includes("log in") || serverError.toLowerCase().includes("already exists")) && (
                     <Link
                       to="/login"
-                      className="px-3 py-1.5 bg-clay-600 text-white rounded-lg text-xs font-bold hover:bg-clay-700 transition-colors shrink-0"
+                      className="shrink-0 rounded-lg bg-clay-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-clay-700"
                     >
-                      Log in →
+                      Sign in
                     </Link>
                   )}
                 </div>
@@ -388,18 +351,11 @@ export default function SignupPage() {
               />
             </div>
 
-            <div className="relative my-6">
-              <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-ink-200 dark:border-ink-800"></div>
-              </div>
-              <div className="relative flex justify-center text-sm text-ink-500 dark:text-ink-500">
-                <span className="bg-white dark:bg-ink-900 px-4">or</span>
-              </div>
-            </div>
+            <AuthDivider />
 
             <form className="space-y-4" onSubmit={handleSubmit(onSubmit)}>
-              <div className="space-y-1.5">
-                <label htmlFor="signup-name" className="sr-only">Full name</label>
+              <div>
+                <label htmlFor="signup-name" className={authLabel}>Full name</label>
                 <input
                   {...register("name")}
                   id="signup-name"
@@ -407,23 +363,17 @@ export default function SignupPage() {
                   autoComplete="name"
                   aria-invalid={Boolean(errors.name)}
                   aria-describedby={errors.name ? "signup-name-error" : serverError ? "signup-server-error" : undefined}
-                  placeholder="Name"
-                  className={cn(
-                    "w-full px-4 py-3.5 bg-white dark:bg-ink-900 border rounded-lg focus:outline-none focus:ring-2 transition-all dark:text-ink-100 placeholder:text-ink-500 dark:placeholder:text-ink-500",
-                    errors.name
-                      ? "border-clay-500 focus:ring-clay-500/20"
-                      : "border-ink-400 dark:border-ink-600 focus:border-brand-500 focus:ring-brand-500/20",
-                  )}
+                  className="input-field py-3"
                 />
                 {errors.name && (
-                  <p id="signup-name-error" role="alert" className="text-xs font-bold text-clay-500">
+                  <p id="signup-name-error" role="alert" className={authError}>
                     {errors.name.message}
                   </p>
                 )}
               </div>
 
-              <div className="space-y-1.5">
-                <label htmlFor="signup-email" className="sr-only">Email address</label>
+              <div>
+                <label htmlFor="signup-email" className={authLabel}>Email</label>
                 <input
                   {...register("email")}
                   id="signup-email"
@@ -431,212 +381,116 @@ export default function SignupPage() {
                   autoComplete="email"
                   aria-invalid={Boolean(errors.email)}
                   aria-describedby={errors.email ? "signup-email-error" : serverError ? "signup-server-error" : undefined}
-                  placeholder="Email"
-                  className={cn(
-                    "w-full px-4 py-3.5 bg-white dark:bg-ink-900 border rounded-lg focus:outline-none focus:ring-2 transition-all dark:text-ink-100 placeholder:text-ink-500 dark:placeholder:text-ink-500",
-                    errors.email
-                      ? "border-clay-500 focus:ring-clay-500/20"
-                      : "border-ink-400 dark:border-ink-600 focus:border-brand-500 focus:ring-brand-500/20",
-                  )}
+                  placeholder="you@company.com"
+                  className="input-field py-3"
                 />
                 {errors.email && (
-                  <p id="signup-email-error" role="alert" className="text-xs font-bold text-clay-500">
+                  <p id="signup-email-error" role="alert" className={authError}>
                     {errors.email.message}
                   </p>
                 )}
               </div>
 
-              <div className="space-y-1.5">
-                <label htmlFor="signup-password" className="sr-only">Create password</label>
-                <div className="relative">
-                  <input
-                    {...register("password")}
-                    id="signup-password"
-                    type={showPassword ? "text" : "password"}
-                    autoComplete="new-password"
-                    aria-invalid={Boolean(errors.password)}
-                    aria-describedby={errors.password ? "signup-password-error" : undefined}
-                    placeholder="Create password"
-                    className={cn(
-                      "w-full pl-4 pr-12 py-3.5 bg-white dark:bg-ink-900 border rounded-lg focus:outline-none focus:ring-2 transition-all dark:text-ink-100 placeholder:text-ink-500 dark:placeholder:text-ink-500",
-                      errors.password
-                        ? "border-clay-500 focus:ring-clay-500/20"
-                        : "border-ink-400 dark:border-ink-600 focus:border-brand-500 focus:ring-brand-500/20",
-                    )}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    aria-label={showPassword ? "Hide password" : "Show password"}
-                    aria-pressed={showPassword}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-ink-400 hover:text-ink-600 outline-none"
-                  >
-                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-                  </button>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="signup-password" className={authLabel}>Password</label>
+                  <div className="relative">
+                    <input
+                      {...register("password")}
+                      id="signup-password"
+                      type={showPassword ? "text" : "password"}
+                      autoComplete="new-password"
+                      aria-invalid={Boolean(errors.password)}
+                      aria-describedby={errors.password ? "signup-password-error" : undefined}
+                      className="input-field py-3 pr-12"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(!showPassword)}
+                      aria-label={showPassword ? "Hide password" : "Show password"}
+                      aria-pressed={showPassword}
+                      className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-ink-500 transition-colors hover:text-ink-800 dark:hover:text-ink-200"
+                    >
+                      {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                    </button>
+                  </div>
+                  {errors.password && (
+                    <p id="signup-password-error" role="alert" className={authError}>
+                      {errors.password.message}
+                    </p>
+                  )}
                 </div>
-                {errors.password && (
-                  <p id="signup-password-error" role="alert" className="text-xs font-bold text-clay-500">
-                    {errors.password.message}
-                  </p>
-                )}
+
+                <div>
+                  <label htmlFor="signup-confirm-password" className={authLabel}>Confirm password</label>
+                  <div className="relative">
+                    <input
+                      {...register("confirmPassword")}
+                      id="signup-confirm-password"
+                      type={showConfirmPassword ? "text" : "password"}
+                      autoComplete="new-password"
+                      aria-invalid={Boolean(errors.confirmPassword)}
+                      aria-describedby={errors.confirmPassword ? "signup-confirm-password-error" : undefined}
+                      className="input-field py-3 pr-12"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                      aria-label={showConfirmPassword ? "Hide confirmed password" : "Show confirmed password"}
+                      aria-pressed={showConfirmPassword}
+                      className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-ink-500 transition-colors hover:text-ink-800 dark:hover:text-ink-200"
+                    >
+                      {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                    </button>
+                  </div>
+                  {errors.confirmPassword && (
+                    <p id="signup-confirm-password-error" role="alert" className={authError}>
+                      {errors.confirmPassword.message}
+                    </p>
+                  )}
+                </div>
               </div>
 
-              <div className="space-y-1.5">
-                <label htmlFor="signup-confirm-password" className="sr-only">Confirm password</label>
-                <div className="relative">
-                  <input
-                    {...register("confirmPassword")}
-                    id="signup-confirm-password"
-                    type={showConfirmPassword ? "text" : "password"}
-                    autoComplete="new-password"
-                    aria-invalid={Boolean(errors.confirmPassword)}
-                    aria-describedby={errors.confirmPassword ? "signup-confirm-password-error" : undefined}
-                    placeholder="Confirm password"
-                    className={cn(
-                      "w-full pl-4 pr-12 py-3.5 bg-white dark:bg-ink-900 border rounded-lg focus:outline-none focus:ring-2 transition-all dark:text-ink-100 placeholder:text-ink-500 dark:placeholder:text-ink-500",
-                      errors.confirmPassword
-                        ? "border-clay-500 focus:ring-clay-500/20"
-                        : "border-ink-400 dark:border-ink-600 focus:border-brand-500 focus:ring-brand-500/20",
-                    )}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                    aria-label={showConfirmPassword ? "Hide confirmed password" : "Show confirmed password"}
-                    aria-pressed={showConfirmPassword}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-ink-400 hover:text-ink-600 outline-none"
-                  >
-                    {showConfirmPassword ? (
-                      <EyeOff size={18} />
-                    ) : (
-                      <Eye size={18} />
-                    )}
-                  </button>
-                </div>
-                {errors.confirmPassword && (
-                  <p id="signup-confirm-password-error" role="alert" className="text-xs font-bold text-clay-500">
-                    {errors.confirmPassword.message}
-                  </p>
-                )}
-              </div>
-
-              <div className="space-y-1.5">
-                <label htmlFor="signup-role" className="text-xs font-bold text-ink-700 dark:text-ink-300">
-                  I am a...
-                </label>
+              <div>
+                <label htmlFor="signup-role" className={authLabel}>I am a…</label>
                 <div className="relative">
                   <select
                     {...register("role")}
                     id="signup-role"
-                    className="w-full pl-4 pr-10 py-3.5 bg-white dark:bg-ink-900 border border-ink-400 dark:border-ink-600 rounded-lg focus:outline-none focus:ring-2 focus:border-brand-500 focus:ring-brand-500/20 transition-all appearance-none cursor-pointer dark:text-ink-100"
+                    className="input-field cursor-pointer appearance-none py-3 pr-10"
                   >
                     <option value="Founder">Founder</option>
                     <option value="Investor">Investor</option>
                     <option value="Advisor">Advisor</option>
                   </select>
                   <ChevronDown
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-ink-400 pointer-events-none"
+                    className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-ink-500"
                     size={16}
+                    aria-hidden="true"
                   />
                 </div>
               </div>
-
-              <p className="text-xs text-ink-500 dark:text-ink-500 leading-relaxed pt-2">
-                By clicking Sign up or Sign up with Google, you agree to
-                PitchNest's{" "}
-                <Link
-                  to="/terms"
-                  className="text-brand-600 dark:text-brand-400 font-semibold hover:underline"
-                >
-                  Terms of Service
-                </Link>{" "}
-                and{" "}
-                <Link
-                  to="/privacy"
-                  className="text-brand-600 dark:text-brand-400 font-semibold hover:underline"
-                >
-                  Privacy Policy
-                </Link>
-                .
-              </p>
 
               <button
                 type="submit"
                 disabled={isSubmitting}
                 aria-label={isSubmitting ? "Creating account" : "Sign up"}
-                className="w-full py-3.5 rounded-full bg-brand-600 hover:bg-brand-700 text-white text-base font-semibold flex items-center justify-center transition-colors disabled:opacity-50"
+                className="btn-primary w-full py-3 text-base"
               >
                 {isSubmitting ? (
                   <><Loader2 className="animate-spin" size={18} aria-hidden="true" /><span className="sr-only">Creating account</span></>
                 ) : (
-                  "Sign up"
+                  "Create account"
                 )}
               </button>
             </form>
 
-            <p className="text-center mt-6 text-sm text-ink-500 dark:text-ink-500">
-              Already on PitchNest?{" "}
-              <Link
-                to="/login"
-                className="text-brand-600 dark:text-brand-400 font-semibold hover:underline"
-              >
-                Sign in
-              </Link>
+            <p className="mt-6 text-xs leading-relaxed text-ink-500">
+              By signing up, including with Google, you agree to PitchNest's{" "}
+              <Link to="/terms" className={authLink}>Terms of Service</Link> and{" "}
+              <Link to="/privacy" className={authLink}>Privacy Policy</Link>.
             </p>
-          </div>
-
-          {/* Right Side Carousel */}
-          <div className="hidden lg:flex flex-1 bg-brand-50 dark:bg-ink-800 flex-col items-center justify-center p-12 relative overflow-hidden">
-            <div className="relative z-10 w-full max-w-sm">
-              <div className="rounded-4xl overflow-hidden shadow-2xl border-8 border-white dark:border-ink-900 mb-8 relative aspect-4/5 bg-ink-100">
-                <div
-                  className="flex w-full h-full transition-transform duration-700 ease-in-out"
-                  style={{ transform: `translateX(-${currentSlide * 100}%)` }}
-                >
-                  {SLIDES.map((slide, i) => (
-                    <div key={i} className="min-w-full h-full shrink-0">
-                      <img
-                        src={slide.image}
-                        alt={slide.title}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="h-24 text-center">
-                <h3 className="text-xl font-bold text-ink-900 dark:text-ink-100 mb-2 transition-all duration-300">
-                  {SLIDES[currentSlide].title}
-                </h3>
-                <p className="text-ink-500 dark:text-ink-400 text-sm leading-relaxed transition-all duration-300">
-                  {SLIDES[currentSlide].desc}
-                </p>
-              </div>
-
-              <div className="mt-4 flex justify-center gap-2">
-                {SLIDES.map((_, i) => (
-                  <button
-                    key={i}
-                    type="button"
-                    onClick={() => setCurrentSlide(i)}
-                    aria-label={`Show feature ${i + 1}: ${SLIDES[i].title}`}
-                    aria-current={i === currentSlide ? "true" : undefined}
-                    className={cn(
-                      "h-2 rounded-full transition-all duration-300 outline-none",
-                      i === currentSlide
-                        ? "w-8 bg-brand-500"
-                        : "w-2 bg-brand-200 dark:bg-ink-700 hover:bg-brand-300",
-                    )}
-                  />
-                ))}
-              </div>
-            </div>
-            <div className="absolute top-0 right-0 w-64 h-64 bg-brand-500/10 rounded-full blur-3xl -mr-32 -mt-32 pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-64 h-64 bg-brand-500/10 rounded-full blur-3xl -ml-32 -mb-32 pointer-events-none" />
-          </div>
-        </motion.div>
-      </div>
+      </AuthShell>
     </>
   );
 }

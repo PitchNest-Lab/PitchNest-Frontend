@@ -2,6 +2,8 @@ import React, { useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Building2, Loader2, LockKeyhole } from "lucide-react";
 import { useAuth } from "../../../contexts/AuthContext";
+import { AuthHeading, AuthShell, authAlert, authError, authLabel, authLink } from "../../../components/auth/AuthShell";
+import { cn } from "../../../lib/utils";
 
 type InviteInfo = { email: string; role: string; organizationName: string };
 
@@ -63,48 +65,44 @@ export default function OrganizationInvite() {
   };
 
   return (
-    <main className="min-h-screen bg-ink-50 dark:bg-ink-950 flex items-center justify-center px-4 py-10">
-      <section className="w-full max-w-md rounded-3xl border border-ink-200 dark:border-white/10 bg-white dark:bg-ink-900 p-8 shadow-xl">
-        <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-600 text-white">
-          <Building2 aria-hidden="true" />
-        </div>
+    <AuthShell panel="organization">
         {loading ? (
-          <div className="flex items-center gap-3 text-ink-500"><Loader2 className="animate-spin" size={18} /> Loading invitation…</div>
+          <div role="status" className="flex items-center gap-3 text-ink-600 dark:text-ink-400"><Loader2 className="animate-spin" size={18} aria-hidden="true" /> Loading invitation…</div>
         ) : invite ? (
           <>
-            <p className="text-xs font-bold uppercase tracking-widest text-brand-600">Organization invitation</p>
-            <h1 className="mt-2 text-2xl font-bold text-ink-900 dark:text-white">Join {invite.organizationName}</h1>
-            <p className="mt-2 text-sm text-ink-500">Set up your individual {invite.role} account. This invitation is for <strong>{invite.email}</strong>.</p>
-            <form onSubmit={submit} className="mt-7 space-y-4">
-              <label className="block text-sm font-medium text-ink-700 dark:text-ink-200">
-                Your name
-                <input value={name} onChange={(event) => setName(event.target.value)} minLength={2} maxLength={120} required autoComplete="name" className="mt-1 w-full rounded-xl border border-ink-200 dark:border-white/10 bg-ink-50 dark:bg-ink-800 px-4 py-3" />
+            <p className="eyebrow mb-3"><Building2 size={14} aria-hidden="true" /> Organization invitation</p>
+            <AuthHeading title={`Join ${invite.organizationName}`}>
+              Set up your individual {invite.role} account. This invitation is for <strong className="font-semibold text-ink-900 dark:text-ink-100">{invite.email}</strong>.
+            </AuthHeading>
+            <form onSubmit={submit} className="space-y-4">
+              <label className="block">
+                <span className={authLabel}>Your name</span>
+                <input value={name} onChange={(event) => setName(event.target.value)} minLength={2} maxLength={120} required autoComplete="name" className="input-field py-3" />
               </label>
-              <label className="block text-sm font-medium text-ink-700 dark:text-ink-200">
-                Password
-                <span className="relative mt-1 block">
-                  <LockKeyhole size={16} className="absolute left-3 top-3.5 text-ink-400" />
-                  <input type="password" value={password} onChange={(event) => setPassword(event.target.value)} minLength={10} maxLength={72} required autoComplete="new-password" className="w-full rounded-xl border border-ink-200 dark:border-white/10 bg-ink-50 dark:bg-ink-800 py-3 pl-10 pr-4" />
+              <label className="block">
+                <span className={authLabel}>Password</span>
+                <span className="relative block">
+                  <LockKeyhole size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-400" aria-hidden="true" />
+                  <input type="password" value={password} onChange={(event) => setPassword(event.target.value)} minLength={10} maxLength={72} required autoComplete="new-password" className="input-field py-3 pl-10" />
                 </span>
               </label>
-              <label className="block text-sm font-medium text-ink-700 dark:text-ink-200">
-                Confirm password
-                <input type="password" value={confirm} onChange={(event) => setConfirm(event.target.value)} minLength={10} maxLength={72} required autoComplete="new-password" className="mt-1 w-full rounded-xl border border-ink-200 dark:border-white/10 bg-ink-50 dark:bg-ink-800 px-4 py-3" />
+              <label className="block">
+                <span className={authLabel}>Confirm password</span>
+                <input type="password" value={confirm} onChange={(event) => setConfirm(event.target.value)} minLength={10} maxLength={72} required autoComplete="new-password" className="input-field py-3" />
               </label>
-              {error && <p role="alert" className="text-sm text-clay-600">{error}</p>}
-              <button disabled={submitting} className="w-full rounded-xl bg-brand-600 px-4 py-3 font-semibold text-white disabled:opacity-60">
+              {error && <p role="alert" className={authError}>{error}</p>}
+              <button disabled={submitting} className="btn-primary w-full py-3 text-base">
                 {submitting ? "Setting up account…" : "Accept invitation"}
               </button>
             </form>
           </>
         ) : (
           <>
-            <h1 className="text-2xl font-bold text-ink-900 dark:text-white">Invitation unavailable</h1>
-            <p role="alert" className="mt-3 text-sm text-clay-600">{error}</p>
-            <Link to="/organization-login" className="mt-6 inline-block text-sm font-semibold text-brand-600">Go to organization sign in</Link>
+            <AuthHeading title="Invitation unavailable" />
+            <p role="alert" className={authAlert}>{error}</p>
+            <Link to="/organization-login" className={cn(authLink, "mt-6 inline-block text-sm")}>Go to organization sign in</Link>
           </>
         )}
-      </section>
-    </main>
+    </AuthShell>
   );
 }

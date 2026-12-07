@@ -84,7 +84,8 @@ export function GoogleSignInButton({
           theme: "outline",
           size: "large",
           text,
-          shape: "pill",
+          // Rectangular matches the form fields' corners (design system).
+          shape: "rectangular",
           logo_alignment: "center",
           width,
         });
@@ -110,7 +111,7 @@ export function GoogleSignInButton({
         type="button"
         disabled
         title="Google sign-in is not configured"
-        className="w-full py-4 bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-800 text-ink-400 dark:text-ink-600 font-bold rounded-full flex items-center justify-center gap-3 opacity-60 cursor-not-allowed"
+        className="flex w-full cursor-not-allowed items-center justify-center gap-3 rounded-xl border border-ink-200 bg-white py-3 text-sm font-semibold text-ink-500 opacity-70 dark:border-ink-800 dark:bg-ink-900"
       >
         <img
           src="/google-g.svg"

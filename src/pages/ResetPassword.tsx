@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Lock, Eye, EyeOff } from 'lucide-react';
+import { CheckCircle2, Eye, EyeOff } from 'lucide-react';
+import { AuthHeading, AuthShell, authError, authLabel, authLink } from '../components/auth/AuthShell';
 
 export default function ResetPassword() {
   const navigate = useNavigate();
@@ -38,54 +39,80 @@ export default function ResetPassword() {
     }
   };
 
+  const panel = organizationAccount ? 'organization' : 'founder';
+
   if (!token) return (
-    <div className="min-h-screen flex items-center justify-center">
-      <p className="text-ink-500">Invalid reset link. <Link to={forgotPath} className="text-brand-500 underline">Request a new one.</Link></p>
-    </div>
+    <AuthShell panel={panel}>
+      <AuthHeading title="This reset link isn’t valid">
+        It may have expired or already been used. <Link to={forgotPath} className={authLink}>Request a new one</Link>.
+      </AuthHeading>
+    </AuthShell>
   );
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-ink-50 dark:bg-ink-950 px-4">
-      <div className="w-full max-w-md bg-white dark:bg-ink-900 rounded-2xl shadow-lg p-8 border border-ink-100 dark:border-ink-800">
-        <div className="flex items-center gap-3 mb-6">
-          <div className="w-10 h-10 bg-brand-500 rounded-xl flex items-center justify-center">
-            <Lock className="text-white w-5 h-5" />
-          </div>
-          <div>
-            <h1 className="text-xl font-bold text-ink-900 dark:text-white">Set new password</h1>
-            <p className="text-sm text-ink-500">Choose a password between 10 and 72 characters.</p>
-          </div>
+    <AuthShell panel={panel}>
+      <AuthHeading title="Set a new password">Choose a password between 10 and 72 characters.</AuthHeading>
+      {status === 'success' ? (
+        <div role="status" className="flex gap-3 rounded-xl border border-positive-200 bg-positive-50 p-4 text-sm text-positive-800 dark:border-positive-800 dark:bg-positive-900/20 dark:text-positive-300">
+          <CheckCircle2 size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
+          Password updated. Taking you to sign in…
         </div>
-        {status === 'success' ? (
-          <div role="status" className="p-4 bg-positive-50 dark:bg-positive-900/20 border border-positive-200 dark:border-positive-800 rounded-xl text-sm text-positive-700 dark:text-positive-400">
-            Password updated! Redirecting to login...
-          </div>
-        ) : (
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <label htmlFor="new-password" className="sr-only">New password</label>
+      ) : (
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label htmlFor="new-password" className={authLabel}>New password</label>
             <div className="relative">
-              <input id="new-password" type={show ? 'text' : 'password'} value={password} onChange={e => setPassword(e.target.value)}
-                placeholder="New password" minLength={10} maxLength={72}
-                autoComplete="new-password" aria-invalid={status === 'error'} aria-describedby={status === 'error' ? 'reset-password-error' : undefined}
-                className="w-full px-4 py-3 bg-ink-50 dark:bg-ink-800 border border-ink-200 dark:border-ink-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:text-white pr-10" required />
-              <button type="button" onClick={() => setShow(s => !s)} aria-label={show ? 'Hide passwords' : 'Show passwords'} aria-pressed={show} className="absolute right-3 top-3 text-ink-400">
-                {show ? <EyeOff size={16} /> : <Eye size={16} />}
+              <input
+                id="new-password"
+                type={show ? 'text' : 'password'}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                minLength={10}
+                maxLength={72}
+                autoComplete="new-password"
+                aria-invalid={status === 'error'}
+                aria-describedby={status === 'error' ? 'reset-password-error' : undefined}
+                className="input-field py-3 pr-12"
+                required
+              />
+              <button
+                type="button"
+                onClick={() => setShow((s) => !s)}
+                aria-label={show ? 'Hide passwords' : 'Show passwords'}
+                aria-pressed={show}
+                className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-ink-500 hover:text-ink-800 dark:hover:text-ink-200"
+              >
+                {show ? <EyeOff size={18} /> : <Eye size={18} />}
               </button>
             </div>
-            <label htmlFor="confirm-new-password" className="sr-only">Confirm new password</label>
-            <input id="confirm-new-password" type={show ? 'text' : 'password'} value={confirm} onChange={e => setConfirm(e.target.value)}
-              placeholder="Confirm new password" minLength={10} maxLength={72}
-              autoComplete="new-password" aria-invalid={status === 'error'} aria-describedby={status === 'error' ? 'reset-password-error' : undefined}
-              className="w-full px-4 py-3 bg-ink-50 dark:bg-ink-800 border border-ink-200 dark:border-ink-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:text-white" required />
-            {status === 'error' && <p id="reset-password-error" role="alert" className="text-sm text-clay-500">{message}</p>}
-            <button type="submit" disabled={status === 'loading'}
-              aria-label={status === 'loading' ? 'Updating password' : 'Update password'}
-              className="w-full py-3 bg-brand-500 hover:bg-brand-600 text-white rounded-xl font-semibold text-sm transition-colors disabled:opacity-50">
-              {status === 'loading' ? 'Updating...' : 'Update password'}
-            </button>
-          </form>
-        )}
-      </div>
-    </div>
+          </div>
+          <div>
+            <label htmlFor="confirm-new-password" className={authLabel}>Confirm new password</label>
+            <input
+              id="confirm-new-password"
+              type={show ? 'text' : 'password'}
+              value={confirm}
+              onChange={(e) => setConfirm(e.target.value)}
+              minLength={10}
+              maxLength={72}
+              autoComplete="new-password"
+              aria-invalid={status === 'error'}
+              aria-describedby={status === 'error' ? 'reset-password-error' : undefined}
+              className="input-field py-3"
+              required
+            />
+            {status === 'error' && <p id="reset-password-error" role="alert" className={authError}>{message}</p>}
+          </div>
+          <button
+            type="submit"
+            disabled={status === 'loading'}
+            aria-label={status === 'loading' ? 'Updating password' : 'Update password'}
+            className="btn-primary w-full py-3 text-base"
+          >
+            {status === 'loading' ? 'Updating…' : 'Update password'}
+          </button>
+        </form>
+      )}
+    </AuthShell>
   );
 }

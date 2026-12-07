@@ -1,231 +1,53 @@
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
-  Play,
-  BarChart3,
-  Target,
-  Sparkles,
+  ArrowRight,
   ChevronRight,
-  Clock,
-  CheckCircle2,
-  AlertCircle,
+  Play,
+  RotateCcw,
   Trash2,
   Loader2,
+  Users,
+  Target,
+  User,
+  FileText,
+  Mic,
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { cn } from "../lib/utils";
 import { Skeleton } from "../components/Skeleton";
 import { useAuth } from "../contexts/AuthContext";
-import { LogoMark } from "../components/Logo";
 import { FirstTimeTour } from "../components/FirstTimeTour";
 import { TrialEndedNotice } from "../components/TrialEndedNotice";
-import { getSessionMode, MODE_LABELS } from "../lib/sessionMode";
+import { getSessionMode, MODE_BADGE_CLASSES, MODE_LABELS, type SessionMode } from "../lib/sessionMode";
 import { legacyOverall } from "../lib/sessionScores";
-import { sessionVersionOf, v2Headline } from "../lib/sessionComparisons";
+import { comparableScoreDeltas, sessionVersionOf, v2Headline } from "../lib/sessionComparisons";
+import { buildRepitchState } from "../lib/repitch";
+import { ArcField, ScoreArc } from "../components/brand/Arcs";
 
 const DASHBOARD_TOUR_STEPS = [
   {
-    title: "Welcome to PitchNest 👋",
-    body: "This is your home base. Quick 30-second tour of where everything lives — you can skip any time.",
+    title: "Welcome to PitchNest",
+    body: "This is your home base. A 30-second tour of where everything lives; you can skip any time.",
   },
   {
-    title: "Start a pitch here",
-    body: "Click this to set up a session and pitch live to the AI panel — Panel, Coach, or Solo practice modes.",
+    title: "Start a rehearsal here",
+    body: "Set up a session and pitch live to the AI investors, in Panel, Coach or Solo mode.",
     target: '[data-tour="dashboard-start"]',
   },
   {
-    title: "Track your progress",
-    body: "Your scores roll up here — average, best, and total pitches — so you can see yourself improving over time.",
+    title: "Your practice at a glance",
+    body: "How often you've rehearsed and your latest result, so you can see yourself improving.",
     target: '[data-tour="dashboard-stats"]',
   },
   {
     title: "Revisit past pitches",
-    body: "Every session lands here with its score. Open one to read the full report or replay the conversation.",
+    body: "Every session lands here. Open one to read the full report or replay the conversation.",
     target: '[data-tour="dashboard-recent"]',
   },
 ];
 
-// --- Components ---
-const RecentPitchItem = ({
-  id,
-  name,
-  date,
-  modeLabel,
-  score,
-  assessmentVersion,
-  ppScore,
-  irScore,
-  status,
-  attemptsUsed,
-  maxAttempts,
-  attemptsExhausted,
-  isSelected,
-  onSelectToggle,
-}: {
-  id: number;
-  name: string;
-  date: string;
-  modeLabel: string;
-  score: number;
-  assessmentVersion: "v1" | "v2" | "none";
-  ppScore: number | null;
-  irScore: number | null;
-  status: string;
-  /** Server-attached attempt state — same numbers the session-start gate uses. */
-  attemptsUsed: number;
-  maxAttempts: number;
-  attemptsExhausted: boolean;
-  isSelected: boolean;
-  onSelectToggle: (id: number) => void;
-  key?: React.Key;
-}) => {
-  const isIncomplete = assessmentVersion === "v1" && score === 0;
-
-  return (
-    <div className="flex items-center gap-3 p-4 card-hover group">
-      {/* Checkbox */}
-      <input
-        type="checkbox"
-        checked={isSelected}
-        onChange={() => onSelectToggle(id)}
-        className="w-4 h-4 rounded border-ink-300 dark:border-ink-700 text-brand-500 focus:ring-brand-500/25 cursor-pointer accent-brand-500 shrink-0"
-      />
-
-      {/* Play icon */}
-      <Link
-        to={`/report?session=${id}`}
-        className="w-10 h-10 shrink-0 bg-ink-50 dark:bg-ink-800 rounded-xl flex items-center justify-center text-ink-400 dark:text-ink-500 group-hover:bg-brand-50 dark:group-hover:bg-brand-900/20 group-hover:text-brand-500 transition-colors"
-      >
-        <Play size={18} fill="currentColor" />
-      </Link>
-
-      {/* Name + date — grows to fill space */}
-      <div className="flex-1 min-w-0">
-        <p className="text-sm font-bold text-ink-900 dark:text-ink-100 truncate">
-          {name}
-        </p>
-        {/* Req 13: attempt status visible at a glance on the dashboard too. */}
-        <p className="text-[10px] text-ink-400 dark:text-ink-500 font-medium">
-          {date} · {modeLabel} · {assessmentVersion === "v2" ? "Evaluation V2" : assessmentVersion === "v1" ? "Evaluation V1" : "Unscored"} · {attemptsUsed} of {maxAttempts} attempts used
-        </p>
-      </div>
-
-      {/* Score bar — hidden on smallest screens */}
-      <div className="hidden sm:flex flex-col items-end shrink-0">
-        {assessmentVersion === "v2" ? (
-          <div className="text-[10px] text-ink-500 dark:text-ink-400 text-right leading-5 whitespace-nowrap">
-            <div>PP <strong className="text-ink-800 dark:text-ink-200">{ppScore ?? "—"}</strong></div>
-            <div>IR <strong className="text-ink-800 dark:text-ink-200">{irScore ?? "—"}</strong></div>
-          </div>
-        ) : isIncomplete ? (
-          <div className="flex items-center gap-1.5 text-ink-400">
-            <AlertCircle size={14} />
-            <span className="text-[10px] font-bold uppercase tracking-widest">
-              N/A
-            </span>
-          </div>
-        ) : (
-          <div className="flex items-center gap-2">
-            <div className="w-14 h-1.5 bg-ink-100 dark:bg-ink-800 rounded-full overflow-hidden">
-              <div
-                className={cn(
-                  "h-full transition-all duration-1000",
-                  score >= 80
-                    ? "bg-positive-500"
-                    : score >= 60
-                      ? "bg-brand-500"
-                      : "bg-spot-500",
-                )}
-                style={{ width: `${score}%` }}
-              />
-            </div>
-            <span className="text-xs font-bold text-ink-700 dark:text-ink-300">
-              {score}
-            </span>
-          </div>
-        )}
-      </div>
-
-      {/*
-        Req 16: unavailability is obvious before clicking in. An exhausted pitch
-        swaps its status badge for the "Replay Report" affordance — the pitch is
-        read/replay/report-only now, so that is its real status.
-      */}
-      {attemptsExhausted ? (
-        <Link
-          to={`/replay?session=${id}`}
-          className="shrink-0 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-spot-50 dark:bg-spot-900/20 text-spot-600 dark:text-spot-400 text-[10px] font-bold whitespace-nowrap hover:bg-spot-100 dark:hover:bg-spot-900/40 transition-colors"
-        >
-          <Play size={10} fill="currentColor" /> Replay Report
-        </Link>
-      ) : (
-        <span
-          className={cn(
-            "shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-full whitespace-nowrap",
-            status === "Investor Ready"
-              ? "bg-positive-50 dark:bg-positive-900/20 text-positive-600 dark:text-positive-400"
-              : status === "Good Progress"
-                ? "bg-brand-50 dark:bg-brand-900/20 text-brand-600 dark:text-brand-400"
-                : status === "Incomplete"
-                  ? "bg-ink-100 dark:bg-ink-800 text-ink-500 dark:text-ink-400"
-                  : "bg-spot-50 dark:bg-spot-900/20 text-spot-600 dark:text-spot-400",
-          )}
-        >
-          {status}
-        </span>
-      )}
-
-      {/* Arrow link */}
-      <Link
-        to={`/report?session=${id}`}
-        className="shrink-0 p-1.5 text-ink-300 dark:text-ink-600 hover:text-brand-500 dark:hover:text-brand-400 transition-colors"
-      >
-        <ChevronRight size={16} />
-      </Link>
-    </div>
-  );
-};
-
-const InsightCard = ({
-  title,
-  content,
-  icon: Icon,
-  color,
-  darkColor,
-}: {
-  title: string;
-  content: string;
-  icon: any;
-  color: string;
-  darkColor: string;
-  key?: React.Key;
-}) => (
-  <div
-    className={cn(
-      "p-6 rounded-2xl border-l-4 transition-colors",
-      color,
-      darkColor,
-    )}
-  >
-    <div className="flex items-center gap-2 mb-3">
-      <Icon size={18} className="dark:text-ink-400" />
-      <h4 className="text-sm font-bold text-ink-900 dark:text-ink-100">
-        {title}
-      </h4>
-    </div>
-    <p className="text-xs text-ink-600 dark:text-ink-400 leading-relaxed">
-      "{content}"
-    </p>
-  </div>
-);
-
-// Helper to compute session status from score
-function getStatus(score: number): string {
-  if (score === 0) return "Incomplete";
-  if (score >= 80) return "Investor Ready";
-  if (score >= 60) return "Good Progress";
-  return "Needs Work";
-}
+const MODE_ICON: Record<SessionMode, typeof Users> = { panel: Users, coach: Target, solo: User };
 
 // The v1 overall from the shared definition; 0 (shown as "no score") when the
 // session has none (failed, too short, or scored with Evaluation V2).
@@ -233,49 +55,158 @@ function getOverallScore(report: any): number {
   return legacyOverall(report) ?? 0;
 }
 
-// Helper to format date
 function formatDate(timestamp: string): string {
   try {
-    return new Date(timestamp).toLocaleDateString("en-US", {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-    });
+    return new Date(timestamp).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
   } catch {
     return "Unknown";
   }
 }
 
+function relativeDay(timestamp: string | undefined): string {
+  if (!timestamp) return "—";
+  const then = new Date(timestamp);
+  if (Number.isNaN(then.getTime())) return "—";
+  const days = Math.floor((Date.now() - then.getTime()) / 86_400_000);
+  if (days <= 0) return "Today";
+  if (days === 1) return "Yesterday";
+  if (days < 7) return `${days} days ago`;
+  return then.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+}
+
+type ScoreSummary =
+  | { kind: "v2"; pp: number | null; ir: number | null }
+  | { kind: "v1"; overall: number }
+  | { kind: "none" };
+
+function scoreSummary(session: any): ScoreSummary {
+  const version = sessionVersionOf(session);
+  if (version === "v2") {
+    const h = v2Headline(session);
+    return { kind: "v2", pp: h.pp, ir: h.ir };
+  }
+  if (version === "v1") {
+    const overall = getOverallScore(session.evaluation_report);
+    return overall > 0 ? { kind: "v1", overall } : { kind: "none" };
+  }
+  return { kind: "none" };
+}
+
+// --- Components ---
+const RecentPitchRow = ({
+  session,
+  isSelected,
+  onSelectToggle,
+}: {
+  session: any;
+  isSelected: boolean;
+  onSelectToggle: (id: number) => void;
+  key?: React.Key;
+}) => {
+  const id = session.id as number;
+  const name = session.business_name || "Untitled pitch";
+  const mode = getSessionMode(session);
+  const ModeIcon = MODE_ICON[mode];
+  const summary = scoreSummary(session);
+  const version = sessionVersionOf(session);
+  // Server-attached attempt state; fallback keeps old cached rows rendering.
+  // The limit itself is enforced server-side.
+  const att = session.attempts || { attemptsUsed: 1, maxAttempts: 5, attemptsExhausted: false };
+  const attemptsUsed = Number(att.attemptsUsed) || 1;
+  const maxAttempts = Number(att.maxAttempts) || 5;
+  const pending = version === "v2" && summary.kind === "v2" && summary.pp === null && summary.ir === null;
+
+  return (
+    <li className="group relative flex items-center gap-3 px-4 py-3.5 transition-colors hover:bg-ink-50/80 dark:hover:bg-ink-800/40 sm:gap-4 sm:px-5">
+      <input
+        type="checkbox"
+        checked={isSelected}
+        onChange={() => onSelectToggle(id)}
+        aria-label={`Select ${name}`}
+        className="relative z-10 h-4 w-4 shrink-0 cursor-pointer rounded accent-brand-600"
+      />
+
+      <span className={cn("hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl border sm:flex", MODE_BADGE_CLASSES[mode])} aria-hidden="true">
+        <ModeIcon size={18} />
+      </span>
+
+      <div className="min-w-0 flex-1">
+        <Link to={`/report?session=${id}`} className="block truncate text-sm font-semibold text-ink-950 after:absolute after:inset-0 dark:text-ink-50">
+          {name}
+        </Link>
+        <p className="mt-0.5 truncate text-xs text-ink-500">
+          {formatDate(session.created_at)} · {MODE_LABELS[mode]} · Attempt {attemptsUsed} of {maxAttempts}
+        </p>
+      </div>
+
+      <div className="hidden shrink-0 text-right sm:block">
+        {summary.kind === "v2" && !pending ? (
+          <div className="tabular flex gap-4 text-xs text-ink-500">
+            <span>Pitch <strong className="ml-0.5 text-sm font-semibold text-ink-950 dark:text-ink-50">{summary.pp ?? "—"}</strong></span>
+            <span>Readiness <strong className="ml-0.5 text-sm font-semibold text-ink-950 dark:text-ink-50">{summary.ir ?? "—"}</strong></span>
+          </div>
+        ) : summary.kind === "v1" ? (
+          <span className="tabular text-xs text-ink-500">Score <strong className="ml-0.5 text-sm font-semibold text-ink-950 dark:text-ink-50">{summary.overall}</strong></span>
+        ) : pending ? (
+          <span className="chip border-spot-200 bg-spot-50 text-spot-800 dark:border-spot-400/25 dark:bg-spot-400/10 dark:text-spot-300">Assessment pending</span>
+        ) : (
+          <span className="text-xs text-ink-500">No score</span>
+        )}
+      </div>
+
+      {att.attemptsExhausted && (
+        <Link
+          to={`/replay?session=${id}`}
+          className="relative z-10 hidden shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-ink-700 hover:bg-ink-100 dark:text-ink-300 dark:hover:bg-ink-800 md:inline-flex"
+        >
+          <Play size={12} fill="currentColor" aria-hidden="true" /> Replay
+        </Link>
+      )}
+
+      <ChevronRight size={16} className="shrink-0 text-ink-400 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+    </li>
+  );
+};
+
+function Stat({ label, value, hint }: { label: string; value: React.ReactNode; hint?: string }) {
+  return (
+    <div className="px-5 py-4">
+      <p className="text-xs font-medium text-ink-500">{label}</p>
+      <p className="tabular mt-1.5 font-display text-2xl font-semibold tracking-tight text-ink-950 dark:text-ink-50">{value}</p>
+      {hint && <p className="mt-0.5 text-xs text-ink-500">{hint}</p>}
+    </div>
+  );
+}
+
+function Delta({ value }: { value: number | null }) {
+  if (value === null || value === 0) return null;
+  return (
+    <span className={cn("tabular text-xs font-semibold", value > 0 ? "text-positive-700 dark:text-positive-400" : "text-clay-600 dark:text-clay-400")}>
+      {value > 0 ? `+${value}` : value}
+    </span>
+  );
+}
+
 // --- Main Dashboard Component ---
 export default function Dashboard() {
   const { user, authFetch } = useAuth();
+  const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(true);
   const [sessions, setSessions] = useState<any[]>([]);
   const [selectedIds, setSelectedIds] = useState<number[]>([]);
   const [isDeleting, setIsDeleting] = useState(false);
 
   const handleSelectToggle = (id: number) => {
-    setSelectedIds((prev) =>
-      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
-    );
+    setSelectedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
   };
 
   const handleDeleteSelected = async () => {
     if (selectedIds.length === 0) return;
-    if (
-      !window.confirm(
-        `Are you sure you want to delete the ${selectedIds.length} selected pitch sessions?`,
-      )
-    )
-      return;
+    if (!window.confirm(`Are you sure you want to delete the ${selectedIds.length} selected pitch sessions?`)) return;
 
     setIsDeleting(true);
     try {
-      await Promise.all(
-        selectedIds.map((id) =>
-          authFetch(`/api/sessions/${id}`, { method: "DELETE" }),
-        ),
-      );
+      await Promise.all(selectedIds.map((id) => authFetch(`/api/sessions/${id}`, { method: "DELETE" })));
       setSessions((prev) => prev.filter((s) => !selectedIds.includes(s.id)));
       setSelectedIds([]);
     } catch (err) {
@@ -302,301 +233,230 @@ export default function Dashboard() {
     fetchSessions();
   }, []);
 
-  // Compute stats from real data
-  const recentSessions = sessions.slice(0, 4);
-  const sessionScores = sessions
-    .map((s) => getOverallScore(s.evaluation_report))
-    .filter((s) => s > 0);
-  const avgScore =
-    sessionScores.length > 0
-      ? Math.round(
-          sessionScores.reduce((a, b) => a + b, 0) / sessionScores.length,
-        )
-      : 0;
-  const bestScore = sessionScores.length > 0 ? Math.max(...sessionScores) : 0;
+  const recentSessions = sessions.slice(0, 5);
   const totalPitches = sessions.length;
+  const now = new Date();
+  const thisMonth = sessions.filter((s) => {
+    const d = new Date(s.created_at);
+    return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
+  }).length;
 
-  // Derive insights from the latest session's evaluation report
-  const latestSession = sessions[0];
-  const latestReport = latestSession?.evaluation_report;
-  const insights = [];
-  if (latestReport?.summary) {
-    insights.push({
-      title: "Latest AI Feedback",
-      content: latestReport.summary,
-      icon: Sparkles,
-      color: "border-brand-500 bg-brand-50/30",
-      darkColor: "dark:border-brand-500 dark:bg-brand-500/5",
-    });
-  }
-  if (latestReport?.strengths?.[0]) {
-    insights.push({
-      title: "Key Strength",
-      content: latestReport.strengths[0],
-      icon: Target,
-      color: "border-brand-500 bg-brand-50/30",
-      darkColor: "dark:border-brand-500 dark:bg-brand-500/5",
-    });
-  }
+  const latest = sessions[0];
+  const latestSummary: ScoreSummary = latest ? scoreSummary(latest) : { kind: "none" };
+  const latestReport = latest?.evaluation_report;
+  const latestAttempts = latest?.attempts;
+  const canRepitch = Boolean(latest && latestAttempts?.canStartNewAttempt);
+  // Compare with the previous session only when it is the same business and the
+  // engine says the two are comparable (same version, mode and evidence cohort).
+  const previous = sessions[1];
+  const deltas = latest && previous && (latest.business_name || "") === (previous.business_name || "")
+    ? comparableScoreDeltas(latest, previous)
+    : { overall: null, pitchPerformance: null, investmentReadiness: null };
 
-  const userName = user?.name || "Founder";
+  const firstName = (user?.name || "Founder").trim().split(/\s+/)[0];
+  const latestResult =
+    latestSummary.kind === "v2" && (latestSummary.pp !== null || latestSummary.ir !== null)
+      ? <span className="text-xl">{latestSummary.pp ?? "—"}<span className="mx-1 text-ink-400">/</span>{latestSummary.ir ?? "—"}</span>
+      : latestSummary.kind === "v1"
+        ? latestSummary.overall
+        : "—";
+  const latestResultHint =
+    latestSummary.kind === "v2" && (latestSummary.pp !== null || latestSummary.ir !== null)
+      ? "Pitch / Readiness"
+      : latestSummary.kind === "v1" ? "Out of 100" : totalPitches > 0 ? "Not scored yet" : "After your first session";
 
   return (
-    <div className="space-y-8 pb-20">
+    <div className="mx-auto max-w-6xl space-y-8 pb-16">
       <FirstTimeTour tourKey="dashboard" steps={DASHBOARD_TOUR_STEPS} />
 
-      {/* Welcome Hero */}
-      <motion.div
+      {/* Welcome */}
+      <motion.section
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="app-hero-banner"
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        className="stage relative overflow-hidden rounded-3xl px-6 py-8 sm:px-10 sm:py-11"
+        aria-labelledby="dashboard-title"
       >
-        <div className="relative z-10 max-w-2xl">
-          <h2 className="text-xl sm:text-2xl font-semibold mb-1.5 tracking-tight">
-            Welcome back, {userName}
-          </h2>
-          <p className="text-white/75 text-sm mb-4 leading-relaxed">
+        <ArcField rings={7} tone="light" className="absolute -bottom-px -right-24 hidden w-[560px] max-w-none opacity-25 md:block" />
+        <div className="relative max-w-xl">
+          <p className="text-sm text-ink-300">Good to see you, {firstName}.</p>
+          <h1 id="dashboard-title" className="mt-2 font-display text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-white sm:text-[2.6rem]">
+            Ready for your next big pitch?
+          </h1>
+          <p className="mt-3 max-w-lg leading-relaxed text-ink-300">
             {totalPitches > 0
-              ? `You've completed ${totalPitches} pitch${totalPitches !== 1 ? "es" : ""}. Ready to refine your next big idea with our AI panel?`
-              : "Ready to practice your first pitch with our AI investor panel?"}
+              ? `You've rehearsed ${totalPitches} time${totalPitches !== 1 ? "s" : ""}. Pick up where you left off, or set up a fresh room.`
+              : "Pick a mode, choose your investors and pitch out loud. Your feedback is ready minutes after you finish."}
           </p>
-          <Link
-            to="/setup"
-            data-tour="dashboard-start"
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-white text-brand-600 text-sm font-semibold rounded-xl shadow-lg hover:bg-white/95 transition-all"
-          >
-            <LogoMark size="xs" className="w-4 h-4" />
-            Start New Pitch
-          </Link>
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <Link to="/setup" data-tour="dashboard-start" className="btn-accent px-5 py-3">
+              <Mic size={17} aria-hidden="true" /> Start a rehearsal
+            </Link>
+            {canRepitch && (
+              <button
+                type="button"
+                onClick={() => navigate("/setup", { state: { repitch: buildRepitchState(latest) } })}
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+              >
+                <RotateCcw size={16} aria-hidden="true" />
+                <span className="truncate">Pitch “{latest.business_name || "your last pitch"}” again</span>
+              </button>
+            )}
+          </div>
         </div>
-        <div className="absolute right-8 top-1/2 -translate-y-1/2 opacity-20 pointer-events-none">
-          <LogoMark className="w-32 h-32" />
-        </div>
-      </motion.div>
+      </motion.section>
 
       {/* Says what happened when the trial lapses. Renders nothing at any other
           time — see the component for why it is a card and not a modal. */}
       <TrialEndedNotice />
 
-      {/* Dynamic Stats Overview */}
-      <div
+      {/* Practice at a glance: only counts and the latest real result. */}
+      <section
         data-tour="dashboard-stats"
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+        aria-label="Your practice at a glance"
+        className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-ink-200/80 bg-ink-200/70 shadow-xs dark:border-ink-800 dark:bg-ink-800 lg:grid-cols-4 [&>*]:bg-white dark:[&>*]:bg-ink-900"
       >
-        {[
-          {
-            label: "Average Pitch Score (v1)",
-            value: sessionScores.length > 0 ? avgScore.toString() : "—",
-            suffix: sessionScores.length > 0 ? "/100" : "",
-            trend: "",
-            icon: BarChart3,
-            color: "text-brand-500",
-          },
-          {
-            label: "Total Pitches",
-            value: totalPitches.toString(),
-            suffix: "Sessions",
-            trend: "",
-            icon: Target,
-            color: "text-brand-500",
-          },
-          {
-            label: "Best Score (v1)",
-            value: sessionScores.length > 0 ? bestScore.toString() : "—",
-            suffix: "",
-            trend: "",
-            icon: CheckCircle2,
-            color: "text-positive-500",
-          },
-          {
-            label: "AI Improvements",
-            value: totalPitches > 0 ? "Ready" : "Start",
-            suffix: totalPitches > 0 ? "Pending Action" : "Your first pitch",
-            trend: "",
-            icon: Sparkles,
-            color: "text-spot-500",
-          },
-        ].map((stat, i) => (
-          <motion.div
-            key={i}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: i * 0.1 }}
-            className="app-stat-card"
-          >
-            {isLoading ? (
-              <div className="space-y-4">
-                <div className="flex justify-between items-start">
-                  <Skeleton className="h-3 w-24" />
-                  <Skeleton className="w-5 h-5 rounded" />
-                </div>
-                <div className="flex items-baseline gap-2">
-                  <Skeleton className="h-8 w-12" />
-                  <Skeleton className="h-3 w-16" />
-                </div>
-              </div>
-            ) : (
-              <>
-                <div className="flex justify-between items-start mb-4">
-                  <span className="text-xs font-semibold text-ink-400 dark:text-ink-500 uppercase tracking-wider">
-                    {stat.label}
-                  </span>
-                  <stat.icon className={stat.color} size={20} />
-                </div>
-                <div className="flex items-baseline gap-2">
-                  <span className="text-3xl font-semibold text-ink-900 dark:text-ink-100">
-                    {stat.value}
-                  </span>
-                  <span className="text-xs font-bold text-ink-400 dark:text-ink-500">
-                    {stat.suffix}
-                  </span>
-                  {stat.trend && (
-                    <span className="text-[10px] font-bold text-positive-500 ml-auto">
-                      {stat.trend}
-                    </span>
-                  )}
-                </div>
-              </>
-            )}
-          </motion.div>
-        ))}
-      </div>
+        {isLoading ? (
+          Array.from({ length: 4 }, (_, i) => (
+            <div key={i} className="space-y-3 px-5 py-4"><Skeleton className="h-3 w-20" /><Skeleton className="h-7 w-14" /></div>
+          ))
+        ) : (
+          <>
+            <Stat label="Rehearsals" value={totalPitches} hint={totalPitches === 1 ? "session" : "sessions"} />
+            <Stat label="This month" value={thisMonth} hint={now.toLocaleDateString("en-US", { month: "long" })} />
+            <Stat label="Last rehearsal" value={<span className="text-xl">{relativeDay(latest?.created_at)}</span>} hint={latest ? MODE_LABELS[getSessionMode(latest)] : "None yet"} />
+            <Stat label="Latest result" value={latestResult} hint={latestResultHint} />
+          </>
+        )}
+      </section>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Recent Pitches List */}
-        <div data-tour="dashboard-recent" className="lg:col-span-2 space-y-6">
-          <div className="flex justify-between items-center">
-            <div className="flex items-center gap-4">
-              <h3 className="text-xl font-semibold text-ink-900 dark:text-ink-100 tracking-tight">
-                Recent Pitches
-              </h3>
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+        {/* Recent pitches */}
+        <section data-tour="dashboard-recent" className="space-y-4 lg:col-span-2" aria-labelledby="recent-title">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <h2 id="recent-title" className="text-lg font-semibold text-ink-950 dark:text-ink-50">Recent rehearsals</h2>
               {selectedIds.length > 0 && (
                 <button
                   onClick={handleDeleteSelected}
                   disabled={isDeleting}
-                  className="px-3.5 py-1.5 bg-clay-600 hover:bg-clay-700 disabled:opacity-50 text-white font-bold rounded-xl text-xs flex items-center gap-1.5 transition-all shadow-md active:scale-95 cursor-pointer"
+                  className="btn-danger px-3 py-1.5 text-xs"
                 >
-                  {isDeleting ? (
-                    <Loader2 className="animate-spin" size={12} />
-                  ) : (
-                    <Trash2 size={12} />
-                  )}
-                  Delete Selected ({selectedIds.length})
+                  {isDeleting ? <Loader2 className="animate-spin" size={12} aria-hidden="true" /> : <Trash2 size={12} aria-hidden="true" />}
+                  Delete selected ({selectedIds.length})
                 </button>
               )}
             </div>
-            <Link
-              to="/archive"
-              className="text-sm font-semibold text-brand-600 dark:text-brand-400 hover:text-brand-700 flex items-center gap-1"
-            >
-              View All
-              <ChevronRight size={16} />
-            </Link>
+            {totalPitches > 0 && (
+              <Link to="/archive" className="inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:text-brand-800 dark:text-brand-300">
+                View all <ChevronRight size={15} aria-hidden="true" />
+              </Link>
+            )}
           </div>
-          <div className="space-y-3">
-            {isLoading ? (
-              <>
-                <Skeleton className="h-20 w-full rounded-2xl" />
-                <Skeleton className="h-20 w-full rounded-2xl" />
-              </>
-            ) : recentSessions.length === 0 ? (
-              <div className="p-12 text-center border-2 border-dashed border-ink-200 dark:border-ink-800 rounded-2xl">
-                <LogoMark size="xl" className="mx-auto mb-4 opacity-40" />
-                <p className="text-ink-500 dark:text-ink-500 font-medium mb-4">
-                  No pitches yet. Start your first session!
+
+          {isLoading ? (
+            <div className="card space-y-3 p-4">
+              <Skeleton className="h-14 w-full rounded-xl" />
+              <Skeleton className="h-14 w-full rounded-xl" />
+              <Skeleton className="h-14 w-full rounded-xl" />
+            </div>
+          ) : recentSessions.length === 0 ? (
+            <div className="card relative overflow-hidden px-6 py-12 text-center sm:px-10">
+              <ArcField rings={5} tone="ink" draw className="mx-auto mb-6 w-48" />
+              <h3 className="text-xl font-semibold text-ink-950 dark:text-ink-50">Your first rehearsal starts here</h3>
+              <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-600 dark:text-ink-400">
+                Every session you run is saved here with its feedback, so you can see what changed from one attempt to the next.
+              </p>
+              <Link to="/setup" className="btn-primary mt-6">
+                Set up your first rehearsal <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </div>
+          ) : (
+            <ul className="card divide-y divide-ink-100 overflow-hidden dark:divide-ink-800">
+              {recentSessions.map((session: any) => (
+                <RecentPitchRow
+                  key={session.id}
+                  session={session}
+                  isSelected={selectedIds.includes(session.id)}
+                  onSelectToggle={handleSelectToggle}
+                />
+              ))}
+            </ul>
+          )}
+        </section>
+
+        {/* Latest result, or how a rehearsal works for new founders */}
+        <aside className="space-y-4" aria-labelledby="latest-title">
+          <h2 id="latest-title" className="text-lg font-semibold text-ink-950 dark:text-ink-50">
+            {latest ? "Your latest result" : "How a rehearsal works"}
+          </h2>
+
+          {isLoading ? (
+            <Skeleton className="h-64 w-full rounded-2xl" />
+          ) : latest ? (
+            <div className="card p-5">
+              <p className="truncate text-sm font-semibold text-ink-950 dark:text-ink-50">{latest.business_name || "Untitled pitch"}</p>
+              <p className="mt-0.5 text-xs text-ink-500">{formatDate(latest.created_at)} · {MODE_LABELS[getSessionMode(latest)]}</p>
+
+              {latestSummary.kind === "v2" && (latestSummary.pp !== null || latestSummary.ir !== null) ? (
+                <div className="mt-5 grid grid-cols-2 gap-2 border-t border-ink-100 pt-5 dark:border-ink-800">
+                  <div className="flex flex-col items-center gap-1">
+                    <ScoreArc value={latestSummary.pp} size="sm" label="Pitch" emptyText="—" />
+                    <Delta value={deltas.pitchPerformance} />
+                  </div>
+                  <div className="flex flex-col items-center gap-1">
+                    <ScoreArc value={latestSummary.ir} size="sm" label="Readiness" emptyText="—" />
+                    <Delta value={deltas.investmentReadiness} />
+                  </div>
+                </div>
+              ) : latestSummary.kind === "v1" ? (
+                <div className="mt-5 flex flex-col items-center gap-1 border-t border-ink-100 pt-5 dark:border-ink-800">
+                  <ScoreArc value={latestSummary.overall} size="md" label="Overall" />
+                  <Delta value={deltas.overall} />
+                </div>
+              ) : (
+                <p className="mt-5 border-t border-ink-100 pt-5 text-sm leading-relaxed text-ink-600 dark:border-ink-800 dark:text-ink-400">
+                  This session doesn’t have scores yet. Open the report to see where the assessment stands.
                 </p>
-                <Link
-                  to="/setup"
-                  className="btn-primary text-sm px-6 py-2.5"
-                >
-                  <LogoMark size="xs" className="w-4 h-4" />
-                  Start Pitching
+              )}
+
+              {(deltas.pitchPerformance !== null || deltas.investmentReadiness !== null || deltas.overall !== null) && (
+                <p className="mt-3 text-center text-[11px] text-ink-500">Change since your previous comparable rehearsal</p>
+              )}
+
+              {latestSummary.kind === "v1" && latestReport?.summary && (
+                <blockquote className="mt-5 border-l-2 border-spot-400 pl-3 text-sm leading-relaxed text-ink-700 dark:text-ink-300">
+                  {latestReport.summary}
+                </blockquote>
+              )}
+
+              <div className="mt-5 flex gap-2">
+                <Link to={`/report?session=${latest.id}`} className="btn-secondary flex-1 py-2">
+                  <FileText size={15} aria-hidden="true" /> Open report
+                </Link>
+                <Link to={`/replay?session=${latest.id}`} className="btn-ghost px-3 py-2" aria-label="Replay the conversation">
+                  <Play size={15} fill="currentColor" aria-hidden="true" />
                 </Link>
               </div>
-            ) : (
-              recentSessions.map((session: any) => {
-                const assessmentVersion = sessionVersionOf(session);
-                const headline = v2Headline(session);
-                const score = assessmentVersion === "v1" ? getOverallScore(session.evaluation_report) : 0;
-                // Server-attached attempt state; fallback keeps old cached rows
-                // rendering. The limit itself is enforced server-side.
-                const att = session.attempts || {
-                  attemptsUsed: 1,
-                  maxAttempts: 5,
-                  attemptsExhausted: false,
-                };
-                return (
-                  <RecentPitchItem
-                    key={session.id}
-                    id={session.id}
-                    name={session.business_name || "Untitled Pitch"}
-                    date={formatDate(session.created_at)}
-                    modeLabel={MODE_LABELS[getSessionMode(session)]}
-                    score={score}
-                    assessmentVersion={assessmentVersion}
-                    ppScore={headline.pp}
-                    irScore={headline.ir}
-                    status={assessmentVersion === "v2" ? (headline.pp !== null || headline.ir !== null ? "V2 assessed" : "Assessment pending") : getStatus(score)}
-                    attemptsUsed={Number(att.attemptsUsed) || 1}
-                    maxAttempts={Number(att.maxAttempts) || 5}
-                    attemptsExhausted={!!att.attemptsExhausted}
-                    isSelected={selectedIds.includes(session.id)}
-                    onSelectToggle={handleSelectToggle}
-                  />
-                );
-              })
-            )}
-          </div>
-        </div>
-
-        {/* Dynamic AI Insights */}
-        <div className="space-y-6">
-          <div className="flex items-center gap-2">
-            <Sparkles className="text-brand-500" size={20} />
-            <h3 className="text-xl font-semibold text-ink-900 dark:text-ink-100 tracking-tight">
-              AI Insights
-            </h3>
-          </div>
-          <div className="space-y-4">
-            {isLoading ? (
-              <>
-                <Skeleton className="h-32 w-full rounded-2xl" />
-                <Skeleton className="h-32 w-full rounded-2xl" />
-              </>
-            ) : insights.length === 0 ? (
-              <div className="p-8 text-center border-2 border-dashed border-ink-200 dark:border-ink-800 rounded-2xl">
-                <Sparkles
-                  size={32}
-                  className="mx-auto text-ink-300 dark:text-ink-700 mb-3"
-                />
-                <p className="text-ink-500 dark:text-ink-500 text-sm font-medium">
-                  Complete your first pitch to see AI insights here.
-                </p>
-              </div>
-            ) : (
-              <>
-                {insights.map((insight, i) => (
-                  <InsightCard
-                    key={i}
-                    title={insight.title}
-                    content={insight.content}
-                    icon={insight.icon}
-                    color={insight.color}
-                    darkColor={insight.darkColor}
-                  />
-                ))}
-              </>
-            )}
-
-            {/* MVP: analytics coming soon — restore Link to /analytics when re-enabled */}
-            <div className="w-full py-4 bg-ink-50 dark:bg-ink-800/30 text-ink-400 dark:text-ink-500 font-semibold rounded-2xl flex items-center justify-between px-6 select-none cursor-default">
-              <span className="flex items-center gap-2">
-                <BarChart3 size={16} />
-                Deep analytics — coming soon
-              </span>
             </div>
-          </div>
-        </div>
+          ) : (
+            <ol className="card divide-y divide-ink-100 dark:divide-ink-800">
+              {[
+                { title: "Set the room", body: "Panel, Coach or Solo, the investors you expect, and your deck if you have one." },
+                { title: "Pitch out loud", body: "The investors listen, ask follow-ups and test what you claim." },
+                { title: "Review and go again", body: "See what landed and what was missing, then re-pitch." },
+              ].map((step, i) => (
+                <li key={step.title} className="flex gap-3 p-4">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-ink-200 text-xs font-semibold text-ink-700 dark:border-ink-700 dark:text-ink-300">{i + 1}</span>
+                  <div>
+                    <p className="text-sm font-semibold text-ink-950 dark:text-ink-50">{step.title}</p>
+                    <p className="mt-0.5 text-sm leading-relaxed text-ink-600 dark:text-ink-400">{step.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          )}
+        </aside>
       </div>
     </div>
   );

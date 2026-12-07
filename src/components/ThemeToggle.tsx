@@ -1,42 +1,27 @@
-import React from 'react';
 import { Sun, Moon } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
 import { useTheme } from '../contexts/ThemeContext';
+import { cn } from '../lib/utils';
 
-export function ThemeToggle() {
+/**
+ * Quick light/dark switch for headers. The full choice, including "match my
+ * device", lives in Settings → Appearance.
+ */
+export function ThemeToggle({ className }: { className?: string }) {
   const { theme, setTheme } = useTheme();
-
-  const toggle = () => setTheme(theme === 'dark' ? 'light' : 'dark');
+  const dark = theme === 'dark';
 
   return (
     <button
-      onClick={toggle}
-      className="relative w-9 h-9 flex items-center justify-center rounded-xl bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-800 text-ink-600 dark:text-ink-400 hover:bg-ink-50 dark:hover:bg-ink-800 transition-colors outline-none cursor-pointer"
-      aria-label="Toggle theme"
+      type="button"
+      onClick={() => setTheme(dark ? 'light' : 'dark')}
+      className={cn(
+        'flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-ink-600 transition-colors hover:bg-ink-100 hover:text-ink-950 dark:text-ink-400 dark:hover:bg-ink-800 dark:hover:text-ink-50',
+        className,
+      )}
+      aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
+      title={dark ? 'Light theme' : 'Dark theme'}
     >
-      <AnimatePresence mode="wait" initial={false}>
-        {theme === 'light' ? (
-          <motion.div
-            key="sun"
-            initial={{ scale: 0, rotate: -90, opacity: 0 }}
-            animate={{ scale: 1, rotate: 0, opacity: 1 }}
-            exit={{ scale: 0, rotate: 90, opacity: 0 }}
-            transition={{ duration: 0.2 }}
-          >
-            <Sun size={18} />
-          </motion.div>
-        ) : (
-          <motion.div
-            key="moon"
-            initial={{ scale: 0, rotate: -90, opacity: 0 }}
-            animate={{ scale: 1, rotate: 0, opacity: 1 }}
-            exit={{ scale: 0, rotate: 90, opacity: 0 }}
-            transition={{ duration: 0.2 }}
-          >
-            <Moon size={18} />
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {dark ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
     </button>
   );
 }

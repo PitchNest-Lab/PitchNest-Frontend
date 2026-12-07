@@ -8,8 +8,9 @@ import {
   Loader2,
   XCircle,
 } from "lucide-react";
-import { LogoLink } from "../components/Logo";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
+import { AuthHeading, AuthShell, authError, authLabel, authLink } from "./auth/AuthShell";
+import { cn } from "../lib/utils";
 import {
   getAuthToken,
   getStoredUser,
@@ -62,23 +63,12 @@ const steps = [
 // Full screen loader shown while verifying token
 function TokenVerifyingScreen() {
   return (
-    <motion.div
-      key="verifying"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      className="min-h-screen bg-bg-main dark:bg-ink-950 flex flex-col items-center justify-center gap-5 transition-colors duration-300"
-    >
-      <div className="w-16 h-16 rounded-2xl bg-brand-50 dark:bg-brand-500/10 flex items-center justify-center mb-2">
-        <Loader2 className="text-brand-500 animate-spin" size={32} />
+    <AuthShell>
+      <div role="status" className="flex flex-col items-start gap-4">
+        <Loader2 className="animate-spin text-brand-600 dark:text-brand-400" size={28} aria-hidden="true" />
+        <AuthHeading title="Verifying your email…">Hang tight, this takes just a second.</AuthHeading>
       </div>
-      <h2 className="text-xl font-semibold text-ink-800 dark:text-ink-100">
-        Verifying your email…
-      </h2>
-      <p className="text-sm text-ink-400 dark:text-ink-500">
-        Hang tight, this takes just a second.
-      </p>
-    </motion.div>
+    </AuthShell>
   );
 }
 
@@ -92,46 +82,21 @@ function TokenErrorScreen({
 }) {
   const navigate = useNavigate();
   return (
-    <motion.div
-      key="error"
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0 }}
-      className="min-h-screen bg-bg-main dark:bg-ink-950 flex items-center justify-center p-6 transition-colors duration-300"
-    >
-      <div className="w-full max-w-105 card rounded-3xl shadow-2xl shadow-ink-200/50 dark:shadow-black/20 p-8 md:p-10 text-center">
-        <LogoLink showText size="md" className="mb-8 justify-center" />
+    <AuthShell>
+      <XCircle className="mb-5 text-clay-500" size={32} strokeWidth={1.5} aria-hidden="true" />
+      <AuthHeading title={`Link ${message.toLowerCase().includes("expire") ? "expired" : "invalid"}`}>
+        {message}. Request a new verification link below.
+      </AuthHeading>
 
-        <div className="w-16 h-16 rounded-2xl bg-clay-50 dark:bg-clay-500/10 flex items-center justify-center mx-auto mb-5">
-          <XCircle className="text-clay-500" size={32} strokeWidth={1.5} />
-        </div>
+      <button type="button" onClick={onRetry} className="btn-primary mb-3 w-full py-3">
+        <RefreshCw size={15} aria-hidden="true" />
+        Resend verification email
+      </button>
 
-        <h2 className="text-2xl font-semibold text-ink-900 dark:text-ink-100 mb-2 tracking-tight">
-          Link{" "}
-          {message.toLowerCase().includes("expire") ? "expired" : "invalid"}
-        </h2>
-        <p className="text-sm text-ink-500 dark:text-ink-400 mb-8 leading-relaxed">
-          {message}. Request a new verification link below.
-        </p>
-
-        <button
-          type="button"
-          onClick={onRetry}
-          className="w-full flex items-center justify-center gap-2 py-3.5 btn-primary text-sm rounded-xl mb-4"
-        >
-          <RefreshCw size={15} />
-          Resend verification email
-        </button>
-
-        <button
-          type="button"
-          onClick={() => navigate("/signup")}
-          className="w-full flex items-center justify-center gap-2 py-3 border border-ink-200 dark:border-ink-700 bg-ink-50 dark:bg-ink-800 hover:bg-ink-100 dark:hover:bg-ink-700 text-ink-600 dark:text-ink-300 font-semibold text-sm rounded-xl transition-all duration-150"
-        >
-          Back to sign up
-        </button>
-      </div>
-    </motion.div>
+      <button type="button" onClick={() => navigate("/signup")} className="btn-secondary w-full py-3">
+        Back to sign up
+      </button>
+    </AuthShell>
   );
 }
 
@@ -403,20 +368,11 @@ export default function VerifyEmailPage() {
       )}
 
       {status === "idle" && (
-        <motion.div
-          key="idle"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0 }}
-          className="min-h-[80vh] bg-bg-main dark:bg-ink-950 flex items-center justify-center p-6 font-sans transition-colors duration-300"
-        >
-          <div className="w-full max-w-120 card rounded-3xl shadow-2xl shadow-ink-200/50 dark:shadow-black/20 overflow-hidden transition-colors">
-            <div className="px-8 md:p-12">
-              <LogoLink showText size="md" className="mb-10" />
-
+        <AuthShell key="idle">
+            <div>
               {/* Sent badge */}
-              <div className="flex justify-center mb-5">
-                <span className="inline-flex items-center gap-1.5 bg-positive-50 dark:bg-positive-500/10 text-positive-600 dark:text-positive-400 text-xs font-bold rounded-full px-3.5 py-1.5">
+              <div className="mb-5 flex">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-positive-50 px-3 py-1 text-xs font-semibold text-positive-700 dark:bg-positive-500/10 dark:text-positive-300">
                   <CheckCircle size={13} />
                   {deliveryConfirmed
                     ? "Email sent"
@@ -427,14 +383,14 @@ export default function VerifyEmailPage() {
               </div>
 
               {/* Heading */}
-              <h2 className="text-3xl font-semibold text-ink-900 dark:text-ink-100 mb-2 tracking-tight text-center">
+              <h1 className="mb-2 font-display text-[2rem] font-semibold leading-tight tracking-[-0.03em] text-ink-950 dark:text-ink-50">
                 {deliveryConfirmed
                   ? "Check your inbox"
                   : hasEmail
                     ? "Enter your code"
                     : "Verify your email"}
-              </h2>
-              <p className="text-ink-500 dark:text-ink-500 text-sm text-center mb-1">
+              </h1>
+              <p className="mb-1 text-sm text-ink-600 dark:text-ink-400">
                 {deliveryConfirmed
                   ? "We sent a verification code to"
                   : hasEmail
@@ -442,13 +398,13 @@ export default function VerifyEmailPage() {
                     : "Enter the address you used to sign up, then request a fresh code."}
               </p>
               {deliveryConfirmed ? (
-                <p className="text-brand-500 font-bold text-sm text-center mb-8">
+                <p className="mb-8 text-sm font-semibold text-ink-950 dark:text-ink-50">
                   {cleanEmail}
                 </p>
               ) : (
                 <div className="mb-6 mt-4">
-                  <label htmlFor="verification-email" className="sr-only">
-                    Email address
+                  <label htmlFor="verification-email" className={authLabel}>
+                    Email
                   </label>
                   <input
                     id="verification-email"
@@ -461,7 +417,7 @@ export default function VerifyEmailPage() {
                     }}
                     autoComplete="email"
                     placeholder="you@startup.com"
-                    className="w-full rounded-xl border border-ink-200 bg-white px-4 py-3 text-sm text-ink-800 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 dark:border-ink-700 dark:bg-ink-800 dark:text-ink-100"
+                    className="input-field py-3"
                   />
                 </div>
               )}
@@ -470,7 +426,7 @@ export default function VerifyEmailPage() {
               {hasEmail && (
                 <fieldset className="mb-6">
                   <legend className="sr-only">Six-digit verification code</legend>
-                  <div className="flex justify-center gap-2">
+                  <div className="flex gap-2">
                     {otp.map((digit, index) => (
                       <input
                         key={index}
@@ -488,7 +444,7 @@ export default function VerifyEmailPage() {
                         onKeyDown={(e) => handleKeyDown(e, index)}
                         onPaste={handleOtpPaste}
                         onFocus={(e) => e.target.select()}
-                        className="w-11 h-12 sm:w-12 text-center text-xl font-bold border border-ink-200 dark:border-ink-700 bg-white dark:bg-ink-800 rounded-xl focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none text-ink-800 dark:text-ink-100 transition-all duration-150"
+                        className="input-field tabular h-13 w-11 px-0 text-center font-display text-xl font-semibold sm:w-12"
                       />
                     ))}
                   </div>
@@ -497,20 +453,20 @@ export default function VerifyEmailPage() {
 
               {/* Inline Error Message */}
               {errorMessage && (
-                <p id="verification-error" role="alert" className="text-xs text-clay-500 text-center font-semibold mb-6">
+                <p id="verification-error" role="alert" className={cn(authError, "mb-6")}>
                   {errorMessage}
                 </p>
               )}
 
               {/* Steps */}
-              {hasEmail && <div className="bg-ink-50 dark:bg-ink-800 border border-ink-200 dark:border-ink-700 rounded-2xl p-5 mb-6 space-y-4">
+              {hasEmail && <div className="mb-6 space-y-3 border-y border-ink-200 py-5 dark:border-ink-800">
                 {steps.map((s) => (
                   <div key={s.num} className="flex items-start gap-3">
-                    <span className="w-6 h-6 min-w-6 rounded-full bg-brand-500 text-white text-[11px] font-bold flex items-center justify-center mt-0.5">
+                    <span className="mt-0.5 flex h-6 w-6 min-w-6 items-center justify-center rounded-full border border-ink-300 text-[11px] font-semibold text-ink-700 dark:border-ink-700 dark:text-ink-300">
                       {s.num}
                     </span>
-                    <p className="text-sm text-ink-500 dark:text-ink-400 leading-relaxed">
-                      <span className="font-bold text-ink-700 dark:text-ink-200">
+                    <p className="text-sm leading-relaxed text-ink-600 dark:text-ink-400">
+                      <span className="font-semibold text-ink-900 dark:text-ink-100">
                         {s.label}
                       </span>{" "}
                       {s.detail}
@@ -524,27 +480,18 @@ export default function VerifyEmailPage() {
                 href="https://mail.google.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full flex items-center justify-center gap-2 py-3.5 btn-primary text-sm mb-4 rounded-xl"
+                className="btn-primary mb-3 w-full py-3"
               >
-                <Mail size={15} />
+                <Mail size={15} aria-hidden="true" />
                 Open Gmail
               </a>}
-
-              {/* Divider */}
-              {isGmail && <div className="flex items-center gap-3 mb-4">
-                <div className="flex-1 h-px bg-ink-200 dark:bg-ink-700" />
-                <span className="text-[11px] text-ink-400 dark:text-ink-600">
-                  or
-                </span>
-                <div className="flex-1 h-px bg-ink-200 dark:bg-ink-700" />
-              </div>}
 
               {/* Resend */}
               <button
                 type="button"
                 onClick={handleResend}
                 disabled={resending || timer > 0}
-                className="w-full flex items-center justify-center gap-2 py-3 border border-ink-200 dark:border-ink-700 bg-ink-50 dark:bg-ink-800 hover:bg-ink-100 dark:hover:bg-ink-700 text-ink-600 dark:text-ink-300 font-semibold text-sm rounded-xl transition-all duration-150 disabled:opacity-60 mb-5"
+                className="btn-secondary mb-5 w-full py-3"
               >
                 {resending ? (
                   <>
@@ -567,22 +514,18 @@ export default function VerifyEmailPage() {
               </button>
 
               {/* Footer */}
-              <p className="text-center text-xs text-ink-500 dark:text-ink-500 mb-3">
+              <p className="mb-2 text-sm text-ink-600 dark:text-ink-400">
                 Wrong email?{" "}
-                <Link
-                  to="/signup"
-                  className="text-brand-500 font-bold hover:text-brand-600"
-                >
+                <Link to="/signup" className={authLink}>
                   Change email address
                 </Link>
               </p>
-              <p className="flex items-center justify-center gap-1 text-[11px] text-ink-400 dark:text-ink-600 pb-2">
-                <Clock size={12} />
+              <p className="flex items-center gap-1.5 text-xs text-ink-500">
+                <Clock size={12} aria-hidden="true" />
                 Link and code expire in 24 hours
               </p>
             </div>
-          </div>
-        </motion.div>
+        </AuthShell>
       )}
     </AnimatePresence>
   );
