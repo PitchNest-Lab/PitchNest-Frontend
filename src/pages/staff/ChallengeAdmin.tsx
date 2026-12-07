@@ -134,7 +134,7 @@ export default function ChallengeAdmin() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      <Link to="/staff/challenges" className="inline-flex items-center gap-1.5 text-xs font-bold text-ink-500 hover:text-brand-600">
+      <Link to="/staff/challenges" className="inline-flex items-center gap-1.5 text-xs font-bold text-ink-500 dark:text-ink-400 hover:text-brand-600">
         <ArrowLeft size={14} /> All challenges
       </Link>
       <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
@@ -848,18 +848,18 @@ function EntriesTab({ challenge, onChanged }: { challenge: StaffChallenge; onCha
                 <tr key={row.id} onClick={() => setOpenId(row.id)} className="cursor-pointer border-t border-ink-100 hover:bg-brand-50/40 dark:border-ink-800 dark:hover:bg-brand-500/5">
                   <td className="px-3 py-2">
                     <p className="font-bold text-ink-900 dark:text-ink-100">{row.name}</p>
-                    <p className="text-xs text-ink-500">{row.email}</p>
+                    <p className="text-xs text-ink-500 dark:text-ink-400">{row.email}</p>
                   </td>
                   <td className="px-3 py-2 text-xs">{new Date(row.joinedAt).toLocaleDateString()}</td>
                   <td className="px-3 py-2 text-xs">{SUBSCRIPTION_LABELS[row.subscription]}</td>
                   <td className="px-3 py-2 text-xs">{row.completedSessions}</td>
-                  <td className="px-3 py-2 font-bold">{row.bestScore ?? "—"}{challenge.eligibleAssessmentVersion === "v2.0" && challenge.v2TieBreaker === "investment_readiness" && row.bestTieBreakScore !== null && <span className="ml-1 block text-[10px] font-medium text-ink-500">IR {row.bestTieBreakScore}</span>}{!row.pitchScoreValid && <span className="ml-1 text-[10px] text-clay-600">invalid</span>}</td>
+                  <td className="px-3 py-2 font-bold">{row.bestScore ?? "—"}{challenge.eligibleAssessmentVersion === "v2.0" && challenge.v2TieBreaker === "investment_readiness" && row.bestTieBreakScore !== null && <span className="ml-1 block text-[10px] font-medium text-ink-500 dark:text-ink-400">IR {row.bestTieBreakScore}</span>}{!row.pitchScoreValid && <span className="ml-1 text-[10px] text-clay-600">invalid</span>}</td>
                   <td className="px-3 py-2 text-xs">
                     {row.business ? <>{row.business.name}<span className="block text-ink-400">{row.business.published ? `${row.business.percent}%` : "not published"}</span></> : "—"}
                   </td>
                   <td className="px-3 py-2 text-xs">{row.socialPlatform ? PLATFORM_LABELS[row.socialPlatform] : "—"}</td>
                   <td className="px-3 py-2 text-xs font-semibold">{ENTRY_STATUS_LABELS[row.status]}</td>
-                  <td className="px-3 py-2 text-xs">{row.eligible ? <span className="font-bold text-positive-600">Yes</span> : <span className="text-ink-500">Missing {row.missing.join(", ")}</span>}</td>
+                  <td className="px-3 py-2 text-xs">{row.eligible ? <span className="font-bold text-positive-600">Yes</span> : <span className="text-ink-500 dark:text-ink-400">Missing {row.missing.join(", ")}</span>}</td>
                   <td className="px-3 py-2 text-xs">
                     {row.finalScore !== null ? <strong>{row.finalScore}</strong> : "—"}
                     {row.shortlisted && <span className="ml-1 rounded bg-brand-50 px-1 text-[10px] font-bold text-brand-700">shortlist</span>}
@@ -871,7 +871,7 @@ function EntriesTab({ challenge, onChanged }: { challenge: StaffChallenge; onCha
           </table>
         </div>
       )}
-      {rows && rows.length === 0 && <p className="mt-6 text-sm text-ink-500">No one has joined yet.</p>}
+      {rows && rows.length === 0 && <p className="mt-6 text-sm text-ink-500 dark:text-ink-400">No one has joined yet.</p>}
       {openId && (
         <EntryReviewDrawer
           challenge={challenge}
@@ -974,7 +974,7 @@ function WinnersTab({ challenge, onChanged }: { challenge: StaffChallenge; onCha
         {rows === null ? (
           <p className="mt-4 flex items-center gap-2 text-sm text-ink-400"><Loader2 size={15} className="animate-spin" /> Loading…</p>
         ) : approved.length === 0 ? (
-          <p className="mt-4 text-sm text-ink-500">No approved entries yet. Approve entries on the Entries tab.</p>
+          <p className="mt-4 text-sm text-ink-500 dark:text-ink-400">No approved entries yet. Approve entries on the Entries tab.</p>
         ) : (
           <div className="mt-4 space-y-3">
             {challenge.prizes.map((prize) => (
@@ -1001,7 +1001,7 @@ function WinnersTab({ challenge, onChanged }: { challenge: StaffChallenge; onCha
         <div className="rounded-2xl border border-ink-200 bg-white p-5 dark:border-ink-800 dark:bg-ink-900">
           <h2 className="text-sm font-semibold text-ink-950 dark:text-white">{published ? "Published results" : "Preview (not public yet)"}</h2>
           {preview.length === 0 ? (
-            <p className="mt-2 text-sm text-ink-500">Save winners to see the preview.</p>
+            <p className="mt-2 text-sm text-ink-500 dark:text-ink-400">Save winners to see the preview.</p>
           ) : (
             <ol className="mt-3 space-y-2">
               {preview.map((w) => (
@@ -1075,7 +1075,7 @@ function ActivityTab({ challenge }: { challenge: StaffChallenge }) {
     void fetchStaffAudit(authFetch, challenge.id).then(setRows).catch(() => setRows([]));
   }, [authFetch, challenge.id]);
   if (rows === null) return <p className="flex items-center gap-2 text-sm text-ink-400"><Loader2 size={15} className="animate-spin" /> Loading…</p>;
-  if (rows.length === 0) return <p className="text-sm text-ink-500">No decisions recorded yet.</p>;
+  if (rows.length === 0) return <p className="text-sm text-ink-500 dark:text-ink-400">No decisions recorded yet.</p>;
   return (
     <ul className="divide-y divide-ink-100 rounded-2xl border border-ink-200 bg-white dark:divide-ink-800 dark:border-ink-800 dark:bg-ink-900">
       {rows.map((row) => (

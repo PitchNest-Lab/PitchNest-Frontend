@@ -218,7 +218,7 @@ export default function DeckCheck() {
     <div className="space-y-8">
       <div>
         <h1 className="text-4xl font-bold text-ink-900 dark:text-ink-100 mb-2">Deck Check</h1>
-        <p className="text-ink-500 dark:text-ink-500 max-w-2xl">
+        <p className="text-ink-500 dark:text-ink-400 max-w-2xl">
           Upload a pitch deck and get an instant AI verdict — strengths, weaknesses, red flags and
           fixes — without running a live session. Download the result as a PDF report.
         </p>
@@ -248,7 +248,7 @@ export default function DeckCheck() {
                 <Skeleton className="h-16 w-full rounded-2xl" />
               </>
             ) : decks.length === 0 ? (
-              <p className="p-4 text-sm text-ink-500 dark:text-ink-500 text-center">
+              <p className="p-4 text-sm text-ink-500 dark:text-ink-400 text-center">
                 No decks yet — upload one to run your first check.
               </p>
             ) : (
@@ -265,11 +265,11 @@ export default function DeckCheck() {
                 >
                   <FileText
                     size={18}
-                    className={selectedDeckId === deck.id ? "text-brand-500 shrink-0" : "text-ink-400 dark:text-ink-500 shrink-0"}
+                    className={selectedDeckId === deck.id ? "text-brand-500 shrink-0" : "text-ink-500 dark:text-ink-400 shrink-0"}
                   />
                   <div className="min-w-0">
                     <p className="text-sm font-bold text-ink-900 dark:text-ink-100 truncate">{deck.name}</p>
-                    <p className="text-[10px] text-ink-400 dark:text-ink-500 font-medium">
+                    <p className="text-[10px] text-ink-500 dark:text-ink-400 font-medium">
                       {deck.size ? `${deck.size} MB` : ""} {deck.status === "DRAFT" ? "· uploading…" : ""}
                     </p>
                   </div>
@@ -281,7 +281,7 @@ export default function DeckCheck() {
           {/* Audit history for the selected deck */}
           {audits.length > 0 && (
             <div className="pt-2">
-              <h4 className="text-[10px] font-bold text-ink-400 dark:text-ink-500 uppercase tracking-[0.12em] mb-2 flex items-center gap-1.5">
+              <h4 className="text-[10px] font-bold text-ink-500 dark:text-ink-400 uppercase tracking-[0.12em] mb-2 flex items-center gap-1.5">
                 <History size={12} /> Past Checks
               </h4>
               <div className="space-y-1.5">
@@ -342,7 +342,7 @@ export default function DeckCheck() {
               <h3 className="text-lg font-bold text-ink-700 dark:text-ink-300 mb-1">
                 No check yet for this deck
               </h3>
-              <p className="text-sm text-ink-500 dark:text-ink-500">
+              <p className="text-sm text-ink-500 dark:text-ink-400">
                 Select a deck and hit "Run Check" — the AI analyst reads it and returns a verdict in
                 about 20 seconds.
               </p>
@@ -381,7 +381,7 @@ export default function DeckCheck() {
                       "{report.one_liner}"
                     </p>
                   )}
-                  <p className="text-[10px] text-ink-400 dark:text-ink-500 font-bold uppercase tracking-[0.12em] mt-3">
+                  <p className="text-[10px] text-ink-500 dark:text-ink-400 font-bold uppercase tracking-[0.12em] mt-3">
                     Deck-only audit · no live session · {formatDate(activeAudit!.created_at)}
                   </p>
                 </div>
@@ -402,7 +402,7 @@ export default function DeckCheck() {
                             {s.status}
                           </span>
                         </div>
-                        {s.note && <p className="text-[10px] text-ink-500 dark:text-ink-500 leading-snug">{s.note}</p>}
+                        {s.note && <p className="text-[10px] text-ink-500 dark:text-ink-400 leading-snug">{s.note}</p>}
                       </div>
                     ))}
                   </div>

@@ -275,7 +275,7 @@ export default function PublicBusinessProfile() {
   if (status === "loading") {
     return (
       <div className="flex min-h-[55vh] items-center justify-center">
-        <div className="text-center text-ink-400 dark:text-ink-500">
+        <div className="text-center text-ink-500 dark:text-ink-400">
           <Loader2 size={28} className="mx-auto animate-spin" />
           <p className="mt-3 text-sm font-medium">Loading public profile…</p>
         </div>
@@ -287,7 +287,7 @@ export default function PublicBusinessProfile() {
     return (
       <div className="mx-auto flex min-h-[55vh] max-w-xl items-center">
         <div className="w-full rounded-3xl border border-ink-200 bg-white p-8 text-center dark:border-ink-800 dark:bg-ink-900 sm:p-10">
-          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-ink-100 text-ink-400 dark:bg-ink-800 dark:text-ink-500">
+          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-ink-100 text-ink-400 dark:bg-ink-800 dark:text-ink-400">
             <Building2 size={26} />
           </span>
           <h1 className="mt-5 text-2xl font-semibold text-ink-950 dark:text-white">

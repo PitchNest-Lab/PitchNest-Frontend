@@ -118,13 +118,15 @@ const PitchRow = ({
         type="checkbox"
         checked={isSelected}
         onChange={() => onSelectToggle(id)}
+        aria-label={`Select ${name}`}
         className="w-4 h-4 rounded border-ink-300 dark:border-ink-700 text-brand-500 focus:ring-brand-500/25 cursor-pointer accent-brand-500 shrink-0"
       />
 
       {/* Play button */}
       <Link
         to={`/report?session=${id}`}
-        className="w-10 h-10 shrink-0 bg-ink-50 dark:bg-ink-800 rounded-xl flex items-center justify-center text-ink-400 dark:text-ink-500 group-hover:bg-brand-50 dark:group-hover:bg-brand-900/20 group-hover:text-brand-500 transition-colors"
+        aria-label={`Open the report for ${name}`}
+        className="w-10 h-10 shrink-0 bg-ink-50 dark:bg-ink-800 rounded-xl flex items-center justify-center text-ink-500 dark:text-ink-400 group-hover:bg-brand-50 dark:group-hover:bg-brand-900/20 group-hover:text-brand-500 transition-colors"
       >
         <Play size={20} fill="currentColor" />
       </Link>
@@ -162,7 +164,7 @@ const PitchRow = ({
                 "inline-block whitespace-nowrap px-2 py-0.5 border rounded-full text-[11px] font-semibold tabular-nums",
                 attemptsExhausted
                   ? "bg-clay-500/10 text-clay-600 border-clay-500/25 dark:text-clay-400 dark:border-clay-500/30"
-                  : "bg-ink-500/10 text-ink-500 border-ink-500/20 dark:text-ink-400",
+                  : "bg-ink-500/10 text-ink-600 border-ink-500/20 dark:text-ink-400",
               )}
             >
               {attemptsUsed} of {maxAttempts} attempts used
@@ -254,7 +256,7 @@ const PitchRow = ({
         </Link>
         <DropdownMenu.Root>
           <DropdownMenu.Trigger asChild>
-            <button aria-label={`Actions for ${name}`} className="p-2 text-ink-400 dark:text-ink-500 hover:text-ink-600 dark:hover:text-ink-300 transition-colors">
+            <button aria-label={`Actions for ${name}`} className="p-2 text-ink-500 dark:text-ink-400 hover:text-ink-600 dark:hover:text-ink-300 transition-colors">
               <MoreVertical size={20} />
             </button>
           </DropdownMenu.Trigger>
@@ -621,7 +623,7 @@ export default function MyPitchesArchive() {
           )}
           <div className="relative flex-1 sm:flex-initial">
             <Search
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-400 dark:text-ink-500"
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-500 dark:text-ink-400"
               size={18}
             />
             <input
@@ -662,7 +664,7 @@ export default function MyPitchesArchive() {
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
         <div data-tour="pitches-list" className="lg:col-span-3 space-y-4">
-          <div className="hidden sm:flex items-center justify-between px-6 text-[10px] font-bold text-ink-400 dark:text-ink-500 uppercase tracking-[0.12em]">
+          <div className="hidden sm:flex items-center justify-between px-6 text-[10px] font-bold text-ink-500 dark:text-ink-400 uppercase tracking-[0.12em]">
             <div className="flex items-center gap-6 flex-1">
               <input
                 type="checkbox"
@@ -671,6 +673,7 @@ export default function MyPitchesArchive() {
                   selectedIds.length === filteredSessions.length
                 }
                 onChange={handleSelectAllToggle}
+                aria-label="Select all pitches"
                 className="w-4 h-4 rounded border-ink-300 dark:border-ink-700 text-brand-500 focus:ring-brand-500/25 cursor-pointer accent-brand-500 shrink-0"
               />
               <div className="w-12" />
@@ -694,7 +697,7 @@ export default function MyPitchesArchive() {
             ) : filteredSessions.length === 0 ? (
               <div className="p-16 text-center border-2 border-dashed border-ink-200 dark:border-ink-800 rounded-2xl">
                 <LogoMark size="xl" className="mx-auto mb-4 opacity-40 animate-pulse" />
-                <p className="text-ink-500 dark:text-ink-500 font-medium mb-4">
+                <p className="text-ink-500 dark:text-ink-400 font-medium mb-4">
                   No pitches found. Start a new boardroom session!
                 </p>
                 <Link
@@ -778,7 +781,7 @@ export default function MyPitchesArchive() {
                   <Clock size={18} aria-hidden="true" />
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-ink-500">
+                  <p className="text-xs font-medium text-ink-500 dark:text-ink-400">
                     Total rehearsals
                   </p>
                   <p className="tabular font-display text-lg font-semibold text-ink-950 dark:text-ink-50">
@@ -797,7 +800,7 @@ export default function MyPitchesArchive() {
                     <BarChart3 size={18} aria-hidden="true" />
                   </div>
                   <div>
-                    <p className="text-xs font-medium text-ink-500">
+                    <p className="text-xs font-medium text-ink-500 dark:text-ink-400">
                       Average score (Evaluation V1)
                     </p>
                     <p className="tabular font-display text-lg font-semibold text-ink-950 dark:text-ink-50">

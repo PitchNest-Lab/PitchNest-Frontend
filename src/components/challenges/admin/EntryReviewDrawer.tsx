@@ -163,7 +163,7 @@ export function EntryReviewDrawer({
                 {detail.scoreFrozenAt ? " · frozen at the deadline" : ""}
               </p>
               {challenge.eligibleAssessmentVersion === "v2.0" && challenge.v2TieBreaker === "investment_readiness" && (
-                <p className="mt-1 text-xs text-ink-500">Investment Readiness tie-breaker: {detail.bestTieBreakScore ?? "not scored"}</p>
+                <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">Investment Readiness tie-breaker: {detail.bestTieBreakScore ?? "not scored"}</p>
               )}
               {detail.sessions.length > 0 && (
                 <div className="mt-2 overflow-x-auto">
@@ -196,7 +196,7 @@ export function EntryReviewDrawer({
                 {detail.subscription?.plan ? ` · ${detail.subscription.plan}` : ""}
                 {detail.subscription?.expiresAt ? ` · until ${new Date(detail.subscription.expiresAt).toLocaleDateString()}` : ""}
               </p>
-              {detail.subscriptionVerifiedAt && <p className="text-xs text-ink-500">First verified {new Date(detail.subscriptionVerifiedAt).toLocaleString()}</p>}
+              {detail.subscriptionVerifiedAt && <p className="text-xs text-ink-500 dark:text-ink-400">First verified {new Date(detail.subscriptionVerifiedAt).toLocaleString()}</p>}
             </Section>
 
             <Section title="Discover business">
@@ -209,7 +209,7 @@ export function EntryReviewDrawer({
                         Public profile <ExternalLink size={11} />
                       </Link>
                     ) : <span className="text-xs font-bold text-spot-600">Not published</span>}
-                    <span className="text-xs text-ink-500">{detail.business.percent}% complete</span>
+                    <span className="text-xs text-ink-500 dark:text-ink-400">{detail.business.percent}% complete</span>
                   </p>
                   {detail.business.missingRequired?.length > 0 && <p className="mt-1 text-xs text-spot-700">Missing: {detail.business.missingRequired.join(", ")}</p>}
                   {detail.business.profile && (
@@ -233,7 +233,7 @@ export function EntryReviewDrawer({
                   <a href={detail.socialPostUrl} target="_blank" rel="noopener noreferrer nofollow" className="font-bold text-brand-600">{detail.socialPostUrl}</a>
                 </p>
               ) : <p>No post yet.</p>}
-              <p className="mt-1 text-xs text-ink-500">
+              <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">
                 Caption link confirmed by the founder: {detail.profileLinkConfirmed ? "yes" : "no"} · Name may be shown if they win: {detail.publicNameConsent ? "yes" : "no"}
               </p>
               {detail.evidenceUrl && (
@@ -265,7 +265,7 @@ export function EntryReviewDrawer({
                 <button type="button" disabled={busy !== null || locked} onClick={() => review("disqualify")} className="rounded-xl bg-clay-600 px-3 py-2 text-xs font-bold text-white hover:bg-clay-700 disabled:opacity-50">Disqualify</button>
                 <button type="button" disabled={busy !== null || locked} onClick={() => review("reopen")} className="btn-ghost px-3 py-2 text-xs disabled:opacity-50">Reopen</button>
               </div>
-              {locked && <p className="mt-2 text-xs text-ink-500">Results are published. Unpublish them to change reviews or scores.</p>}
+              {locked && <p className="mt-2 text-xs text-ink-500 dark:text-ink-400">Results are published. Unpublish them to change reviews or scores.</p>}
             </Section>
 
             <Section title={`Judging (${scoreLabel} ${challenge.pitchWeight}% · profile ${100 - challenge.pitchWeight}%)`}>
@@ -302,7 +302,7 @@ export function EntryReviewDrawer({
                 <button type="button" disabled={busy !== null || locked} onClick={saveJudging} className="btn-primary px-4 py-2 text-xs disabled:opacity-50">
                   {busy === "judging" && <Loader2 size={12} className="animate-spin" />} Save judging
                 </button>
-                <span className="text-xs text-ink-500">
+                <span className="text-xs text-ink-500 dark:text-ink-400">
                   Profile score {detail.profileScore ?? "—"} · Final score <strong>{detail.finalScore ?? "—"}</strong>
                 </span>
               </div>

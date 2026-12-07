@@ -839,7 +839,7 @@ export default function PrePitchSetup() {
               {selectedBusinessId && (
                 <div className="sm:col-span-2">
                   <label htmlFor="practice-question" className={fieldLabel}>
-                    <span className="flex items-center gap-1.5"><MessageSquareQuote size={15} className="text-ink-500" aria-hidden="true" /> Question to practise (optional)</span>
+                    <span className="flex items-center gap-1.5"><MessageSquareQuote size={15} className="text-ink-500 dark:text-ink-400" aria-hidden="true" /> Question to practise (optional)</span>
                   </label>
                   <textarea
                     id="practice-question"
@@ -877,7 +877,7 @@ export default function PrePitchSetup() {
                   <option key={persona.value} value={persona.value}>{persona.label}</option>
                 ))}
               </select>
-              <p className="mt-2 text-xs leading-relaxed text-ink-500">
+              <p className="mt-2 text-xs leading-relaxed text-ink-500 dark:text-ink-400">
                 All panel personas are simulated practice styles and are not affiliated with or endorsed by any investor, fund, accelerator, program or show.
               </p>
             </div>
@@ -889,7 +889,7 @@ export default function PrePitchSetup() {
                   <span className="tabular font-semibold text-ink-950 dark:text-ink-50">{aggressiveness}%</span>
                 </div>
                 <input id="setup-aggressiveness" type="range" {...register('aggressiveness', { valueAsNumber: true })} className="w-full cursor-pointer accent-brand-600" />
-                <div className="mt-1 flex justify-between text-[11px] text-ink-500"><span>Supportive</span><span>Tough</span></div>
+                <div className="mt-1 flex justify-between text-[11px] text-ink-500 dark:text-ink-400"><span>Supportive</span><span>Tough</span></div>
               </div>
               <div>
                 <div className="mb-2 flex items-center justify-between text-sm">
@@ -897,7 +897,7 @@ export default function PrePitchSetup() {
                   <span className="tabular font-semibold text-ink-950 dark:text-ink-50">{riskAppetite}%</span>
                 </div>
                 <input id="setup-risk" type="range" {...register('riskAppetite', { valueAsNumber: true })} className="w-full cursor-pointer accent-brand-600" />
-                <div className="mt-1 flex justify-between text-[11px] text-ink-500"><span>Cautious</span><span>Bold</span></div>
+                <div className="mt-1 flex justify-between text-[11px] text-ink-500 dark:text-ink-400"><span>Cautious</span><span>Bold</span></div>
               </div>
             </div>
           </SetupSection>
@@ -933,7 +933,7 @@ export default function PrePitchSetup() {
                   {hw.label}
                 </span>
                 {hw.disabled ? (
-                  <span className="text-[11px] font-medium text-ink-500">Coming soon</span>
+                  <span className="text-[11px] font-medium text-ink-500 dark:text-ink-400">Coming soon</span>
                 ) : (
                   <Switch.Root
                     checked={hw.state}
@@ -954,7 +954,7 @@ export default function PrePitchSetup() {
           <div data-tour="setup-deck" className="card p-5">
             <div className="flex items-center justify-between">
               <h2 className="text-base font-semibold text-ink-950 dark:text-ink-50">Pitch deck</h2>
-              <span className="text-xs text-ink-500">Optional</span>
+              <span className="text-xs text-ink-500 dark:text-ink-400">Optional</span>
             </div>
             <p className="mt-1 text-sm text-ink-600 dark:text-ink-400">The panel asks about what’s on your slides.</p>
 
@@ -962,7 +962,7 @@ export default function PrePitchSetup() {
               {isLoading ? (
                 <><Skeleton className="h-14" /><Skeleton className="h-14" /></>
               ) : availableDecks.length === 0 ? (
-                <p className="rounded-xl border border-dashed border-ink-300 px-4 py-5 text-center text-sm text-ink-500 dark:border-ink-700">No decks yet. Upload a PDF to use it here.</p>
+                <p className="rounded-xl border border-dashed border-ink-300 px-4 py-5 text-center text-sm text-ink-500 dark:text-ink-400 dark:border-ink-700">No decks yet. Upload a PDF to use it here.</p>
               ) : (
                 availableDecks.map((deck) => {
                   const selected = selectedDeck?.id === deck.id;
@@ -985,7 +985,7 @@ export default function PrePitchSetup() {
                       <FileText size={17} className={selected ? 'shrink-0 text-brand-600 dark:text-brand-400' : 'shrink-0 text-ink-400'} aria-hidden="true" />
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-sm font-medium text-ink-900 dark:text-ink-100">{deck.name}</span>
-                        <span className="block text-xs text-ink-500">{uploading ? 'Uploading…' : `${deck.size || 0} MB`}</span>
+                        <span className="block text-xs text-ink-500 dark:text-ink-400">{uploading ? 'Uploading…' : `${deck.size || 0} MB`}</span>
                       </span>
                       {uploading ? (
                         <Loader2 size={15} className="shrink-0 animate-spin text-brand-600" aria-hidden="true" />

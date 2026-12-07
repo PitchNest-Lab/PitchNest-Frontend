@@ -212,7 +212,7 @@ export default function DeleteAccount() {
           </button>
 
           {!token && (
-            <p className="text-xs text-ink-500 text-center">
+            <p className="text-xs text-ink-500 dark:text-ink-400 text-center">
               Or{' '}
               <Link to="/login" className="text-brand-600 font-bold hover:underline">
                 sign in

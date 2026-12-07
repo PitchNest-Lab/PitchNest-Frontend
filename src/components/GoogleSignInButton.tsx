@@ -111,7 +111,7 @@ export function GoogleSignInButton({
         type="button"
         disabled
         title="Google sign-in is not configured"
-        className="flex w-full cursor-not-allowed items-center justify-center gap-3 rounded-xl border border-ink-200 bg-white py-3 text-sm font-semibold text-ink-500 opacity-70 dark:border-ink-800 dark:bg-ink-900"
+        className="flex w-full cursor-not-allowed items-center justify-center gap-3 rounded-xl border border-ink-200 bg-white py-3 text-sm font-semibold text-ink-500 dark:text-ink-400 opacity-70 dark:border-ink-800 dark:bg-ink-900"
       >
         <img
           src="/google-g.svg"

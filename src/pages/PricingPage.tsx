@@ -190,7 +190,7 @@ export default function PricingPage() {
   const ctaFor = (plan: Plan) => {
     const buttonBase =
       "flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-semibold transition-colors";
-    const quiet = cn(buttonBase, "border border-ink-200 text-ink-400 dark:border-ink-700 dark:text-ink-500 cursor-default");
+    const quiet = cn(buttonBase, "border border-ink-200 text-ink-400 dark:border-ink-700 dark:text-ink-400 cursor-default");
 
     if (plan.id === "free") {
       if (!signedIn) {
@@ -280,7 +280,7 @@ export default function PricingPage() {
   const packCta = (pack: CreditPack) => {
     const buttonBase =
       "flex w-full items-center justify-center gap-2 rounded-full py-2.5 text-sm font-semibold transition-colors";
-    const quiet = cn(buttonBase, "border border-ink-200 text-ink-400 dark:border-ink-700 dark:text-ink-500 cursor-default");
+    const quiet = cn(buttonBase, "border border-ink-200 text-ink-400 dark:border-ink-700 dark:text-ink-400 cursor-default");
     const action = cn(
       buttonBase,
       "border border-brand-200 bg-white text-brand-700 hover:bg-brand-50 dark:border-brand-500/40 dark:bg-transparent dark:text-brand-200 dark:hover:bg-brand-500/10",
@@ -532,12 +532,12 @@ export default function PricingPage() {
                 <div className="mt-5 flex flex-wrap items-baseline gap-x-1.5">
                   <span className="text-4xl font-semibold tracking-tight">{price.amount}</span>
                   {price.approx && (
-                    <span className="text-lg font-medium text-ink-400 dark:text-ink-500" title="Value in US dollars at today's exchange rate">
+                    <span className="text-lg font-medium text-ink-500 dark:text-ink-400" title="Value in US dollars at today's exchange rate">
                       {price.approx}
                     </span>
                   )}
                   <span className="text-sm text-ink-500 dark:text-ink-400">{price.unit}</span>
-                  {price.was && <span className="text-xs text-ink-400 dark:text-ink-500">{price.was}</span>}
+                  {price.was && <span className="text-xs text-ink-500 dark:text-ink-400">{price.was}</span>}
                 </div>
                 <p className="mt-1 h-5 text-xs font-semibold text-accent-text dark:text-accent">
                   {withCode
@@ -561,7 +561,7 @@ export default function PricingPage() {
                     <ul className="mt-4 space-y-3 border-t border-dashed border-ink-200 pt-4 dark:border-ink-700">
                       {plan.comingSoon.map((item) => (
                         <li key={item} className="flex items-start gap-2.5 text-sm text-ink-500 dark:text-ink-400">
-                          <Clock size={16} className="mt-0.5 shrink-0 text-ink-400 dark:text-ink-500" />
+                          <Clock size={16} className="mt-0.5 shrink-0 text-ink-500 dark:text-ink-400" />
                           <span>
                             {item}{" "}
                             <span className="ml-0.5 whitespace-nowrap rounded-full border border-ink-200 px-1.5 py-0.5 text-[10px] font-semibold text-ink-500 dark:border-ink-700 dark:text-ink-400">
@@ -580,7 +580,7 @@ export default function PricingPage() {
                   )}
                 </div>
 
-                <p className="mt-6 text-[11px] leading-relaxed text-ink-400 dark:text-ink-500">
+                <p className="mt-6 text-[11px] leading-relaxed text-ink-500 dark:text-ink-400">
                   {plan.id === "free"
                     ? "No card needed. Two 4-minute sessions to try the panel."
                     : recurring && term === "weekly"
@@ -616,7 +616,7 @@ export default function PricingPage() {
                     <div className="mt-2 flex flex-wrap items-baseline gap-x-1.5">
                       <span className="text-3xl font-semibold tracking-tight">{formatMoney(pack.amount, pack.currency)}</span>
                       {approx && (
-                        <span className="text-sm font-medium text-ink-400 dark:text-ink-500" title="Value in US dollars at today's exchange rate">
+                        <span className="text-sm font-medium text-ink-500 dark:text-ink-400" title="Value in US dollars at today's exchange rate">
                           {approx}
                         </span>
                       )}
@@ -654,7 +654,13 @@ export default function PricingPage() {
         <p className="mb-2 text-xs text-ink-500 dark:text-ink-400 sm:hidden">
           Swipe sideways to compare every plan. Feature names stay pinned on the left.
         </p>
-        <div className="overflow-x-auto rounded-2xl border border-ink-200 bg-white dark:border-ink-800 dark:bg-ink-900/60">
+        {/* Focusable so keyboard users can scroll it sideways too. */}
+        <div
+          tabIndex={0}
+          role="region"
+          aria-label="Plan comparison table"
+          className="overflow-x-auto rounded-2xl border border-ink-200 bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 dark:border-ink-800 dark:bg-ink-900/60"
+        >
           <table className="w-full min-w-[760px] text-sm">
             <thead>
               <tr className="border-b border-ink-200 bg-ink-50 dark:border-ink-800 dark:bg-ink-900/60">
@@ -685,7 +691,7 @@ export default function PricingPage() {
           </table>
         </div>
 
-        <p className="mt-4 text-xs text-ink-400 dark:text-ink-500">
+        <p className="mt-4 text-xs text-ink-500 dark:text-ink-400">
           New accounts start on the Free plan: two sessions of four minutes each, and every report you generate
           stays readable. Upgrade, or buy a 1-week pass, whenever you need more sessions, longer sessions, the PDF
           report or the Pro tools. Hubs & Accelerators is priced custom per seat or cohort.
@@ -695,7 +701,7 @@ export default function PricingPage() {
             sits in a column next to a price. */}
         <section className="mt-8 rounded-2xl border border-dashed border-ink-300 p-6 dark:border-ink-700 sm:p-7">
           <div className="mb-2 flex items-center gap-2">
-            <Hammer size={15} className="text-ink-400 dark:text-ink-500" />
+            <Hammer size={15} className="text-ink-500 dark:text-ink-400" />
             <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-500 dark:text-ink-400">
               In development — not included in any plan
             </h2>
@@ -718,7 +724,7 @@ export default function PricingPage() {
       </main>
 
       <footer className="mt-10 border-t border-ink-100 dark:border-ink-800/60">
-        <div className="mx-auto flex max-w-295 flex-col items-center justify-between gap-3 px-5 py-6 text-xs text-ink-400 dark:text-ink-500 sm:flex-row sm:px-7">
+        <div className="mx-auto flex max-w-295 flex-col items-center justify-between gap-3 px-5 py-6 text-xs text-ink-500 dark:text-ink-400 sm:flex-row sm:px-7">
           <span>© {new Date().getFullYear()} PitchNest · Payments by Flutterwave</span>
           <div className="flex gap-4">
             <Link to="/privacy" className="hover:text-brand-600 dark:hover:text-brand-400">Privacy</Link>

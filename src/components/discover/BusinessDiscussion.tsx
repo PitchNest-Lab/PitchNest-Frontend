@@ -297,7 +297,7 @@ export function BusinessDiscussion({
           </p>
         )}
         {status === "ready" && comments.length === 0 && (
-          <p className="py-6 text-sm italic text-ink-400 dark:text-ink-500">
+          <p className="py-6 text-sm italic text-ink-500 dark:text-ink-400">
             No questions yet. Be the first to ask something useful.
           </p>
         )}

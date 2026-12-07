@@ -78,7 +78,7 @@ export function SettingsGroup({ title, children, className }: { title?: string; 
   return (
     <section className={cn('mb-6', className)}>
       {title && (
-        <h2 className="mb-2 px-1 font-sans text-xs font-semibold uppercase tracking-wider text-ink-400 dark:text-ink-500">{title}</h2>
+        <h2 className="mb-2 px-1 font-sans text-xs font-semibold uppercase tracking-wider text-ink-500 dark:text-ink-400">{title}</h2>
       )}
       <div className="divide-y divide-ink-100 rounded-2xl border border-ink-200/80 bg-white dark:divide-ink-800 dark:border-ink-800 dark:bg-ink-900">
         {children}

@@ -107,7 +107,7 @@ export default function SettingsLayout() {
     <nav aria-label="Settings sections" className="space-y-5">
       {GROUPS.map((group) => (
         <div key={group.label}>
-          <p className="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-ink-400 dark:text-ink-500">
+          <p className="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-ink-500 dark:text-ink-400">
             {group.label}
           </p>
           <ul className="space-y-0.5">
@@ -136,7 +136,7 @@ export default function SettingsLayout() {
         </div>
       ))}
       <div>
-        <p className="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-ink-400 dark:text-ink-500">Help</p>
+        <p className="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-ink-500 dark:text-ink-400">Help</p>
         <ul className="space-y-0.5">
           {HELP_LINKS.map((item) => (
             <li key={item.to}>

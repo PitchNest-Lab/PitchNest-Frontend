@@ -51,12 +51,12 @@ const StatCard = ({ title, value, subtitle, trend, progress, tooltip, isLoading 
       <>
         <div className="flex justify-between items-start">
           <div className="flex items-center gap-2">
-            <span className="text-sm font-medium text-ink-500 dark:text-ink-500">{title}</span>
+            <span className="text-sm font-medium text-ink-500 dark:text-ink-400">{title}</span>
             {tooltip && (
               <Tooltip.Root>
                 <Tooltip.Trigger asChild>
                   <div className="w-4 h-4 rounded-full bg-ink-100 dark:bg-ink-800 flex items-center justify-center cursor-help">
-                    <span className="text-[10px] font-bold text-ink-400 dark:text-ink-500">?</span>
+                    <span className="text-[10px] font-bold text-ink-500 dark:text-ink-400">?</span>
                   </div>
                 </Tooltip.Trigger>
                 <Tooltip.Portal>
@@ -80,7 +80,7 @@ const StatCard = ({ title, value, subtitle, trend, progress, tooltip, isLoading 
         </div>
         <div className="flex items-baseline gap-1">
           <span className="text-4xl font-bold text-ink-900 dark:text-ink-100">{value}</span>
-          {subtitle && <span className="text-ink-400 dark:text-ink-500 font-medium">{subtitle}</span>}
+          {subtitle && <span className="text-ink-500 dark:text-ink-400 font-medium">{subtitle}</span>}
         </div>
         {progress !== undefined && (
           <div className="mt-2">
@@ -123,7 +123,7 @@ const InsightItem = ({ category, time, content, type, isLoading }: { category?: 
         <span className={cn("text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded", type && colors[type] ? colors[type] : colors.vocal)}>
           {category}
         </span>
-        <span className="text-[10px] text-ink-400 dark:text-ink-500">{time}</span>
+        <span className="text-[10px] text-ink-500 dark:text-ink-400">{time}</span>
       </div>
       <p className="text-sm text-ink-600 dark:text-ink-400 leading-relaxed">
         {content}
@@ -271,7 +271,7 @@ export default function Analytics() {
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
           <div>
             <h1 className="text-3xl font-semibold text-ink-900 dark:text-ink-100 mb-2 tracking-tight">Analytics</h1>
-            <p className="text-ink-500 dark:text-ink-500">Comprehensive review of your pitching performance and investor readiness.</p>
+            <p className="text-ink-500 dark:text-ink-400">Comprehensive review of your pitching performance and investor readiness.</p>
           </div>
           
           <Tabs.Root defaultValue="30d" className="flex flex-col">
@@ -341,8 +341,8 @@ export default function Analytics() {
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-10 gap-4">
               <h3 className="text-lg font-bold text-ink-900 dark:text-ink-100">Pitch score trends · V1{currentV1Mode ? ` · ${MODE_LABELS[currentV1Mode]}` : ""}</h3>
               <div className="flex items-center gap-6">
-                <div className="flex items-center gap-2"><div className="w-3 h-3 rounded-full bg-brand-500" /><span className="text-xs font-medium text-ink-500 dark:text-ink-500">Overall (v1)</span></div>
-                <div className="flex items-center gap-2"><div className="w-3 h-3 rounded-full bg-brand-400" /><span className="text-xs font-medium text-ink-500 dark:text-ink-500">Delivery (v1)</span></div>
+                <div className="flex items-center gap-2"><div className="w-3 h-3 rounded-full bg-brand-500" /><span className="text-xs font-medium text-ink-500 dark:text-ink-400">Overall (v1)</span></div>
+                <div className="flex items-center gap-2"><div className="w-3 h-3 rounded-full bg-brand-400" /><span className="text-xs font-medium text-ink-500 dark:text-ink-400">Delivery (v1)</span></div>
               </div>
             </div>
 
@@ -397,7 +397,7 @@ export default function Analytics() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="card p-8 dark:bg-ink-900 dark:border-ink-800">
-            <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-ink-400 dark:text-ink-500 mb-6">Market Understanding (Scalability · V1)</h3>
+            <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-ink-500 dark:text-ink-400 mb-6">Market Understanding (Scalability · V1)</h3>
             <div className="flex items-end gap-3 h-40 overflow-visible">
               {isLoading ? (
                 [40, 60, 30, 80, 50].map((_, i) => <Skeleton key={i} className="flex-1 w-full h-full rounded-t-lg" />)
@@ -415,7 +415,7 @@ export default function Analytics() {
           </motion.div>
 
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="card p-8 dark:bg-ink-900 dark:border-ink-800">
-            <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-ink-400 dark:text-ink-500 mb-6">Technical Depth (Clarity · V1)</h3>
+            <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-ink-500 dark:text-ink-400 mb-6">Technical Depth (Clarity · V1)</h3>
             <div className="flex items-end gap-3 h-40 overflow-visible">
                {isLoading ? (
                 [40, 60, 30, 80, 50].map((_, i) => <Skeleton key={i} className="flex-1 w-full h-full rounded-t-lg" />)

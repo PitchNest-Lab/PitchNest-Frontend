@@ -85,7 +85,7 @@ export default function LegacyPostPitchReport({ session: initialSession, persist
       <div className="p-16 text-center border-2 border-dashed border-ink-200 dark:border-ink-800 rounded-2xl max-w-2xl mx-auto my-12">
         <Star size={48} className="mx-auto text-ink-300 dark:text-ink-700 mb-4 animate-pulse" />
         <h3 className="text-xl font-bold mb-2">No Pitch Report Found</h3>
-        <p className="text-ink-500 dark:text-ink-500 font-medium mb-6">Complete your first pitch session to unlock real-time feedback, investor sentiment, and readiness scoring!</p>
+        <p className="text-ink-500 dark:text-ink-400 font-medium mb-6">Complete your first pitch session to unlock real-time feedback, investor sentiment, and readiness scoring!</p>
         <Link to="/setup" className="px-6 py-2.5 bg-brand-500 text-white font-bold rounded-xl hover:bg-brand-600 transition-all inline-flex items-center gap-2 text-sm shadow-lg shadow-brand-500/25">
           <Play size={16} fill="currentColor" />
           Start Pitching
@@ -205,7 +205,7 @@ export default function LegacyPostPitchReport({ session: initialSession, persist
             <Activity size={14} /> Post-Pitch Report
           </div>
           <h1 className="text-4xl font-semibold mb-3 tracking-tight">{businessName}</h1>
-          <div className="flex items-center gap-3 text-sm text-ink-500 font-medium flex-wrap">
+          <div className="flex items-center gap-3 text-sm text-ink-500 dark:text-ink-400 font-medium flex-wrap">
             <span className="flex items-center gap-1.5"><Calendar size={16} /> Pitch Date: {formattedDate}</span>
             <span className="w-1.5 h-1.5 bg-ink-300 rounded-full" />
             <span className={cn("px-3 py-0.5 border rounded-full text-xs font-bold", MODE_BADGE_CLASSES[getSessionMode(session)])}>
@@ -303,7 +303,7 @@ export default function LegacyPostPitchReport({ session: initialSession, persist
                 </div>
               </div>
               <h2 className="text-xl font-semibold">Overall Score <span className="text-sm font-bold text-ink-400">(v1 scoring)</span></h2>
-              <p className="text-[11px] text-ink-500 dark:text-ink-500">Simulated practice feedback, not an investment decision.</p>
+              <p className="text-[11px] text-ink-500 dark:text-ink-400">Simulated practice feedback, not an investment decision.</p>
               {scoreDelta !== null && (
                 <span className={cn(
                   "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold",
@@ -342,7 +342,7 @@ export default function LegacyPostPitchReport({ session: initialSession, persist
           <div>
             <h3 className="text-lg font-semibold flex items-center gap-2 mb-4"><Users className="text-brand-500" size={20} /> {SENTIMENT_HEADING[sessionMode]}</h3>
             {isInsufficientData ? (
-               <div className="w-full p-8 border-2 border-dashed border-ink-200 dark:border-ink-800 rounded-3xl text-center text-ink-500 text-sm font-medium">
+               <div className="w-full p-8 border-2 border-dashed border-ink-200 dark:border-ink-800 rounded-3xl text-center text-ink-500 dark:text-ink-400 text-sm font-medium">
                  {evaluationStatus === "failed"
                    ? "Evaluation could not be completed. Your session was saved — try pitching again."
                    : `Your pitch was too short to generate ${sessionMode === "panel" ? "investor sentiment" : "coaching feedback"}. Speak for about a minute or more and cover at least your problem and solution.`}
@@ -355,7 +355,7 @@ export default function LegacyPostPitchReport({ session: initialSession, persist
                       <div className="w-8 h-8 bg-brand-50 text-brand-600 rounded-lg flex items-center justify-center"><Target size={16} /></div>
                       <div>
                         <p className="text-sm font-bold">{sent.persona}</p>
-                        <p className="text-[10px] text-ink-500">{SENTIMENT_ROLE_LABEL[sessionMode]}</p>
+                        <p className="text-[10px] text-ink-500 dark:text-ink-400">{SENTIMENT_ROLE_LABEL[sessionMode]}</p>
                       </div>
                     </div>
                     <p className="text-xs text-ink-600 dark:text-ink-400 leading-relaxed italic">"{sent.quote}"</p>
@@ -369,7 +369,7 @@ export default function LegacyPostPitchReport({ session: initialSession, persist
             <div className="bg-positive-50/50 dark:bg-positive-900/10 border border-positive-100 dark:border-positive-900/30 rounded-2xl p-6">
               <h3 className="text-positive-700 dark:text-positive-400 font-semibold flex items-center gap-2 mb-4"><TrendingUp size={18} /> Key Strengths</h3>
               {isInsufficientData ? (
-                 <p className="text-sm text-ink-500 italic">Not enough data.</p>
+                 <p className="text-sm text-ink-500 dark:text-ink-400 italic">Not enough data.</p>
               ) : (
                 <ul className="space-y-4">
                   {strengths.map((str: string, i: number) => (
@@ -381,7 +381,7 @@ export default function LegacyPostPitchReport({ session: initialSession, persist
             <div className="bg-clay-50/50 dark:bg-clay-900/10 border border-clay-100 dark:border-clay-900/30 rounded-2xl p-6">
               <h3 className="text-clay-700 dark:text-clay-400 font-semibold flex items-center gap-2 mb-4"><AlertTriangle size={18} /> Critical Risks</h3>
               {isInsufficientData ? (
-                 <p className="text-sm text-ink-500 italic">Not enough data.</p>
+                 <p className="text-sm text-ink-500 dark:text-ink-400 italic">Not enough data.</p>
               ) : (
                 <ul className="space-y-4">
                   {risks.map((risk: string, i: number) => (
@@ -427,13 +427,13 @@ export default function LegacyPostPitchReport({ session: initialSession, persist
             <div className="bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-800 rounded-3xl p-8 shadow-sm">
               <h3 className="text-lg font-semibold flex items-center gap-2 mb-6"><CheckCircle2 className="text-brand-500" size={20} /> Actionable Next Steps</h3>
               {isInsufficientData ? (
-                <div className="w-full p-8 border-2 border-dashed border-ink-200 dark:border-ink-800 rounded-3xl text-center text-ink-500 text-sm font-medium">Complete a full pitch session to receive your personalized action plan.</div>
+                <div className="w-full p-8 border-2 border-dashed border-ink-200 dark:border-ink-800 rounded-3xl text-center text-ink-500 dark:text-ink-400 text-sm font-medium">Complete a full pitch session to receive your personalized action plan.</div>
               ) : (
                 <div className="space-y-4">
                   {visibleNextSteps.map((step: any, i: number) => (
                     <div key={i} className="flex items-start gap-4 p-4 border border-ink-100 dark:border-ink-800 rounded-2xl hover:border-brand-200 transition-colors">
                       <div className="w-5 h-5 rounded border mt-0.5 shrink-0 border-ink-300 dark:border-ink-600" />
-                      <div className="flex-1"><p className="text-sm font-bold text-ink-900 dark:text-ink-100">{step.title}</p><p className="text-xs text-ink-500 mt-1">{step.desc}</p></div>
+                      <div className="flex-1"><p className="text-sm font-bold text-ink-900 dark:text-ink-100">{step.title}</p><p className="text-xs text-ink-500 dark:text-ink-400 mt-1">{step.desc}</p></div>
                       <span className={cn("text-[10px] font-bold px-2 py-1 rounded", step.priority?.toLowerCase().includes('high') ? "text-clay-600 bg-clay-100" : "text-spot-600 bg-spot-100")}>{step.priority}</span>
                     </div>
                   ))}
@@ -465,7 +465,7 @@ export default function LegacyPostPitchReport({ session: initialSession, persist
               <span className="text-white/80 text-xs font-bold">Audio replay is available from My Pitches</span>
             </div>
             {/* MVP: replay coming soon — restore Link to /replay when re-enabled */}
-            <div className="w-full py-3 bg-ink-50 dark:bg-ink-800/50 text-ink-400 dark:text-ink-500 font-bold rounded-xl text-xs flex items-center justify-center gap-2 border border-ink-100 dark:border-ink-800 select-none cursor-default">
+            <div className="w-full py-3 bg-ink-50 dark:bg-ink-800/50 text-ink-500 dark:text-ink-400 font-bold rounded-xl text-xs flex items-center justify-center gap-2 border border-ink-100 dark:border-ink-800 select-none cursor-default">
                Replay timeline — coming soon
             </div>
           </div>

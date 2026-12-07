@@ -72,7 +72,7 @@ export function AccountMenu({
                 {loaded ? planStatusLine(info) : ' '}
               </span>
             </span>
-            <ChevronsUpDown size={15} className="shrink-0 text-ink-400 dark:text-ink-500" />
+            <ChevronsUpDown size={15} className="shrink-0 text-ink-500 dark:text-ink-400" />
           </button>
         </DropdownMenu.Trigger>
 

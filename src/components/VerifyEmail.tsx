@@ -501,7 +501,7 @@ export default function VerifyEmailPage() {
                 ) : timer > 0 ? (
                   <>
                     <CheckCircle size={15} className="text-positive-500" />
-                    <span className="text-ink-500">
+                    <span className="text-ink-500 dark:text-ink-400">
                       Resend in {timer}s
                     </span>
                   </>
@@ -520,7 +520,7 @@ export default function VerifyEmailPage() {
                   Change email address
                 </Link>
               </p>
-              <p className="flex items-center gap-1.5 text-xs text-ink-500">
+              <p className="flex items-center gap-1.5 text-xs text-ink-500 dark:text-ink-400">
                 <Clock size={12} aria-hidden="true" />
                 Link and code expire in 24 hours
               </p>

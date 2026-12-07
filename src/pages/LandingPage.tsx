@@ -168,7 +168,7 @@ export default function LandingPage() {
                     </li>
                   ))}
                 </ul>
-                <p className="mt-4 text-sm text-ink-500">Questions like these are where pitches are won or lost.</p>
+                <p className="mt-4 text-sm text-ink-500 dark:text-ink-400">Questions like these are where pitches are won or lost.</p>
               </SectionReveal>
             </div>
           </section>
@@ -180,20 +180,24 @@ export default function LandingPage() {
                 <p className="eyebrow">How it works</p>
                 <h2 id="how-title" className="section-heading mt-4">Three steps from uncertain to ready.</h2>
               </SectionReveal>
-              <ol className="relative mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
+              {/* The connecting line sits outside the list: an <ol> may only
+                  contain <li> elements (screen readers count the items). */}
+              <div className="relative mt-14">
                 <div aria-hidden="true" className="absolute left-0 right-0 top-5 hidden h-px bg-ink-200 dark:bg-ink-800 md:block" />
-                {STEPS.map((step, i) => (
-                  <SectionReveal key={step.title} delay={i * 0.08}>
-                    <li className="relative">
-                      <span className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border border-ink-200 bg-bg-main font-display text-base font-semibold text-ink-950 dark:border-ink-700 dark:bg-ink-950 dark:text-ink-50">
-                        {i + 1}
-                      </span>
-                      <h3 className="mt-5 text-xl font-semibold text-ink-950 dark:text-ink-50">{step.title}</h3>
-                      <p className="mt-2 max-w-sm leading-relaxed text-ink-600 dark:text-ink-400">{step.body}</p>
+                <ol className="grid gap-10 md:grid-cols-3 md:gap-8">
+                  {STEPS.map((step, i) => (
+                    <li key={step.title} className="relative">
+                      <SectionReveal delay={i * 0.08}>
+                        <span className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border border-ink-200 bg-bg-main font-display text-base font-semibold text-ink-950 dark:border-ink-700 dark:bg-ink-950 dark:text-ink-50">
+                          {i + 1}
+                        </span>
+                        <h3 className="mt-5 text-xl font-semibold text-ink-950 dark:text-ink-50">{step.title}</h3>
+                        <p className="mt-2 max-w-sm leading-relaxed text-ink-600 dark:text-ink-400">{step.body}</p>
+                      </SectionReveal>
                     </li>
-                  </SectionReveal>
-                ))}
-              </ol>
+                  ))}
+                </ol>
+              </div>
             </div>
           </section>
 
@@ -260,7 +264,7 @@ export default function LandingPage() {
                     <li key={p} className="rounded-full border border-ink-200 bg-white px-3.5 py-1.5 text-sm text-ink-700 dark:border-ink-800 dark:bg-ink-900 dark:text-ink-300">{p}</li>
                   ))}
                 </ul>
-                <p className="mt-4 max-w-2xl text-xs leading-relaxed text-ink-500">
+                <p className="mt-4 max-w-2xl text-xs leading-relaxed text-ink-500 dark:text-ink-400">
                   Personas are simulated practice styles. They are not affiliated with or endorsed by any investor, fund,
                   accelerator, program or show.
                 </p>
@@ -375,7 +379,7 @@ export default function LandingPage() {
                       <p className={cn('tabular mt-3 font-display text-3xl font-semibold tracking-tight', plan.featured ? 'text-white' : 'text-ink-950 dark:text-ink-50')}>
                         {plan.price || (plan.id === 'enterprise' ? 'Custom' : '—')}
                         {plan.price && plan.priceApprox && (
-                          <span className={cn('ml-1.5 font-sans text-sm font-medium', plan.featured ? 'text-ink-400' : 'text-ink-500')}>{plan.priceApprox}</span>
+                          <span className={cn('ml-1.5 font-sans text-sm font-medium', plan.featured ? 'text-ink-400' : 'text-ink-500 dark:text-ink-400')}>{plan.priceApprox}</span>
                         )}
                       </p>
                       {plan.weekPrice && <p className={cn('mt-1 text-sm font-medium', plan.featured ? 'text-spot-200' : 'text-ink-700 dark:text-ink-300')}>{plan.weekPrice}</p>}
@@ -400,7 +404,7 @@ export default function LandingPage() {
                             ))}
                           </ul>
                           {plan.note && (
-                            <p className={cn('mt-2.5 text-[11px] leading-relaxed', plan.featured ? 'text-ink-400' : 'text-ink-500')}>
+                            <p className={cn('mt-2.5 text-[11px] leading-relaxed', plan.featured ? 'text-ink-400' : 'text-ink-500 dark:text-ink-400')}>
                               <span className="font-semibold">{plan.note.label}:</span> {plan.note.text}
                             </p>
                           )}
@@ -408,7 +412,7 @@ export default function LandingPage() {
                       )}
                       <div className="mt-auto pt-7">
                         {!plan.available ? (
-                          <span className="block w-full cursor-default rounded-xl border border-ink-200 py-2.5 text-center text-sm font-semibold text-ink-500 dark:border-ink-700">
+                          <span className="block w-full cursor-default rounded-xl border border-ink-200 py-2.5 text-center text-sm font-semibold text-ink-500 dark:text-ink-400 dark:border-ink-700">
                             {plan.cta.label}
                           </span>
                         ) : (
@@ -509,7 +513,7 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
           className="flex w-full items-center justify-between gap-4 py-5 text-left text-base font-semibold text-ink-950 dark:text-ink-50"
         >
           {question}
-          <ChevronDown size={18} className={cn('shrink-0 text-ink-500 transition-transform duration-200', open && 'rotate-180')} aria-hidden="true" />
+          <ChevronDown size={18} className={cn('shrink-0 text-ink-500 dark:text-ink-400 transition-transform duration-200', open && 'rotate-180')} aria-hidden="true" />
         </button>
       </h3>
       <div id={id} hidden={!open} className="pb-5 pr-8 leading-relaxed text-ink-600 dark:text-ink-400">{answer}</div>
