@@ -32,6 +32,10 @@ export default function RefundPolicy() {
           <strong>1-week pass:</strong> you pay once for 7 days of a plan. It never renews; you can buy another week
           whenever you need one.
         </li>
+        <li>
+          <strong>Pay-as-you-go minutes:</strong> you pay once for a pack of minutes (1 credit = 1 minute of a practice
+          session). A pack never renews, and its minutes last 12 months from the day you buy it.
+        </li>
       </ul>
       <p>
         The price, currency and renewal option are shown before you pay. A plan keeps the amount you subscribed at for
@@ -41,20 +45,27 @@ export default function RefundPolicy() {
       <h2>3. Cancelling</h2>
       <p>
         You can cancel automatic renewal at any time in Settings, under Billing. Future charges stop, and you keep your
-        plan until the end of the period you have paid for. A manual plan or a 1-week pass has nothing to cancel: it ends
-        when its paid period ends.
+        plan until the end of the period you have paid for. A manual plan, a 1-week pass or a pack of minutes has nothing
+        to cancel: it ends when its paid period ends, or when its minutes are used or expire.
       </p>
 
       <h2>4. Refunds</h2>
       <ul>
         <li>
-          <strong>Your first payment:</strong> if PitchNest isn&apos;t right for you, ask within 7 days of your first
-          payment for a plan and we will refund it in full.
+          <strong>Your first monthly or yearly plan:</strong> if PitchNest isn&apos;t right for you, ask within 7 days of
+          your first payment for a monthly or yearly plan and we will refund it in full.
+        </li>
+        <li>
+          <strong>1-week pass:</strong> ask within 48 hours of buying it and we will refund it in full.
+        </li>
+        <li>
+          <strong>Pack of minutes:</strong> ask within 48 hours of buying it, before any of its minutes are used, and we
+          will refund it in full. A pack whose minutes have been used is not refundable.
         </li>
         <li>
           <strong>After that:</strong> later payments, including renewals, are not refundable, and we don&apos;t refund
-          unused time in a period, including after you cancel. If you don&apos;t want another period, cancel before your
-          renewal date.
+          unused time in a period or unused minutes, including after you cancel. If you don&apos;t want another period,
+          cancel before your renewal date.
         </li>
         <li>
           <strong>Mistaken or duplicate charges:</strong> if you were charged twice for the same period, or charged after
@@ -66,7 +77,7 @@ export default function RefundPolicy() {
       <p>
         Refunds go back to the original payment method through our payment provider, Flutterwave, in the currency you
         paid. They usually arrive within 5 to 10 business days, depending on your bank. When a payment is refunded, the
-        paid access it bought ends.
+        paid access or minutes it bought end.
       </p>
 
       <h2>6. How to ask</h2>
