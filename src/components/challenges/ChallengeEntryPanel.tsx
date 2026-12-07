@@ -162,7 +162,7 @@ export function ChallengeEntryPanel({
           )}
         </div>
         <div className="rounded-2xl bg-ink-50 p-4 dark:bg-ink-800/60">
-          <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-ink-400">Completed sessions</p>
+          <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-ink-500 dark:text-ink-400">Completed sessions</p>
           <p className="mt-1 text-3xl font-semibold text-ink-950 dark:text-white">{entry.completedSessions}</p>
           <p className="mt-1 text-[11px] text-ink-500 dark:text-ink-400">
             In the challenge period. {entry.completedSessions < entry.minSessions ? `${entry.minSessions} needed.` : "Practise again to raise your best score."}

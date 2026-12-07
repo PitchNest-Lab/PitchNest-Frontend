@@ -305,16 +305,16 @@ export default function Analytics() {
             )}
           </div>
           {!currentV2Cohort ? (
-            <p className="py-12 text-center text-sm text-ink-400">Complete a V2 assessment to see its separate PP and IR trends.</p>
+            <p className="py-12 text-center text-sm text-ink-500 dark:text-ink-400">Complete a V2 assessment to see its separate PP and IR trends.</p>
           ) : (
             <>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                 <div className="rounded-xl bg-ink-50 dark:bg-ink-800 p-4">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-ink-400">Average Pitch Performance</p>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-ink-500 dark:text-ink-400">Average Pitch Performance</p>
                   <p className="mt-2 text-2xl font-bold text-ink-900 dark:text-ink-100">{averagePP ?? "—"}{averagePP !== null && <span className="ml-1 text-sm text-ink-400">/100</span>}</p>
                 </div>
                 <div className="rounded-xl bg-ink-50 dark:bg-ink-800 p-4">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-ink-400">Average Investment Readiness</p>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-ink-500 dark:text-ink-400">Average Investment Readiness</p>
                   <p className="mt-2 text-2xl font-bold text-ink-900 dark:text-ink-100">{averageIR ?? "—"}{averageIR !== null && <span className="ml-1 text-sm text-ink-400">/100</span>}</p>
                 </div>
               </div>
@@ -402,7 +402,7 @@ export default function Analytics() {
               {isLoading ? (
                 [40, 60, 30, 80, 50].map((_, i) => <Skeleton key={i} className="flex-1 w-full h-full rounded-t-lg" />)
               ) : marketScores.length === 0 ? (
-                <div className="w-full h-full flex items-center justify-center text-ink-400 text-xs font-medium">No data yet</div>
+                <div className="w-full h-full flex items-center justify-center text-ink-500 dark:text-ink-400 text-xs font-medium">No data yet</div>
               ) : (
                 marketScores.map((h: number, i: number) => (
                   <div key={i} className="flex-1 bg-ink-100 dark:bg-ink-800 rounded-t-lg relative group cursor-pointer h-full flex items-end">
@@ -420,7 +420,7 @@ export default function Analytics() {
                {isLoading ? (
                 [40, 60, 30, 80, 50].map((_, i) => <Skeleton key={i} className="flex-1 w-full h-full rounded-t-lg" />)
               ) : techScores.length === 0 ? (
-                <div className="w-full h-full flex items-center justify-center text-ink-400 text-xs font-medium">No data yet</div>
+                <div className="w-full h-full flex items-center justify-center text-ink-500 dark:text-ink-400 text-xs font-medium">No data yet</div>
               ) : (
                 techScores.map((h: number, i: number) => (
                   <div key={i} className="flex-1 bg-ink-100 dark:bg-ink-800 rounded-t-lg relative group cursor-pointer h-full flex items-end">

@@ -82,7 +82,7 @@ export function TrialEndedNotice() {
       <button
         onClick={dismiss}
         aria-label="Dismiss"
-        className="absolute top-4 right-4 p-1.5 text-ink-500 dark:text-ink-400 hover:text-ink-600 dark:hover:text-ink-300 rounded-lg transition-colors"
+        className="absolute top-4 right-4 p-1.5 text-ink-500 dark:text-ink-400 hover:text-ink-900 dark:hover:text-ink-100 rounded-lg transition-colors"
       >
         <X size={16} />
       </button>

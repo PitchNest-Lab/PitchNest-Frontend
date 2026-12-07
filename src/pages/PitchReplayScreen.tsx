@@ -307,14 +307,14 @@ export default function PitchReplayScreen() {
           <Link
             to="/archive"
             aria-label="Back to My Pitches"
-            className="p-2 text-ink-500 dark:text-ink-400 hover:text-ink-600 dark:hover:text-ink-300 transition-colors"
+            className="p-2 text-ink-500 dark:text-ink-400 hover:text-ink-900 dark:hover:text-ink-100 transition-colors"
           >
             <ChevronLeft size={20} aria-hidden="true" />
           </Link>
           <div className="flex min-w-0 items-center gap-2 text-sm font-medium text-ink-500 dark:text-ink-400">
             <Link
               to="/archive"
-              className="hover:text-ink-600 dark:hover:text-ink-300 shrink-0"
+              className="hover:text-ink-900 dark:hover:text-ink-100 shrink-0"
             >
               My Pitches
             </Link>
@@ -506,14 +506,14 @@ export default function PitchReplayScreen() {
               {isV2 ? (
                 v2Ir?.score == null
                   ? `Investment readiness is ${v2Ir?.status || assessment?.status || "pending"} for this assessment.`
-                  : <>Canonical V2 investment readiness: <strong className="text-brand-600">{v2Ir.score}/100</strong> ({v2Ir.status}).</>
+                  : <>Canonical V2 investment readiness: <strong className="text-brand-600 dark:text-brand-400">{v2Ir.score}/100</strong> ({v2Ir.status}).</>
               ) : isInsufficientData ? (
                 "This session was too short to score readiness."
               ) : (
                 <>
                   How ready you were for your next investor conversation at your
                   stage, as judged in this session:{" "}
-                  <strong className="text-brand-600">{scores.readiness}/100</strong>.
+                  <strong className="text-brand-600 dark:text-brand-400">{scores.readiness}/100</strong>.
                 </>
               )}
             </p>

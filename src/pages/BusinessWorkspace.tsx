@@ -554,7 +554,7 @@ function PreviewModal({
                 )}
                 {preview.preview.team?.length > 0 && (
                   <div className="border-t border-ink-100 pt-5 dark:border-ink-800">
-                    <p className="text-xs font-bold uppercase tracking-[0.12em] text-ink-400">Team</p>
+                    <p className="text-xs font-bold uppercase tracking-[0.12em] text-ink-500 dark:text-ink-400">Team</p>
                     <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
                       {preview.preview.team.map((member, index) => (
                         <li key={`${member.name}-${index}`} className="text-sm">
@@ -616,7 +616,7 @@ function PreviewModal({
                     type="checkbox"
                     checked={confirmed}
                     onChange={(event) => setConfirmed(event.target.checked)}
-                    className="mt-0.5 h-4 w-4 rounded border-ink-300 text-brand-600 focus:ring-brand-500"
+                    className="mt-0.5 h-4 w-4 rounded border-ink-300 text-brand-600 dark:text-brand-400 focus:ring-brand-500"
                   />
                   <span className="text-xs leading-relaxed text-ink-600 dark:text-ink-300">
                     I reviewed this preview and consent to publishing these business details.
@@ -1012,7 +1012,7 @@ export default function BusinessWorkspace() {
         <div className="grid gap-6 lg:grid-cols-[280px_minmax(0,1fr)]">
           <aside className="self-start rounded-2xl border border-ink-200 bg-white p-3 dark:border-ink-800 dark:bg-ink-900 lg:sticky lg:top-24">
             <div className="flex items-center justify-between px-2 pb-3 pt-1">
-              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-ink-400">Your businesses</p>
+              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-ink-500 dark:text-ink-400">Your businesses</p>
               <span className="rounded-full bg-ink-100 px-2 py-0.5 text-[10px] font-bold text-ink-500 dark:bg-ink-800 dark:text-ink-400">{businesses.length}</span>
             </div>
             <div className="flex gap-2 overflow-x-auto pb-1 lg:block lg:space-y-1 lg:overflow-visible">
@@ -1107,7 +1107,7 @@ export default function BusinessWorkspace() {
 
               <div className="grid gap-px bg-ink-100 dark:bg-ink-800 sm:grid-cols-3">
                 <div className="bg-white p-5 dark:bg-ink-900">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-ink-400">Profile readiness</p>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-ink-500 dark:text-ink-400">Profile readiness</p>
                   <div className="mt-2 flex items-end justify-between">
                     <p className="text-2xl font-semibold text-ink-950 dark:text-white">{completionPercent}%</p>
                     <p className="text-[11px] text-ink-400">{completedFields}/{publicationFields.length} essentials</p>
@@ -1117,14 +1117,14 @@ export default function BusinessWorkspace() {
                   </div>
                 </div>
                 <div className="bg-white p-5 dark:bg-ink-900">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-ink-400">Last updated</p>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-ink-500 dark:text-ink-400">Last updated</p>
                   <p className="mt-2 text-lg font-bold text-ink-900 dark:text-ink-100">{formatDate(selected.updatedAt)}</p>
-                  <p className="mt-1 text-[11px] text-ink-400">Profile version {selected.profileVersion}</p>
+                  <p className="mt-1 text-[11px] text-ink-500 dark:text-ink-400">Profile version {selected.profileVersion}</p>
                 </div>
                 <div className="bg-white p-5 dark:bg-ink-900">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-ink-400">Published</p>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-ink-500 dark:text-ink-400">Published</p>
                   <p className="mt-2 text-lg font-bold text-ink-900 dark:text-ink-100">{formatDate(selected.publishedAt)}</p>
-                  <p className="mt-1 text-[11px] text-ink-400">Visibility stays in your control</p>
+                  <p className="mt-1 text-[11px] text-ink-500 dark:text-ink-400">Visibility stays in your control</p>
                 </div>
               </div>
             </section>

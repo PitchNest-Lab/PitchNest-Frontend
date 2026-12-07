@@ -302,7 +302,7 @@ export default function LegacyPostPitchReport({ session: initialSession, persist
                   <span className="text-[10px] font-bold text-ink-400 uppercase">/100</span>
                 </div>
               </div>
-              <h2 className="text-xl font-semibold">Overall Score <span className="text-sm font-bold text-ink-400">(v1 scoring)</span></h2>
+              <h2 className="text-xl font-semibold">Overall Score <span className="text-sm font-bold text-ink-500 dark:text-ink-400">(v1 scoring)</span></h2>
               <p className="text-[11px] text-ink-500 dark:text-ink-400">Simulated practice feedback, not an investment decision.</p>
               {scoreDelta !== null && (
                 <span className={cn(
@@ -414,7 +414,7 @@ export default function LegacyPostPitchReport({ session: initialSession, persist
             {roomReadNoteLocked && (
               <div className="rounded-2xl border border-ink-200 bg-white p-5 dark:border-ink-800 dark:bg-ink-950">
                 <div className="flex items-start gap-3">
-                  <Lock className="mt-0.5 shrink-0 text-brand-600" size={18} />
+                  <Lock className="mt-0.5 shrink-0 text-brand-600 dark:text-brand-400" size={18} />
                   <div className="flex-1">
                     <h3 className="font-bold">Room-read research is available with Pro</h3>
                     <p className="mt-1 text-sm text-ink-600 dark:text-ink-300">This report has room-read feedback. Pro includes this optional research alongside the core assessment.</p>

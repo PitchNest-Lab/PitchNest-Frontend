@@ -185,7 +185,7 @@ export function EntryReviewDrawer({
                       ))}
                     </tbody>
                   </table>
-                  <p className="mt-1 text-[11px] text-ink-400">Only {challenge.eligibleAssessmentVersion} {challenge.eligibleSessionModes.join(" and ")} sessions with a complete evaluation inside the challenge window count.</p>
+                  <p className="mt-1 text-[11px] text-ink-500 dark:text-ink-400">Only {challenge.eligibleAssessmentVersion} {challenge.eligibleSessionModes.join(" and ")} sessions with a complete evaluation inside the challenge window count.</p>
                 </div>
               )}
             </Section>
@@ -205,7 +205,7 @@ export function EntryReviewDrawer({
                   <p className="flex flex-wrap items-center gap-2">
                     <strong>{detail.business.name}</strong>
                     {detail.business.published ? (
-                      <Link to={`/businesses/${encodeURIComponent(detail.business.slug)}`} target="_blank" className="inline-flex items-center gap-1 text-xs font-bold text-brand-600">
+                      <Link to={`/businesses/${encodeURIComponent(detail.business.slug)}`} target="_blank" className="inline-flex items-center gap-1 text-xs font-bold text-brand-600 dark:text-brand-400">
                         Public profile <ExternalLink size={11} />
                       </Link>
                     ) : <span className="text-xs font-bold text-spot-600">Not published</span>}
@@ -230,7 +230,7 @@ export function EntryReviewDrawer({
               {detail.socialPostUrl ? (
                 <p className="break-all">
                   {detail.socialPlatform ? PLATFORM_LABELS[detail.socialPlatform] : ""}:{" "}
-                  <a href={detail.socialPostUrl} target="_blank" rel="noopener noreferrer nofollow" className="font-bold text-brand-600">{detail.socialPostUrl}</a>
+                  <a href={detail.socialPostUrl} target="_blank" rel="noopener noreferrer nofollow" className="font-bold text-brand-600 dark:text-brand-400">{detail.socialPostUrl}</a>
                 </p>
               ) : <p>No post yet.</p>}
               <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">
@@ -306,7 +306,7 @@ export function EntryReviewDrawer({
                   Profile score {detail.profileScore ?? "—"} · Final score <strong>{detail.finalScore ?? "—"}</strong>
                 </span>
               </div>
-              {!rubricComplete && <p className="mt-1 text-[11px] text-ink-400">Score all six criteria (whole numbers 0-10) to record the profile score.</p>}
+              {!rubricComplete && <p className="mt-1 text-[11px] text-ink-500 dark:text-ink-400">Score all six criteria (whole numbers 0-10) to record the profile score.</p>}
             </Section>
 
             {detail.audit.length > 0 && (
