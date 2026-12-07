@@ -55,7 +55,7 @@ const ListCard = ({ title, items, icon: Icon, tone }: {
   }[tone];
   return (
     <div className={cn("rounded-2xl border p-6", toneClasses)}>
-      <h3 className="font-extrabold flex items-center gap-2 mb-4 text-sm">
+      <h3 className="font-semibold flex items-center gap-2 mb-4 text-sm">
         <Icon size={16} /> {title}
       </h3>
       <ul className="space-y-3">
@@ -281,7 +281,7 @@ export default function DeckCheck() {
           {/* Audit history for the selected deck */}
           {audits.length > 0 && (
             <div className="pt-2">
-              <h4 className="text-[10px] font-bold text-ink-400 dark:text-ink-500 uppercase tracking-widest mb-2 flex items-center gap-1.5">
+              <h4 className="text-[10px] font-bold text-ink-400 dark:text-ink-500 uppercase tracking-[0.12em] mb-2 flex items-center gap-1.5">
                 <History size={12} /> Past Checks
               </h4>
               <div className="space-y-1.5">
@@ -365,13 +365,13 @@ export default function DeckCheck() {
                     />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center">
-                    <span className="text-3xl font-extrabold">{score}</span>
-                    <span className="text-[9px] font-bold text-ink-400 uppercase">/100</span>
+                    <span className="text-3xl font-semibold">{score}</span>
+                    <span className="text-[10px] font-bold text-ink-400 uppercase">/100</span>
                   </div>
                 </div>
                 <div className="flex-1 text-center md:text-left">
                   <div className="flex items-center gap-3 justify-center md:justify-start mb-3 flex-wrap">
-                    <h2 className="text-xl font-extrabold">Fundability Score</h2>
+                    <h2 className="text-xl font-semibold">Fundability Score</h2>
                     <span className={cn("px-3 py-1 border rounded-full text-xs font-bold", VERDICT_STYLES[verdict] || VERDICT_STYLES.Watch)}>
                       Verdict: {verdict}
                     </span>
@@ -381,7 +381,7 @@ export default function DeckCheck() {
                       "{report.one_liner}"
                     </p>
                   )}
-                  <p className="text-[10px] text-ink-400 dark:text-ink-500 font-bold uppercase tracking-widest mt-3">
+                  <p className="text-[10px] text-ink-400 dark:text-ink-500 font-bold uppercase tracking-[0.12em] mt-3">
                     Deck-only audit · no live session · {formatDate(activeAudit!.created_at)}
                   </p>
                 </div>
@@ -390,7 +390,7 @@ export default function DeckCheck() {
               {/* Section coverage */}
               {Array.isArray(report.sections) && report.sections.length > 0 && (
                 <div className="bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-800 rounded-3xl p-6 shadow-sm">
-                  <h3 className="font-extrabold flex items-center gap-2 mb-4 text-sm">
+                  <h3 className="font-semibold flex items-center gap-2 mb-4 text-sm">
                     <Target size={16} className="text-brand-500" /> Section Coverage
                   </h3>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -398,7 +398,7 @@ export default function DeckCheck() {
                       <div key={i} className="p-3 rounded-xl bg-ink-50 dark:bg-ink-800/50">
                         <div className="flex items-center justify-between gap-2 mb-1">
                           <p className="text-xs font-bold text-ink-900 dark:text-ink-100 truncate">{s.section}</p>
-                          <span className={cn("px-2 py-0.5 rounded-full text-[9px] font-bold uppercase", SECTION_STATUS_STYLES[s.status] || SECTION_STATUS_STYLES.weak)}>
+                          <span className={cn("px-2 py-0.5 rounded-full text-[10px] font-bold uppercase", SECTION_STATUS_STYLES[s.status] || SECTION_STATUS_STYLES.weak)}>
                             {s.status}
                           </span>
                         </div>
@@ -412,7 +412,7 @@ export default function DeckCheck() {
               {/* Red flags */}
               {Array.isArray(report.red_flags) && report.red_flags.length > 0 && (
                 <div className="bg-clay-50/50 dark:bg-clay-900/10 border border-clay-100 dark:border-clay-900/30 rounded-3xl p-6">
-                  <h3 className="text-clay-600 dark:text-clay-400 font-extrabold flex items-center gap-2 mb-4 text-sm">
+                  <h3 className="text-clay-600 dark:text-clay-400 font-semibold flex items-center gap-2 mb-4 text-sm">
                     <ShieldAlert size={16} /> Red Flags & Fixes
                   </h3>
                   <div className="space-y-4">

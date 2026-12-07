@@ -622,7 +622,7 @@ export default function PricingPage() {
         <section className="mt-8 rounded-2xl border border-dashed border-ink-300 p-6 dark:border-ink-700 sm:p-7">
           <div className="mb-2 flex items-center gap-2">
             <Hammer size={15} className="text-ink-400 dark:text-ink-500" />
-            <h2 className="text-xs font-extrabold uppercase tracking-wider text-ink-500 dark:text-ink-400">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-500 dark:text-ink-400">
               In development — not included in any plan
             </h2>
           </div>

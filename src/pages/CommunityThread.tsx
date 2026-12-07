@@ -162,7 +162,7 @@ export default function CommunityThread() {
         {(status === "missing" || status === "error") && (
           <div className="mt-8 rounded-3xl border border-ink-200 bg-white p-8 text-center dark:border-ink-800 dark:bg-ink-900">
             <MessagesSquare size={26} className="mx-auto text-ink-300" />
-            <h1 className="mt-4 text-xl font-extrabold text-ink-950 dark:text-white">
+            <h1 className="mt-4 text-xl font-semibold text-ink-950 dark:text-white">
               {status === "missing" ? "Discussion not available" : "We couldn’t load this discussion"}
             </h1>
             <p className="mt-2 text-sm text-ink-500 dark:text-ink-400">
@@ -177,7 +177,7 @@ export default function CommunityThread() {
               <span className="rounded-full bg-brand-50 px-2.5 py-0.5 text-[11px] font-bold text-brand-700 dark:bg-brand-950/40 dark:text-brand-300">
                 {TOPIC_LABELS[thread.topic]}
               </span>
-              <h1 className="mt-3 text-2xl font-extrabold leading-tight text-ink-950 dark:text-white sm:text-3xl">{thread.title}</h1>
+              <h1 className="mt-3 text-2xl font-semibold leading-tight text-ink-950 dark:text-white sm:text-3xl">{thread.title}</h1>
               <div className="mt-4 flex items-center gap-3">
                 <Avatar name={thread.author.name} url={thread.author.avatarUrl} />
                 <div className="text-xs">

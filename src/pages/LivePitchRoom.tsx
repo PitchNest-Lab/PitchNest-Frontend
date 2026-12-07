@@ -325,7 +325,7 @@ const VerdictOverlay = ({
                 </span>
                 <span
                   className={cn(
-                    "text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full",
+                    "text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full",
                     vm.verdict === "invest"
                       ? "bg-positive-500/20 text-positive-400"
                       : vm.verdict === "pass"
@@ -3613,7 +3613,7 @@ export default function LivePitchRoom() {
                     {/* Camera PIP */}
                     <div
                       onClick={() => setMainView("camera")}
-                      className="absolute bottom-2 right-2 w-20 h-14 sm:w-28 rounded-lg border border-white/20 shadow-2xl overflow-hidden cursor-pointer z-20 hover:scale-105 transition-all bg-black/80 flex items-center justify-center"
+                      className="absolute bottom-2 right-2 w-20 h-14 sm:w-28 rounded-lg border border-white/20 shadow-xl overflow-hidden cursor-pointer z-20 hover:scale-105 transition-all bg-black/80 flex items-center justify-center"
                     >
                       <video
                         ref={setVideoRef}
@@ -3654,7 +3654,7 @@ export default function LivePitchRoom() {
                     {/* Slides PIP */}
                     <div
                       onClick={() => setMainView("slide")}
-                      className="absolute bottom-2 right-2 w-20 h-14 sm:w-28 rounded-lg border border-white/20 shadow-2xl overflow-hidden cursor-pointer z-20 hover:scale-105 transition-all bg-black/80 flex items-center justify-center"
+                      className="absolute bottom-2 right-2 w-20 h-14 sm:w-28 rounded-lg border border-white/20 shadow-xl overflow-hidden cursor-pointer z-20 hover:scale-105 transition-all bg-black/80 flex items-center justify-center"
                     >
                       {isCapturing ? (
                         <video

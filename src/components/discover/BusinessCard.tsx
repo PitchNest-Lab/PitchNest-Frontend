@@ -57,7 +57,7 @@ export function BusinessCard({
           {business.logoUrl ? (
             <BusinessLogo name={business.name} slug={business.slug} logoUrl={business.logoUrl} size="md" />
           ) : (
-            <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/25 bg-white/15 text-lg font-extrabold text-white backdrop-blur">
+            <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/25 bg-white/15 text-lg font-semibold text-white backdrop-blur">
               {initials(business.name) || <Building2 size={20} />}
             </span>
           )}
@@ -69,7 +69,7 @@ export function BusinessCard({
       <div className="flex flex-1 flex-col p-5">
           <div className="flex min-w-0 items-start justify-between gap-3">
           <div className="flex min-w-0 flex-wrap items-center gap-2">
-            <Heading className="min-w-0 break-words text-lg font-extrabold text-ink-950 transition group-hover:text-brand-600 dark:text-white dark:group-hover:text-brand-300">
+            <Heading className="min-w-0 break-words text-lg font-semibold text-ink-950 transition group-hover:text-brand-600 dark:text-white dark:group-hover:text-brand-300">
               {business.name}
             </Heading>
             {business.isExample && <ExampleBadge />}

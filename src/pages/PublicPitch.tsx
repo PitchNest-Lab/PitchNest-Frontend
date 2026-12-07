@@ -183,7 +183,7 @@ export default function PublicPitch() {
         {status === "missing" && (
           <div className="py-20 text-center">
             <ShieldAlert size={40} className="mx-auto mb-4 text-ink-300 dark:text-ink-700" />
-            <h1 className="text-xl font-extrabold mb-2">This pitch isn't available</h1>
+            <h1 className="text-xl font-semibold mb-2">This pitch isn't available</h1>
             <p className="text-sm text-ink-500 dark:text-ink-400 max-w-md mx-auto">
               The link may have been turned off by the founder who shared it, or it may never
               have existed. Shared links are revocable, so a link that worked yesterday can stop
@@ -201,7 +201,7 @@ export default function PublicPitch() {
         {status === "error" && (
           <div className="py-20 text-center">
             <ShieldAlert size={40} className="mx-auto mb-4 text-spot-400" />
-            <h1 className="text-xl font-extrabold mb-2">Couldn't load this pitch</h1>
+            <h1 className="text-xl font-semibold mb-2">Couldn't load this pitch</h1>
             <p className="text-sm text-ink-500 dark:text-ink-400">
               Something went wrong on our side. Try reloading the page.
             </p>
@@ -210,10 +210,10 @@ export default function PublicPitch() {
 
         {status === "ready" && pitch && (
           <>
-            <p className="text-[10px] font-bold uppercase tracking-widest text-ink-400 dark:text-ink-500 mb-2">
+            <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-ink-400 dark:text-ink-500 mb-2">
               Shared pitch card · {isV2 ? "V2" : "V1"}
             </p>
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-3">
+            <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight mb-3">
               {pitch.businessName}
             </h1>
             <div className="flex items-center gap-3 text-sm text-ink-500 dark:text-ink-400 flex-wrap mb-8">
@@ -232,10 +232,10 @@ export default function PublicPitch() {
             <div className="rounded-3xl border border-ink-200 dark:border-ink-800 bg-white dark:bg-ink-900 p-7 sm:p-8 mb-6">
               <div className="flex flex-col sm:flex-row sm:items-center gap-6">
                 <div className="text-center sm:text-left">
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-ink-400 dark:text-ink-500 mb-1">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-ink-400 dark:text-ink-500 mb-1">
                     {isV2 ? "Pitch Performance" : "Overall score (v1)"}
                   </p>
-                  <p className={cn("text-6xl font-extrabold leading-none", scoreClass)}>{score}</p>
+                  <p className={cn("text-6xl font-semibold leading-none", scoreClass)}>{score}</p>
                   <p className="text-xs font-bold uppercase tracking-wider text-ink-500 dark:text-ink-400 mt-2">
                     {isV2 ? "Practice assessment" : verdictLabel(mode, score)}
                   </p>
@@ -244,7 +244,7 @@ export default function PublicPitch() {
                   {pitch.assessmentVersion === "v2.0" ? (
                     <div className="rounded-2xl bg-brand-50 p-4 dark:bg-brand-950/20">
                       <p className="text-xs font-bold text-ink-500 dark:text-ink-400">Investment Readiness</p>
-                      <p className="mt-1 text-2xl font-extrabold text-ink-900 dark:text-white">{pitch.irScore === null ? "Not assessed" : `${pitch.irScore}/100`}</p>
+                      <p className="mt-1 text-2xl font-semibold text-ink-900 dark:text-white">{pitch.irScore === null ? "Not assessed" : `${pitch.irScore}/100`}</p>
                       <p className="mt-2 text-xs text-ink-500 dark:text-ink-400">Separate from Pitch Performance; no combined V2 score.</p>
                     </div>
                   ) : SCORE_DIMENSIONS.map((d) => (
@@ -268,7 +268,7 @@ export default function PublicPitch() {
             <div className="grid sm:grid-cols-2 gap-6">
               {pitch.assessmentVersion !== "v2.0" && pitch.strengths.length > 0 && (
                 <div className="rounded-3xl border border-positive-100 dark:border-positive-900/30 bg-positive-50/40 dark:bg-positive-900/10 p-6">
-                  <h2 className="flex items-center gap-2 text-sm font-extrabold mb-4">
+                  <h2 className="flex items-center gap-2 text-sm font-semibold mb-4">
                     <CheckCircle2 size={16} className="text-positive-500" /> What landed
                   </h2>
                   <ul className="space-y-3">
@@ -286,7 +286,7 @@ export default function PublicPitch() {
 
               {pitch.assessmentVersion !== "v2.0" && pitch.fixes.length > 0 && (
                 <div className="rounded-3xl border border-spot-100 dark:border-spot-900/30 bg-spot-50/40 dark:bg-spot-900/10 p-6">
-                  <h2 className="flex items-center gap-2 text-sm font-extrabold mb-4">
+                  <h2 className="flex items-center gap-2 text-sm font-semibold mb-4">
                     <Wrench size={16} className="text-spot-500" /> What to fix next
                   </h2>
                   <ul className="space-y-4">

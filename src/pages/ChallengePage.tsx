@@ -252,7 +252,7 @@ export default function ChallengePage() {
           <button
             type="button"
             onClick={() => void copyCode(discount.code)}
-            className="inline-flex items-center gap-1 rounded-md bg-accent px-1.5 py-0.5 font-mono text-xs font-extrabold text-accent-ink"
+            className="inline-flex items-center gap-1 rounded-md bg-accent px-1.5 py-0.5 font-mono text-xs font-semibold text-accent-ink"
             title="Copy the code"
           >
             {discount.code} {copied ? <Check size={12} /> : <Copy size={12} />}
@@ -329,7 +329,7 @@ export default function ChallengePage() {
             ) : (
               <div className="flex h-full min-h-56 flex-col items-center justify-center gap-3 p-8 text-center text-white">
                 <Trophy size={44} className="text-accent" />
-                <p className="text-2xl font-extrabold">{challenge.title}</p>
+                <p className="text-2xl font-semibold">{challenge.title}</p>
                 <p className="text-sm font-semibold text-white/80">{challenge.tagline}</p>
               </div>
             )}
@@ -348,13 +348,13 @@ export default function ChallengePage() {
               </span>
             </div>
             <div>
-              <h1 className="text-3xl font-extrabold tracking-tight text-ink-950 dark:text-white sm:text-4xl">{challenge.title}</h1>
+              <h1 className="text-3xl font-semibold tracking-tight text-ink-950 dark:text-white sm:text-4xl">{challenge.title}</h1>
               <p className="mt-2 text-lg font-bold text-brand-700 dark:text-brand-300">{challenge.tagline}</p>
               <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">{challenge.region}</p>
             </div>
             <div className="rounded-2xl bg-gradient-to-r from-spot-300 to-spot-300 p-4 text-ink-950">
-              <p className="text-[11px] font-extrabold uppercase tracking-widest text-ink-800">Total prize pool</p>
-              <p className="text-4xl font-extrabold">{formatPrize(challenge.prizePool, challenge.prizeCurrency)}</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-800">Total prize pool</p>
+              <p className="text-4xl font-semibold">{formatPrize(challenge.prizePool, challenge.prizeCurrency)}</p>
             </div>
             <dl className="grid gap-3 text-sm sm:grid-cols-2">
               <div className="rounded-2xl bg-ink-50 p-3 dark:bg-ink-800/60">
@@ -386,13 +386,13 @@ export default function ChallengePage() {
 
       {/* Prizes */}
       <section>
-        <h2 className="text-lg font-extrabold text-ink-950 dark:text-white">Prizes</h2>
+        <h2 className="text-lg font-semibold text-ink-950 dark:text-white">Prizes</h2>
         <div className="mt-3 grid gap-3 sm:grid-cols-3">
           {challenge.prizes.map((prize) => (
             <div key={prize.place} className="rounded-2xl border border-ink-200 bg-white p-4 text-center dark:border-ink-800 dark:bg-ink-900">
               <p className="text-2xl" aria-hidden="true">{MEDALS[prize.place - 1] ?? "🏅"}</p>
               <p className="mt-1 text-xs font-bold uppercase tracking-wider text-ink-500 dark:text-ink-400">{placeLabel(prize.place)}</p>
-              <p className="mt-1 text-2xl font-extrabold text-ink-950 dark:text-white">{formatPrize(prize.amount, challenge.prizeCurrency)}</p>
+              <p className="mt-1 text-2xl font-semibold text-ink-950 dark:text-white">{formatPrize(prize.amount, challenge.prizeCurrency)}</p>
             </div>
           ))}
         </div>
@@ -403,13 +403,13 @@ export default function ChallengePage() {
 
       {/* How to take part */}
       <section className="rounded-3xl border border-ink-200 bg-white p-5 dark:border-ink-800 dark:bg-ink-900 sm:p-7">
-        <h2 className="text-lg font-extrabold text-ink-950 dark:text-white">How to participate</h2>
+        <h2 className="text-lg font-semibold text-ink-950 dark:text-white">How to participate</h2>
         <ol className="mt-4 space-y-4">
           {steps.map((step, index) => (
             <li key={step.title} className="flex gap-3 sm:gap-4">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full gradient-brand text-sm font-extrabold text-white">{index + 1}</span>
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full gradient-brand text-sm font-semibold text-white">{index + 1}</span>
               <div className="min-w-0 flex-1">
-                <p className="flex items-center gap-2 text-sm font-extrabold text-ink-950 dark:text-white">
+                <p className="flex items-center gap-2 text-sm font-semibold text-ink-950 dark:text-white">
                   <step.icon size={15} className="text-brand-500" /> {step.title}
                 </p>
                 <p className="mt-1 text-sm leading-relaxed text-ink-600 dark:text-ink-300">{step.body}</p>
@@ -420,7 +420,7 @@ export default function ChallengePage() {
         </ol>
         {challenge.socialHandles.length > 0 && (
           <div className="mt-6 rounded-2xl bg-ink-50 p-4 dark:bg-ink-800/60">
-            <p className="text-xs font-extrabold uppercase tracking-wider text-ink-500 dark:text-ink-400">Official PitchNest accounts</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-ink-500 dark:text-ink-400">Official PitchNest accounts</p>
             <ul className="mt-2 space-y-2">
               {challenge.socialHandles.map((handle) => (
                 <li key={handle.platform} className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
@@ -455,23 +455,23 @@ export default function ChallengePage() {
       {/* Rules */}
       <section className="grid gap-4 lg:grid-cols-2">
         <div className="rounded-3xl border border-ink-200 bg-white p-5 dark:border-ink-800 dark:bg-ink-900 sm:p-6">
-          <h2 className="text-base font-extrabold text-ink-950 dark:text-white">About the challenge</h2>
+          <h2 className="text-base font-semibold text-ink-950 dark:text-white">About the challenge</h2>
           <div className="mt-2"><TextBlock text={challenge.description} /></div>
           {challenge.eligibility && (
             <>
-              <h3 className="mt-5 text-sm font-extrabold text-ink-950 dark:text-white">Who can enter</h3>
+              <h3 className="mt-5 text-sm font-semibold text-ink-950 dark:text-white">Who can enter</h3>
               <div className="mt-1"><TextBlock text={challenge.eligibility} /></div>
             </>
           )}
           {challenge.requirements && (
             <>
-              <h3 className="mt-5 text-sm font-extrabold text-ink-950 dark:text-white">Good to know</h3>
+              <h3 className="mt-5 text-sm font-semibold text-ink-950 dark:text-white">Good to know</h3>
               <div className="mt-1"><TextBlock text={challenge.requirements} /></div>
             </>
           )}
         </div>
         <div className="rounded-3xl border border-ink-200 bg-white p-5 dark:border-ink-800 dark:bg-ink-900 sm:p-6">
-          <h2 className="text-base font-extrabold text-ink-950 dark:text-white">How winners are selected</h2>
+          <h2 className="text-base font-semibold text-ink-950 dark:text-white">How winners are selected</h2>
           <div className="mt-3 flex h-3 overflow-hidden rounded-full" aria-hidden="true">
             <span className="bg-brand-500" style={{ width: `${challenge.pitchWeight}%` }} />
             <span className="bg-spot-400" style={{ width: `${challenge.profileWeight}%` }} />
@@ -492,7 +492,7 @@ export default function ChallengePage() {
 
       {challenge.terms && (
         <details className="group rounded-3xl border border-ink-200 bg-white p-5 dark:border-ink-800 dark:bg-ink-900 sm:p-6">
-          <summary className="cursor-pointer list-none text-base font-extrabold text-ink-950 marker:hidden dark:text-white">
+          <summary className="cursor-pointer list-none text-base font-semibold text-ink-950 marker:hidden dark:text-white">
             Terms and conditions <span className="text-xs font-semibold text-brand-600 group-open:hidden dark:text-brand-400">(read)</span>
           </summary>
           <div className="mt-3"><TextBlock text={challenge.terms} /></div>
@@ -501,7 +501,7 @@ export default function ChallengePage() {
 
       {/* Results */}
       <section id="results" className="scroll-mt-24 rounded-3xl border border-ink-200 bg-white p-5 dark:border-ink-800 dark:bg-ink-900 sm:p-7">
-        <h2 className="flex items-center gap-2 text-lg font-extrabold text-ink-950 dark:text-white"><Trophy size={18} className="text-spot-500" /> Results</h2>
+        <h2 className="flex items-center gap-2 text-lg font-semibold text-ink-950 dark:text-white"><Trophy size={18} className="text-spot-500" /> Results</h2>
         {challenge.results && challenge.results.length > 0 ? (
           <ol className="mt-4 space-y-3">
             {challenge.results.map((result) => (
@@ -509,7 +509,7 @@ export default function ChallengePage() {
                 <span className="text-2xl" aria-hidden="true">{MEDALS[result.place - 1] ?? "🏅"}</span>
                 <div className="min-w-0 flex-1">
                   <p className="text-xs font-bold uppercase tracking-wider text-ink-500 dark:text-ink-400">{placeLabel(result.place)}</p>
-                  <p className="text-base font-extrabold text-ink-950 dark:text-white">
+                  <p className="text-base font-semibold text-ink-950 dark:text-white">
                     {result.businessSlug ? (
                       <Link to={`/businesses/${encodeURIComponent(result.businessSlug)}`} className="hover:text-brand-600 dark:hover:text-brand-400">
                         {result.businessName}
@@ -518,7 +518,7 @@ export default function ChallengePage() {
                   </p>
                   {result.founderName && <p className="text-xs text-ink-500 dark:text-ink-400">{result.founderName}</p>}
                 </div>
-                <span className="text-lg font-extrabold text-ink-950 dark:text-white">{formatPrize(result.prize, challenge.prizeCurrency)}</span>
+                <span className="text-lg font-semibold text-ink-950 dark:text-white">{formatPrize(result.prize, challenge.prizeCurrency)}</span>
               </li>
             ))}
           </ol>

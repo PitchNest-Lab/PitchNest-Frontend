@@ -160,7 +160,7 @@ export default function Community() {
       <div className="mx-auto flex min-h-[55vh] max-w-xl items-center">
         <div className="w-full rounded-3xl border border-ink-200 bg-white p-8 text-center dark:border-ink-800 dark:bg-ink-900">
           <MessagesSquare size={28} className="mx-auto text-accent-text dark:text-accent" />
-          <h1 className="mt-4 text-2xl font-extrabold text-ink-950 dark:text-white">Community is coming soon</h1>
+          <h1 className="mt-4 text-2xl font-semibold text-ink-950 dark:text-white">Community is coming soon</h1>
           <p className="mt-2 text-sm text-ink-500 dark:text-ink-400">
             Founder discussions will open here shortly. In the meantime, explore businesses on Discover.
           </p>
@@ -322,7 +322,7 @@ export default function Community() {
                         </span>
                         <span className="text-ink-400">by {thread.author.name}</span>
                       </div>
-                      <h2 className="mt-2 text-base font-extrabold text-ink-950 transition group-hover:text-brand-600 dark:text-white dark:group-hover:text-brand-300">
+                      <h2 className="mt-2 text-base font-semibold text-ink-950 transition group-hover:text-brand-600 dark:text-white dark:group-hover:text-brand-300">
                         {thread.title}
                       </h2>
                       <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-ink-500 dark:text-ink-400">{thread.excerpt}</p>

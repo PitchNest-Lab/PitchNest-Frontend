@@ -43,7 +43,7 @@ export function PublicPitchSection({
           {pitch.version > 1 ? ` · version ${pitch.version}` : ""}
         </span>
       </div>
-      <h2 id="pitch-heading" className="mt-3 text-xl font-extrabold leading-snug text-ink-950 dark:text-white sm:text-2xl">
+      <h2 id="pitch-heading" className="mt-3 text-xl font-semibold leading-snug text-ink-950 dark:text-white sm:text-2xl">
         {pitch.headline}
       </h2>
       <p className="mt-3 whitespace-pre-wrap break-words text-sm leading-relaxed text-ink-700 dark:text-ink-300 sm:text-base">

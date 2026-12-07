@@ -83,7 +83,7 @@ export function InstallPrompt() {
   return (
     // Sits above the phone tab bar in AppLayout.
     <div className="fixed bottom-16 inset-x-0 z-50 p-3 lg:hidden pointer-events-none">
-      <div className="pointer-events-auto mx-auto max-w-md bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-800 rounded-2xl shadow-2xl p-4">
+      <div className="pointer-events-auto mx-auto max-w-md bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-800 rounded-2xl shadow-xl p-4">
         <div className="flex items-start gap-3">
           <div className="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-500/10 text-brand-500 flex items-center justify-center shrink-0">
             <Download size={18} />

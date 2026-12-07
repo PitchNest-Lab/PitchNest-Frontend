@@ -98,7 +98,7 @@ export default function AccountSection() {
 
       {showDelete && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="delete-title">
-          <div className="w-full max-w-md rounded-2xl border border-ink-200 bg-white p-6 shadow-2xl dark:border-ink-800 dark:bg-ink-900">
+          <div className="w-full max-w-md rounded-2xl border border-ink-200 bg-white p-6 shadow-xl dark:border-ink-800 dark:bg-ink-900">
             <div className="mb-3 flex items-center gap-2.5">
               <AlertTriangle size={20} className="text-clay-500" />
               <h2 id="delete-title" className="text-lg font-semibold text-ink-900 dark:text-ink-100">Delete your account?</h2>

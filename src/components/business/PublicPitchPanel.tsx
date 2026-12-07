@@ -280,7 +280,7 @@ export function PublicPitchPanel({
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm" />
           <Dialog.Content
-            className="fixed left-1/2 top-1/2 z-50 max-h-[90vh] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border border-ink-200 bg-white p-6 shadow-2xl focus:outline-none dark:border-ink-800 dark:bg-ink-900"
+            className="fixed left-1/2 top-1/2 z-50 max-h-[90vh] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border border-ink-200 bg-white p-6 shadow-xl focus:outline-none dark:border-ink-800 dark:bg-ink-900"
             aria-describedby="pitch-preview-lead"
           >
             <div className="flex items-start justify-between gap-4">
@@ -294,7 +294,7 @@ export function PublicPitchPanel({
             </Dialog.Description>
             {previewDraft && (
               <div className="mt-4 rounded-xl border border-ink-200 bg-ink-50 p-4 dark:border-ink-700 dark:bg-ink-800/50">
-                <p className="text-base font-extrabold text-ink-950 dark:text-white">{previewDraft.headline}</p>
+                <p className="text-base font-semibold text-ink-950 dark:text-white">{previewDraft.headline}</p>
                 <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-ink-700 dark:text-ink-300">{previewDraft.body}</p>
                 {previewDraft.feedbackAsk && (
                   <p className="mt-3 text-xs text-ink-500 dark:text-ink-400">

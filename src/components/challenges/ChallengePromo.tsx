@@ -108,7 +108,7 @@ export function ChallengePromo() {
         role="dialog"
         aria-modal="true"
         aria-labelledby="challenge-promo-title"
-        className="relative flex max-h-[92vh] w-full max-w-md flex-col overflow-hidden rounded-3xl bg-white shadow-2xl dark:bg-ink-900"
+        className="relative flex max-h-[92vh] w-full max-w-md flex-col overflow-hidden rounded-3xl bg-white shadow-xl dark:bg-ink-900"
         onClick={(event) => event.stopPropagation()}
       >
         <button
@@ -129,15 +129,15 @@ export function ChallengePromo() {
           ) : (
             <div className="gradient-brand flex flex-col items-center px-6 py-10 text-center text-white">
               <Trophy size={40} className="text-accent" />
-              <p className="mt-4 text-2xl font-extrabold">{promo.title}</p>
+              <p className="mt-4 text-2xl font-semibold">{promo.title}</p>
               <p className="mt-1 text-sm font-semibold text-white/80">{promo.tagline}</p>
-              <p className="mt-4 text-4xl font-extrabold text-accent">{formatPrize(promo.prizePool, promo.prizeCurrency)}</p>
-              <p className="text-xs font-bold uppercase tracking-widest text-white/70">in cash prizes</p>
+              <p className="mt-4 text-4xl font-semibold text-accent">{formatPrize(promo.prizePool, promo.prizeCurrency)}</p>
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-white/70">in cash prizes</p>
             </div>
           )}
         </button>
         <div className="shrink-0 border-t border-ink-100 p-4 dark:border-ink-800">
-          <p id="challenge-promo-title" className="text-sm font-extrabold text-ink-950 dark:text-white">
+          <p id="challenge-promo-title" className="text-sm font-semibold text-ink-950 dark:text-white">
             {promo.title} · {formatPrize(promo.prizePool, promo.prizeCurrency)} in prizes
           </p>
           {deadline && (

@@ -51,7 +51,7 @@ const TimelineEvent = ({
     <div className="flex justify-between items-start mb-2">
       <span
         className={cn(
-          "text-[10px] font-bold uppercase tracking-widest px-2 py-1 rounded",
+          "text-[10px] font-bold uppercase tracking-[0.12em] px-2 py-1 rounded",
           type.includes("INVESTOR")
             ? "bg-dusk-50 dark:bg-dusk-900/20 text-dusk-600 dark:text-dusk-400"
             : type.includes("FOUNDER")
@@ -310,7 +310,7 @@ export default function PitchReplayScreen() {
           >
             <ChevronLeft size={20} />
           </Link>
-          <div className="flex items-center gap-2 text-xs font-bold text-ink-400 dark:text-ink-500 uppercase tracking-widest min-w-0">
+          <div className="flex items-center gap-2 text-xs font-bold text-ink-400 dark:text-ink-500 uppercase tracking-[0.12em] min-w-0">
             <Link
               to="/archive"
               className="hover:text-ink-600 dark:hover:text-ink-300 shrink-0"
@@ -321,7 +321,7 @@ export default function PitchReplayScreen() {
             <span className="text-ink-900 dark:text-ink-100 truncate">
               {businessName}
             </span>
-            <span className="shrink-0 rounded-full bg-dusk-500/10 px-2 py-0.5 text-[9px] font-bold tracking-widest text-dusk-600 dark:text-dusk-400">
+            <span className="shrink-0 rounded-full bg-dusk-500/10 px-2 py-0.5 text-[10px] font-bold tracking-[0.12em] text-dusk-600 dark:text-dusk-400">
               {isV2 ? "EVALUATION V2" : "EVALUATION V1"}
             </span>
           </div>
@@ -350,7 +350,7 @@ export default function PitchReplayScreen() {
       {isInsufficientData && (
         <div className="p-5 bg-brand-50 dark:bg-brand-900/10 border border-brand-200 dark:border-brand-900/40 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
-            <h3 className="font-extrabold text-ink-900 dark:text-ink-100 mb-1">
+            <h3 className="font-semibold text-ink-900 dark:text-ink-100 mb-1">
               {isV2 ? "This V2 assessment could not be scored" : "This pitch was too short to score"}
             </h3>
             <p className="text-sm text-ink-600 dark:text-ink-400">
@@ -373,7 +373,7 @@ export default function PitchReplayScreen() {
               to it; the transcript below is its text mirror. Sessions that
               predate audio capture simply show the notice and fall back to the
               transcript. */}
-          <div className="bg-ink-900 rounded-[28px] sm:rounded-[40px] p-6 sm:p-8 shadow-2xl border border-ink-800 flex flex-col items-center justify-center gap-4 text-center">
+          <div className="bg-ink-900 rounded-[28px] sm:rounded-3xl p-6 sm:p-8 shadow-xl border border-ink-800 flex flex-col items-center justify-center gap-4 text-center">
             <div className="w-14 h-14 rounded-full bg-brand-500/15 border border-brand-500/30 flex items-center justify-center">
               <Mic size={24} className="text-brand-400" />
             </div>
@@ -410,7 +410,7 @@ export default function PitchReplayScreen() {
               placeholder says so plainly instead of implying a video exists. */}
           <div className="flex items-center justify-center gap-2 rounded-2xl border border-dashed border-ink-200 dark:border-ink-800 py-4 bg-ink-50/50 dark:bg-ink-900/30">
             <Film size={14} className="text-ink-300 dark:text-ink-600" />
-            <span className="text-[11px] font-bold uppercase tracking-widest text-ink-400 dark:text-ink-500">
+            <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-ink-400 dark:text-ink-500">
               Video not available yet.
             </span>
           </div>
@@ -421,7 +421,7 @@ export default function PitchReplayScreen() {
                 key={i}
                 className="card p-4 sm:p-6 flex flex-col gap-2 dark:bg-ink-900 dark:border-ink-800 shadow-sm border border-ink-100"
               >
-                <span className="text-[10px] font-bold text-ink-400 dark:text-ink-500 uppercase tracking-widest leading-tight">
+                <span className="text-[10px] font-bold text-ink-400 dark:text-ink-500 uppercase tracking-[0.12em] leading-tight">
                   {stat.label}
                 </span>
                 <div className="flex items-center gap-2">
@@ -489,7 +489,7 @@ export default function PitchReplayScreen() {
 
         <div className="grid md:grid-cols-3 gap-12 relative z-10">
           <div className="md:col-span-2 space-y-4">
-            <p className="text-[10px] font-bold text-ink-400 dark:text-ink-500 uppercase tracking-widest">
+            <p className="text-[10px] font-bold text-ink-400 dark:text-ink-500 uppercase tracking-[0.12em]">
               Executive Overview
             </p>
             <p className="text-lg text-ink-700 dark:text-ink-300 leading-relaxed font-medium">
@@ -498,7 +498,7 @@ export default function PitchReplayScreen() {
             </p>
           </div>
           <div className="space-y-4 bg-brand-50 dark:bg-brand-900/10 p-6 rounded-2xl border border-brand-100 dark:border-brand-900/30">
-            <p className="text-[10px] font-bold text-brand-600 dark:text-brand-400 uppercase tracking-widest">
+            <p className="text-[10px] font-bold text-brand-600 dark:text-brand-400 uppercase tracking-[0.12em]">
               {isV2 ? "Investment Readiness (V2)" : "Readiness (v1 category)"}
             </p>
             <p className="text-sm text-ink-700 dark:text-ink-300 leading-relaxed">

@@ -52,7 +52,7 @@ export function PracticeHistory({ businessId }: { businessId: string }) {
           <History size={17} className="text-brand-500" />
           <h3 className="text-sm font-bold text-ink-950 dark:text-white">Your practice history</h3>
         </div>
-        <span className="inline-flex items-center gap-1 rounded-md bg-ink-100 px-2 py-1 text-[9px] font-bold uppercase tracking-wide text-ink-500 dark:bg-ink-800 dark:text-ink-400">
+        <span className="inline-flex items-center gap-1 rounded-md bg-ink-100 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-ink-500 dark:bg-ink-800 dark:text-ink-400">
           <Lock size={10} /> Private
         </span>
       </div>
@@ -86,7 +86,7 @@ export function PracticeHistory({ businessId }: { businessId: string }) {
                     </p>
                     <p className="text-[10px] text-ink-400">{formatDate(session.createdAt)}</p>
                   </div>
-                  <span className="text-sm font-extrabold tabular-nums text-ink-900 dark:text-white">
+                  <span className="text-sm font-semibold tabular-nums text-ink-900 dark:text-white">
                     {session.overallScore ?? "–"}
                     {session.overallScore !== null && <span className="text-[10px] font-semibold text-ink-400">/100</span>}
                   </span>

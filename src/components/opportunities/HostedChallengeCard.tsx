@@ -53,8 +53,8 @@ export function HostedChallengeCard({ item, variant = "compact" }: { item: Hoste
         ) : (
           <div className="flex h-full min-h-40 flex-col items-center justify-center gap-2 p-6 text-center text-white">
             <Trophy size={32} className="text-accent" />
-            <p className="text-lg font-extrabold">{item.title}</p>
-            <p className="text-2xl font-extrabold text-accent">{formatPrize(challenge.prizePool, challenge.prizeCurrency)}</p>
+            <p className="text-lg font-semibold">{item.title}</p>
+            <p className="text-2xl font-semibold text-accent">{formatPrize(challenge.prizePool, challenge.prizeCurrency)}</p>
           </div>
         )}
       </Link>
@@ -78,7 +78,7 @@ export function HostedChallengeCard({ item, variant = "compact" }: { item: Hoste
             {PHASE_LABELS[challenge.phase]}
           </span>
         </div>
-        <h2 className={cn("mt-3 font-extrabold text-ink-950 dark:text-white", featured ? "text-xl sm:text-2xl" : "text-base")}>{item.title}</h2>
+        <h2 className={cn("mt-3 font-semibold text-ink-950 dark:text-white", featured ? "text-xl sm:text-2xl" : "text-base")}>{item.title}</h2>
         <p className="mt-0.5 text-xs font-semibold text-ink-500 dark:text-ink-400">by {item.organizer}</p>
         {challenge.tagline && <p className="mt-2 text-sm font-bold text-brand-700 dark:text-brand-300">{challenge.tagline}</p>}
         {featured && item.summary && <p className="mt-2 text-sm leading-relaxed text-ink-600 dark:text-ink-300">{item.summary}</p>}
@@ -86,7 +86,7 @@ export function HostedChallengeCard({ item, variant = "compact" }: { item: Hoste
         <dl className="mt-4 grid grid-cols-2 gap-3">
           <div className="rounded-xl bg-ink-50 p-3 dark:bg-ink-800/60">
             <dt className="text-[10px] font-bold uppercase tracking-wider text-ink-400">Prize pool</dt>
-            <dd className="mt-0.5 text-lg font-extrabold text-ink-950 dark:text-white">{formatPrize(challenge.prizePool, challenge.prizeCurrency)}</dd>
+            <dd className="mt-0.5 text-lg font-semibold text-ink-950 dark:text-white">{formatPrize(challenge.prizePool, challenge.prizeCurrency)}</dd>
           </div>
           <div className="rounded-xl bg-ink-50 p-3 dark:bg-ink-800/60">
             <dt className="text-[10px] font-bold uppercase tracking-wider text-ink-400">Deadline</dt>

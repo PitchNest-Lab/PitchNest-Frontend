@@ -11,7 +11,7 @@ export function OrganizationProtectedRoute({ children }: { children: React.React
       <div className="min-h-screen flex items-center justify-center bg-ink-50 dark:bg-ink-950">
         <div className="flex flex-col items-center gap-4">
           <div className="w-12 h-12 border-4 border-brand-500 border-t-transparent rounded-full animate-spin" />
-          <p className="text-sm font-bold text-ink-400 uppercase tracking-widest">
+          <p className="text-sm font-bold text-ink-400 uppercase tracking-[0.12em]">
             Authenticating...
           </p>
         </div>

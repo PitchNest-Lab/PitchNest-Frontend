@@ -472,8 +472,8 @@ export const SlideDeckControls = React.memo(function SlideDeckControls({
 
       <span
         className={cn(
-          "font-bold uppercase tracking-widest text-ink-600 dark:text-ink-300 tabular-nums",
-          compact ? "text-[9px] px-1" : "text-[11px] px-2",
+          "font-bold uppercase tracking-[0.12em] text-ink-600 dark:text-ink-300 tabular-nums",
+          compact ? "text-[10px] px-1" : "text-[11px] px-2",
         )}
         aria-live="polite"
       >

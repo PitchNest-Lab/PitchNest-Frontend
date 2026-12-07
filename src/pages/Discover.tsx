@@ -228,7 +228,7 @@ export default function Discover() {
               <p className="eyebrow">
                 {order === null ? "\u00a0" : order === "most_supported" ? "Most supported" : "Recently published"}
               </p>
-              <h2 className="mt-1 text-xl font-extrabold text-ink-950 dark:text-white">
+              <h2 className="mt-1 text-xl font-semibold text-ink-950 dark:text-white">
                 {activeFilterCount ? "Matching businesses" : "Businesses"}
               </h2>
               <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">
@@ -293,7 +293,7 @@ export default function Discover() {
       <section className="flex flex-col gap-4 rounded-2xl border border-ink-200 bg-white p-5 dark:border-ink-800 dark:bg-ink-900 sm:flex-row sm:items-center sm:justify-between sm:p-6">
         <div>
           <p className="eyebrow"><Sparkles size={13} /> Build in public, prepare in private</p>
-          <h2 className="mt-2 text-lg font-extrabold text-ink-950 dark:text-white">Ready to showcase what you're building?</h2>
+          <h2 className="mt-2 text-lg font-semibold text-ink-950 dark:text-white">Ready to showcase what you're building?</h2>
           <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">
             Create a private business draft, preview every public field, and publish only when you choose.
           </p>

@@ -201,10 +201,10 @@ export default function LegacyPostPitchReport({ session: initialSession, persist
       )}
       <div className="flex flex-col xl:flex-row justify-between items-start xl:items-center mb-8 gap-4">
         <div className="min-w-0">
-          <div className="flex items-center gap-2 text-brand-500 font-bold text-[10px] uppercase tracking-widest mb-2">
+          <div className="flex items-center gap-2 text-brand-500 font-bold text-[10px] uppercase tracking-[0.12em] mb-2">
             <Activity size={14} /> Post-Pitch Report
           </div>
-          <h1 className="text-4xl font-extrabold mb-3 tracking-tight">{businessName}</h1>
+          <h1 className="text-4xl font-semibold mb-3 tracking-tight">{businessName}</h1>
           <div className="flex items-center gap-3 text-sm text-ink-500 font-medium flex-wrap">
             <span className="flex items-center gap-1.5"><Calendar size={16} /> Pitch Date: {formattedDate}</span>
             <span className="w-1.5 h-1.5 bg-ink-300 rounded-full" />
@@ -272,7 +272,7 @@ export default function LegacyPostPitchReport({ session: initialSession, persist
       {isWeakReport && (
         <div className="mb-6 p-6 bg-brand-50 dark:bg-brand-900/10 border border-brand-200 dark:border-brand-900/40 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
-            <h3 className="font-extrabold text-ink-900 dark:text-ink-100 mb-1">
+            <h3 className="font-semibold text-ink-900 dark:text-ink-100 mb-1">
               {isInsufficientData ? "This one was too short to score — come back and run it again." : "Fix the gaps and come back — the panel will remember this pitch."}
             </h3>
             <p className="text-sm text-ink-600 dark:text-ink-400">
@@ -298,11 +298,11 @@ export default function LegacyPostPitchReport({ session: initialSession, persist
                   <circle cx="50" cy="50" r="40" fill="none" stroke={isInsufficientData ? "var(--color-ink-400)" : "var(--color-brand-500)"} strokeWidth="6" strokeDasharray="251.2" strokeDashoffset={strokeDashoffset} strokeLinecap="round" className="transition-all duration-1000 ease-out" />
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center">
-                  <span className="text-3xl font-extrabold">{overallScore}</span>
-                  <span className="text-[9px] font-bold text-ink-400 uppercase">/100</span>
+                  <span className="text-3xl font-semibold">{overallScore}</span>
+                  <span className="text-[10px] font-bold text-ink-400 uppercase">/100</span>
                 </div>
               </div>
-              <h2 className="text-xl font-extrabold">Overall Score <span className="text-sm font-bold text-ink-400">(v1 scoring)</span></h2>
+              <h2 className="text-xl font-semibold">Overall Score <span className="text-sm font-bold text-ink-400">(v1 scoring)</span></h2>
               <p className="text-[11px] text-ink-500 dark:text-ink-500">Simulated practice feedback, not an investment decision.</p>
               {scoreDelta !== null && (
                 <span className={cn(
@@ -323,7 +323,7 @@ export default function LegacyPostPitchReport({ session: initialSession, persist
               {isInsufficientData ? (
                 <div className="text-center text-ink-400 opacity-50">
                   <ShieldAlert size={48} className="mx-auto mb-2" />
-                  <p className="text-[10px] font-bold uppercase tracking-widest">Insufficient Data</p>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.12em]">Insufficient Data</p>
                 </div>
               ) : (
                 <ChartFrame>
@@ -340,7 +340,7 @@ export default function LegacyPostPitchReport({ session: initialSession, persist
           </div>
 
           <div>
-            <h3 className="text-lg font-extrabold flex items-center gap-2 mb-4"><Users className="text-brand-500" size={20} /> {SENTIMENT_HEADING[sessionMode]}</h3>
+            <h3 className="text-lg font-semibold flex items-center gap-2 mb-4"><Users className="text-brand-500" size={20} /> {SENTIMENT_HEADING[sessionMode]}</h3>
             {isInsufficientData ? (
                <div className="w-full p-8 border-2 border-dashed border-ink-200 dark:border-ink-800 rounded-3xl text-center text-ink-500 text-sm font-medium">
                  {evaluationStatus === "failed"
@@ -367,7 +367,7 @@ export default function LegacyPostPitchReport({ session: initialSession, persist
 
           <div className="grid md:grid-cols-2 gap-6">
             <div className="bg-positive-50/50 dark:bg-positive-900/10 border border-positive-100 dark:border-positive-900/30 rounded-2xl p-6">
-              <h3 className="text-positive-700 dark:text-positive-400 font-extrabold flex items-center gap-2 mb-4"><TrendingUp size={18} /> Key Strengths</h3>
+              <h3 className="text-positive-700 dark:text-positive-400 font-semibold flex items-center gap-2 mb-4"><TrendingUp size={18} /> Key Strengths</h3>
               {isInsufficientData ? (
                  <p className="text-sm text-ink-500 italic">Not enough data.</p>
               ) : (
@@ -379,7 +379,7 @@ export default function LegacyPostPitchReport({ session: initialSession, persist
               )}
             </div>
             <div className="bg-clay-50/50 dark:bg-clay-900/10 border border-clay-100 dark:border-clay-900/30 rounded-2xl p-6">
-              <h3 className="text-clay-700 dark:text-clay-400 font-extrabold flex items-center gap-2 mb-4"><AlertTriangle size={18} /> Critical Risks</h3>
+              <h3 className="text-clay-700 dark:text-clay-400 font-semibold flex items-center gap-2 mb-4"><AlertTriangle size={18} /> Critical Risks</h3>
               {isInsufficientData ? (
                  <p className="text-sm text-ink-500 italic">Not enough data.</p>
               ) : (
@@ -405,7 +405,7 @@ export default function LegacyPostPitchReport({ session: initialSession, persist
                   report.room_read_note.startsWith("Good room-reading") ? "text-positive-500" : "text-spot-500",
                 )} />
                 <div>
-                  <p className="text-sm font-extrabold text-ink-800 dark:text-ink-100 mb-1">Reading the Room</p>
+                  <p className="text-sm font-semibold text-ink-800 dark:text-ink-100 mb-1">Reading the Room</p>
                   <p className="text-sm text-ink-600 dark:text-ink-400 leading-relaxed">{report.room_read_note}</p>
                 </div>
               </div>
@@ -425,7 +425,7 @@ export default function LegacyPostPitchReport({ session: initialSession, persist
             )}
 
             <div className="bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-800 rounded-3xl p-8 shadow-sm">
-              <h3 className="text-lg font-extrabold flex items-center gap-2 mb-6"><CheckCircle2 className="text-brand-500" size={20} /> Actionable Next Steps</h3>
+              <h3 className="text-lg font-semibold flex items-center gap-2 mb-6"><CheckCircle2 className="text-brand-500" size={20} /> Actionable Next Steps</h3>
               {isInsufficientData ? (
                 <div className="w-full p-8 border-2 border-dashed border-ink-200 dark:border-ink-800 rounded-3xl text-center text-ink-500 text-sm font-medium">Complete a full pitch session to receive your personalized action plan.</div>
               ) : (
@@ -434,7 +434,7 @@ export default function LegacyPostPitchReport({ session: initialSession, persist
                     <div key={i} className="flex items-start gap-4 p-4 border border-ink-100 dark:border-ink-800 rounded-2xl hover:border-brand-200 transition-colors">
                       <div className="w-5 h-5 rounded border mt-0.5 shrink-0 border-ink-300 dark:border-ink-600" />
                       <div className="flex-1"><p className="text-sm font-bold text-ink-900 dark:text-ink-100">{step.title}</p><p className="text-xs text-ink-500 mt-1">{step.desc}</p></div>
-                      <span className={cn("text-[9px] font-bold px-2 py-1 rounded", step.priority?.toLowerCase().includes('high') ? "text-clay-600 bg-clay-100" : "text-spot-600 bg-spot-100")}>{step.priority}</span>
+                      <span className={cn("text-[10px] font-bold px-2 py-1 rounded", step.priority?.toLowerCase().includes('high') ? "text-clay-600 bg-clay-100" : "text-spot-600 bg-spot-100")}>{step.priority}</span>
                     </div>
                   ))}
                 </div>
@@ -458,7 +458,7 @@ export default function LegacyPostPitchReport({ session: initialSession, persist
 
         <div className="space-y-6">
           <div className="bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-800 rounded-3xl p-6 shadow-sm">
-            <h3 className="text-sm font-extrabold flex items-center gap-2 mb-4"><Play className="text-ink-900 dark:text-white" size={16} /> Pitch Replay</h3>
+            <h3 className="text-sm font-semibold flex items-center gap-2 mb-4"><Play className="text-ink-900 dark:text-white" size={16} /> Pitch Replay</h3>
             {/* Pitch recordings are audio-only; replay lives on the dedicated screen. */}
             <div className="aspect-video bg-ink-900 rounded-xl overflow-hidden relative mb-4 flex flex-col items-center justify-center gap-2 text-center px-4">
               <Play size={22} className="text-white/30" />
@@ -473,7 +473,7 @@ export default function LegacyPostPitchReport({ session: initialSession, persist
           {/* Solo practice has no AI in the room, so there is no engagement to show. */}
           {sessionMode !== "solo" && (
           <div className="bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-800 rounded-3xl p-6 shadow-sm">
-            <h3 className="text-sm font-extrabold flex items-center gap-2 mb-6"><Zap className="text-ink-900 dark:text-white" size={16} /> AI Engagement</h3>
+            <h3 className="text-sm font-semibold flex items-center gap-2 mb-6"><Zap className="text-ink-900 dark:text-white" size={16} /> AI Engagement</h3>
             {engagementRows.length === 0 ? (
               <p className="text-sm text-ink-500 dark:text-ink-400">
                 Not enough was said this session to measure engagement. Run a fuller pitch and these figures will appear.
@@ -490,7 +490,7 @@ export default function LegacyPostPitchReport({ session: initialSession, persist
                   >
                     <span className="text-sm text-ink-600 dark:text-ink-400">{row.label}</span>
                     <span className={cn(
-                      "text-sm font-extrabold shrink-0",
+                      "text-sm font-semibold shrink-0",
                       row.tone === "up" ? "text-positive-500"
                         : row.tone === "down" ? "text-clay-500"
                         : row.tone === "flat" ? "text-ink-500 dark:text-ink-400"
@@ -518,7 +518,7 @@ export default function LegacyPostPitchReport({ session: initialSession, persist
                 <div className="w-10 h-10 bg-white/20 backdrop-blur rounded-full flex items-center justify-center mb-4 absolute right-0 top-0">
                   <Star size={20} fill="currentColor" />
                 </div>
-                <h3 className="text-lg font-extrabold mb-2 pr-10">
+                <h3 className="text-lg font-semibold mb-2 pr-10">
                   {isInsufficientData ? "Keep practicing" : canPdf ? "Go deeper with Pro" : "Sharpen this before the real room"}
                 </h3>
                 <p className="text-xs text-white/90 leading-relaxed mb-6">
@@ -552,7 +552,7 @@ export default function LegacyPostPitchReport({ session: initialSession, persist
         <button
           onClick={handleDownloadPDF}
           disabled={isDownloading}
-          className="px-8 py-4 bg-brand-500 text-white font-extrabold rounded-2xl text-base hover:bg-brand-600 transition-all flex items-center gap-3 shadow-lg shadow-brand-500/30 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="px-8 py-4 bg-brand-500 text-white font-semibold rounded-2xl text-base hover:bg-brand-600 transition-all flex items-center gap-3 shadow-lg shadow-brand-500/30 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {canPdf ? (
             <>

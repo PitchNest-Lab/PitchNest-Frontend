@@ -155,7 +155,7 @@ export const UpgradeProvider: React.FC<{ children: React.ReactNode }> = ({ child
           {/* Above the live room's grading screen (z-100): a free session's end opens this over it. */}
           <Dialog.Overlay className="fixed inset-0 z-110 bg-black/60 backdrop-blur-sm data-[state=open]:animate-in data-[state=open]:fade-in" />
           <Dialog.Content
-            className="fixed left-1/2 top-1/2 z-110 max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border border-ink-200 bg-white p-6 shadow-2xl focus:outline-none dark:border-ink-800 dark:bg-ink-900"
+            className="fixed left-1/2 top-1/2 z-110 max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border border-ink-200 bg-white p-6 shadow-xl focus:outline-none dark:border-ink-800 dark:bg-ink-900"
             aria-describedby="upgrade-lead"
           >
             <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 dark:bg-brand-500/10">

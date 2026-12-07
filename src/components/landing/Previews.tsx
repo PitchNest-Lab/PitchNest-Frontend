@@ -30,7 +30,7 @@ export function HeroRehearsalPreview() {
     <div className="relative" aria-hidden="true">
       <ArcField rings={7} tone="ink" draw spotlight={false} className="absolute -bottom-px left-1/2 w-[135%] max-w-none -translate-x-1/2" />
 
-      <div className="stage relative overflow-hidden rounded-3xl p-4 shadow-2xl ring-1 ring-ink-950/10 sm:p-6">
+      <div className="stage relative overflow-hidden rounded-3xl p-4 shadow-xl ring-1 ring-ink-950/10 sm:p-6">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-xs font-medium text-ink-300">
             <span className="h-2 w-2 rounded-full bg-clay-400" />

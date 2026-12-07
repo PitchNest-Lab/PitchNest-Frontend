@@ -107,7 +107,7 @@ const SidebarItem = ({ item, active, onClick }: { item: NavItem; active: boolean
       <div className="flex cursor-default select-none items-center gap-3 rounded-lg px-3 py-2 text-ink-400 dark:text-ink-600">
         <Icon size={17} strokeWidth={1.9} />
         <span className="text-sm font-medium">{item.label}</span>
-        <span className="ml-auto rounded-md border border-ink-200 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-ink-500 dark:border-ink-700">
+        <span className="ml-auto rounded-md border border-ink-200 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-ink-500 dark:border-ink-700">
           {item.tag}
         </span>
       </div>

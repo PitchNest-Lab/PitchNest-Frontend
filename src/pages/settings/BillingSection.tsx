@@ -160,7 +160,7 @@ export default function BillingSection() {
 
       {confirming && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="cancel-title">
-          <div className="w-full max-w-sm rounded-2xl border border-ink-200 bg-white p-6 shadow-2xl dark:border-ink-800 dark:bg-ink-900">
+          <div className="w-full max-w-sm rounded-2xl border border-ink-200 bg-white p-6 shadow-xl dark:border-ink-800 dark:bg-ink-900">
             <h2 id="cancel-title" className="text-lg font-semibold text-ink-900 dark:text-ink-100">Cancel your subscription?</h2>
             <p className="mt-2 text-sm text-ink-500 dark:text-ink-400">
               You won't be charged again. You keep {planName(info.plan)} until {formatDate(info.expiresAt)}, then your account

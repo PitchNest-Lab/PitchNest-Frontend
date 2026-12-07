@@ -197,7 +197,7 @@ export function BusinessDiscussion({
         <MessageSquare size={15} />
         <span>Discussion</span>
       </div>
-      <h2 id="discussion-heading" className="mt-3 text-xl font-extrabold text-ink-950 dark:text-white">
+      <h2 id="discussion-heading" className="mt-3 text-xl font-semibold text-ink-950 dark:text-white">
         Questions and feedback
       </h2>
       <p className="mt-1.5 break-words text-sm leading-relaxed text-ink-500 dark:text-ink-400">

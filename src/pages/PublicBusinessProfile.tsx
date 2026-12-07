@@ -290,7 +290,7 @@ export default function PublicBusinessProfile() {
           <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-ink-100 text-ink-400 dark:bg-ink-800 dark:text-ink-500">
             <Building2 size={26} />
           </span>
-          <h1 className="mt-5 text-2xl font-extrabold text-ink-950 dark:text-white">
+          <h1 className="mt-5 text-2xl font-semibold text-ink-950 dark:text-white">
             {status === "missing" ? "Business not available" : "We couldn't load this profile"}
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-ink-500 dark:text-ink-400">
@@ -332,7 +332,7 @@ export default function PublicBusinessProfile() {
           />
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="min-w-0 break-words text-2xl font-extrabold tracking-tight text-ink-950 dark:text-white sm:text-3xl">{business.name}</h1>
+              <h1 className="min-w-0 break-words text-2xl font-semibold tracking-tight text-ink-950 dark:text-white sm:text-3xl">{business.name}</h1>
               {business.isExample ? (
                 <ExampleBadge className="px-2.5 py-1" />
               ) : (
@@ -611,7 +611,7 @@ function ProfileSection({
   return (
     <section className="min-w-0 rounded-2xl border border-ink-200 bg-white p-6 dark:border-ink-800 dark:bg-ink-900">
       <p className="eyebrow"><Icon size={14} /> {eyebrow}</p>
-      <h2 className="mt-2.5 text-lg font-extrabold text-ink-950 dark:text-white">{title}</h2>
+      <h2 className="mt-2.5 text-lg font-semibold text-ink-950 dark:text-white">{title}</h2>
       <p className={`mt-2.5 whitespace-pre-wrap break-words text-sm leading-7 ${value ? "text-ink-600 dark:text-ink-300" : "italic text-ink-400 dark:text-ink-600"}`}>
         {value || (compact ? "Not shared yet." : "This business has not shared this part of its story yet.")}
       </p>

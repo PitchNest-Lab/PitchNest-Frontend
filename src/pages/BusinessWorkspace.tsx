@@ -164,7 +164,7 @@ function Modal({
         aria-modal="true"
         aria-labelledby="business-modal-title"
         className={cn(
-          "flex max-h-[94vh] w-full max-w-full min-w-0 flex-col overflow-hidden rounded-t-3xl border border-ink-200 bg-white shadow-2xl dark:border-ink-800 dark:bg-ink-950 sm:rounded-3xl",
+          "flex max-h-[94vh] w-full max-w-full min-w-0 flex-col overflow-hidden rounded-t-3xl border border-ink-200 bg-white shadow-xl dark:border-ink-800 dark:bg-ink-950 sm:rounded-3xl",
           width,
         )}
       >
@@ -525,7 +525,7 @@ function PreviewModal({
                   </span>
                   <span className="flex items-center gap-1.5 text-xs text-white/75"><Eye size={14} /> Public preview</span>
                 </div>
-                <h3 className="text-2xl font-extrabold sm:text-3xl">{preview.preview.name}</h3>
+                <h3 className="text-2xl font-semibold sm:text-3xl">{preview.preview.name}</h3>
                 <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/80">
                   {preview.preview.tagline || "No tagline added yet."}
                 </p>
@@ -554,7 +554,7 @@ function PreviewModal({
                 )}
                 {preview.preview.team?.length > 0 && (
                   <div className="border-t border-ink-100 pt-5 dark:border-ink-800">
-                    <p className="text-xs font-bold uppercase tracking-widest text-ink-400">Team</p>
+                    <p className="text-xs font-bold uppercase tracking-[0.12em] text-ink-400">Team</p>
                     <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
                       {preview.preview.team.map((member, index) => (
                         <li key={`${member.name}-${index}`} className="text-sm">
@@ -651,7 +651,7 @@ function PreviewModal({
 function PreviewSection({ title, value }: { title: string; value: string }) {
   return (
     <section>
-      <p className="text-[11px] font-bold uppercase tracking-widest text-ink-400">{title}</p>
+      <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-ink-400">{title}</p>
       <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-ink-600 dark:text-ink-300">
         {value || "Not added yet."}
       </p>
@@ -943,7 +943,7 @@ export default function BusinessWorkspace() {
             <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-brand-200/70 bg-white/70 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-brand-600 backdrop-blur dark:border-brand-800/60 dark:bg-ink-900/70 dark:text-brand-300">
               <LockKeyhole size={13} /> Private by default
             </div>
-            <h1 className="text-2xl font-extrabold tracking-tight text-ink-950 dark:text-white sm:text-3xl">
+            <h1 className="text-2xl font-semibold tracking-tight text-ink-950 dark:text-white sm:text-3xl">
               Business workspace
             </h1>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-600 dark:text-ink-400">
@@ -1012,7 +1012,7 @@ export default function BusinessWorkspace() {
         <div className="grid gap-6 lg:grid-cols-[280px_minmax(0,1fr)]">
           <aside className="self-start rounded-2xl border border-ink-200 bg-white p-3 dark:border-ink-800 dark:bg-ink-900 lg:sticky lg:top-24">
             <div className="flex items-center justify-between px-2 pb-3 pt-1">
-              <p className="text-[11px] font-bold uppercase tracking-widest text-ink-400">Your businesses</p>
+              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-ink-400">Your businesses</p>
               <span className="rounded-full bg-ink-100 px-2 py-0.5 text-[10px] font-bold text-ink-500 dark:bg-ink-800 dark:text-ink-400">{businesses.length}</span>
             </div>
             <div className="flex gap-2 overflow-x-auto pb-1 lg:block lg:space-y-1 lg:overflow-visible">
@@ -1068,7 +1068,7 @@ export default function BusinessWorkspace() {
                     )}
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h2 className="min-w-0 break-words text-xl font-extrabold text-ink-950 dark:text-white sm:text-2xl">{selected.name}</h2>
+                        <h2 className="min-w-0 break-words text-xl font-semibold text-ink-950 dark:text-white sm:text-2xl">{selected.name}</h2>
                         <span className={cn(
                           "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider",
                           isPublished
@@ -1107,9 +1107,9 @@ export default function BusinessWorkspace() {
 
               <div className="grid gap-px bg-ink-100 dark:bg-ink-800 sm:grid-cols-3">
                 <div className="bg-white p-5 dark:bg-ink-900">
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-ink-400">Profile readiness</p>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-ink-400">Profile readiness</p>
                   <div className="mt-2 flex items-end justify-between">
-                    <p className="text-2xl font-extrabold text-ink-950 dark:text-white">{completionPercent}%</p>
+                    <p className="text-2xl font-semibold text-ink-950 dark:text-white">{completionPercent}%</p>
                     <p className="text-[11px] text-ink-400">{completedFields}/{publicationFields.length} essentials</p>
                   </div>
                   <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-ink-100 dark:bg-ink-800">
@@ -1117,12 +1117,12 @@ export default function BusinessWorkspace() {
                   </div>
                 </div>
                 <div className="bg-white p-5 dark:bg-ink-900">
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-ink-400">Last updated</p>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-ink-400">Last updated</p>
                   <p className="mt-2 text-lg font-bold text-ink-900 dark:text-ink-100">{formatDate(selected.updatedAt)}</p>
                   <p className="mt-1 text-[11px] text-ink-400">Profile version {selected.profileVersion}</p>
                 </div>
                 <div className="bg-white p-5 dark:bg-ink-900">
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-ink-400">Published</p>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-ink-400">Published</p>
                   <p className="mt-2 text-lg font-bold text-ink-900 dark:text-ink-100">{formatDate(selected.publishedAt)}</p>
                   <p className="mt-1 text-[11px] text-ink-400">Visibility stays in your control</p>
                 </div>
@@ -1241,7 +1241,7 @@ export default function BusinessWorkspace() {
               <div className="space-y-6">
                 <section className="rounded-2xl border border-brand-200 bg-gradient-to-br from-brand-600 to-brand-600 p-5 text-white shadow-lg shadow-brand-500/10 dark:border-brand-800">
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15"><Rocket size={20} /></div>
-                  <h3 className="mt-4 text-lg font-extrabold">Practice this business pitch</h3>
+                  <h3 className="mt-4 text-lg font-semibold">Practice this business pitch</h3>
                   <p className="mt-2 text-xs leading-relaxed text-white/75">Rehearse privately with this business's details prefilled. Reports stay private and are listed below.</p>
                   <button
                     type="button"
@@ -1275,11 +1275,11 @@ export default function BusinessWorkspace() {
                           <p className="truncate text-[10px] text-ink-400">{member.email || titleCase(member.role)}</p>
                         </div>
                         {member.publicDisplayConsent && (
-                          <span className="rounded-md bg-positive-50 px-2 py-1 text-[9px] font-bold uppercase tracking-wide text-positive-700 dark:bg-positive-950/30 dark:text-positive-300" title="Shown on the public profile">
+                          <span className="rounded-md bg-positive-50 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-positive-700 dark:bg-positive-950/30 dark:text-positive-300" title="Shown on the public profile">
                             Public
                           </span>
                         )}
-                        <span className="rounded-md bg-ink-100 px-2 py-1 text-[9px] font-bold uppercase tracking-wide text-ink-500 dark:bg-ink-800 dark:text-ink-400">{member.role}</span>
+                        <span className="rounded-md bg-ink-100 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-ink-500 dark:bg-ink-800 dark:text-ink-400">{member.role}</span>
                       </div>
                     ))}
                   </div>
@@ -1414,7 +1414,7 @@ function WorkspaceAction({
 function StoryRow({ title, value }: { title: string; value: string }) {
   return (
     <div>
-      <p className="text-[10px] font-bold uppercase tracking-widest text-ink-400">{title}</p>
+      <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-ink-400">{title}</p>
       <p className={cn("mt-2 whitespace-pre-wrap text-sm leading-relaxed", value ? "text-ink-600 dark:text-ink-300" : "italic text-ink-400 dark:text-ink-600")}>
         {value || "Not added yet."}
       </p>

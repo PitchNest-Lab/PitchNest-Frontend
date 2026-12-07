@@ -407,7 +407,7 @@ export default function Onboarding() {
       <div className="w-full max-w-2xl relative z-10 flex flex-col h-auto min-h-[600px] sm:min-h-[700px] my-auto py-4">
         {/* Logo Header */}
         <div className="flex justify-center mb-10 shrink-0">
-          <Logo showText size="lg" textClassName="text-2xl font-extrabold" />
+          <Logo showText size="lg" textClassName="text-2xl font-semibold" />
         </div>
 
         {/* Progress Bar */}
@@ -428,7 +428,7 @@ export default function Onboarding() {
         </div>
 
         {/* Main Card */}
-        <div className="bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-800 rounded-[40px] p-8 md:p-12 shadow-2xl shadow-ink-200 dark:shadow-none overflow-hidden relative flex-1 flex flex-col">
+        <div className="bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-800 rounded-3xl p-8 md:p-12 shadow-xl shadow-ink-200 dark:shadow-none overflow-hidden relative flex-1 flex flex-col">
           <AnimatePresence mode="wait">
             <motion.div
               key={step} // key change replays Framer Motion's exit/initial animations

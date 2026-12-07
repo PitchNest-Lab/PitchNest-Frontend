@@ -57,7 +57,7 @@ export function OpportunityCard({ opportunity }: { opportunity: Opportunity }) {
         </span>
         <StateBadge opportunity={opportunity} />
       </div>
-      <h2 className="mt-3 text-base font-extrabold text-ink-950 dark:text-white">{opportunity.title}</h2>
+      <h2 className="mt-3 text-base font-semibold text-ink-950 dark:text-white">{opportunity.title}</h2>
       <p className="mt-0.5 text-xs font-semibold text-ink-500 dark:text-ink-400">by {opportunity.organizer}</p>
       <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-ink-600 dark:text-ink-300">{opportunity.summary}</p>
       {opportunity.eligibility && (

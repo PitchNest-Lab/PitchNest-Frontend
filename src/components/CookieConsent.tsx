@@ -21,7 +21,7 @@ export function CookieConsent() {
     <div className="fixed bottom-0 inset-x-0 z-[60] p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pointer-events-none">
       <section
         aria-label="Cookie choices"
-        className="pointer-events-auto mx-auto max-w-lg bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-800 rounded-2xl shadow-2xl p-4"
+        className="pointer-events-auto mx-auto max-w-lg bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-800 rounded-2xl shadow-xl p-4"
       >
         <div className="flex items-start gap-3">
           <div className="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-500/10 text-brand-500 flex items-center justify-center shrink-0">

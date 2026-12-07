@@ -37,7 +37,7 @@ export function BusinessInitials({ name, slug, size = "md" }: { name: string; sl
   const dimensions = size === "lg" ? "h-16 w-16 rounded-2xl text-xl" : size === "sm" ? "h-8 w-8 rounded-lg text-[11px]" : "h-11 w-11 rounded-xl text-sm";
   return (
     <span
-      className={`flex shrink-0 items-center justify-center bg-gradient-to-br ${paletteFor(slug)} ${dimensions} font-extrabold text-white shadow-sm`}
+      className={`flex shrink-0 items-center justify-center bg-gradient-to-br ${paletteFor(slug)} ${dimensions} font-semibold text-white shadow-sm`}
       aria-hidden="true"
     >
       {initials(name)}
@@ -125,7 +125,7 @@ export function BusinessRow({
       <BusinessLogo name={business.name} slug={business.slug} logoUrl={business.logoUrl} />
       <div className="min-w-0 flex-1">
         <div className="flex min-w-0 items-center gap-1.5">
-          <Heading className="truncate font-sans text-sm font-extrabold text-ink-950 dark:text-white">
+          <Heading className="truncate font-sans text-sm font-semibold text-ink-950 dark:text-white">
             <Link
               to={`/businesses/${encodeURIComponent(business.slug)}`}
               className="outline-none after:absolute after:inset-0 after:content-[''] group-hover:text-brand-600 focus-visible:underline dark:group-hover:text-brand-300"
@@ -158,7 +158,7 @@ export function BusinessRow({
       )}
       {supporters !== undefined && (
         <span
-          className="flex min-w-[48px] shrink-0 flex-col items-center rounded-xl border border-ink-200 bg-ink-50 px-2 py-1.5 text-xs font-extrabold tabular-nums text-ink-700 transition group-hover:border-accent-strong group-hover:bg-accent-soft dark:border-ink-700 dark:bg-ink-800 dark:text-ink-200 dark:group-hover:border-accent/60 dark:group-hover:bg-accent/10"
+          className="flex min-w-[48px] shrink-0 flex-col items-center rounded-xl border border-ink-200 bg-ink-50 px-2 py-1.5 text-xs font-semibold tabular-nums text-ink-700 transition group-hover:border-accent-strong group-hover:bg-accent-soft dark:border-ink-700 dark:bg-ink-800 dark:text-ink-200 dark:group-hover:border-accent/60 dark:group-hover:bg-accent/10"
           title="Supporters"
         >
           <ArrowBigUp size={16} aria-hidden="true" />

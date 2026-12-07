@@ -106,8 +106,8 @@ export function EcosystemRail({ hide = [] }: { hide?: RailCard[] }) {
         {showPitches && (
           <section className="relative overflow-hidden rounded-2xl gradient-brand p-5 text-white">
             <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-accent/25 blur-2xl" />
-            <p className="relative text-[10px] font-bold uppercase tracking-widest text-accent">Pitch Arena</p>
-            <h2 className="relative mt-2 text-lg font-extrabold leading-snug">Show the pitch. Hear the questions.</h2>
+            <p className="relative text-[10px] font-bold uppercase tracking-[0.12em] text-accent">Pitch Arena</p>
+            <h2 className="relative mt-2 text-lg font-semibold leading-snug">Show the pitch. Hear the questions.</h2>
             <p className="relative mt-2 text-xs leading-relaxed text-white/75">
               {latestPitch
                 ? <>Latest: <span className="font-semibold text-white">{latestPitch.headline}</span> from {latestPitch.business.name}.</>
@@ -182,7 +182,7 @@ export function EcosystemRail({ hide = [] }: { hide?: RailCard[] }) {
                 "Come back with a stronger pitch.",
               ].map((step, index) => (
                 <li key={step} className="flex gap-2">
-                  <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-accent-soft text-[9px] font-extrabold text-accent-text dark:bg-accent/15 dark:text-accent">
+                  <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-accent-soft text-[10px] font-semibold text-accent-text dark:bg-accent/15 dark:text-accent">
                     {index + 1}
                   </span>
                   {step}

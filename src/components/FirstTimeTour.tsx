@@ -249,11 +249,11 @@ export function FirstTimeTour({
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.2 }}
-            className="bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-800 rounded-2xl shadow-2xl p-5"
+            className="bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-800 rounded-2xl shadow-xl p-5"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between mb-3">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400 text-[10px] font-bold uppercase tracking-widest">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400 text-[10px] font-bold uppercase tracking-[0.12em]">
                 <Sparkles size={12} /> {eyebrow}
               </span>
               <button
@@ -266,7 +266,7 @@ export function FirstTimeTour({
               </button>
             </div>
 
-            <h3 className="text-base font-extrabold text-ink-900 dark:text-ink-100 mb-1.5">
+            <h3 className="text-base font-semibold text-ink-900 dark:text-ink-100 mb-1.5">
               {step.title}
             </h3>
             <p className="text-sm text-ink-500 dark:text-ink-400 leading-relaxed">

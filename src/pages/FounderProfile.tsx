@@ -94,7 +94,7 @@ export default function FounderProfile() {
           <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-ink-100 text-ink-400 dark:bg-ink-800 dark:text-ink-500">
             <UserRound size={26} />
           </span>
-          <h1 className="mt-5 text-2xl font-extrabold text-ink-950 dark:text-white">
+          <h1 className="mt-5 text-2xl font-semibold text-ink-950 dark:text-white">
             {status === "missing" ? "Founder not available" : "We couldn't load this page"}
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-ink-500 dark:text-ink-400">
@@ -168,7 +168,7 @@ export default function FounderProfile() {
             </div>
           </div>
 
-          <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-ink-950 dark:text-white sm:text-3xl">{founder.name}</h1>
+          <h1 className="mt-4 text-2xl font-semibold tracking-tight text-ink-950 dark:text-white sm:text-3xl">{founder.name}</h1>
           <p className="mt-1 text-sm text-ink-500 dark:text-ink-400">Founder on PitchNest · {building}</p>
           {founder.viewer.isSelf && founder.viewer.followerCount !== null && (
             <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700 dark:bg-brand-950/40 dark:text-brand-300">
@@ -180,7 +180,7 @@ export default function FounderProfile() {
       </section>
 
       <section>
-        <h2 className="text-lg font-extrabold text-ink-950 dark:text-white">Businesses</h2>
+        <h2 className="text-lg font-semibold text-ink-950 dark:text-white">Businesses</h2>
         <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">
           Published businesses {firstName} chose to appear on.
         </p>

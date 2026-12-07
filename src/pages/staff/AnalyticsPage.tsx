@@ -100,8 +100,8 @@ export default function AnalyticsPage() {
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Staff</p>
-          <h1 className="mt-1 text-2xl font-extrabold text-ink-950 dark:text-white">Ecosystem analytics</h1>
+          <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-brand-600 dark:text-brand-400">Staff</p>
+          <h1 className="mt-1 text-2xl font-semibold text-ink-950 dark:text-white">Ecosystem analytics</h1>
           <p className="mt-1 flex items-center gap-1.5 text-sm text-ink-500 dark:text-ink-400">
             <Lock size={13} /> Aggregate counts only. Events never contain anything people typed.
           </p>

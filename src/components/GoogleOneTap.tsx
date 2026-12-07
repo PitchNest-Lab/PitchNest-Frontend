@@ -127,7 +127,7 @@ export function GoogleOneTap() {
   return (
     <div
       role="alert"
-      className="fixed top-4 inset-x-4 sm:left-auto sm:w-96 z-[70] bg-white dark:bg-ink-900 border border-clay-200 dark:border-clay-900/50 rounded-2xl shadow-2xl p-4 flex items-start gap-3"
+      className="fixed top-4 inset-x-4 sm:left-auto sm:w-96 z-[70] bg-white dark:bg-ink-900 border border-clay-200 dark:border-clay-900/50 rounded-2xl shadow-xl p-4 flex items-start gap-3"
     >
       <p className="flex-1 text-sm font-semibold text-clay-600 dark:text-clay-400">
         {error}{" "}

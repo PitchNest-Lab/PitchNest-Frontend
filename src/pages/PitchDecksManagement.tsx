@@ -306,7 +306,7 @@ export default function PitchDecksManagement() {
         </div>
         <div className="flex flex-wrap gap-6 bg-white dark:bg-ink-900 p-4 rounded-2xl border border-ink-200 dark:border-ink-800 shadow-sm">
           <div className="flex flex-col items-end px-4 border-r border-ink-100 dark:border-ink-800">
-            <span className="text-[10px] font-bold text-ink-400 dark:text-ink-500 uppercase tracking-widest mb-1">
+            <span className="text-[10px] font-bold text-ink-400 dark:text-ink-500 uppercase tracking-[0.12em] mb-1">
               Total Decks
             </span>
             <span className="text-2xl font-bold text-ink-900 dark:text-ink-100">
@@ -314,7 +314,7 @@ export default function PitchDecksManagement() {
             </span>
           </div>
           <div className="flex flex-col items-end px-4 border-r border-ink-100 dark:border-ink-800">
-            <span className="text-[10px] font-bold text-ink-400 dark:text-ink-500 uppercase tracking-widest mb-1">
+            <span className="text-[10px] font-bold text-ink-400 dark:text-ink-500 uppercase tracking-[0.12em] mb-1">
               Ready
             </span>
             <span className="text-2xl font-bold text-positive-500">
@@ -322,7 +322,7 @@ export default function PitchDecksManagement() {
             </span>
           </div>
           <div className="flex flex-col items-end min-w-35 px-2">
-            <span className="text-[10px] font-bold text-ink-400 dark:text-ink-500 uppercase tracking-widest mb-1">
+            <span className="text-[10px] font-bold text-ink-400 dark:text-ink-500 uppercase tracking-[0.12em] mb-1">
               Storage Used
             </span>
             <div className="flex items-center gap-3 w-full">
@@ -386,7 +386,7 @@ export default function PitchDecksManagement() {
 
             {uploadedFiles.length > 0 && (
               <div className="mt-8 w-full space-y-2 border-t border-ink-200 dark:border-ink-800 pt-6">
-                <p className="text-[10px] font-bold text-ink-400 dark:text-ink-500 uppercase tracking-widest text-center mb-3">
+                <p className="text-[10px] font-bold text-ink-400 dark:text-ink-500 uppercase tracking-[0.12em] text-center mb-3">
                   Recently Added
                 </p>
                 {uploadedFiles.slice(0, 2).map((file, idx) => (
@@ -446,7 +446,7 @@ export default function PitchDecksManagement() {
 
         {/* Right Sidebar */}
         <div className="space-y-8">
-          <div className="bg-ink-900 dark:bg-ink-900 rounded-[40px] p-8 text-white relative overflow-hidden border border-white/5 shadow-xl">
+          <div className="bg-ink-900 dark:bg-ink-900 rounded-3xl p-8 text-white relative overflow-hidden border border-white/5 shadow-xl">
             <div className="relative z-10 space-y-8">
               <div className="flex items-center gap-2">
                 <Sparkles className="text-brand-400" size={20} />

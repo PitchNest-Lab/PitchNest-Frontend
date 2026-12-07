@@ -43,7 +43,7 @@ export function BusinessUpdatesFeed({ slug, onLoaded }: { slug: string; onLoaded
         <Flag size={15} />
         <span>Progress</span>
       </div>
-      <h2 id="updates-heading" className="mt-3 text-xl font-extrabold text-ink-950 dark:text-white">
+      <h2 id="updates-heading" className="mt-3 text-xl font-semibold text-ink-950 dark:text-white">
         Updates and milestones
       </h2>
       <ol className="mt-5 space-y-5 border-l border-ink-200 pl-5 dark:border-ink-800">

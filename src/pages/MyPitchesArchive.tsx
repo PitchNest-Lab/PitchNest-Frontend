@@ -662,7 +662,7 @@ export default function MyPitchesArchive() {
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
         <div data-tour="pitches-list" className="lg:col-span-3 space-y-4">
-          <div className="hidden sm:flex items-center justify-between px-6 text-[10px] font-bold text-ink-400 dark:text-ink-500 uppercase tracking-widest">
+          <div className="hidden sm:flex items-center justify-between px-6 text-[10px] font-bold text-ink-400 dark:text-ink-500 uppercase tracking-[0.12em]">
             <div className="flex items-center gap-6 flex-1">
               <input
                 type="checkbox"

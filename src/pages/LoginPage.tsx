@@ -76,7 +76,7 @@ function EmailNotVerifiedPopup({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 12 }}
         transition={{ type: "spring", stiffness: 300, damping: 25 }}
-        className="w-full max-w-[420px] card rounded-3xl shadow-2xl shadow-ink-200/50 dark:shadow-black/40 p-8 text-center"
+        className="w-full max-w-[420px] card rounded-3xl shadow-xl shadow-ink-200/50 dark:shadow-black/40 p-8 text-center"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Icon */}

@@ -83,7 +83,7 @@ export default function PitchArena() {
       <div className="mx-auto flex min-h-[55vh] max-w-xl items-center">
         <div className="w-full rounded-3xl border border-ink-200 bg-white p-8 text-center dark:border-ink-800 dark:bg-ink-900">
           <Presentation size={28} className="mx-auto text-accent-text dark:text-accent" />
-          <h1 className="mt-4 text-2xl font-extrabold text-ink-950 dark:text-white">Pitch Arena is coming soon</h1>
+          <h1 className="mt-4 text-2xl font-semibold text-ink-950 dark:text-white">Pitch Arena is coming soon</h1>
           <p className="mt-2 text-sm text-ink-500 dark:text-ink-400">
             Founders will share short pitches here for structured feedback. In the meantime, explore businesses on Discover.
           </p>
@@ -110,7 +110,7 @@ export default function PitchArena() {
         </span>
         <div className="min-w-0 flex-1">
           <p className="eyebrow">The 60-second clarity pitch</p>
-          <h2 className="mt-1 text-base font-extrabold text-ink-950 dark:text-white">Who are your customers? What problem do you solve? Why now?</h2>
+          <h2 className="mt-1 text-base font-semibold text-ink-950 dark:text-white">Who are your customers? What problem do you solve? Why now?</h2>
           <p className="mt-1 text-xs text-ink-600 dark:text-ink-400">
             Answer those three in a short written pitch and ask the community for one kind of feedback. Publishing is always optional.
           </p>
@@ -170,7 +170,7 @@ export default function PitchArena() {
                       Public pitch
                     </span>
                   </div>
-                  <h3 className="mt-3 text-base font-extrabold leading-snug text-ink-950 transition group-hover:text-brand-600 dark:text-white dark:group-hover:text-brand-300">
+                  <h3 className="mt-3 text-base font-semibold leading-snug text-ink-950 transition group-hover:text-brand-600 dark:text-white dark:group-hover:text-brand-300">
                     {pitch.headline}
                   </h3>
                   <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-ink-500 dark:text-ink-400">{pitch.excerpt}</p>

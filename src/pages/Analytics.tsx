@@ -310,11 +310,11 @@ export default function Analytics() {
             <>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                 <div className="rounded-xl bg-ink-50 dark:bg-ink-800 p-4">
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-ink-400">Average Pitch Performance</p>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-ink-400">Average Pitch Performance</p>
                   <p className="mt-2 text-2xl font-bold text-ink-900 dark:text-ink-100">{averagePP ?? "—"}{averagePP !== null && <span className="ml-1 text-sm text-ink-400">/100</span>}</p>
                 </div>
                 <div className="rounded-xl bg-ink-50 dark:bg-ink-800 p-4">
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-ink-400">Average Investment Readiness</p>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-ink-400">Average Investment Readiness</p>
                   <p className="mt-2 text-2xl font-bold text-ink-900 dark:text-ink-100">{averageIR ?? "—"}{averageIR !== null && <span className="ml-1 text-sm text-ink-400">/100</span>}</p>
                 </div>
               </div>
@@ -397,7 +397,7 @@ export default function Analytics() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="card p-8 dark:bg-ink-900 dark:border-ink-800">
-            <h3 className="text-sm font-bold uppercase tracking-widest text-ink-400 dark:text-ink-500 mb-6">Market Understanding (Scalability · V1)</h3>
+            <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-ink-400 dark:text-ink-500 mb-6">Market Understanding (Scalability · V1)</h3>
             <div className="flex items-end gap-3 h-40 overflow-visible">
               {isLoading ? (
                 [40, 60, 30, 80, 50].map((_, i) => <Skeleton key={i} className="flex-1 w-full h-full rounded-t-lg" />)
@@ -415,7 +415,7 @@ export default function Analytics() {
           </motion.div>
 
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="card p-8 dark:bg-ink-900 dark:border-ink-800">
-            <h3 className="text-sm font-bold uppercase tracking-widest text-ink-400 dark:text-ink-500 mb-6">Technical Depth (Clarity · V1)</h3>
+            <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-ink-400 dark:text-ink-500 mb-6">Technical Depth (Clarity · V1)</h3>
             <div className="flex items-end gap-3 h-40 overflow-visible">
                {isLoading ? (
                 [40, 60, 30, 80, 50].map((_, i) => <Skeleton key={i} className="flex-1 w-full h-full rounded-t-lg" />)

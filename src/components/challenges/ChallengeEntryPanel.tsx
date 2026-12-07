@@ -117,7 +117,7 @@ export function ChallengeEntryPanel({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="eyebrow">Your entry</p>
-          <h2 className="mt-1 text-xl font-extrabold text-ink-950 dark:text-white">My challenge dashboard</h2>
+          <h2 className="mt-1 text-xl font-semibold text-ink-950 dark:text-white">My challenge dashboard</h2>
         </div>
         <span className={cn("rounded-full px-3 py-1 text-xs font-bold", STATUS_STYLE[entry.status])}>
           {ENTRY_STATUS_LABELS[entry.status]}
@@ -142,8 +142,8 @@ export function ChallengeEntryPanel({
       {/* Verified facts */}
       <div className="mt-5 grid gap-3 sm:grid-cols-3">
         <div className="rounded-2xl bg-gradient-to-br from-brand-600 to-brand-600 p-4 text-white">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-white/70">Best verified {entry.bestScoreLabel}</p>
-          <p className="mt-1 text-4xl font-extrabold">
+          <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-white/70">Best verified {entry.bestScoreLabel}</p>
+          <p className="mt-1 text-4xl font-semibold">
             {entry.bestScore ?? "—"}
             {entry.bestScore !== null && <span className="text-base font-bold text-white/70">/100</span>}
           </p>
@@ -162,8 +162,8 @@ export function ChallengeEntryPanel({
           )}
         </div>
         <div className="rounded-2xl bg-ink-50 p-4 dark:bg-ink-800/60">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-ink-400">Completed sessions</p>
-          <p className="mt-1 text-3xl font-extrabold text-ink-950 dark:text-white">{entry.completedSessions}</p>
+          <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-ink-400">Completed sessions</p>
+          <p className="mt-1 text-3xl font-semibold text-ink-950 dark:text-white">{entry.completedSessions}</p>
           <p className="mt-1 text-[11px] text-ink-500 dark:text-ink-400">
             In the challenge period. {entry.completedSessions < entry.minSessions ? `${entry.minSessions} needed.` : "Practise again to raise your best score."}
           </p>
@@ -174,8 +174,8 @@ export function ChallengeEntryPanel({
           )}
         </div>
         <div className="rounded-2xl bg-ink-50 p-4 dark:bg-ink-800/60">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-ink-400">{requiredPlanLabel} plan</p>
-          <p className="mt-1 text-sm font-extrabold text-ink-950 dark:text-white">
+          <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-ink-400">{requiredPlanLabel} plan</p>
+          <p className="mt-1 text-sm font-semibold text-ink-950 dark:text-white">
             {subscription.state === "verified" ? "Verified"
               : subscription.state === "not_required" ? "Not required"
               : subscription.state === "pending" ? "Payment being confirmed"
@@ -199,7 +199,7 @@ export function ChallengeEntryPanel({
       </div>
 
       {/* Checklist */}
-      <h3 className="mt-7 text-sm font-extrabold text-ink-950 dark:text-white">Challenge progress</h3>
+      <h3 className="mt-7 text-sm font-semibold text-ink-950 dark:text-white">Challenge progress</h3>
       <ul className="mt-3 divide-y divide-ink-100 rounded-2xl border border-ink-200 dark:divide-ink-800 dark:border-ink-800">
         {entry.checklist.map((item) => (
           <li key={item.key} className="flex items-start gap-3 px-4 py-3">
@@ -214,7 +214,7 @@ export function ChallengeEntryPanel({
       </ul>
 
       {/* Business */}
-      <h3 className="mt-7 text-sm font-extrabold text-ink-950 dark:text-white">Your Discover business</h3>
+      <h3 className="mt-7 text-sm font-semibold text-ink-950 dark:text-white">Your Discover business</h3>
       <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">
         Choose the published profile you are entering. Judges read the public profile: the problem, solution, target customers,
         market, business model and traction.
@@ -288,7 +288,7 @@ export function ChallengeEntryPanel({
       )}
 
       {/* Social post */}
-      <h3 className="mt-7 text-sm font-extrabold text-ink-950 dark:text-white">Your social media post</h3>
+      <h3 className="mt-7 text-sm font-semibold text-ink-950 dark:text-white">Your social media post</h3>
       <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">
         Post a screenshot of your best score with your Discover profile link in the caption, tag and follow PitchNest, then paste the
         post's public link here.
@@ -422,7 +422,7 @@ export function ChallengeEntryPanel({
           </p>
         ) : (
           <>
-            <h3 className="text-sm font-extrabold text-ink-950 dark:text-white">
+            <h3 className="text-sm font-semibold text-ink-950 dark:text-white">
               {entry.status === "needs_correction" ? "Resubmit your corrected entry" : "Submit your entry"}
             </h3>
             {entry.blockers.length > 0 ? (

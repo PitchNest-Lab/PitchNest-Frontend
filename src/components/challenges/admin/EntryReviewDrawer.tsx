@@ -40,7 +40,7 @@ const overall = (scores: Record<string, number> | null) => {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="border-t border-ink-100 pt-4 dark:border-ink-800">
-      <h3 className="text-xs font-extrabold uppercase tracking-wider text-ink-500 dark:text-ink-400">{title}</h3>
+      <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-500 dark:text-ink-400">{title}</h3>
       <div className="mt-2 text-sm text-ink-700 dark:text-ink-200">{children}</div>
     </section>
   );
@@ -127,7 +127,7 @@ export function EntryReviewDrawer({
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-ink-950/50" onClick={onClose}>
       <aside
-        className="h-full w-full max-w-2xl overflow-y-auto bg-white p-5 shadow-2xl dark:bg-ink-900 sm:p-6"
+        className="h-full w-full max-w-2xl overflow-y-auto bg-white p-5 shadow-xl dark:bg-ink-900 sm:p-6"
         onClick={(event) => event.stopPropagation()}
         role="dialog"
         aria-modal="true"
@@ -135,8 +135,8 @@ export function EntryReviewDrawer({
       >
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-[10px] font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Entry</p>
-            <h2 className="truncate text-xl font-extrabold text-ink-950 dark:text-white">{detail?.name ?? "…"}</h2>
+            <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-brand-600 dark:text-brand-400">Entry</p>
+            <h2 className="truncate text-xl font-semibold text-ink-950 dark:text-white">{detail?.name ?? "…"}</h2>
             {detail && <p className="text-xs text-ink-500 dark:text-ink-400">{detail.email} · joined {new Date(detail.joinedAt).toLocaleDateString()}</p>}
           </div>
           <button type="button" onClick={onClose} className="rounded-lg p-1.5 text-ink-400 hover:bg-ink-100 dark:hover:bg-ink-800" aria-label="Close">

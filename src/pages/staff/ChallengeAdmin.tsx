@@ -144,7 +144,7 @@ export default function ChallengeAdmin() {
             {challenge.phase !== "draft" && <span className="text-[11px] font-semibold text-ink-400">Founders see "{PHASE_LABELS[challenge.phase]}"</span>}
             {pending > 0 && <span className="rounded-full bg-spot-50 px-2.5 py-0.5 text-[11px] font-bold text-spot-700">{pending} to confirm</span>}
           </div>
-          <h1 className="mt-1 truncate text-2xl font-extrabold text-ink-950 dark:text-white">{challenge.title}</h1>
+          <h1 className="mt-1 truncate text-2xl font-semibold text-ink-950 dark:text-white">{challenge.title}</h1>
           <p className="text-xs text-ink-500 dark:text-ink-400">
             {challenge.counts.total ?? 0} joined · {challenge.counts.submitted ?? 0} awaiting review · {challenge.counts.approved ?? 0} approved
           </p>
@@ -296,7 +296,7 @@ function SetupTab({ challenge, onSaved }: { challenge: StaffChallenge; onSaved: 
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
       <form onSubmit={(event) => void save(event)} className="space-y-6">
         <fieldset className="grid gap-3 rounded-2xl border border-ink-200 bg-white p-5 dark:border-ink-800 dark:bg-ink-900 sm:grid-cols-2">
-          <legend className="px-1 text-sm font-extrabold text-ink-950 dark:text-white">Basics</legend>
+          <legend className="px-1 text-sm font-semibold text-ink-950 dark:text-white">Basics</legend>
           <Field label="Challenge name"><input value={form.title} onChange={(e) => set("title", e.target.value)} maxLength={140} required className="input-field text-sm" /></Field>
           <Field label="Organizer"><input value={form.organizer} onChange={(e) => set("organizer", e.target.value)} maxLength={120} required className="input-field text-sm" /></Field>
           <Field label="Tagline" className="sm:col-span-2"><input value={form.tagline} onChange={(e) => set("tagline", e.target.value)} maxLength={300} required className="input-field text-sm" /></Field>
@@ -313,7 +313,7 @@ function SetupTab({ challenge, onSaved }: { challenge: StaffChallenge; onSaved: 
         </fieldset>
 
         <fieldset className="rounded-2xl border border-ink-200 bg-white p-5 dark:border-ink-800 dark:bg-ink-900">
-          <legend className="px-1 text-sm font-extrabold text-ink-950 dark:text-white">Prizes</legend>
+          <legend className="px-1 text-sm font-semibold text-ink-950 dark:text-white">Prizes</legend>
           <div className="grid gap-3 sm:grid-cols-[120px_minmax(0,1fr)]">
             <Field label="Currency"><input value={form.prizeCurrency} onChange={(e) => set("prizeCurrency", e.target.value.toUpperCase())} maxLength={3} className="input-field text-sm uppercase" /></Field>
             <div className="space-y-2">
@@ -338,14 +338,14 @@ function SetupTab({ challenge, onSaved }: { challenge: StaffChallenge; onSaved: 
         </fieldset>
 
         <fieldset className="grid gap-3 rounded-2xl border border-ink-200 bg-white p-5 dark:border-ink-800 dark:bg-ink-900 sm:grid-cols-3">
-          <legend className="px-1 text-sm font-extrabold text-ink-950 dark:text-white">Dates ({TIME_ZONE})</legend>
+          <legend className="px-1 text-sm font-semibold text-ink-950 dark:text-white">Dates ({TIME_ZONE})</legend>
           <Field label="Start" hint="Sessions count from here."><input type="datetime-local" value={form.startsAt} onChange={(e) => set("startsAt", e.target.value)} disabled={rulesLocked} required className="input-field text-sm" /></Field>
           <Field label="Submission deadline" hint="Entries close; scores freeze."><input type="datetime-local" value={form.submissionDeadline} onChange={(e) => set("submissionDeadline", e.target.value)} disabled={rulesLocked} required className="input-field text-sm" /></Field>
           <Field label="Winners announced"><input type="date" value={form.winnersAnnouncedOn} onChange={(e) => set("winnersAnnouncedOn", e.target.value)} className="input-field text-sm" /></Field>
         </fieldset>
 
         <fieldset className="grid gap-3 rounded-2xl border border-ink-200 bg-white p-5 dark:border-ink-800 dark:bg-ink-900 sm:grid-cols-2">
-          <legend className="px-1 text-sm font-extrabold text-ink-950 dark:text-white">Rules and judging</legend>
+          <legend className="px-1 text-sm font-semibold text-ink-950 dark:text-white">Rules and judging</legend>
           {rulesLocked && <p className="text-xs text-ink-500 dark:text-ink-400 sm:col-span-2">Scoring and eligibility rules are fixed after publication.</p>}
           <Field label="Required plan">
             <select value={form.requiredPlan} onChange={(e) => set("requiredPlan", e.target.value)} disabled={rulesLocked} className="input-field text-sm">
@@ -400,7 +400,7 @@ function SetupTab({ challenge, onSaved }: { challenge: StaffChallenge; onSaved: 
         </fieldset>
 
         <fieldset className="rounded-2xl border border-ink-200 bg-white p-5 dark:border-ink-800 dark:bg-ink-900">
-          <legend className="px-1 text-sm font-extrabold text-ink-950 dark:text-white">Official social media accounts</legend>
+          <legend className="px-1 text-sm font-semibold text-ink-950 dark:text-white">Official social media accounts</legend>
           <div className="space-y-3">
             {SOCIAL_PLATFORMS.map((platform) => (
               <div key={platform} className="grid gap-2 sm:grid-cols-[140px_minmax(0,1fr)_minmax(0,1.4fr)] sm:items-end">
@@ -427,7 +427,7 @@ function SetupTab({ challenge, onSaved }: { challenge: StaffChallenge; onSaved: 
 
       <aside className="space-y-4">
         <div className="rounded-2xl border border-ink-200 bg-white p-4 dark:border-ink-800 dark:bg-ink-900">
-          <h2 className="text-sm font-extrabold text-ink-950 dark:text-white">Challenge image</h2>
+          <h2 className="text-sm font-semibold text-ink-950 dark:text-white">Challenge image</h2>
           <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">The poster on the hub card, the challenge page and the pop-up. Kept whole, never cropped. PNG, JPEG or WebP, under 4 MB.</p>
           <div className="mt-3 overflow-hidden rounded-xl bg-ink-100 dark:bg-ink-800">
             {posterUrl ? <img src={posterUrl} alt="Challenge poster" className="w-full object-contain" /> : <p className="p-6 text-center text-xs text-ink-400">No image yet</p>}
@@ -500,7 +500,7 @@ function LaunchTab({ challenge, onSaved }: { challenge: StaffChallenge; onSaved:
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <section className="rounded-2xl border border-ink-200 bg-white p-5 dark:border-ink-800 dark:bg-ink-900">
-        <h2 className="text-sm font-extrabold text-ink-950 dark:text-white">Confirm the rules before going public</h2>
+        <h2 className="text-sm font-semibold text-ink-950 dark:text-white">Confirm the rules before going public</h2>
         <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">
           Read each part on the Setup and Discount tabs, then confirm it. Editing a part after confirming it asks you to confirm it again.
         </p>
@@ -530,7 +530,7 @@ function LaunchTab({ challenge, onSaved }: { challenge: StaffChallenge; onSaved:
 
       <section className="space-y-4">
         <div className="rounded-2xl border border-ink-200 bg-white p-5 dark:border-ink-800 dark:bg-ink-900">
-          <h2 className="text-sm font-extrabold text-ink-950 dark:text-white">Status</h2>
+          <h2 className="text-sm font-semibold text-ink-950 dark:text-white">Status</h2>
           <p className="mt-1 text-sm text-ink-600 dark:text-ink-300">
             Now <strong className="capitalize">{challenge.status}</strong> · founders see "{PHASE_LABELS[challenge.phase]}".
           </p>
@@ -635,7 +635,7 @@ function DiscountTab({ challenge, onChanged }: { challenge: StaffChallenge; onCh
           }, code ? "Discount saved. Confirm the discount part of the rules again." : "Code created and linked to this challenge.");
         }}
       >
-        <h2 className="text-sm font-extrabold text-ink-950 dark:text-white sm:col-span-2">{code ? `Code ${code.code}` : "Create the challenge's code"}</h2>
+        <h2 className="text-sm font-semibold text-ink-950 dark:text-white sm:col-span-2">{code ? `Code ${code.code}` : "Create the challenge's code"}</h2>
         <Field label="Code"><input value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "") })} maxLength={32} required className="input-field font-mono text-sm uppercase" /></Field>
         <Field label="Percent off" hint="1 to 90. Applies to the first period only."><input type="number" min={1} max={90} value={form.percentOff} onChange={(e) => setForm({ ...form, percentOff: e.target.value })} required className="input-field text-sm" /></Field>
         <Field label="Description (staff only)" className="sm:col-span-2"><input value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} maxLength={300} className="input-field text-sm" /></Field>
@@ -677,7 +677,7 @@ function DiscountTab({ challenge, onChanged }: { challenge: StaffChallenge; onCh
       <aside className="space-y-4">
         {code && (
           <div className="rounded-2xl border border-ink-200 bg-white p-4 dark:border-ink-800 dark:bg-ink-900">
-            <p className="text-sm font-extrabold text-ink-950 dark:text-white">{code.active ? "Active" : "Not active"}</p>
+            <p className="text-sm font-semibold text-ink-950 dark:text-white">{code.active ? "Active" : "Not active"}</p>
             <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">{code.redeemed} paid with the code · {code.pending} checkout{code.pending === 1 ? "" : "s"} in progress</p>
             <button
               type="button"
@@ -966,7 +966,7 @@ function WinnersTab({ challenge, onChanged }: { challenge: StaffChallenge; onCha
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <section className="rounded-2xl border border-ink-200 bg-white p-5 dark:border-ink-800 dark:bg-ink-900">
-        <h2 className="text-sm font-extrabold text-ink-950 dark:text-white">Choose the winners</h2>
+        <h2 className="text-sm font-semibold text-ink-950 dark:text-white">Choose the winners</h2>
         <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">
           Only approved entries can win, one place each. They are listed by final score (pitch {challenge.pitchWeight}%, profile {100 - challenge.pitchWeight}%);
           the highest AI score alone doesn't decide.
@@ -999,7 +999,7 @@ function WinnersTab({ challenge, onChanged }: { challenge: StaffChallenge; onCha
 
       <section className="space-y-4">
         <div className="rounded-2xl border border-ink-200 bg-white p-5 dark:border-ink-800 dark:bg-ink-900">
-          <h2 className="text-sm font-extrabold text-ink-950 dark:text-white">{published ? "Published results" : "Preview (not public yet)"}</h2>
+          <h2 className="text-sm font-semibold text-ink-950 dark:text-white">{published ? "Published results" : "Preview (not public yet)"}</h2>
           {preview.length === 0 ? (
             <p className="mt-2 text-sm text-ink-500">Save winners to see the preview.</p>
           ) : (
@@ -1026,7 +1026,7 @@ function WinnersTab({ challenge, onChanged }: { challenge: StaffChallenge; onCha
         </div>
         {preview.length > 0 && (
           <div className="rounded-2xl border border-ink-200 bg-white p-5 dark:border-ink-800 dark:bg-ink-900">
-            <h2 className="text-sm font-extrabold text-ink-950 dark:text-white">Announcement for social media</h2>
+            <h2 className="text-sm font-semibold text-ink-950 dark:text-white">Announcement for social media</h2>
             <textarea readOnly value={announcement} rows={9} className="input-field mt-3 font-mono text-xs" />
             <button
               type="button"

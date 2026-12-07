@@ -41,7 +41,7 @@ export function PageHero({
             <p className="eyebrow">
               {Icon && <Icon size={14} />} {eyebrow}
             </p>
-            <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-ink-950 dark:text-white sm:text-3xl">{title}</h1>
+            <h1 className="mt-3 text-2xl font-semibold tracking-tight text-ink-950 dark:text-white sm:text-3xl">{title}</h1>
             {description && (
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-600 dark:text-ink-400">{description}</p>
             )}
@@ -71,7 +71,7 @@ export function SectionTitle({
   return (
     <div className="flex items-end justify-between gap-4">
       <div className="min-w-0">
-        <Heading className="text-lg font-extrabold text-ink-950 dark:text-white sm:text-xl">{title}</Heading>
+        <Heading className="text-lg font-semibold text-ink-950 dark:text-white sm:text-xl">{title}</Heading>
         {description && <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">{description}</p>}
       </div>
       {to && (
