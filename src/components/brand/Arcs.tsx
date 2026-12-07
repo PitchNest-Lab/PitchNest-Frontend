@@ -103,6 +103,8 @@ type ScoreArcProps = {
   size?: 'sm' | 'md' | 'lg';
   /** Text shown in place of the number when value is null. */
   emptyText?: string;
+  /** Hide from assistive tech when nearby text already states the score. */
+  decorative?: boolean;
   className?: string;
 };
 
@@ -113,7 +115,7 @@ const SCORE_SIZES = {
 } as const;
 
 /** A score out of 100 as a half-circle gauge with the number set inside. */
-export function ScoreArc({ value, label, tone = 'band', size = 'md', emptyText = 'N/A', className }: ScoreArcProps) {
+export function ScoreArc({ value, label, tone = 'band', size = 'md', emptyText = 'N/A', decorative = false, className }: ScoreArcProps) {
   const dims = SCORE_SIZES[size];
   const r = (dims.w - dims.stroke) / 2;
   const cx = dims.w / 2;
@@ -129,8 +131,9 @@ export function ScoreArc({ value, label, tone = 'band', size = 'md', emptyText =
   return (
     <div
       className={cn('relative inline-flex flex-col items-center', className)}
-      role="img"
-      aria-label={has ? `${label ? `${label}: ` : ''}${Math.round(clamped)} out of 100` : `${label ? `${label}: ` : ''}no score`}
+      {...(decorative
+        ? { 'aria-hidden': true }
+        : { role: 'img', 'aria-label': has ? `${label ? `${label}: ` : ''}${Math.round(clamped)} out of 100` : `${label ? `${label}: ` : ''}no score` })}
     >
       <div className="relative" style={{ width: dims.w }}>
         <svg width={dims.w} height={dims.w / 2 + dims.stroke / 2} viewBox={`0 0 ${dims.w} ${dims.w / 2 + dims.stroke / 2}`} fill="none" aria-hidden="true" className="block">

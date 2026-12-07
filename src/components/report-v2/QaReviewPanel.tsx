@@ -403,7 +403,7 @@ export function AnswerDetail({
 function StrongerAnswer({ exchange, status }: { exchange: Exchange; status: ReportStatus }) {
   const view = suggestionView(exchange, status);
   if (view.kind === 'none') return null;
-  const frame = 'mt-5 rounded-xl border border-brand-100 bg-brand-50/50 p-4 shadow-[inset_3px_0_0_var(--color-spot-400)] dark:border-brand-900/50 dark:bg-brand-950/20 dark:shadow-[inset_3px_0_0_var(--color-spot-300)] sm:p-5';
+  const frame = 'mt-5 rounded-xl border border-spot-200 bg-spot-50/70 p-4 shadow-[inset_3px_0_0_var(--color-spot-400)] dark:border-spot-400/20 dark:bg-spot-400/[0.06] dark:shadow-[inset_3px_0_0_var(--color-spot-300)] sm:p-5';
   if (view.kind === 'pending') {
     return (
       <section className={frame} aria-busy="true">

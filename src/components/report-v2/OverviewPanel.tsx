@@ -2,8 +2,9 @@ import React, { useState } from 'react';
 import { ArrowRight, CheckCircle2, ChevronDown, Target } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import {
-  Chip, LevelDots, OutcomeChip, ScoreBar, bodyText, focusRing, linkButton, mutedText, strongText,
+  Chip, LevelDots, OutcomeChip, bodyText, focusRing, linkButton, mutedText, strongText,
 } from './ReportPrimitives';
+import { ScoreArc } from '../brand/Arcs';
 import {
   TIER_LABELS, UNRATED_DIMENSION_LABELS, dimensionName, safeText, type Row, type ScoreView,
 } from './reportModel';
@@ -141,16 +142,19 @@ function ScoreCard({ card, deliveryItems, breakdownOpen, onToggleBreakdown }: { 
       {shown ? (
         <>
           {/* The score row carries the one optional expansion, so the card stays compact. */}
-          <div className="mt-3 flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
-            <p className="flex flex-wrap items-baseline gap-x-2">
-              <span className={cn('font-sans text-5xl font-semibold tracking-tight tabular-nums', strongText)}>{card.score}</span>
-              <span className={cn('text-lg font-medium', mutedText)}>/ 100</span>
-              {card.band && <span className={cn('ml-1 text-sm font-semibold', bodyText)}>{card.band}</span>}
-              <span className="sr-only">{`${card.title}: ${card.score} out of 100${card.band ? `, ${card.band}` : ''}${card.state === 'provisional' ? ', provisional' : ''}.`}</span>
-            </p>
-            {toggle && <span className="pb-1">{toggle}</span>}
+          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+            {/* The arc is the brand's score gauge; the sentence below is what
+                assistive tech reads, so the arc itself stays decorative. */}
+            <ScoreArc value={card.score} size="md" decorative />
+            <div className="min-w-0 flex-1">
+              <p className="flex flex-wrap items-baseline gap-x-1.5">
+                {card.band && <span className={cn('text-lg font-semibold', strongText)}>{card.band}</span>}
+                <span className={cn('text-sm', mutedText)}>{card.score} / 100</span>
+                <span className="sr-only">{`${card.title}: ${card.score} out of 100${card.band ? `, ${card.band}` : ''}${card.state === 'provisional' ? ', provisional' : ''}.`}</span>
+              </p>
+              {toggle && <div className="mt-2">{toggle}</div>}
+            </div>
           </div>
-          <ScoreBar value={card.score as number} className="mt-3" />
           {card.state === 'provisional' && <p className={cn('mt-3 text-sm', bodyText)}>Based on limited evidence, so treat it as a first indication.</p>}
           {card.explanation && <p className={cn('mt-3 text-sm leading-relaxed', bodyText)}>{card.explanation}</p>}
         </>

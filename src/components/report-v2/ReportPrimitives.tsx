@@ -2,9 +2,10 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Check, ChevronDown, Copy, Lock } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import { OUTCOME_LABELS, OUTCOME_STYLES, STATUS_LABELS, humanize, splitPlaceholders, type ReportStatus } from './reportModel';
+import { InvestorAvatar as BrandInvestorAvatar } from '../brand/Investor';
 
-// Small building blocks for the V2 report. They use the app's existing tokens
-// (.card, .btn-primary/.btn-secondary, slate/zinc text, sky accents) so the
+// Small building blocks for the V2 report. They use the app's design tokens
+// (.card, .btn-primary/.btn-secondary, ink text, brand and spot accents) so the
 // report reads as part of PitchNest rather than a separate design system.
 
 export const mutedText = 'text-ink-500 dark:text-ink-400';
@@ -95,12 +96,13 @@ export function OutcomeChip({ outcome }: { outcome: unknown }) {
   );
 }
 
-export function InvestorAvatar({ name, tone }: { name: string; tone?: string }) {
-  return (
-    <span className={cn('flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white', tone ?? 'bg-ink-500')} aria-hidden="true">
-      {name.charAt(0).toUpperCase() || '?'}
-    </span>
-  );
+/**
+ * The investor's avatar in the report. It uses the same identity as the
+ * rehearsal room (components/brand/Investor), so Marcus looks like Marcus
+ * everywhere. `tone` is kept for call-site compatibility and no longer used.
+ */
+export function InvestorAvatar({ name }: { name: string; tone?: string }) {
+  return <BrandInvestorAvatar name={name} size="sm" className="h-9 w-9 text-sm" />;
 }
 
 export function BulletList({ items, className }: { items: string[]; className?: string }) {
