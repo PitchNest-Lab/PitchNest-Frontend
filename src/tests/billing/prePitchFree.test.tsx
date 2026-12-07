@@ -84,7 +84,7 @@ describe('pre-pitch setup on the Free plan', () => {
     expect(screen.getByRole('link', { name: 'Choose a plan' }).getAttribute('href')).toBe('/pricing');
 
     await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: /Enter Live Room/ }));
+      fireEvent.click(screen.getByRole('button', { name: /Enter the room/ }));
     });
     await waitFor(() => expect(showUpgradeMock).toHaveBeenCalledWith('sessions', { used: 2, limit: 2 }));
     expect(screen.queryByText('live room')).toBeNull();
