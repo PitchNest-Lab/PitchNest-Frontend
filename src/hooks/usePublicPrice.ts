@@ -31,6 +31,18 @@ export interface CatalogItem {
   baseCurrency?: string;
 }
 
+/** A pay-as-you-go credit pack, priced server-side. 1 credit = 1 minute of pitching. */
+export interface CreditPack {
+  minutes: number;
+  amount: number;
+  currency: string;
+  /** True only while packs are on sale. */
+  purchasable: boolean;
+  /** On a converted price only: the dollar price it was converted from. */
+  baseAmount?: number;
+  baseCurrency?: string;
+}
+
 export interface PublicPrice {
   amount: number | null;
   currency: string | null;
@@ -44,6 +56,8 @@ export interface PublicPrice {
   freeMonths: number;
   /** A discount code is switched on (staff tools), so the pricing page shows its code box. */
   discountCodes: boolean;
+  /** Pay-as-you-go credit packs on sale; empty while packs are not sold. */
+  packs: CreditPack[];
   loaded: boolean;
 }
 
@@ -56,6 +70,7 @@ const EMPTY: PublicPrice = {
   billingEnabled: false,
   freeMonths: 0,
   discountCodes: false,
+  packs: [],
   loaded: false,
 };
 
@@ -68,6 +83,26 @@ export function readBillingModes(raw: unknown): Array<"auto_renew" | "manual"> {
   if (!Array.isArray(raw)) return ["auto_renew"];
   const modes = raw.filter((mode): mode is "auto_renew" | "manual" => mode === "auto_renew" || mode === "manual");
   return modes.length > 0 ? [...new Set(modes)] : ["auto_renew"];
+}
+
+/** The server's credit packs, keeping only well-formed ones, smallest first. */
+export function readPacks(raw: unknown): CreditPack[] {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .filter((item: any) =>
+      Number.isInteger(item?.minutes) && item.minutes > 0 &&
+      typeof item?.amount === "number" && item.amount > 0 &&
+      typeof item?.currency === "string" && /^[A-Z]{3}$/.test(item.currency))
+    .map((item: any) => ({
+      minutes: item.minutes,
+      amount: item.amount,
+      currency: item.currency,
+      purchasable: item.purchasable === true,
+      ...(typeof item.baseAmount === "number" && typeof item.baseCurrency === "string"
+        ? { baseAmount: item.baseAmount, baseCurrency: item.baseCurrency }
+        : {}),
+    }))
+    .sort((a, b) => a.minutes - b.minutes);
 }
 
 export function usePublicPrice(): PublicPrice {
@@ -96,6 +131,7 @@ export function usePublicPrice(): PublicPrice {
           billingEnabled: !!body?.billingEnabled,
           freeMonths: Number.isInteger(body?.offer?.freeMonths) && body.offer.freeMonths > 0 ? body.offer.freeMonths : 0,
           discountCodes: body?.discountCodes === true,
+          packs: readPacks(body?.packs),
           loaded: true,
         });
       })

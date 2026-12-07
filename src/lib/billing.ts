@@ -76,6 +76,17 @@ export function termPeriod(term: BillingTerm): "week" | "month" | "year" {
   return term === "weekly" ? "week" : term === "annual" ? "year" : "month";
 }
 
+/** "1 minute", "60 minutes". */
+export function minutesLabel(minutes: number): string {
+  return `${minutes} minute${minutes === 1 ? "" : "s"}`;
+}
+
+/** What one minute of a pack costs, for example "$0.15" or "₦218". */
+export function pricePerMinute(pack: { amount: number; minutes: number; currency: string }): string {
+  const step = pack.amount / pack.minutes >= 10 ? 1 : 100;
+  return formatMoney(Math.round((pack.amount / pack.minutes) * step) / step, pack.currency);
+}
+
 /** "1 month free", "2 months free". */
 export function freeMonthsLabel(months: number): string {
   return `${months} month${months === 1 ? "" : "s"} free`;

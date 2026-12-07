@@ -8,7 +8,7 @@ import React, {
   useState,
 } from "react";
 import { useAuth } from "../contexts/AuthContext";
-import { readBillingModes, readCurrencies } from "../hooks/usePublicPrice";
+import { readBillingModes, readCurrencies, readPacks, type CreditPack } from "../hooks/usePublicPrice";
 import { usePreferredCurrency } from "../lib/currency";
 
 /**
@@ -94,11 +94,39 @@ interface BillingInfo {
   discountCodes: boolean;
   /** Free plan only: how many of its sessions (2 in total) are used. Null otherwise or unknown. */
   freeSessions: FreeSessions | null;
+  /** Pay-as-you-go credit packs on sale; empty while packs are not sold. */
+  packs: CreditPack[];
+  /** The founder's minutes, whatever their plan. Null when unknown. */
+  credits: CreditInfo | null;
 }
 
 export interface FreeSessions {
   used: number;
   limit: number;
+}
+
+export type { CreditPack };
+
+/** One purchase (or grant) of minutes, with what is left of it. */
+export interface CreditLot {
+  id: string;
+  source: "purchase" | "grant";
+  txRef: string | null;
+  minutesGranted: number;
+  minutesLeft: number;
+  expiresAt: string;
+  createdAt: string;
+}
+
+/** Pay-as-you-go minutes: 1 credit = 1 minute of pitching; each purchase lasts 12 months. */
+export interface CreditInfo {
+  /** Minutes the founder can spend now. */
+  balance: number;
+  /** Minutes held by a session that is still running. */
+  held: number;
+  /** When the soonest unused minutes expire. */
+  nextExpiryAt: string | null;
+  lots: CreditLot[];
 }
 
 const DEFAULT_INFO: BillingInfo = {
@@ -114,7 +142,36 @@ const DEFAULT_INFO: BillingInfo = {
   offer: { freeMonths: 0, eligible: false },
   discountCodes: false,
   freeSessions: null,
+  packs: [],
+  credits: null,
 };
+
+function readCredits(raw: any): CreditInfo | null {
+  if (!raw || typeof raw !== "object") return null;
+  const balance = Number(raw.balance);
+  const held = Number(raw.held);
+  if (!Number.isInteger(balance) || balance < 0) return null;
+  const lots: CreditLot[] = Array.isArray(raw.lots)
+    ? raw.lots.flatMap((lot: any) =>
+        typeof lot?.id === "string" && Number.isInteger(lot?.minutesLeft) && Number.isInteger(lot?.minutesGranted)
+          ? [{
+              id: lot.id,
+              source: lot.source === "grant" ? "grant" : "purchase",
+              txRef: typeof lot.txRef === "string" ? lot.txRef : null,
+              minutesGranted: lot.minutesGranted,
+              minutesLeft: lot.minutesLeft,
+              expiresAt: String(lot.expiresAt),
+              createdAt: String(lot.createdAt),
+            } satisfies CreditLot]
+          : [])
+    : [];
+  return {
+    balance,
+    held: Number.isInteger(held) && held > 0 ? held : 0,
+    nextExpiryAt: typeof raw.nextExpiryAt === "string" ? raw.nextExpiryAt : null,
+    lots,
+  };
+}
 
 function readFreeSessions(raw: any): FreeSessions | null {
   const used = Number(raw?.used);
@@ -141,6 +198,12 @@ interface BillingContextValue {
    * When true the caller should expect a redirect.
    */
   upgrade: (selection?: { plan?: PaidPlan; term?: BillingTerm; currency?: string; billingMode?: BillingMode; discountCode?: string }) => Promise<boolean>;
+  /**
+   * Buys a pack of minutes (a one-time payment) in the currency of the price
+   * the buyer was shown. Same contract as upgrade: false if it couldn't, true
+   * when the browser is about to leave for the checkout.
+   */
+  buyCredits: (selection: { minutes: number; currency?: string }) => Promise<boolean>;
   /** Turns off auto-renew. Paid time already bought is kept. */
   cancelSubscription: () => Promise<{ ok: boolean; message?: string }>;
   refresh: () => Promise<void>;
@@ -150,12 +213,43 @@ const BillingContext = createContext<BillingContextValue>({
   info: DEFAULT_INFO,
   loaded: false,
   upgrade: async () => false,
+  buyCredits: async () => false,
   cancelSubscription: async () => ({ ok: false }),
   refresh: async () => {},
 });
 
 export function useBilling() {
   return useContext(BillingContext);
+}
+
+/**
+ * Leaves for the hosted checkout our API returned, after checking the link.
+ * The live site only ever leaves for Flutterwave's live checkout. Local and
+ * DEV builds use Flutterwave's test mode, whose page is hosted elsewhere, so
+ * there any https link from our own API is accepted.
+ */
+function followPaymentLink(body: any): boolean {
+  let paymentUrl: URL;
+  try {
+    paymentUrl = new URL(String(body?.paymentLink || ""));
+  } catch {
+    console.error("checkout returned an invalid paymentLink");
+    window.alert("Couldn't start checkout. Please try again in a moment.");
+    return false;
+  }
+  const liveSite = /(^|\.)pitchnest\.app$/.test(window.location.hostname);
+  if (
+    paymentUrl.protocol !== "https:" ||
+    (liveSite && paymentUrl.hostname !== "checkout.flutterwave.com") ||
+    paymentUrl.username ||
+    paymentUrl.password
+  ) {
+    console.error("checkout returned an untrusted paymentLink origin");
+    window.alert("Couldn't start checkout. Please try again in a moment.");
+    return false;
+  }
+  window.location.assign(paymentUrl.toString());
+  return true;
 }
 
 export const BillingProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -207,6 +301,8 @@ export const BillingProvider: React.FC<{ children: React.ReactNode }> = ({ child
         offer: readOffer(body.offer),
         discountCodes: body.discountCodes === true,
         freeSessions: readFreeSessions(body.freeSessions),
+        packs: readPacks(body.packs),
+        credits: readCredits(body.credits),
       });
     } catch (err) {
       console.warn("billing/plan threw:", err);
@@ -269,36 +365,42 @@ export const BillingProvider: React.FC<{ children: React.ReactNode }> = ({ child
           return false;
         }
 
-        let paymentUrl: URL;
-        try {
-          paymentUrl = new URL(String(body?.paymentLink || ""));
-        } catch {
-          console.error("checkout returned an invalid paymentLink");
-          window.alert("Couldn't start checkout. Please try again in a moment.");
-          return false;
-        }
-        // The live site only ever leaves for Flutterwave's live checkout. Local
-        // and DEV builds use Flutterwave's test mode, whose page is hosted
-        // elsewhere, so there any https link from our own API is accepted.
-        const liveSite = /(^|\.)pitchnest\.app$/.test(window.location.hostname);
-        if (
-          paymentUrl.protocol !== "https:" ||
-          (liveSite && paymentUrl.hostname !== "checkout.flutterwave.com") ||
-          paymentUrl.username ||
-          paymentUrl.password
-        ) {
-          console.error("checkout returned an untrusted paymentLink origin");
-          window.alert("Couldn't start checkout. Please try again in a moment.");
-          return false;
-        }
-
         // Deliberately NO optimistic upgrade: nothing is paid yet. Pro/Prep is
         // granted only after the server verifies the payment with Flutterwave
         // (on return, or by the webhook).
-        window.location.assign(paymentUrl.toString());
-        return true;
+        return followPaymentLink(body);
       } catch (err) {
         console.error("upgrade threw:", err);
+        window.alert("Couldn't start checkout. Please try again in a moment.");
+        return false;
+      }
+    },
+    [authFetch],
+  );
+
+  const buyCredits = useCallback(
+    async (selection: { minutes: number; currency?: string }): Promise<boolean> => {
+      try {
+        // The amount is NEVER sent: the server prices the pack itself, in the
+        // currency named here.
+        const res = await authFetch("/api/billing/credits/checkout", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            minutes: selection.minutes,
+            ...(selection.currency ? { currency: selection.currency } : {}),
+          }),
+        });
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          console.error("credit checkout failed:", res.status, body);
+          window.alert(body?.message || "Couldn't start checkout right now. Please try again in a moment.");
+          return false;
+        }
+        // Minutes are added only after the server verifies the payment.
+        return followPaymentLink(body);
+      } catch (err) {
+        console.error("buyCredits threw:", err);
         window.alert("Couldn't start checkout. Please try again in a moment.");
         return false;
       }
@@ -319,8 +421,8 @@ export const BillingProvider: React.FC<{ children: React.ReactNode }> = ({ child
   }, [authFetch, refresh]);
 
   const value = useMemo(
-    () => ({ info, loaded, upgrade, cancelSubscription, refresh }),
-    [info, loaded, upgrade, cancelSubscription, refresh],
+    () => ({ info, loaded, upgrade, buyCredits, cancelSubscription, refresh }),
+    [info, loaded, upgrade, buyCredits, cancelSubscription, refresh],
   );
 
   return <BillingContext.Provider value={value}>{children}</BillingContext.Provider>;

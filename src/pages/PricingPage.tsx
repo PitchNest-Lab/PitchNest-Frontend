@@ -10,7 +10,8 @@ import { getPlans, IN_DEVELOPMENT, type Plan } from "../lib/plans";
 import { usePublicPrice } from "../hooks/usePublicPrice";
 import { useAuth } from "../contexts/AuthContext";
 import { useBilling, type BillingMode, type BillingTerm, type PaidPlan } from "../contexts/BillingContext";
-import { currencyName, defaultBillingMode, dollarEquivalent, formatMoney, freeMonthsLabel, hasPaidPlan, termPeriod } from "../lib/billing";
+import { currencyName, defaultBillingMode, dollarEquivalent, formatMoney, freeMonthsLabel, hasPaidPlan, minutesLabel, pricePerMinute, termPeriod } from "../lib/billing";
+import type { CreditPack } from "../hooks/usePublicPrice";
 import { setPreferredCurrency } from "../lib/currency";
 import { CONTACT_EMAIL } from "../lib/legal";
 
@@ -82,7 +83,8 @@ export default function PricingPage() {
   const { user, authFetch } = useAuth();
   const signedIn = Boolean(user && user.accountType !== "organization");
   const publicPrice = usePublicPrice();
-  const { info, loaded, upgrade } = useBilling();
+  const { info, loaded, upgrade, buyCredits } = useBilling();
+  const [startingPack, setStartingPack] = useState<number | null>(null);
   const [term, setTerm] = useState<BillingTerm>("monthly");
   const [chosenMode, setChosenMode] = useState<BillingMode | null>(null);
   const [starting, setStarting] = useState<PaidPlan | null>(null);
@@ -119,6 +121,9 @@ export default function PricingPage() {
   const currentSub = useAccount && info.subscription?.status === "active" ? info.subscription : null;
 
   const plans = useMemo(() => getPlans({ amount: null, currency: null, days: null }), []);
+  // Pay-as-you-go packs, in the same currency as the plans. Empty while not on sale.
+  const packs = fromAccount ? info.packs : publicPrice.packs;
+  const credits = useAccount ? info.credits : null;
   const sku = (plan: PaidPlan, t: BillingTerm) => catalog.find((c) => c.plan === plan && c.term === t) ?? null;
 
   const proMonthly = sku("pro", "monthly");
@@ -261,6 +266,37 @@ export default function PricingPage() {
               ? billingMode === "manual" ? "Switch to manual renewal" : "Turn on automatic renewal"
               : `Switch to ${term === "annual" ? "yearly" : "monthly"}`
           : label}
+      </button>
+    );
+  };
+
+  const buyPack = async (pack: CreditPack) => {
+    setStartingPack(pack.minutes);
+    // On success the browser leaves for Flutterwave, so only failure clears this.
+    const ok = await buyCredits({ minutes: pack.minutes, currency: pack.currency });
+    if (!ok) setStartingPack(null);
+  };
+
+  const packCta = (pack: CreditPack) => {
+    const buttonBase =
+      "flex w-full items-center justify-center gap-2 rounded-full py-2.5 text-sm font-semibold transition-colors";
+    const quiet = cn(buttonBase, "border border-ink-200 text-ink-400 dark:border-ink-700 dark:text-ink-500 cursor-default");
+    const action = cn(
+      buttonBase,
+      "border border-brand-200 bg-white text-brand-700 hover:bg-brand-50 dark:border-brand-500/40 dark:bg-transparent dark:text-brand-200 dark:hover:bg-brand-500/10",
+    );
+    const label = `Buy ${minutesLabel(pack.minutes)}`;
+    if (!signedIn) return <Link to="/signup" className={action}>{label}</Link>;
+    if (!loaded) return <span className={quiet}>Loading…</span>;
+    // Unlimited (comped) access has no use for minutes.
+    if (paid && !info.expiresAt) return <span className={quiet}>Your plan has no limit</span>;
+    if (!billingEnabled || !pack.purchasable) {
+      return <a href={`mailto:${CONTACT_EMAIL}?subject=Buy%20PitchNest%20minutes`} className={action}>Contact us to buy</a>;
+    }
+    return (
+      <button type="button" onClick={() => void buyPack(pack)} disabled={startingPack !== null || starting !== null} className={cn(action, "cursor-pointer disabled:opacity-60")}>
+        {startingPack === pack.minutes && <Loader2 size={15} className="animate-spin" />}
+        {label}
       </button>
     );
   };
@@ -559,6 +595,44 @@ export default function PricingPage() {
             );
           })}
         </div>
+
+        {/* Pay as you go: credit packs, shown only while they are on sale. */}
+        {packs.length > 0 && (
+          <section aria-labelledby="payg-heading" className="mx-auto mb-10 max-w-5xl">
+            <div className="mb-5 text-center">
+              <p className="eyebrow mb-2">No plan needed</p>
+              <h2 id="payg-heading" className="font-display text-2xl font-semibold tracking-tight">Pay as you go</h2>
+              <p className="mx-auto mt-2 max-w-2xl text-sm text-ink-500 dark:text-ink-400">
+                Buy minutes and use them whenever you have a pitch coming up. Each session paid with minutes gets the
+                Pro Founder features: up to 40 minutes, live market research and the full report and PDF.
+              </p>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-3">
+              {packs.map((pack) => {
+                const approx = dollarEquivalent(pack);
+                return (
+                  <div key={pack.minutes} className="flex flex-col rounded-2xl border border-ink-200 bg-white p-5 dark:border-ink-800 dark:bg-ink-900/60">
+                    <p className="text-sm font-medium text-ink-700 dark:text-ink-300">{minutesLabel(pack.minutes)}</p>
+                    <div className="mt-2 flex flex-wrap items-baseline gap-x-1.5">
+                      <span className="text-3xl font-semibold tracking-tight">{formatMoney(pack.amount, pack.currency)}</span>
+                      {approx && (
+                        <span className="text-sm font-medium text-ink-400 dark:text-ink-500" title="Value in US dollars at today's exchange rate">
+                          {approx}
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">{pricePerMinute(pack)} a minute · one payment</p>
+                    <div className="mt-4">{packCta(pack)}</div>
+                  </div>
+                );
+              })}
+            </div>
+            <p className="mt-4 text-center text-xs text-ink-500 dark:text-ink-400">
+              1 credit = 1 minute of pitching · minutes you don&apos;t use come back · credits last 12 months
+              {credits && credits.balance > 0 ? ` · you have ${minutesLabel(credits.balance)} left` : ""}
+            </p>
+          </section>
+        )}
 
         {converted && (
           <p className="mx-auto mb-8 max-w-xl text-center text-xs text-ink-500 dark:text-ink-400">

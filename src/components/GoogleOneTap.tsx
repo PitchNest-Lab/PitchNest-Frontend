@@ -19,6 +19,7 @@ const SKIPPED_PATHS = new Set([
   "/onboarding",
   "/room",
   "/billing/return",
+  "/billing/return/credits",
 ]);
 
 function skipped(pathname: string): boolean {

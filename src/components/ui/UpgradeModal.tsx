@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Sparkles, Check, X, Loader2 } from "lucide-react";
 import { useBilling, type BillingTerm } from "../../contexts/BillingContext";
-import { defaultBillingMode, dollarEquivalent, formatMoney } from "../../lib/billing";
+import { defaultBillingMode, dollarEquivalent, formatMoney, minutesLabel } from "../../lib/billing";
 import { CONTACT_EMAIL } from "../../lib/legal";
 
 /**
@@ -21,12 +21,15 @@ import { CONTACT_EMAIL } from "../../lib/legal";
  * that for free rather than adding a ninth inaccessible overlay.
  */
 
-export type UpgradeReason = "duration" | "sessions" | "pdf" | "generic" | "free_ended";
+export type UpgradeReason = "duration" | "sessions" | "pdf" | "generic" | "free_ended" | "credits";
 
-/** Free-session count for the prompt's copy, when the caller knows it. */
+/** Free-session count, or the minutes a session needed, for the prompt's copy. */
 export interface UpgradeDetail {
   used?: number | null;
   limit?: number | null;
+  /** Credits only: the minutes the session needed and the founder's balance. */
+  needed?: number | null;
+  balance?: number | null;
 }
 
 interface UpgradeContextValue {
@@ -64,6 +67,15 @@ function copyFor(reason: UpgradeReason, detail: UpgradeDetail): { title: string;
         lead: `Free sessions run 4 minutes. ${remaining}Your short report is on its way. Subscribe, or get a 1-week pass, for longer sessions and unlimited practice.`,
       };
     }
+    case "credits": {
+      const needs = typeof detail.needed === "number" && typeof detail.balance === "number"
+        ? `This session needs ${minutesLabel(detail.needed)} and you have ${minutesLabel(detail.balance)}. `
+        : "";
+      return {
+        title: "Not enough minutes",
+        lead: `${needs}Buy more minutes, choose a shorter session, or subscribe for unlimited practice.`,
+      };
+    }
     case "sessions":
       return {
         title: `You've used your ${limit} free sessions`,
@@ -99,8 +111,8 @@ export const UpgradeProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState<UpgradeReason>("generic");
   const [detail, setDetail] = useState<UpgradeDetail>({});
-  const [starting, setStarting] = useState<BillingTerm | null>(null);
-  const { info, upgrade } = useBilling();
+  const [starting, setStarting] = useState<BillingTerm | "credits" | null>(null);
+  const { info, upgrade, buyCredits } = useBilling();
 
   // No hardcoded fallback amount. If the server catalogue hasn't answered yet,
   // the buttons drop the price — naming a figure the checkout might not match
@@ -111,6 +123,16 @@ export const UpgradeProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const proWeekly = info.catalog.find((item) => item.plan === "pro" && item.term === "weekly" && item.purchasable);
   const monthPrice = proMonthly ? formatMoney(proMonthly.amount, proMonthly.currency) : "";
   const weekPrice = proWeekly ? formatMoney(proWeekly.amount, proWeekly.currency) : "";
+  // Pay as you go: the 60-minute pack (or the first on sale), no subscription.
+  const onSale = info.packs.filter((pack) => pack.purchasable);
+  const pack = onSale.find((item) => item.minutes === 60) ?? onSale[0];
+
+  const buyPack = async () => {
+    if (!pack) return;
+    setStarting("credits");
+    const ok = await buyCredits({ minutes: pack.minutes, currency: pack.currency });
+    if (!ok) setStarting(null);
+  };
 
   const showUpgrade = useCallback((r: UpgradeReason = "generic", d: UpgradeDetail = {}) => {
     setReason(r);
@@ -214,7 +236,19 @@ export const UpgradeProvider: React.FC<{ children: React.ReactNode }> = ({ child
                   </span>
                 </button>
               </div>
-            ) : (
+            ) : null}
+            {info.billingEnabled && pack && (
+              <button
+                type="button"
+                disabled={starting !== null}
+                onClick={() => void buyPack()}
+                className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-ink-200 py-2.5 text-sm font-bold text-ink-700 transition-colors hover:bg-ink-50 disabled:opacity-60 dark:border-ink-700 dark:text-ink-200 dark:hover:bg-ink-800"
+              >
+                {starting === "credits" && <Loader2 size={16} className="animate-spin" />}
+                {starting === "credits" ? "Starting…" : `${minutesLabel(pack.minutes)} · ${formatMoney(pack.amount, pack.currency)}, no subscription`}
+              </button>
+            )}
+            {!info.billingEnabled && (
               /* Billing keys aren't configured, so there is no checkout to
                  send anyone to. A mail link is honest; a dead button is not.
                  Address comes from lib/legal.ts, the same one the terms,

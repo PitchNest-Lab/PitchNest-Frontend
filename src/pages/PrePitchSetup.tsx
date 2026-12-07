@@ -20,6 +20,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { cn } from '../lib/utils';
 import { FREE_SESSION_MINUTES, planDurations } from '../lib/entitlements';
+import { minutesLabel } from '../lib/billing';
 import { useAuth } from '../contexts/AuthContext';
 import { useBilling } from '../contexts/BillingContext';
 import { useUpgrade } from '../components/ui/UpgradeModal';
@@ -35,6 +36,22 @@ import { fetchFounderPrograms, type FounderProgram } from '../api/founderProgram
 const DURATION_OPTIONS = [10, 20, 30, 40] as const;
 /** The shortest paid length; a Free founder is snapped to 4 minutes below. */
 const DEFAULT_DURATION = 10;
+
+/**
+ * Sessions paid with credits (1 credit = 1 minute): any whole number of
+ * minutes from 5 to 40, checked again by the server. Setup offers the
+ * lengths the balance covers, plus "all of it" when that falls between them,
+ * so a small balance is never stranded.
+ */
+const CREDIT_MIN_MINUTES = 5;
+const CREDIT_MAX_MINUTES = 40;
+const CREDIT_PRESETS = [5, 10, 20, 30, 40];
+
+function creditDurations(balance: number): number[] {
+  const usable = Math.min(balance, CREDIT_MAX_MINUTES);
+  const presets = CREDIT_PRESETS.filter((minutes) => minutes <= usable);
+  return usable >= CREDIT_MIN_MINUTES && !presets.includes(usable) ? [...presets, usable] : presets;
+}
 
 const INDUSTRY_OPTIONS = [
   'SaaS & Enterprise',
@@ -170,12 +187,25 @@ export default function PrePitchSetup() {
   const { info: billing, loaded: billingLoaded } = useBilling();
   // Missing means no trial: an unknown state never offers Pro lengths.
   const isTrial = (user as any)?.isTrial ?? false;
-  const allowedDurations: number[] = planDurations(user?.plan, isTrial);
-  const isFreeLength = allowedDurations.length === 1 && allowedDurations[0] === FREE_SESSION_MINUTES;
-  const durationOptions: number[] = isFreeLength ? [FREE_SESSION_MINUTES, ...DURATION_OPTIONS] : [...DURATION_OPTIONS];
+  const planAllowed: number[] = planDurations(user?.plan, isTrial);
   // The Free plan's 2 sessions in total; the server reports the count only for Free.
   const freeSessions = billingLoaded ? billing.freeSessions : null;
   const freeLeft = freeSessions ? Math.max(0, freeSessions.limit - freeSessions.used) : null;
+  // Pay as you go: a Free founder with at least 5 minutes may pay with credits
+  // (Pro Founder features for that session). Founders on a plan use the plan.
+  const creditBalance = billingLoaded ? billing.credits?.balance ?? 0 : 0;
+  const canUseCredits = Boolean(freeSessions) && creditBalance >= CREDIT_MIN_MINUTES;
+  const [payWith, setPayWith] = useState<'free' | 'credits'>('free');
+  const usingCredits = canUseCredits && payWith === 'credits';
+  const allowedDurations: number[] = usingCredits ? creditDurations(creditBalance) : planAllowed;
+  const isFreeLength = !usingCredits && planAllowed.length === 1 && planAllowed[0] === FREE_SESSION_MINUTES;
+  const durationOptions: number[] = usingCredits
+    ? allowedDurations
+    : isFreeLength ? [FREE_SESSION_MINUTES, ...DURATION_OPTIONS] : [...DURATION_OPTIONS];
+  // With both free sessions used, minutes are the way to pitch.
+  useEffect(() => {
+    if (canUseCredits && freeLeft === 0) setPayWith('credits');
+  }, [canUseCredits, freeLeft]);
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [availableDecks, setAvailableDecks] = useState<any[]>([]);
@@ -435,9 +465,13 @@ export default function PrePitchSetup() {
   // length the server will silently clamp.
   useEffect(() => {
     if (!allowedDurations.includes(duration)) {
-      setValue('duration', allowedDurations[0]);
+      // A credit session starts at 10 minutes when the balance covers it.
+      const next = usingCredits
+        ? allowedDurations.includes(DEFAULT_DURATION) ? DEFAULT_DURATION : allowedDurations[allowedDurations.length - 1]
+        : allowedDurations[0];
+      if (next !== undefined) setValue('duration', next);
     }
-  }, [duration, user?.plan, setValue]);
+  }, [duration, user?.plan, usingCredits, creditBalance, setValue]);
 
   // Load the founder's businesses, then apply any business handoff once the
   // profile / re-pitch prefill above has run: a business wins over the legacy
@@ -535,9 +569,16 @@ export default function PrePitchSetup() {
       );
       return;
     }
-    // Both free sessions used: the room would refuse it, so offer the plans here.
-    // The server's own check (PLAN_QUOTA_EXCEEDED) still applies in the room.
-    if (freeSessions && freeLeft === 0) {
+    if (usingCredits) {
+      // Not enough minutes for this length: the room would refuse it.
+      // The server holds the minutes itself (CREDITS_INSUFFICIENT otherwise).
+      if (data.duration > creditBalance) {
+        showUpgrade('credits', { needed: data.duration, balance: creditBalance });
+        return;
+      }
+    } else if (freeSessions && freeLeft === 0) {
+      // Both free sessions used: the room would refuse it, so offer the plans here.
+      // The server's own check (PLAN_QUOTA_EXCEEDED) still applies in the room.
       showUpgrade('sessions', { used: freeSessions.used, limit: freeSessions.limit });
       return;
     }
@@ -585,6 +626,9 @@ export default function PrePitchSetup() {
           // give the panel memory of the previous attempt.
           parentSessionId: repitch?.parentSessionId,
           previousSession: repitch?.previousSession,
+          // Pay with credits. Kept with the room's config, so a refresh resumes
+          // the same paid session (the server keeps its hold either way).
+          ...(usingCredits ? { payWith: 'credits' as const } : {}),
           // Business bridge. Only meaningful with a draft: the server ignores
           // the question unless a valid draft links this session to a business.
           ...(practiceDraftId
@@ -629,8 +673,52 @@ export default function PrePitchSetup() {
           </div>
         )}
 
+        {/* Free founders with minutes choose how to pay for this session. */}
+        {freeSessions && freeLeft !== null && canUseCredits && (
+          <div role="radiogroup" aria-label="Pay for this session with" className="grid gap-3 sm:grid-cols-2">
+            {([
+              {
+                value: 'credits' as const,
+                title: 'Use credits',
+                detail: `${minutesLabel(creditBalance)} left · Pro Founder features, up to ${Math.min(CREDIT_MAX_MINUTES, creditBalance)} minutes`,
+                disabled: false,
+              },
+              {
+                value: 'free' as const,
+                title: 'Free session',
+                detail: freeLeft > 0
+                  ? `${freeLeft} of ${freeSessions.limit} left · ${FREE_SESSION_MINUTES} minutes`
+                  : `You've used your ${freeSessions.limit} free sessions`,
+                disabled: freeLeft === 0,
+              },
+            ]).map((option) => (
+              <button
+                key={option.value}
+                type="button"
+                role="radio"
+                aria-checked={payWith === option.value}
+                disabled={option.disabled}
+                onClick={() => setPayWith(option.value)}
+                className={cn(
+                  "rounded-xl border px-4 py-3 text-left text-sm transition-colors",
+                  payWith === option.value
+                    ? "border-brand-500 bg-brand-50/60 text-ink-900 ring-1 ring-brand-500 dark:bg-brand-500/10 dark:text-ink-100"
+                    : "border-ink-200 bg-white text-ink-700 hover:border-ink-300 dark:border-ink-800 dark:bg-ink-900 dark:text-ink-300",
+                  option.disabled && "cursor-not-allowed opacity-60",
+                )}
+              >
+                <span className="flex items-center gap-2 font-semibold">
+                  {option.value === 'credits' ? <Clock size={15} className="text-brand-600 dark:text-brand-400" aria-hidden="true" /> : <CheckCircle2 size={15} className="text-ink-400" aria-hidden="true" />}
+                  {option.title}
+                </span>
+                <span className="mt-0.5 block text-xs text-ink-600 dark:text-ink-400">{option.detail}</span>
+              </button>
+            ))}
+          </div>
+        )}
+
         {/* Free plan: 2 sessions in total, 4 minutes each (server count). */}
-        {freeSessions && freeLeft !== null && (
+        {freeSessions && freeLeft !== null && !canUseCredits && (
           <div className={cn(
             "flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border px-4 py-3 text-sm",
             freeLeft > 0
@@ -641,7 +729,7 @@ export default function PrePitchSetup() {
             <span className="min-w-48 flex-1">
               {freeLeft > 0
                 ? <>Free plan: <strong className="font-semibold">{freeLeft} of {freeSessions.limit} sessions left</strong> · {FREE_SESSION_MINUTES} minutes each</>
-                : <>You've used your {freeSessions.limit} free sessions. Subscribe, or get a 1-week pass, to keep practising.</>}
+                : <>You've used your {freeSessions.limit} free sessions. Subscribe, get a 1-week pass{billing.packs.length > 0 ? ', or buy minutes,' : ','} to keep practising.</>}
             </span>
             <Link to="/pricing" className="font-semibold text-brand-700 underline-offset-4 hover:underline dark:text-brand-300">
               {freeLeft > 0 ? 'See plans' : 'Choose a plan'}

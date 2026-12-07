@@ -37,6 +37,7 @@ import { useScreenCapture } from "../hooks/useScreenCapture";
 import { useSocketContext } from "../contexts/SocketContext";
 import { useAuth } from "../contexts/AuthContext";
 import { useUpgrade } from "../components/ui/UpgradeModal";
+import { useBilling } from "../contexts/BillingContext";
 import { UserAvatar } from "../components/ui/UserAvatar";
 import { ArcField, VoiceArcs } from "../components/brand/Arcs";
 import { InvestorAvatar, investorAvatarDataUrl, investorTone } from "../components/brand/Investor";
@@ -598,6 +599,8 @@ export default function LivePitchRoom() {
     useScreenCapture(() => {});
   const { user, authFetch } = useAuth();
   const { showUpgrade } = useUpgrade();
+  // Reloaded after a session so a credit balance (minutes used and returned) is current.
+  const { refresh: refreshBilling } = useBilling();
   const canScreenShare =
     typeof navigator?.mediaDevices?.getDisplayMedia === "function";
 
@@ -2166,6 +2169,18 @@ export default function LivePitchRoom() {
           // Paywall rejection. The server closes the socket straight after
           // this, so a chat bubble in a room that is about to disconnect would
           // never be read. Leave the room and raise the upgrade prompt instead.
+          // Not enough minutes for a session paid with credits (close 4010):
+          // back to setup, where a shorter length or more minutes can be chosen.
+          if (data.code === "CREDITS_INSUFFICIENT") {
+            void refreshBilling();
+            navigate("/setup", { replace: true });
+            showUpgrade("credits", {
+              needed: typeof data.needed === "number" ? data.needed : null,
+              balance: typeof data.balance === "number" ? data.balance : null,
+            });
+            return;
+          }
+
           if (data.code === "PLAN_QUOTA_EXCEEDED") {
             navigate("/dashboard", { replace: true });
             showUpgrade("sessions", {
@@ -2430,6 +2445,7 @@ export default function LivePitchRoom() {
           if (fallbackTimerRef.current) clearTimeout(fallbackTimerRef.current);
           if (statusIntervalRef.current) clearInterval(statusIntervalRef.current);
           void attachPendingRecording();
+          void refreshBilling();
           navigate(`/report?session=${encodeURIComponent(String(savedId))}`, { replace: true });
           return;
         }
@@ -2443,6 +2459,7 @@ export default function LivePitchRoom() {
           const hasSavedSessionId = Number.isSafeInteger(reportSessionId) && reportSessionId > 0;
           savedSessionIdRef.current = hasSavedSessionId ? reportSessionId : null;
           void attachPendingRecording();
+          void refreshBilling();
           if (hasSavedSessionId) {
             navigate(`/report?session=${encodeURIComponent(String(reportSessionId))}`, { replace: true });
           } else {

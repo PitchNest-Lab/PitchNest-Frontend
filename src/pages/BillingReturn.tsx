@@ -4,7 +4,7 @@ import { CheckCircle2, Loader2, AlertTriangle, ArrowRight } from "lucide-react";
 import { useAuth } from "../contexts/AuthContext";
 import { useBilling } from "../contexts/BillingContext";
 import { getAuthToken } from "../lib/authStorage";
-import { planName } from "../lib/billing";
+import { minutesLabel, planName } from "../lib/billing";
 import { PRICING_PATH, SUBSCRIPTION_TAB_PATH } from "../lib/routes";
 import { peekChallengeReturn, takeChallengeReturn } from "../lib/challengeReturn";
 
@@ -21,6 +21,11 @@ import { peekChallengeReturn, takeChallengeReturn } from "../lib/challengeReturn
  * Settling can still lag (a slow bank, or the webhook alone), so a short poll
  * with an honest "still processing" ending is better than either a spinner
  * forever or a false success.
+ *
+ * `kind="credits"` is the return from buying a pack of minutes
+ * (/billing/return/credits): success is the server confirming the pack, or
+ * the new minutes appearing in the plan's credit lots under this checkout's
+ * reference.
  */
 
 const POLL_INTERVAL_MS = 2000;
@@ -28,7 +33,8 @@ const MAX_POLLS = 8; // ~16 seconds, then hand over to the "processing" state.
 
 type Outcome = "checking" | "success" | "processing" | "failed";
 
-export default function BillingReturn() {
+export default function BillingReturn({ kind = "plan" }: { kind?: "plan" | "credits" }) {
+  const credits = kind === "credits";
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const { refreshUser } = useAuth();
@@ -43,6 +49,9 @@ export default function BillingReturn() {
   );
   const [planLabel, setPlanLabel] = useState("your new plan");
   const [billingMode, setBillingMode] = useState<"auto_renew" | "manual">("auto_renew");
+  const [minutesAdded, setMinutesAdded] = useState<number | null>(null);
+  // Flutterwave adds our checkout reference to the return address.
+  const txRef = params.get("tx_ref") || "";
   const pollsRef = useRef(0);
   // Paying for a challenge's plan: offer the way back to the challenge.
   const [challengePath] = useState(() => peekChallengeReturn());
@@ -68,9 +77,13 @@ export default function BillingReturn() {
       .then((res) => res.json().catch(() => null))
       .then((body) => {
         if (body?.status === "failed") setOutcome("failed");
+        if (credits && body?.status === "successful" && body?.kind === "credit_pack") {
+          setMinutesAdded(Number(body.credits) || null);
+          setOutcome("success");
+        }
       })
       .catch(() => undefined);
-  }, [claimedStatus, transactionId]);
+  }, [claimedStatus, transactionId, credits]);
 
   useEffect(() => {
     if (outcome !== "checking") return;
@@ -92,10 +105,22 @@ export default function BillingReturn() {
 
         if (cancelled) return;
 
+        // A pack: its minutes have arrived under this checkout's reference.
+        if (credits) {
+          const lot = Array.isArray(body?.credits?.lots)
+            ? body.credits.lots.find((item: any) => txRef && item?.txRef === txRef)
+            : null;
+          if (lot) {
+            setMinutesAdded(Number(lot.minutesGranted) || null);
+            setOutcome("success");
+            return;
+          }
+        }
+
         // A paid plan with a live subscription. Plan alone is not enough: the
         // free trial also reports "pro".
         const paidPlan = body?.plan === "pro" || body?.plan === "prep";
-        if (paidPlan && body?.expiresAt && body?.subscription?.status === "active") {
+        if (!credits && paidPlan && body?.expiresAt && body?.subscription?.status === "active") {
           setPlanLabel(planName(body.plan));
           setBillingMode(body?.subscription?.billingMode === "manual" ? "manual" : "auto_renew");
           setOutcome("success");
@@ -117,7 +142,7 @@ export default function BillingReturn() {
     return () => {
       cancelled = true;
     };
-  }, [outcome, refreshUser, refresh]);
+  }, [outcome, refreshUser, refresh, credits, txRef]);
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4 bg-bg-main dark:bg-ink-950">
@@ -139,11 +164,13 @@ export default function BillingReturn() {
             <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-positive-50 dark:bg-positive-500/10">
               <CheckCircle2 className="text-positive-500" size={30} strokeWidth={1.8} />
             </div>
-            <h1 className="mb-2 text-xl font-bold text-ink-900 dark:text-ink-100">
-              You're on {planLabel}
+            <h1 className="mb-2 font-display text-xl font-semibold text-ink-950 dark:text-ink-50">
+              {credits ? `${minutesAdded ? minutesLabel(minutesAdded) : "Your minutes"} added` : `You're on ${planLabel}`}
             </h1>
-            <p className="mb-6 text-sm leading-relaxed text-ink-500 dark:text-ink-400">
-              {billingMode === "auto_renew"
+            <p className="mb-6 text-sm leading-relaxed text-ink-600 dark:text-ink-400">
+              {credits
+                ? "Use them for any session up to 40 minutes, with Pro Founder features. Minutes you don't use come back, and they last 12 months. Your balance is in Settings, under Billing."
+                : billingMode === "auto_renew"
                 ? "Your plan renews automatically by card. You can see it or cancel any time in Settings, under Billing."
                 : "This is a one-time payment. Renew manually before your paid period ends in Settings, under Billing."}
             </p>
@@ -176,10 +203,10 @@ export default function BillingReturn() {
             <h1 className="mb-2 text-xl font-bold text-ink-900 dark:text-ink-100">
               Payment is still processing
             </h1>
-            <p className="mb-6 text-sm leading-relaxed text-ink-500 dark:text-ink-400">
-              Your bank hasn't confirmed yet. If money left your account, your plan
-              will activate automatically — you don't need to pay again. Check Billing
-              in a few minutes, and contact us if it hasn't appeared.
+            <p className="mb-6 text-sm leading-relaxed text-ink-600 dark:text-ink-400">
+              Your bank hasn't confirmed yet. If money left your account, your
+              {credits ? " minutes will be added" : " plan will activate"} automatically — you don't need to pay
+              again. Check Billing in a few minutes, and contact us if it hasn't appeared.
             </p>
             {challengePath && (
               <button
@@ -207,9 +234,10 @@ export default function BillingReturn() {
             <h1 className="mb-2 text-xl font-bold text-ink-900 dark:text-ink-100">
               Payment wasn't completed
             </h1>
-            <p className="mb-6 text-sm leading-relaxed text-ink-500 dark:text-ink-400">
-              Nothing has been charged. You're still on the free plan: 2 free
-              sessions in total, 4 minutes each.
+            <p className="mb-6 text-sm leading-relaxed text-ink-600 dark:text-ink-400">
+              {credits
+                ? "Nothing has been charged, and no minutes were added."
+                : "Nothing has been charged. You're still on the free plan: 2 free sessions in total, 4 minutes each."}
             </p>
             <Link
               to={PRICING_PATH}

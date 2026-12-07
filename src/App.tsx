@@ -352,6 +352,15 @@ export default function App() {
                 </ProtectedRoute>
               }
             />
+            {/* Return from buying a pack of minutes (pay as you go). */}
+            <Route
+              path="/billing/return/credits"
+              element={
+                <ProtectedRoute>
+                  <BillingReturn kind="credits" />
+                </ProtectedRoute>
+              }
+            />
             <Route
               path="/verify"
               element={
