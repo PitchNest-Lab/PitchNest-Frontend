@@ -195,3 +195,8 @@ except real activity (a speaking voice, a loading spinner, a live dot).
 4. Keep presentation separate from session, voice, billing and evaluation logic. A design
    change should not need a change in those.
 5. Check the page at 390px and 1440px, light and dark, before you call it done.
+6. Merging a branch that started before the redesign: run
+   `node scripts/migrate-palette-tokens.mjs src` on that branch first. It renames old
+   palette classes (`sky-500` → `brand-500`, `slate-700` → `ink-700`, `rose-*` → `clay-*`,
+   `amber-*` → `spot-*`, `emerald-*` → `positive-*`, `violet-*` → `dusk-*`) and changes
+   nothing else, which removes most class-name conflicts.
