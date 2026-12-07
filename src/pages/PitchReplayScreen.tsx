@@ -61,7 +61,7 @@ const TimelineEvent = ({
       >
         {type}
       </span>
-      <span className="text-[10px] font-bold text-ink-400 dark:text-ink-500">
+      <span className="text-[10px] font-bold text-ink-500 dark:text-ink-400">
         {time}
       </span>
     </div>
@@ -180,7 +180,7 @@ export default function PitchReplayScreen() {
     return (
       <div className="flex flex-col items-center justify-center min-h-[50vh] gap-4">
         <Loader2 className="animate-spin text-brand-500" size={48} />
-        <p className="text-ink-500 font-medium">Loading session replay...</p>
+        <p className="text-ink-500 dark:text-ink-400 font-medium">Loading session replay...</p>
       </div>
     );
   }
@@ -193,7 +193,7 @@ export default function PitchReplayScreen() {
           className="mx-auto text-ink-300 dark:text-ink-700 mb-4 animate-pulse"
         />
         <h3 className="text-xl font-bold mb-2">No Session Replay Found</h3>
-        <p className="text-ink-500 dark:text-ink-500 font-medium mb-6">
+        <p className="text-ink-500 dark:text-ink-400 font-medium mb-6">
           Complete your first pitch session to view your timeline replay and
           transcript!
         </p>
@@ -306,11 +306,12 @@ export default function PitchReplayScreen() {
         <div className="flex items-center gap-4">
           <Link
             to="/archive"
-            className="p-2 text-ink-400 dark:text-ink-500 hover:text-ink-600 dark:hover:text-ink-300 transition-colors"
+            aria-label="Back to My Pitches"
+            className="p-2 text-ink-500 dark:text-ink-400 hover:text-ink-600 dark:hover:text-ink-300 transition-colors"
           >
-            <ChevronLeft size={20} />
+            <ChevronLeft size={20} aria-hidden="true" />
           </Link>
-          <div className="flex min-w-0 items-center gap-2 text-sm font-medium text-ink-500">
+          <div className="flex min-w-0 items-center gap-2 text-sm font-medium text-ink-500 dark:text-ink-400">
             <Link
               to="/archive"
               className="hover:text-ink-600 dark:hover:text-ink-300 shrink-0"
@@ -381,7 +382,7 @@ export default function PitchReplayScreen() {
               <p className="text-white/85 font-bold text-sm sm:text-base">
                 Audio Replay
               </p>
-              <p className="text-white/40 text-xs max-w-md mt-1">
+              <p className="text-white/60 text-xs max-w-md mt-1">
                 Relisten to the session exactly as it happened — every question
                 from the panel and how you answered.
               </p>
@@ -398,7 +399,7 @@ export default function PitchReplayScreen() {
             ) : (
               <div className="flex items-center gap-2 px-4 py-2 bg-white/5 border border-white/10 rounded-full">
                 <FileText size={13} className="text-white/40" />
-                <span className="text-white/45 text-xs font-medium">
+                <span className="text-white/60 text-xs font-medium">
                   No audio for this session — the transcript below is the full
                   replay.
                 </span>
@@ -410,7 +411,7 @@ export default function PitchReplayScreen() {
               placeholder says so plainly instead of implying a video exists. */}
           <div className="flex items-center justify-center gap-2 rounded-xl border border-dashed border-ink-200 py-3 dark:border-ink-800">
             <Film size={14} className="text-ink-300 dark:text-ink-600" />
-            <span className="text-xs text-ink-500">
+            <span className="text-xs text-ink-500 dark:text-ink-400">
               Video not available yet.
             </span>
           </div>
@@ -421,7 +422,7 @@ export default function PitchReplayScreen() {
                 key={i}
                 className="card p-4 sm:p-6 flex flex-col gap-2 dark:bg-ink-900 dark:border-ink-800 shadow-sm border border-ink-100"
               >
-                <span className="text-[10px] font-bold text-ink-400 dark:text-ink-500 uppercase tracking-[0.12em] leading-tight">
+                <span className="text-[10px] font-bold text-ink-500 dark:text-ink-400 uppercase tracking-[0.12em] leading-tight">
                   {stat.label}
                 </span>
                 <div className="flex items-center gap-2">
@@ -451,7 +452,7 @@ export default function PitchReplayScreen() {
           </div>
           <div className="flex-1 overflow-y-auto p-6 sm:p-8 custom-scrollbar">
             {transcript.length === 0 ? (
-              <div className="text-center text-ink-400 py-12">
+              <div className="text-center text-ink-500 dark:text-ink-400 py-12">
                 No transcript logs available for this session.
               </div>
             ) : (
@@ -489,7 +490,7 @@ export default function PitchReplayScreen() {
 
         <div className="grid md:grid-cols-3 gap-12 relative z-10">
           <div className="md:col-span-2 space-y-4">
-            <p className="text-[10px] font-bold text-ink-400 dark:text-ink-500 uppercase tracking-[0.12em]">
+            <p className="text-[10px] font-bold text-ink-500 dark:text-ink-400 uppercase tracking-[0.12em]">
               Executive Overview
             </p>
             <p className="text-lg text-ink-700 dark:text-ink-300 leading-relaxed font-medium">

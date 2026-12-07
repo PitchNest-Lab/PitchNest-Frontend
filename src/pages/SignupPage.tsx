@@ -103,7 +103,7 @@ function EmailNotVerifiedPopup({
         </p>
         <p className="text-brand-500 font-bold text-sm mb-6">{email}</p>
 
-        <p className="text-xs text-ink-400 dark:text-ink-500 leading-relaxed mb-7">
+        <p className="text-xs text-ink-500 dark:text-ink-400 leading-relaxed mb-7">
           Check your inbox for the original link, or click below to get a fresh
           one and verify your account.
         </p>
@@ -409,7 +409,7 @@ export default function SignupPage() {
                       onClick={() => setShowPassword(!showPassword)}
                       aria-label={showPassword ? "Hide password" : "Show password"}
                       aria-pressed={showPassword}
-                      className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-ink-500 transition-colors hover:text-ink-800 dark:hover:text-ink-200"
+                      className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-ink-500 dark:text-ink-400 transition-colors hover:text-ink-800 dark:hover:text-ink-200"
                     >
                       {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                     </button>
@@ -438,7 +438,7 @@ export default function SignupPage() {
                       onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                       aria-label={showConfirmPassword ? "Hide confirmed password" : "Show confirmed password"}
                       aria-pressed={showConfirmPassword}
-                      className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-ink-500 transition-colors hover:text-ink-800 dark:hover:text-ink-200"
+                      className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-ink-500 dark:text-ink-400 transition-colors hover:text-ink-800 dark:hover:text-ink-200"
                     >
                       {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                     </button>
@@ -464,7 +464,7 @@ export default function SignupPage() {
                     <option value="Advisor">Advisor</option>
                   </select>
                   <ChevronDown
-                    className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-ink-500"
+                    className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-ink-500 dark:text-ink-400"
                     size={16}
                     aria-hidden="true"
                   />
@@ -485,7 +485,7 @@ export default function SignupPage() {
               </button>
             </form>
 
-            <p className="mt-6 text-xs leading-relaxed text-ink-500">
+            <p className="mt-6 text-xs leading-relaxed text-ink-500 dark:text-ink-400">
               By signing up, including with Google, you agree to PitchNest's{" "}
               <Link to="/terms" className={authLink}>Terms of Service</Link> and{" "}
               <Link to="/privacy" className={authLink}>Privacy Policy</Link>.

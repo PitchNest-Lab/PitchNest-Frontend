@@ -107,7 +107,7 @@ const SidebarItem = ({ item, active, onClick }: { item: NavItem; active: boolean
       <div className="flex cursor-default select-none items-center gap-3 rounded-lg px-3 py-2 text-ink-400 dark:text-ink-600">
         <Icon size={17} strokeWidth={1.9} />
         <span className="text-sm font-medium">{item.label}</span>
-        <span className="ml-auto rounded-md border border-ink-200 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-ink-500 dark:border-ink-700">
+        <span className="ml-auto rounded-md border border-ink-200 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-ink-500 dark:text-ink-400 dark:border-ink-700">
           {item.tag}
         </span>
       </div>
@@ -135,7 +135,7 @@ function NavGroup({ label, items, pathname, onNavigate }: { label: string; items
   if (items.length === 0) return null;
   return (
     <div>
-      <p className="mb-1.5 mt-6 px-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-500">{label}</p>
+      <p className="mb-1.5 mt-6 px-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-500 dark:text-ink-400">{label}</p>
       <div className="flex flex-col gap-0.5">
         {items.map((item) => (
           <SidebarItem key={item.label} item={item} active={!item.tag && isActivePath(pathname, item.path)} onClick={onNavigate} />
@@ -320,7 +320,7 @@ export default function AppLayout() {
 
           <div className="custom-scrollbar flex max-h-80 flex-col gap-1 overflow-y-auto p-2">
             {notifications.length === 0 ? (
-              <div className="px-4 py-10 text-center text-ink-500">
+              <div className="px-4 py-10 text-center text-ink-500 dark:text-ink-400">
                 <Bell size={22} className="mx-auto mb-2 opacity-50" aria-hidden="true" />
                 <p className="text-sm">You’re all caught up.</p>
               </div>
@@ -351,7 +351,7 @@ export default function AppLayout() {
                     <div className="min-w-0 flex-1 pr-3">
                       <div className="flex items-start justify-between gap-2">
                         <p className="truncate text-[13px] font-semibold text-ink-950 dark:text-ink-50">{item.title}</p>
-                        <span className="mt-0.5 shrink-0 text-[11px] text-ink-500">{timeAgo(item.createdAt)}</span>
+                        <span className="mt-0.5 shrink-0 text-[11px] text-ink-500 dark:text-ink-400">{timeAgo(item.createdAt)}</span>
                       </div>
                       {item.excerpt && (
                         <p className="mt-0.5 line-clamp-2 break-words text-xs leading-relaxed text-ink-600 dark:text-ink-400">{item.excerpt}</p>
@@ -481,7 +481,7 @@ export default function AppLayout() {
 
             <div className="flex min-w-0 items-baseline gap-2">
               <span className="truncate font-display text-base font-semibold tracking-[-0.02em] text-ink-950 dark:text-ink-50">{pageTitle}</span>
-              <span className="hidden truncate text-xs text-ink-500 md:inline">{pageArea}</span>
+              <span className="hidden truncate text-xs text-ink-500 dark:text-ink-400 md:inline">{pageArea}</span>
             </div>
 
             <div className="ml-auto flex min-w-0 shrink-0 items-center gap-1.5">
@@ -537,7 +537,7 @@ export default function AppLayout() {
           </React.Suspense>
         </main>
 
-        <footer className="border-t border-ink-200/70 px-4 pb-24 pt-5 text-xs text-ink-500 dark:border-ink-800 md:px-8 lg:pb-6">
+        <footer className="border-t border-ink-200/70 px-4 pb-24 pt-5 text-xs text-ink-500 dark:text-ink-400 dark:border-ink-800 md:px-8 lg:pb-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span>© {new Date().getFullYear()} PitchNest · Practise privately, share intentionally.</span>
             <nav className="flex flex-wrap gap-4" aria-label="Footer">
@@ -567,7 +567,7 @@ export default function AppLayout() {
               aria-current={active ? 'page' : undefined}
               className={cn(
                 'relative flex min-h-12 min-w-[56px] flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 text-[11px] font-medium transition-colors',
-                active ? 'text-ink-950 dark:text-ink-50' : 'text-ink-500',
+                active ? 'text-ink-950 dark:text-ink-50' : 'text-ink-500 dark:text-ink-400',
               )}
             >
               {primary ? (

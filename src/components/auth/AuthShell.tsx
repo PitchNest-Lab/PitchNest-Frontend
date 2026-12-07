@@ -58,7 +58,7 @@ export function AuthShell({ children, panel = 'founder', width = 'form' }: AuthS
         >
           {children}
         </motion.main>
-        <nav className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-ink-500" aria-label="Legal">
+        <nav className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-ink-500 dark:text-ink-400" aria-label="Legal">
           <Link to="/terms" className="hover:text-ink-800 dark:hover:text-ink-200">Terms</Link>
           <Link to="/privacy" className="hover:text-ink-800 dark:hover:text-ink-200">Privacy</Link>
           <Link to="/support" className="hover:text-ink-800 dark:hover:text-ink-200">Support</Link>
@@ -106,7 +106,7 @@ export function AuthDivider() {
   return (
     <div className="relative my-6" role="separator">
       <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-ink-200 dark:border-ink-800" /></div>
-      <div className="relative flex justify-center text-xs uppercase tracking-[0.12em] text-ink-500">
+      <div className="relative flex justify-center text-xs uppercase tracking-[0.12em] text-ink-500 dark:text-ink-400">
         <span className="bg-bg-main px-3 dark:bg-ink-950">or</span>
       </div>
     </div>

@@ -915,7 +915,7 @@ export default function BusinessWorkspace() {
   if (loading) {
     return (
       <div className="flex min-h-[55vh] items-center justify-center">
-        <div className="text-center text-ink-400 dark:text-ink-500">
+        <div className="text-center text-ink-500 dark:text-ink-400">
           <Loader2 size={28} className="mx-auto animate-spin" />
           <p className="mt-3 text-sm font-medium">Opening your business workspace…</p>
         </div>
@@ -1197,7 +1197,7 @@ export default function BusinessWorkspace() {
                           <span className={cn("flex h-6 w-6 items-center justify-center rounded-full", complete ? "bg-positive-100 text-positive-600 dark:bg-positive-950/50 dark:text-positive-300" : "bg-white text-ink-300 dark:bg-ink-900 dark:text-ink-600")}>
                             {complete ? <Check size={13} strokeWidth={3} /> : <CircleDashed size={13} />}
                           </span>
-                          <span className={cn("text-xs font-semibold", complete ? "text-ink-700 dark:text-ink-200" : "text-ink-400 dark:text-ink-500")}>{label}</span>
+                          <span className={cn("text-xs font-semibold", complete ? "text-ink-700 dark:text-ink-200" : "text-ink-500 dark:text-ink-400")}>{label}</span>
                         </div>
                       );
                     })}

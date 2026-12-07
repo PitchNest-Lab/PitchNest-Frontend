@@ -91,7 +91,7 @@ function EmailNotVerifiedPopup({
         </p>
         <p className="text-brand-500 font-bold text-sm mb-6">{email}</p>
 
-        <p className="text-xs text-ink-400 dark:text-ink-500 leading-relaxed mb-7">
+        <p className="text-xs text-ink-500 dark:text-ink-400 leading-relaxed mb-7">
           Check your inbox (and spam folder) for the link. Click below to resend
           it and we'll take you straight to the verify screen.
         </p>
@@ -125,7 +125,7 @@ function EmailNotVerifiedPopup({
         <button
           type="button"
           onClick={onClose}
-          className="w-full py-3 text-sm text-ink-400 dark:text-ink-500 hover:text-ink-600 dark:hover:text-ink-300 transition-colors"
+          className="w-full py-3 text-sm text-ink-500 dark:text-ink-400 hover:text-ink-600 dark:hover:text-ink-300 transition-colors"
         >
           I'll do it later
         </button>
@@ -245,7 +245,7 @@ export default function LoginPage() {
                 onCredential={onGoogleCredential}
                 onError={setServerError}
               />
-              <p className="mt-2 text-xs text-ink-500">
+              <p className="mt-2 text-xs text-ink-500 dark:text-ink-400">
                 Google sign-in works only for an active organization staff email.
               </p>
             </div>
@@ -299,7 +299,7 @@ export default function LoginPage() {
                     onClick={() => setShowPassword(!showPassword)}
                     aria-label={showPassword ? "Hide password" : "Show password"}
                     aria-pressed={showPassword}
-                    className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-ink-500 transition-colors hover:text-ink-800 dark:hover:text-ink-200"
+                    className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-ink-500 dark:text-ink-400 transition-colors hover:text-ink-800 dark:hover:text-ink-200"
                   >
                     {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
@@ -334,7 +334,7 @@ export default function LoginPage() {
                 )}
               </button>
             </form>
-            <p className="mt-6 text-xs leading-relaxed text-ink-500">
+            <p className="mt-6 text-xs leading-relaxed text-ink-500 dark:text-ink-400">
               By signing in, you agree to PitchNest's{" "}
               <Link to="/terms" className={authLink}>Terms of Service</Link> and{" "}
               <Link to="/privacy" className={authLink}>Privacy Policy</Link>.

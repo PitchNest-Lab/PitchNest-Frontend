@@ -29,14 +29,14 @@ export default function LegalLayout({
       <main className="mx-auto max-w-3xl px-4 pb-20 pt-12 sm:px-6">
         <p className="eyebrow mb-3">Legal</p>
         <h1 className="font-display text-4xl font-semibold tracking-[-0.03em] text-ink-950 dark:text-ink-50">{title}</h1>
-        <p className="mt-3 text-sm text-ink-500">Last updated: {lastUpdated}</p>
+        <p className="mt-3 text-sm text-ink-500 dark:text-ink-400">Last updated: {lastUpdated}</p>
 
         <article className="legal-doc mt-10 space-y-6 text-[15px] leading-relaxed text-ink-700 dark:text-ink-300 [&_a]:font-medium [&_a]:text-brand-700 [&_a]:underline-offset-4 [&_a]:hover:underline dark:[&_a]:text-brand-300 [&_h2]:mb-3 [&_h2]:mt-10 [&_h2]:font-display [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-ink-950 dark:[&_h2]:text-ink-50 [&_strong]:text-ink-950 dark:[&_strong]:text-ink-50 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6">
           {children}
         </article>
 
         <nav className="mt-14 border-t border-ink-200 pt-8 dark:border-ink-800" aria-label="Related pages">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.12em] text-ink-500">Related</p>
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.12em] text-ink-500 dark:text-ink-400">Related</p>
           <ul className="flex flex-wrap gap-2">
             {LEGAL_LINKS.map((link) => (
               <li key={link.to}>

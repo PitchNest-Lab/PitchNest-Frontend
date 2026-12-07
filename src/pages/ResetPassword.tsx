@@ -80,7 +80,7 @@ export default function ResetPassword() {
                 onClick={() => setShow((s) => !s)}
                 aria-label={show ? 'Hide passwords' : 'Show passwords'}
                 aria-pressed={show}
-                className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-ink-500 hover:text-ink-800 dark:hover:text-ink-200"
+                className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-ink-500 dark:text-ink-400 hover:text-ink-800 dark:hover:text-ink-200"
               >
                 {show ? <EyeOff size={18} /> : <Eye size={18} />}
               </button>

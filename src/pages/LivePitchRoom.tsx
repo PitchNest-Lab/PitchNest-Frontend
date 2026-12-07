@@ -358,7 +358,7 @@ const VerdictOverlay = ({
           </motion.div>
         ))}
         {verdictMessages.length === 0 && (
-          <div className="text-ink-500 text-xs py-4">
+          <div className="text-ink-500 dark:text-ink-400 text-xs py-4">
             Waiting for panelists…
           </div>
         )}
@@ -3220,7 +3220,7 @@ export default function LivePitchRoom() {
                 : pitchConfig.mode === "coach" ? "Your coach" : "The panel"}
             </h3>
             {pitchConfig.mode === "panel" && (
-              <p className="mt-1 text-xs leading-relaxed text-ink-500">
+              <p className="mt-1 text-xs leading-relaxed text-ink-500 dark:text-ink-400">
                 Simulated practice feedback; no affiliation or endorsement.
               </p>
             )}
@@ -3440,7 +3440,7 @@ export default function LivePitchRoom() {
                       ? "bg-spot-400/25 text-spot-200 ring-2 ring-spot-400/40"
                       : coachingTipsEnabled
                         ? "text-spot-300"
-                        : "text-ink-500",
+                        : "text-ink-500 dark:text-ink-400",
                   )}
                 >
                   <Lightbulb size={19} aria-hidden="true" />
@@ -3531,7 +3531,7 @@ export default function LivePitchRoom() {
                 aria-relevant="additions"
               >
                 {messages.length === 0 ? (
-                  <p className="mt-6 text-center text-sm text-ink-500">
+                  <p className="mt-6 text-center text-sm text-ink-500 dark:text-ink-400">
                     {pitchConfig?.mode === "coach"
                       ? "Riley is ready. Start your pitch."
                       : pitchConfig?.mode === "solo"
@@ -3684,7 +3684,7 @@ export default function LivePitchRoom() {
                 ].map(({ label, val, tone }) => (
                   <div key={label} className="flex items-center justify-between text-sm">
                     <dt className="text-ink-400">{label}</dt>
-                    <dd className={cn("flex items-center gap-1.5 font-medium", tone === "ok" ? "text-positive-300" : tone === "bad" ? "text-clay-300" : "text-ink-500")}>
+                    <dd className={cn("flex items-center gap-1.5 font-medium", tone === "ok" ? "text-positive-300" : tone === "bad" ? "text-clay-300" : "text-ink-500 dark:text-ink-400")}>
                       <span className={cn("h-1.5 w-1.5 rounded-full", tone === "ok" ? "bg-positive-400" : tone === "bad" ? "bg-clay-400" : "bg-ink-600")} aria-hidden="true" />
                       {val}
                     </dd>
@@ -3906,7 +3906,7 @@ export default function LivePitchRoom() {
                           ? "bg-spot-400/25 text-spot-200 ring-2 ring-spot-400/40"
                           : coachingTipsEnabled
                             ? "text-spot-300"
-                            : "text-ink-500",
+                            : "text-ink-500 dark:text-ink-400",
                       )}
                     >
                       <Lightbulb size={18} aria-hidden="true" />
@@ -3932,7 +3932,7 @@ export default function LivePitchRoom() {
                 </button>
               </div>
 
-              <p className="mt-1.5 text-center text-[11px] text-ink-500">
+              <p className="mt-1.5 text-center text-[11px] text-ink-500 dark:text-ink-400">
                 {mainView === "slide"
                   ? "Tap the small preview to swap views"
                   : "Tap the small preview to see your deck"}
@@ -3980,7 +3980,7 @@ export default function LivePitchRoom() {
                 aria-relevant="additions"
               >
                 {messages.length === 0 ? (
-                  <p className="mt-4 text-center text-sm text-ink-500">
+                  <p className="mt-4 text-center text-sm text-ink-500 dark:text-ink-400">
                     {pitchConfig?.mode === "coach"
                       ? "Riley is ready. Start your pitch."
                       : pitchConfig?.mode === "solo"
@@ -4062,7 +4062,7 @@ export default function LivePitchRoom() {
                   : getArchetypeLabel(pitchConfig.investorArchetype)}
               </p>
               {pitchConfig.mode === "panel" && (
-                <p className="mt-1 text-xs text-ink-500">
+                <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">
                   Simulated practice feedback; no affiliation or endorsement.
                 </p>
               )}
@@ -4184,7 +4184,7 @@ export default function LivePitchRoom() {
             aria-current={activeMobileTab === tab ? "page" : undefined}
             className={cn(
               "flex min-h-12 min-w-16 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-xl px-3 text-[11px] font-medium transition-colors",
-              activeMobileTab === tab ? "text-white" : "text-ink-500",
+              activeMobileTab === tab ? "text-white" : "text-ink-500 dark:text-ink-400",
             )}
           >
             <span className={cn(activeMobileTab === tab && "text-spot-300")}>{icon}</span>

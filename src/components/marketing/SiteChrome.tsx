@@ -182,7 +182,7 @@ export function SiteFooter() {
         </div>
 
         <nav className="md:col-span-2" aria-label="Product">
-          <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.12em] text-ink-500">Product</h2>
+          <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.12em] text-ink-500 dark:text-ink-400">Product</h2>
           <ul className="mt-4 space-y-2.5">
             <li><Link to="/#product" className={link}>The rehearsal room</Link></li>
             <li><Link to="/#how-it-works" className={link}>How it works</Link></li>
@@ -193,7 +193,7 @@ export function SiteFooter() {
         </nav>
 
         <nav className="md:col-span-2" aria-label="Legal">
-          <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.12em] text-ink-500">Legal</h2>
+          <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.12em] text-ink-500 dark:text-ink-400">Legal</h2>
           <ul className="mt-4 space-y-2.5">
             <li><Link to="/privacy" className={link}>Privacy</Link></li>
             <li><Link to="/terms" className={link}>Terms</Link></li>
@@ -203,7 +203,7 @@ export function SiteFooter() {
         </nav>
 
         <div className="col-span-2 md:col-span-3">
-          <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.12em] text-ink-500">Talk to us</h2>
+          <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.12em] text-ink-500 dark:text-ink-400">Talk to us</h2>
           <ul className="mt-4 space-y-2.5">
             <li><a href="mailto:pitchnestapp@gmail.com" className={cn(link, 'inline-flex items-center gap-2 break-all')}><Mail size={14} className="shrink-0" aria-hidden="true" /> pitchnestapp@gmail.com</a></li>
             <li><a href="tel:09058718400" className={cn(link, 'inline-flex items-center gap-2')}><Phone size={14} className="shrink-0" aria-hidden="true" /> 09058718400</a></li>
@@ -212,7 +212,7 @@ export function SiteFooter() {
           </ul>
         </div>
       </div>
-      <div className="mx-auto flex max-w-6xl flex-col gap-2 border-t border-ink-200/80 px-4 py-6 text-xs text-ink-500 dark:border-ink-800 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <div className="mx-auto flex max-w-6xl flex-col gap-2 border-t border-ink-200/80 px-4 py-6 text-xs text-ink-500 dark:text-ink-400 dark:border-ink-800 sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <p>&copy; {new Date().getFullYear()} PitchNest AI. All rights reserved.</p>
         <p>Private by default. Share only what you choose.</p>
       </div>

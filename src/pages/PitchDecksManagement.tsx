@@ -110,7 +110,7 @@ const DeckCard = ({
         >
           {name}
         </h3>
-        <p className="text-xs text-ink-400 dark:text-ink-500 font-medium">
+        <p className="text-xs text-ink-500 dark:text-ink-400 font-medium">
           {status === "DRAFT"
             ? "Processing file..."
             : status === "FAILED"
@@ -300,13 +300,13 @@ export default function PitchDecksManagement() {
           <h1 className="text-4xl font-bold text-ink-900 dark:text-ink-100 mb-2">
             Pitch Decks
           </h1>
-          <p className="text-ink-500 dark:text-ink-500">
+          <p className="text-ink-500 dark:text-ink-400">
             Manage and prepare your presentations for AI investor sessions.
           </p>
         </div>
         <div className="flex flex-wrap gap-6 bg-white dark:bg-ink-900 p-4 rounded-2xl border border-ink-200 dark:border-ink-800 shadow-sm">
           <div className="flex flex-col items-end px-4 border-r border-ink-100 dark:border-ink-800">
-            <span className="text-[10px] font-bold text-ink-400 dark:text-ink-500 uppercase tracking-[0.12em] mb-1">
+            <span className="text-[10px] font-bold text-ink-500 dark:text-ink-400 uppercase tracking-[0.12em] mb-1">
               Total Decks
             </span>
             <span className="text-2xl font-bold text-ink-900 dark:text-ink-100">
@@ -314,7 +314,7 @@ export default function PitchDecksManagement() {
             </span>
           </div>
           <div className="flex flex-col items-end px-4 border-r border-ink-100 dark:border-ink-800">
-            <span className="text-[10px] font-bold text-ink-400 dark:text-ink-500 uppercase tracking-[0.12em] mb-1">
+            <span className="text-[10px] font-bold text-ink-500 dark:text-ink-400 uppercase tracking-[0.12em] mb-1">
               Ready
             </span>
             <span className="text-2xl font-bold text-positive-500">
@@ -322,7 +322,7 @@ export default function PitchDecksManagement() {
             </span>
           </div>
           <div className="flex flex-col items-end min-w-35 px-2">
-            <span className="text-[10px] font-bold text-ink-400 dark:text-ink-500 uppercase tracking-[0.12em] mb-1">
+            <span className="text-[10px] font-bold text-ink-500 dark:text-ink-400 uppercase tracking-[0.12em] mb-1">
               Storage Used
             </span>
             <div className="flex items-center gap-3 w-full">
@@ -359,7 +359,7 @@ export default function PitchDecksManagement() {
                 "w-16 h-16 rounded-2xl flex items-center justify-center mb-4 transition-colors shadow-sm",
                 isDragActive
                   ? "bg-brand-500 text-white"
-                  : "bg-white dark:bg-ink-800 text-ink-400 dark:text-ink-500",
+                  : "bg-white dark:bg-ink-800 text-ink-500 dark:text-ink-400",
               )}
             >
               {isDragActive ? (
@@ -371,7 +371,7 @@ export default function PitchDecksManagement() {
             <p className="text-sm font-bold text-ink-900 dark:text-ink-100 mb-1 text-center">
               {isDragActive ? "Drop files here..." : "Drag & Drop files"}
             </p>
-            <p className="text-xs text-ink-400 dark:text-ink-500 text-center mb-6">
+            <p className="text-xs text-ink-500 dark:text-ink-400 text-center mb-6">
               PDF or PPTX (Max 25MB)
             </p>
 
@@ -386,7 +386,7 @@ export default function PitchDecksManagement() {
 
             {uploadedFiles.length > 0 && (
               <div className="mt-8 w-full space-y-2 border-t border-ink-200 dark:border-ink-800 pt-6">
-                <p className="text-[10px] font-bold text-ink-400 dark:text-ink-500 uppercase tracking-[0.12em] text-center mb-3">
+                <p className="text-[10px] font-bold text-ink-500 dark:text-ink-400 uppercase tracking-[0.12em] text-center mb-3">
                   Recently Added
                 </p>
                 {uploadedFiles.slice(0, 2).map((file, idx) => (

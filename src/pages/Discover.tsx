@@ -236,7 +236,7 @@ export default function Discover() {
               </p>
             </div>
             {activeFilterCount > 0 && (
-              <button type="button" onClick={clearFilters} className="hidden text-xs font-bold text-ink-500 hover:text-clay-600 sm:inline-flex">Clear filters</button>
+              <button type="button" onClick={clearFilters} className="hidden text-xs font-bold text-ink-500 dark:text-ink-400 hover:text-clay-600 sm:inline-flex">Clear filters</button>
             )}
           </div>
 

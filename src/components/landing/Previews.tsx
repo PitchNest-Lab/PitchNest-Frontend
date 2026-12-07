@@ -70,7 +70,7 @@ export function HeroRehearsalPreview() {
       <div className="absolute -bottom-12 -right-3 hidden w-[17.5rem] rounded-2xl border border-ink-200/80 bg-white p-4 shadow-xl dark:border-ink-800 dark:bg-ink-900 sm:block lg:-right-8">
         <div className="flex items-center justify-between">
           <p className="text-xs font-semibold text-ink-700 dark:text-ink-200">Your report</p>
-          <ExampleTag className="border-ink-200 text-ink-500 dark:border-ink-700" />
+          <ExampleTag className="border-ink-200 text-ink-500 dark:text-ink-400 dark:border-ink-700" />
         </div>
         <div className="mt-3 grid grid-cols-2 gap-2">
           <ScoreArc value={72} size="sm" label="Pitch" />
@@ -132,20 +132,20 @@ export function AnswerReviewPreview() {
               key={n}
               className={cn(
                 'flex h-6 w-6 items-center justify-center rounded-md text-[11px] font-semibold',
-                n === 2 ? 'bg-ink-950 text-white dark:bg-ink-50 dark:text-ink-950' : 'text-ink-500',
+                n === 2 ? 'bg-ink-950 text-white dark:bg-ink-50 dark:text-ink-950' : 'text-ink-500 dark:text-ink-400',
               )}
             >
               {n}
             </span>
           ))}
         </div>
-        <ExampleTag className="border-ink-200 text-ink-500 dark:border-ink-700" />
+        <ExampleTag className="border-ink-200 text-ink-500 dark:text-ink-400 dark:border-ink-700" />
       </div>
       <div className="space-y-4 p-5">
         <div className="flex items-start gap-3">
           <InvestorAvatar name="Sarah" size="sm" />
           <div>
-            <p className="text-xs text-ink-500">Sarah asked</p>
+            <p className="text-xs text-ink-500 dark:text-ink-400">Sarah asked</p>
             <p className="font-display text-base font-medium leading-snug text-ink-950 dark:text-ink-50">How do you make money, and how much per customer?</p>
           </div>
         </div>
@@ -177,7 +177,7 @@ const IR_DIMS = ['Problem & customer', 'Validation & traction', 'Business model 
 export function ReadinessPreview() {
   return (
     <div aria-hidden="true">
-      <div className="mb-3 flex justify-end"><ExampleTag className="border-ink-200 text-ink-500 dark:border-ink-700" /></div>
+      <div className="mb-3 flex justify-end"><ExampleTag className="border-ink-200 text-ink-500 dark:text-ink-400 dark:border-ink-700" /></div>
       <div className="grid gap-4 sm:grid-cols-2">
       {[
         { title: 'Pitch Performance', score: 72, about: 'How you communicated and handled questions.', dims: PP_DIMS, levels: [4, 4, 3] },

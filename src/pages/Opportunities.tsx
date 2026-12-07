@@ -154,7 +154,7 @@ export default function Opportunities() {
             )}
           </div>
 
-          <p className="mt-10 flex items-start justify-center gap-2 text-center text-[11px] leading-relaxed text-ink-400">
+          <p className="mt-10 flex items-start justify-center gap-2 text-center text-[11px] leading-relaxed text-ink-500 dark:text-ink-400">
             <Info size={13} className="mt-0.5 shrink-0" />
             PitchNest lists these opportunities to help founders find them. Unless stated, we are not affiliated with
             the organizers. Always confirm deadlines and eligibility on the official listing.

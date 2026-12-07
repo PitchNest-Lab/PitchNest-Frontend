@@ -132,7 +132,7 @@ export default function BillingSection() {
             </p>
           )}
           {paid && info.expiresAt && renewing && (
-            <p className="mt-1 text-xs text-ink-400 dark:text-ink-500">Paid through {formatDate(info.expiresAt)}.</p>
+            <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">Paid through {formatDate(info.expiresAt)}.</p>
           )}
 
           {features.length > 0 && (
@@ -179,7 +179,7 @@ export default function BillingSection() {
               {credits?.nextExpiryAt ? ` Your soonest minutes expire on ${formatDate(credits.nextExpiryAt)}.` : ''}
             </p>
             {paid && credits && credits.balance > 0 && (
-              <p className="mt-1 text-xs text-ink-500">Your plan covers your sessions now; your minutes wait until you need them.</p>
+              <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">Your plan covers your sessions now; your minutes wait until you need them.</p>
             )}
             {credits && credits.lots.length > 0 && (
               <ul className="mt-3 space-y-1 text-xs text-ink-600 dark:text-ink-400">
@@ -210,7 +210,7 @@ export default function BillingSection() {
         </SettingsGroup>
       )}
 
-      <p className="px-1 text-xs leading-relaxed text-ink-500">
+      <p className="px-1 text-xs leading-relaxed text-ink-500 dark:text-ink-400">
         Payments are handled by Flutterwave. Automatic plans renew by card until you cancel; manual plans,
         1-week passes and minutes never charge again without your approval. Either way, you keep what you've paid for.
       </p>

@@ -307,7 +307,7 @@ export const SlideDeckViewer = React.memo(function SlideDeckViewer({
       >
         <MonitorOff size={28} className="text-ink-400 dark:text-ink-600" aria-hidden="true" />
         <p className="text-sm font-medium text-ink-600 dark:text-ink-400">No deck for this session</p>
-        <p className="max-w-xs text-xs text-ink-500">Pitch without slides, or attach a deck in setup next time.</p>
+        <p className="max-w-xs text-xs text-ink-500 dark:text-ink-400">Pitch without slides, or attach a deck in setup next time.</p>
       </div>
     );
   }

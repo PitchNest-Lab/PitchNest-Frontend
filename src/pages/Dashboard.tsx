@@ -134,23 +134,23 @@ const RecentPitchRow = ({
         <Link to={`/report?session=${id}`} className="block truncate text-sm font-semibold text-ink-950 after:absolute after:inset-0 dark:text-ink-50">
           {name}
         </Link>
-        <p className="mt-0.5 truncate text-xs text-ink-500">
+        <p className="mt-0.5 truncate text-xs text-ink-500 dark:text-ink-400">
           {formatDate(session.created_at)} · {MODE_LABELS[mode]} · Attempt {attemptsUsed} of {maxAttempts}
         </p>
       </div>
 
       <div className="hidden shrink-0 text-right sm:block">
         {summary.kind === "v2" && !pending ? (
-          <div className="tabular flex gap-4 text-xs text-ink-500">
+          <div className="tabular flex gap-4 text-xs text-ink-500 dark:text-ink-400">
             <span>Pitch <strong className="ml-0.5 text-sm font-semibold text-ink-950 dark:text-ink-50">{summary.pp ?? "—"}</strong></span>
             <span>Readiness <strong className="ml-0.5 text-sm font-semibold text-ink-950 dark:text-ink-50">{summary.ir ?? "—"}</strong></span>
           </div>
         ) : summary.kind === "v1" ? (
-          <span className="tabular text-xs text-ink-500">Score <strong className="ml-0.5 text-sm font-semibold text-ink-950 dark:text-ink-50">{summary.overall}</strong></span>
+          <span className="tabular text-xs text-ink-500 dark:text-ink-400">Score <strong className="ml-0.5 text-sm font-semibold text-ink-950 dark:text-ink-50">{summary.overall}</strong></span>
         ) : pending ? (
           <span className="chip border-spot-200 bg-spot-50 text-spot-800 dark:border-spot-400/25 dark:bg-spot-400/10 dark:text-spot-300">Assessment pending</span>
         ) : (
-          <span className="text-xs text-ink-500">No score</span>
+          <span className="text-xs text-ink-500 dark:text-ink-400">No score</span>
         )}
       </div>
 
@@ -171,9 +171,9 @@ const RecentPitchRow = ({
 function Stat({ label, value, hint }: { label: string; value: React.ReactNode; hint?: string }) {
   return (
     <div className="px-5 py-4">
-      <p className="text-xs font-medium text-ink-500">{label}</p>
+      <p className="text-xs font-medium text-ink-500 dark:text-ink-400">{label}</p>
       <p className="tabular mt-1.5 font-display text-2xl font-semibold tracking-tight text-ink-950 dark:text-ink-50">{value}</p>
-      {hint && <p className="mt-0.5 text-xs text-ink-500">{hint}</p>}
+      {hint && <p className="mt-0.5 text-xs text-ink-500 dark:text-ink-400">{hint}</p>}
     </div>
   );
 }
@@ -396,7 +396,7 @@ export default function Dashboard() {
           ) : latest ? (
             <div className="card p-5">
               <p className="truncate text-sm font-semibold text-ink-950 dark:text-ink-50">{latest.business_name || "Untitled pitch"}</p>
-              <p className="mt-0.5 text-xs text-ink-500">{formatDate(latest.created_at)} · {MODE_LABELS[getSessionMode(latest)]}</p>
+              <p className="mt-0.5 text-xs text-ink-500 dark:text-ink-400">{formatDate(latest.created_at)} · {MODE_LABELS[getSessionMode(latest)]}</p>
 
               {latestSummary.kind === "v2" && (latestSummary.pp !== null || latestSummary.ir !== null) ? (
                 <div className="mt-5 grid grid-cols-2 gap-2 border-t border-ink-100 pt-5 dark:border-ink-800">
@@ -421,7 +421,7 @@ export default function Dashboard() {
               )}
 
               {(deltas.pitchPerformance !== null || deltas.investmentReadiness !== null || deltas.overall !== null) && (
-                <p className="mt-3 text-center text-[11px] text-ink-500">Change since your previous comparable rehearsal</p>
+                <p className="mt-3 text-center text-[11px] text-ink-500 dark:text-ink-400">Change since your previous comparable rehearsal</p>
               )}
 
               {latestSummary.kind === "v1" && latestReport?.summary && (

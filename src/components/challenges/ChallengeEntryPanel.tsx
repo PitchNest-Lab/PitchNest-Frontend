@@ -240,7 +240,7 @@ export function ChallengeEntryPanel({
                 <div className="flex flex-wrap items-center gap-2">
                   <p className="min-w-0 flex-1 truncate text-sm font-bold text-ink-900 dark:text-ink-100">{business.name}</p>
                   {business.isExample ? (
-                    <span className="rounded-full bg-ink-100 px-2 py-0.5 text-[10px] font-bold text-ink-500 dark:bg-ink-800">Example</span>
+                    <span className="rounded-full bg-ink-100 px-2 py-0.5 text-[10px] font-bold text-ink-500 dark:text-ink-400 dark:bg-ink-800">Example</span>
                   ) : business.published ? (
                     <span className="rounded-full bg-positive-50 px-2 py-0.5 text-[10px] font-bold text-positive-700 dark:bg-positive-500/10 dark:text-positive-300">Published · {business.percent}% complete</span>
                   ) : (

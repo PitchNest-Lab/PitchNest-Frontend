@@ -937,7 +937,7 @@ const OrganizationDashboard: React.FC = () => {
               }}
               title="Sign out"
               aria-label="Sign out"
-              className="rounded-lg p-2.5 text-ink-500 transition-colors hover:bg-clay-50 hover:text-clay-700 dark:hover:bg-clay-950/30 dark:hover:text-clay-300"
+              className="rounded-lg p-2.5 text-ink-500 dark:text-ink-400 transition-colors hover:bg-clay-50 hover:text-clay-700 dark:hover:bg-clay-950/30 dark:hover:text-clay-300"
             >
               <LogOut className="w-4 h-4" />
             </button>
@@ -1217,7 +1217,7 @@ const OrganizationPlanTab: React.FC<{ org: OrganizationDetails; onBack: () => vo
     <SectionHeading title="Organization plan" action={<button type="button" onClick={onBack} className="inline-flex items-center gap-2 rounded-lg border border-ink-200 px-3 py-2 text-xs font-semibold text-ink-600 dark:border-white/10 dark:text-ink-200"><ArrowLeft size={14} /> Dashboard</button>} />
     <div className="grid gap-5 lg:grid-cols-3">
       <GlassCard className="p-6 lg:col-span-2">
-        <div className="flex items-center gap-3"><div className="grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-950/40 dark:text-brand-300"><CreditCard size={20} /></div><div><p className="text-xs font-semibold uppercase tracking-wider text-ink-500">Current plan</p><h2 className="text-xl font-bold capitalize text-ink-900 dark:text-white">{org.plan || "Organization"}</h2></div></div>
+        <div className="flex items-center gap-3"><div className="grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-950/40 dark:text-brand-300"><CreditCard size={20} /></div><div><p className="text-xs font-semibold uppercase tracking-wider text-ink-500 dark:text-ink-400">Current plan</p><h2 className="text-xl font-bold capitalize text-ink-900 dark:text-white">{org.plan || "Organization"}</h2></div></div>
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
           <DetailRow label="Seats in use" value={`${org.enrolled} of ${org.capacity}`} />
           <DetailRow label="Valid through" value={formatDate(org.validity)} />
@@ -1293,7 +1293,7 @@ const OrganizationSettingsTab: React.FC<{
           <label className="text-xs font-semibold text-ink-600 dark:text-ink-300">Country<input value={country} onChange={(event) => setCountry(event.target.value)} maxLength={100} disabled={!isOwner} placeholder="Country or region" className="mt-1.5 w-full rounded-xl border border-ink-200 bg-white px-3 py-2.5 text-sm font-normal text-ink-900 disabled:bg-ink-50 dark:border-white/10 dark:bg-ink-900 dark:text-white dark:disabled:bg-white/5" /></label>
           <label className="text-xs font-semibold text-ink-600 dark:text-ink-300 sm:col-span-2">Website<input type="url" value={websiteUrl} onChange={(event) => setWebsiteUrl(event.target.value)} maxLength={2048} disabled={!isOwner} placeholder="https://example.org" className="mt-1.5 w-full rounded-xl border border-ink-200 bg-white px-3 py-2.5 text-sm font-normal text-ink-900 disabled:bg-ink-50 dark:border-white/10 dark:bg-ink-900 dark:text-white dark:disabled:bg-white/5" /></label>
           <div className="sm:col-span-2 grid gap-3 sm:grid-cols-2"><DetailRow label="Organization code" value={`#${org.orgCode}`} /><DetailRow label="Owner account email" value={org.email} /></div>
-          {!isOwner && <p className="text-xs text-ink-500 sm:col-span-2">Only the organization owner can change profile details.</p>}
+          {!isOwner && <p className="text-xs text-ink-500 dark:text-ink-400 sm:col-span-2">Only the organization owner can change profile details.</p>}
           {message && <p role="status" className="text-sm text-positive-700 dark:text-positive-300 sm:col-span-2">{message}</p>}
           {error && <p role="alert" className="text-sm text-clay-600 sm:col-span-2">{error}</p>}
           {isOwner && <div className="sm:col-span-2"><button type="submit" disabled={saveBusy} className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60"><Save size={15} />{saveBusy ? "Saving…" : "Save settings"}</button></div>}
@@ -1376,7 +1376,7 @@ const OrganizationTeamManagement: React.FC = () => {
     <GlassCard className="mt-5 p-6">
       <div className="mb-5 flex items-start gap-3">
         <div className="grid h-10 w-10 place-items-center rounded-xl bg-ink-100 text-ink-600 dark:bg-white/10 dark:text-ink-300"><ShieldCheck size={18} /></div>
-        <div><h2 className="font-semibold text-ink-900 dark:text-white">Organization administrators</h2><p className="mt-1 text-xs text-ink-500">Each person has a separate account and role. Invitation links expire after seven days.</p></div>
+        <div><h2 className="font-semibold text-ink-900 dark:text-white">Organization administrators</h2><p className="mt-1 text-xs text-ink-500 dark:text-ink-400">Each person has a separate account and role. Invitation links expire after seven days.</p></div>
       </div>
       <form onSubmit={submit} className="grid gap-2 sm:grid-cols-[1fr_1fr_170px_auto]">
         <input value={name} onChange={(event) => setName(event.target.value)} placeholder="Name" minLength={2} maxLength={120} required className="rounded-xl border border-ink-200 bg-white px-3 py-2.5 text-sm dark:border-white/10 dark:bg-ink-900 dark:text-white" />
@@ -1392,8 +1392,8 @@ const OrganizationTeamManagement: React.FC = () => {
       {inviteUrl && <div className="mt-3 flex flex-col gap-2 sm:flex-row"><input readOnly value={inviteUrl} aria-label="Private administrator invitation link" className="min-w-0 flex-1 rounded-lg border border-ink-200 bg-ink-50 px-3 py-2 text-xs dark:border-white/10 dark:bg-ink-950 dark:text-ink-200" /><button type="button" onClick={copy} className="rounded-lg border border-ink-200 px-3 py-2 text-xs font-semibold dark:border-white/10 dark:text-white">Copy link</button></div>}
       <div className="mt-5 divide-y divide-ink-100 dark:divide-white/5">
         {members.map((member) => <div key={member.id} className="flex flex-wrap items-center gap-3 py-3 text-sm">
-          <div className="min-w-0 flex-1"><p className="truncate font-medium text-ink-800 dark:text-ink-100">{member.name}</p><p className="truncate text-xs text-ink-500">{member.email}</p></div>
-          <span className="capitalize text-xs text-ink-500">{member.role} · {member.status}</span>
+          <div className="min-w-0 flex-1"><p className="truncate font-medium text-ink-800 dark:text-ink-100">{member.name}</p><p className="truncate text-xs text-ink-500 dark:text-ink-400">{member.email}</p></div>
+          <span className="capitalize text-xs text-ink-500 dark:text-ink-400">{member.role} · {member.status}</span>
           {member.status !== "revoked" && member.role !== "owner" && member.id !== user?.organizationMemberId && <button type="button" disabled={busy} onClick={() => void revoke(member)} className="text-xs font-semibold text-clay-600 disabled:opacity-50">Revoke</button>}
         </div>)}
       </div>
@@ -2035,11 +2035,11 @@ const FounderInvites: React.FC = () => {
       </div>}
       {inviteLinks && <div className="mt-3 space-y-2"><label htmlFor="bulk-invite-links" className="text-xs font-semibold text-ink-600 dark:text-ink-300">Invite links (email and private link)</label><textarea id="bulk-invite-links" readOnly rows={Math.min(6, inviteResults.filter((item) => item.status === "invited").length)} value={inviteLinks} className="w-full rounded-lg border border-ink-200 bg-ink-50 px-3 py-2 text-xs dark:border-white/10 dark:bg-ink-950 dark:text-ink-200" /><button type="button" onClick={copy} className="rounded-lg border border-ink-200 px-3 py-2 text-xs font-semibold dark:border-white/10 dark:text-white">Copy all links</button></div>}
       {invites.length > 0 && <div className="mt-4 space-y-2 border-t border-ink-200 pt-4 dark:border-white/10">
-        <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">Recent invitations</p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-ink-500 dark:text-ink-400">Recent invitations</p>
         {invites.slice(0, 5).map((invite) => <div key={invite.id} className="flex flex-wrap items-center gap-2 text-xs">
           <span className="min-w-0 flex-1 truncate text-ink-700 dark:text-ink-200">{invite.email}</span>
-          {invite.cohort && <span className="text-ink-500">{invite.cohort}</span>}
-          <span className="capitalize text-ink-500">{invite.status}</span>
+          {invite.cohort && <span className="text-ink-500 dark:text-ink-400">{invite.cohort}</span>}
+          <span className="capitalize text-ink-500 dark:text-ink-400">{invite.status}</span>
           <span className="text-ink-400">expires {formatDate(invite.expiresAt)}</span>
           {invite.status === "pending" && <button type="button" disabled={busy} onClick={() => void revoke(invite)} className="font-semibold text-clay-600 disabled:opacity-50">Revoke</button>}
         </div>)}
@@ -2746,12 +2746,12 @@ const ReplaysTab: React.FC<{ replays: Replay[] }> = ({ replays: initialReplays }
               <div className="mb-3 flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className="truncate font-semibold text-ink-900 dark:text-white">{replay.pitchTitle}</p>
-                  <p className="mt-1 text-xs text-ink-500">{replay.founderName} · {formatDate(replay.date)} · {replay.panelType}</p>
-                  <p className="mt-1 text-xs text-ink-500">{replay.assessmentVersion === "v2.0" ? `V2 · PP ${formatScore(replay.ppScore)} · IR ${formatScore(replay.irScore)}` : `V1 · ${formatScore(replay.score)}`}</p>
+                  <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">{replay.founderName} · {formatDate(replay.date)} · {replay.panelType}</p>
+                  <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">{replay.assessmentVersion === "v2.0" ? `V2 · PP ${formatScore(replay.ppScore)} · IR ${formatScore(replay.irScore)}` : `V1 · ${formatScore(replay.score)}`}</p>
                 </div>
                 <StatusPill status={replay.status as PitchStatus} />
               </div>
-              {replay.replayUrl ? <audio controls preload="none" className="w-full" src={replay.replayUrl}>Your browser does not support audio playback.</audio> : <p className="text-xs text-ink-500">Recording is unavailable or could not be verified.</p>}
+              {replay.replayUrl ? <audio controls preload="none" className="w-full" src={replay.replayUrl}>Your browser does not support audio playback.</audio> : <p className="text-xs text-ink-500 dark:text-ink-400">Recording is unavailable or could not be verified.</p>}
             </GlassCard>
           ))}
         </div>

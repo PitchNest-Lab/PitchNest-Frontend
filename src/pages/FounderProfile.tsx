@@ -91,7 +91,7 @@ export default function FounderProfile() {
     return (
       <div className="mx-auto flex min-h-[55vh] max-w-xl items-center">
         <div className="w-full rounded-3xl border border-ink-200 bg-white p-8 text-center dark:border-ink-800 dark:bg-ink-900 sm:p-10">
-          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-ink-100 text-ink-400 dark:bg-ink-800 dark:text-ink-500">
+          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-ink-100 text-ink-400 dark:bg-ink-800 dark:text-ink-400">
             <UserRound size={26} />
           </span>
           <h1 className="mt-5 text-2xl font-semibold text-ink-950 dark:text-white">

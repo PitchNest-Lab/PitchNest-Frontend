@@ -209,7 +209,7 @@ export default function CommunityThread() {
             <section id="replies" aria-labelledby="replies-heading" className="mt-6 scroll-mt-24">
               <h2 id="replies-heading" className="text-sm font-bold text-ink-950 dark:text-white">Replies</h2>
               {replies.length === 0 ? (
-                <p className="mt-3 text-sm italic text-ink-400 dark:text-ink-500">No replies yet. Share what worked for you.</p>
+                <p className="mt-3 text-sm italic text-ink-500 dark:text-ink-400">No replies yet. Share what worked for you.</p>
               ) : (
                 <ul className="mt-3 space-y-3">
                   {replies.map((reply) => (
