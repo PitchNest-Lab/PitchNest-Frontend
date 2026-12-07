@@ -125,7 +125,7 @@ function EmailNotVerifiedPopup({
         <button
           type="button"
           onClick={onClose}
-          className="w-full py-3 text-sm text-ink-500 dark:text-ink-400 hover:text-ink-600 dark:hover:text-ink-300 transition-colors"
+          className="w-full py-3 text-sm text-ink-500 dark:text-ink-400 hover:text-ink-900 dark:hover:text-ink-100 transition-colors"
         >
           I'll do it later
         </button>

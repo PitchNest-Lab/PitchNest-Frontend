@@ -204,15 +204,15 @@ export default function Discover() {
             <form onSubmit={applyFilters} className="mt-3 rounded-2xl border border-ink-200 bg-white p-4 dark:border-ink-800 dark:bg-ink-900">
               <div className="grid gap-3 sm:grid-cols-3">
                 <label>
-                  <span className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-ink-400">Industry</span>
+                  <span className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-ink-500 dark:text-ink-400">Industry</span>
                   <input value={draft.industry} onChange={(event) => setDraft((current) => ({ ...current, industry: event.target.value }))} maxLength={100} placeholder="e.g. Fintech" className={fieldClass} />
                 </label>
                 <label>
-                  <span className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-ink-400">Stage</span>
+                  <span className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-ink-500 dark:text-ink-400">Stage</span>
                   <input value={draft.stage} onChange={(event) => setDraft((current) => ({ ...current, stage: event.target.value }))} maxLength={80} placeholder="e.g. Seed" className={fieldClass} />
                 </label>
                 <label>
-                  <span className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-ink-400">Region</span>
+                  <span className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-ink-500 dark:text-ink-400">Region</span>
                   <input value={draft.region} onChange={(event) => setDraft((current) => ({ ...current, region: event.target.value }))} maxLength={120} placeholder="e.g. West Africa" className={fieldClass} />
                 </label>
               </div>

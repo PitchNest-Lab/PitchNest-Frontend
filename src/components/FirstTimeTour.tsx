@@ -291,7 +291,7 @@ export function FirstTimeTour({
               <button
                 type="button"
                 onClick={finish}
-                className="text-xs font-bold text-ink-500 dark:text-ink-400 hover:text-ink-600 dark:hover:text-ink-300"
+                className="text-xs font-bold text-ink-500 dark:text-ink-400 hover:text-ink-900 dark:hover:text-ink-100"
               >
                 Skip
               </button>

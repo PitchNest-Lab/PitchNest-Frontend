@@ -152,7 +152,7 @@ export default function ProgramFormsPanel() {
       <section className="rounded-2xl border border-ink-200 bg-white p-5 dark:border-ink-800 dark:bg-ink-900">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-brand-600">Founder submissions</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Founder submissions</p>
             <h2 className="mt-1 text-xl font-bold text-ink-900 dark:text-white">Program forms</h2>
             <p className="mt-1 max-w-2xl text-sm text-ink-500 dark:text-ink-400">Collect applications, progress updates, links, dates, choices, and private file attachments from founders in this organization.</p>
           </div>
@@ -167,7 +167,7 @@ export default function ProgramFormsPanel() {
                 <p className="mt-3 text-xs text-ink-500 dark:text-ink-400">{form.total} submissions · {form.pending} awaiting review</p>
               </button>
               <div className="mt-3 flex items-center justify-between border-t border-ink-100 pt-2 dark:border-ink-800">
-                <button type="button" onClick={() => editForm(form)} className="text-xs font-semibold text-brand-600">Edit form</button>
+                <button type="button" onClick={() => editForm(form)} className="text-xs font-semibold text-brand-600 dark:text-brand-400">Edit form</button>
                 <button type="button" onClick={() => void archive(form)} className="inline-flex items-center gap-1 text-xs text-ink-500 dark:text-ink-400 hover:text-clay-600"><Archive size={13} />Archive</button>
               </div>
             </div>
@@ -177,7 +177,7 @@ export default function ProgramFormsPanel() {
       </section>
 
       <section className="rounded-2xl border border-ink-200 bg-white p-5 dark:border-ink-800 dark:bg-ink-900">
-        <div className="flex items-center gap-2"><ClipboardList className="text-brand-600" size={18} /><h3 className="font-bold text-ink-900 dark:text-white">{selectedId ? "Edit form" : "Create a form"}</h3></div>
+        <div className="flex items-center gap-2"><ClipboardList className="text-brand-600 dark:text-brand-400" size={18} /><h3 className="font-bold text-ink-900 dark:text-white">{selectedId ? "Edit form" : "Create a form"}</h3></div>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
           <label className="space-y-1 text-xs font-semibold text-ink-600 dark:text-ink-300">Form name<input value={title} onChange={(event) => setTitle(event.target.value)} maxLength={120} placeholder="e.g. Monthly founder update" className="w-full rounded-xl border border-ink-200 bg-ink-50 px-3 py-2 text-sm dark:border-ink-700 dark:bg-ink-800 dark:text-white" /></label>
           <label className="space-y-1 text-xs font-semibold text-ink-600 dark:text-ink-300">Deadline (optional)<input type="datetime-local" value={dueAt} onChange={(event) => setDueAt(event.target.value)} className="w-full rounded-xl border border-ink-200 bg-ink-50 px-3 py-2 text-sm dark:border-ink-700 dark:bg-ink-800 dark:text-white" /></label>
@@ -185,7 +185,7 @@ export default function ProgramFormsPanel() {
         </div>
 
         <div className="mt-5 space-y-3">
-          <div className="flex items-center justify-between"><h4 className="text-sm font-bold text-ink-800 dark:text-ink-100">Questions</h4><button type="button" onClick={() => setFields((current) => [...current, { id: fieldId(), label: "", type: "short_text", required: false }])} className="inline-flex items-center gap-1 text-xs font-semibold text-brand-600"><Plus size={14} />Add question</button></div>
+          <div className="flex items-center justify-between"><h4 className="text-sm font-bold text-ink-800 dark:text-ink-100">Questions</h4><button type="button" onClick={() => setFields((current) => [...current, { id: fieldId(), label: "", type: "short_text", required: false }])} className="inline-flex items-center gap-1 text-xs font-semibold text-brand-600 dark:text-brand-400"><Plus size={14} />Add question</button></div>
           {fields.map((field, index) => (
             <div key={field.id} className="grid gap-2 rounded-xl border border-ink-200 p-3 dark:border-ink-800 md:grid-cols-[minmax(0,1fr)_190px_auto]">
               <label className="space-y-1 text-[11px] font-semibold text-ink-500 dark:text-ink-400">Question {index + 1}<input value={field.label} onChange={(event) => updateField(field.id, { label: event.target.value })} maxLength={120} placeholder="What should the founder submit?" className="w-full rounded-lg border border-ink-200 bg-ink-50 px-3 py-2 text-sm dark:border-ink-700 dark:bg-ink-800 dark:text-white" /></label>
@@ -216,7 +216,7 @@ export default function ProgramFormsPanel() {
               <div className="mt-4 grid gap-3 md:grid-cols-2">{submission.fields.map((field) => {
                 const value = submission.answers?.[field.id];
                 if (value == null || value === "") return null;
-                if (field.type === "file" && typeof value === "string") return <div key={field.id} className="rounded-xl bg-ink-50 p-3 dark:bg-ink-800"><p className="text-[11px] font-bold uppercase text-ink-500 dark:text-ink-400">{field.label}</p><button type="button" onClick={() => void openFile(submission.id, value)} className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-brand-600"><FileText size={14} />Open attachment <ExternalLink size={13} /></button></div>;
+                if (field.type === "file" && typeof value === "string") return <div key={field.id} className="rounded-xl bg-ink-50 p-3 dark:bg-ink-800"><p className="text-[11px] font-bold uppercase text-ink-500 dark:text-ink-400">{field.label}</p><button type="button" onClick={() => void openFile(submission.id, value)} className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-brand-600 dark:text-brand-400"><FileText size={14} />Open attachment <ExternalLink size={13} /></button></div>;
                 return <div key={field.id} className="rounded-xl bg-ink-50 p-3 dark:bg-ink-800"><p className="text-[11px] font-bold uppercase text-ink-500 dark:text-ink-400">{field.label}</p><p className="mt-1 whitespace-pre-wrap break-words text-sm text-ink-800 dark:text-ink-100">{field.type === "checkbox" ? value ? "Yes" : "No" : String(value)}</p></div>;
               })}</div>
               <div className="mt-4 border-t border-ink-100 pt-4 dark:border-ink-800"><label className="block text-xs font-semibold text-ink-600 dark:text-ink-300">Feedback for founder<textarea value={feedback[submission.id] ?? submission.reviewerFeedback ?? ""} onChange={(event) => setFeedback((current) => ({ ...current, [submission.id]: event.target.value }))} rows={2} maxLength={5000} className="mt-1 w-full rounded-xl border border-ink-200 bg-ink-50 px-3 py-2 text-sm dark:border-ink-700 dark:bg-ink-800 dark:text-white" /></label><button type="button" onClick={() => void review(submission)} className="mt-2 rounded-xl bg-ink-900 px-4 py-2 text-xs font-semibold text-white dark:bg-white dark:text-ink-900">Save review</button></div>

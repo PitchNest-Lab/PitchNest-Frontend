@@ -2040,7 +2040,7 @@ const FounderInvites: React.FC = () => {
           <span className="min-w-0 flex-1 truncate text-ink-700 dark:text-ink-200">{invite.email}</span>
           {invite.cohort && <span className="text-ink-500 dark:text-ink-400">{invite.cohort}</span>}
           <span className="capitalize text-ink-500 dark:text-ink-400">{invite.status}</span>
-          <span className="text-ink-400">expires {formatDate(invite.expiresAt)}</span>
+          <span className="text-ink-500 dark:text-ink-400">expires {formatDate(invite.expiresAt)}</span>
           {invite.status === "pending" && <button type="button" disabled={busy} onClick={() => void revoke(invite)} className="font-semibold text-clay-600 disabled:opacity-50">Revoke</button>}
         </div>)}
       </div>}
@@ -2161,7 +2161,7 @@ const MembersTab: React.FC<{
                       Assigned
                     </span>
                   ) : (
-                    <span className="text-ink-400 text-xs">Unassigned</span>
+                    <span className="text-ink-500 dark:text-ink-400 text-xs">Unassigned</span>
                   )}
                 </td>
                 <td className="px-5 py-3.5 text-ink-600 dark:text-ink-300">

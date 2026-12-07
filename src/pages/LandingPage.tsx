@@ -184,7 +184,7 @@ export default function LandingPage() {
                   contain <li> elements (screen readers count the items). */}
               <div className="relative mt-14">
                 <div aria-hidden="true" className="absolute left-0 right-0 top-5 hidden h-px bg-ink-200 dark:bg-ink-800 md:block" />
-                <ol className="grid gap-10 md:grid-cols-3 md:gap-8">
+                <ol role="list" className="grid gap-10 md:grid-cols-3 md:gap-8">
                   {STEPS.map((step, i) => (
                     <li key={step.title} className="relative">
                       <SectionReveal delay={i * 0.08}>

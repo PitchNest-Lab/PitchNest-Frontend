@@ -283,7 +283,7 @@ export const UpgradeProvider: React.FC<{ children: React.ReactNode }> = ({ child
               <button
                 type="button"
                 aria-label="Close"
-                className="absolute right-4 top-4 rounded-lg p-1.5 text-ink-400 transition-colors hover:bg-ink-100 hover:text-ink-600 dark:text-ink-400 dark:hover:bg-ink-800"
+                className="absolute right-4 top-4 rounded-lg p-1.5 text-ink-500 transition-colors hover:bg-ink-100 hover:text-ink-600 dark:text-ink-400 dark:hover:bg-ink-800"
               >
                 <X size={18} />
               </button>

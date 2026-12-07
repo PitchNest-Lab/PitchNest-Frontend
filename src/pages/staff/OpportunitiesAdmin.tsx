@@ -49,7 +49,7 @@ function toInput(item: StaffOpportunity): OpportunityInput {
 const STATUS_STYLES: Record<OpportunityStatus, string> = {
   draft: "bg-ink-100 text-ink-600 dark:bg-ink-800 dark:text-ink-300",
   published: "bg-positive-50 text-positive-700 dark:bg-positive-500/10 dark:text-positive-300",
-  archived: "bg-ink-100 text-ink-400 dark:bg-ink-800 dark:text-ink-400",
+  archived: "bg-ink-100 text-ink-600 dark:bg-ink-800 dark:text-ink-400",
 };
 
 /** Staff-only editor for curated opportunities. The API 404s for non-staff. */

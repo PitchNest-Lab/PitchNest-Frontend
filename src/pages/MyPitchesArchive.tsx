@@ -118,14 +118,14 @@ const PitchRow = ({
         type="checkbox"
         checked={isSelected}
         onChange={() => onSelectToggle(id)}
-        aria-label={`Select ${name}`}
+        aria-label={`Select ${name}, ${date}`}
         className="w-4 h-4 rounded border-ink-300 dark:border-ink-700 text-brand-500 focus:ring-brand-500/25 cursor-pointer accent-brand-500 shrink-0"
       />
 
       {/* Play button */}
       <Link
         to={`/report?session=${id}`}
-        aria-label={`Open the report for ${name}`}
+        aria-label={`Open the report for ${name}, ${date}`}
         className="w-10 h-10 shrink-0 bg-ink-50 dark:bg-ink-800 rounded-xl flex items-center justify-center text-ink-500 dark:text-ink-400 group-hover:bg-brand-50 dark:group-hover:bg-brand-900/20 group-hover:text-brand-500 transition-colors"
       >
         <Play size={20} fill="currentColor" />
@@ -256,7 +256,7 @@ const PitchRow = ({
         </Link>
         <DropdownMenu.Root>
           <DropdownMenu.Trigger asChild>
-            <button aria-label={`Actions for ${name}`} className="p-2 text-ink-500 dark:text-ink-400 hover:text-ink-600 dark:hover:text-ink-300 transition-colors">
+            <button aria-label={`Actions for ${name}, ${date}`} className="p-2 text-ink-500 dark:text-ink-400 hover:text-ink-900 dark:hover:text-ink-100 transition-colors">
               <MoreVertical size={20} />
             </button>
           </DropdownMenu.Trigger>

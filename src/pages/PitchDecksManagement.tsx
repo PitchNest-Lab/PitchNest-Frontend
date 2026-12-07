@@ -423,7 +423,7 @@ export default function PitchDecksManagement() {
               </div>
             </>
           ) : decks.length === 0 ? (
-            <div className="md:col-span-1 lg:col-span-2 flex flex-col items-center justify-center p-10 text-ink-400 border-2 border-dashed border-ink-100 dark:border-ink-800 rounded-4xl">
+            <div className="md:col-span-1 lg:col-span-2 flex flex-col items-center justify-center p-10 text-ink-500 dark:text-ink-400 border-2 border-dashed border-ink-100 dark:border-ink-800 rounded-4xl">
               <FileText size={48} className="mb-4 opacity-50" />
               <p>No pitch decks uploaded yet.</p>
             </div>
@@ -477,7 +477,7 @@ export default function PitchDecksManagement() {
                     </div>
                     <div>
                       <p className="text-xs font-bold mb-1">{tip.title}</p>
-                      <p className="text-[10px] text-white/40 leading-relaxed">
+                      <p className="text-[10px] text-white/60 leading-relaxed">
                         {tip.desc}
                       </p>
                     </div>

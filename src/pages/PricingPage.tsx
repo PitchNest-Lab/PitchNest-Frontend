@@ -190,7 +190,7 @@ export default function PricingPage() {
   const ctaFor = (plan: Plan) => {
     const buttonBase =
       "flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-semibold transition-colors";
-    const quiet = cn(buttonBase, "border border-ink-200 text-ink-400 dark:border-ink-700 dark:text-ink-400 cursor-default");
+    const quiet = cn(buttonBase, "border border-ink-200 text-ink-500 dark:border-ink-700 dark:text-ink-400 cursor-default");
 
     if (plan.id === "free") {
       if (!signedIn) {
@@ -280,7 +280,7 @@ export default function PricingPage() {
   const packCta = (pack: CreditPack) => {
     const buttonBase =
       "flex w-full items-center justify-center gap-2 rounded-full py-2.5 text-sm font-semibold transition-colors";
-    const quiet = cn(buttonBase, "border border-ink-200 text-ink-400 dark:border-ink-700 dark:text-ink-400 cursor-default");
+    const quiet = cn(buttonBase, "border border-ink-200 text-ink-500 dark:border-ink-700 dark:text-ink-400 cursor-default");
     const action = cn(
       buttonBase,
       "border border-brand-200 bg-white text-brand-700 hover:bg-brand-50 dark:border-brand-500/40 dark:bg-transparent dark:text-brand-200 dark:hover:bg-brand-500/10",
@@ -650,16 +650,17 @@ export default function PricingPage() {
         </p>
 
         {/* Full comparison */}
-        <h2 className="mb-3 text-base font-semibold">Compare plans in detail</h2>
+        <h2 id="compare-plans-title" className="mb-3 text-base font-semibold">Compare plans in detail</h2>
         <p className="mb-2 text-xs text-ink-500 dark:text-ink-400 sm:hidden">
           Swipe sideways to compare every plan. Feature names stay pinned on the left.
         </p>
-        {/* Focusable so keyboard users can scroll it sideways too. */}
+        {/* Focusable so keyboard users can scroll it sideways too; the global
+            :focus-visible rule in index.css draws its ring in both themes. */}
         <div
           tabIndex={0}
           role="region"
-          aria-label="Plan comparison table"
-          className="overflow-x-auto rounded-2xl border border-ink-200 bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 dark:border-ink-800 dark:bg-ink-900/60"
+          aria-labelledby="compare-plans-title"
+          className="overflow-x-auto rounded-2xl border border-ink-200 bg-white dark:border-ink-800 dark:bg-ink-900/60"
         >
           <table className="w-full min-w-[760px] text-sm">
             <thead>

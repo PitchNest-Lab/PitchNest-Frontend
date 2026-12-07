@@ -988,7 +988,7 @@ export default function PrePitchSetup() {
                         <span className="block text-xs text-ink-500 dark:text-ink-400">{uploading ? 'Uploading…' : `${deck.size || 0} MB`}</span>
                       </span>
                       {uploading ? (
-                        <Loader2 size={15} className="shrink-0 animate-spin text-brand-600" aria-hidden="true" />
+                        <Loader2 size={15} className="shrink-0 animate-spin text-brand-600 dark:text-brand-400" aria-hidden="true" />
                       ) : selected ? (
                         <CheckCircle2 size={16} className="shrink-0 text-brand-600 dark:text-brand-400" aria-hidden="true" />
                       ) : null}
