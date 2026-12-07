@@ -310,7 +310,7 @@ export default function PitchReplayScreen() {
           >
             <ChevronLeft size={20} />
           </Link>
-          <div className="flex items-center gap-2 text-xs font-bold text-ink-400 dark:text-ink-500 uppercase tracking-[0.12em] min-w-0">
+          <div className="flex min-w-0 items-center gap-2 text-sm font-medium text-ink-500">
             <Link
               to="/archive"
               className="hover:text-ink-600 dark:hover:text-ink-300 shrink-0"
@@ -408,9 +408,9 @@ export default function PitchReplayScreen() {
 
           {/* Video area. PitchNest never records founder video (req 1), so this
               placeholder says so plainly instead of implying a video exists. */}
-          <div className="flex items-center justify-center gap-2 rounded-2xl border border-dashed border-ink-200 dark:border-ink-800 py-4 bg-ink-50/50 dark:bg-ink-900/30">
+          <div className="flex items-center justify-center gap-2 rounded-xl border border-dashed border-ink-200 py-3 dark:border-ink-800">
             <Film size={14} className="text-ink-300 dark:text-ink-600" />
-            <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-ink-400 dark:text-ink-500">
+            <span className="text-xs text-ink-500">
               Video not available yet.
             </span>
           </div>
@@ -441,7 +441,7 @@ export default function PitchReplayScreen() {
             <div className="flex items-center gap-2">
               <FileText className="text-brand-500" size={20} />
               <h3 className="text-lg font-bold text-ink-900 dark:text-ink-100">
-                Live Transcript
+                Transcript
               </h3>
             </div>
             <span className="flex h-2 w-2 relative">
