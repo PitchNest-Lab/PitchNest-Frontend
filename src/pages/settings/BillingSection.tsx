@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, Gift, Loader2 } from 'lucide-react';
-import { useBilling } from '../../contexts/BillingContext';
-import { formatDate, formatMoney, freeMonthsLabel, hasPaidPlan, planName, termPeriod } from '../../lib/billing';
+import { useBilling, type CreditPack } from '../../contexts/BillingContext';
+import { formatDate, formatMoney, freeMonthsLabel, hasPaidPlan, minutesLabel, planName, termPeriod } from '../../lib/billing';
 import { CONTACT_EMAIL } from '../../lib/legal';
 import { getPlans } from '../../lib/plans';
 import { PRICING_PATH } from '../../lib/routes';
@@ -11,7 +11,8 @@ import { accentButton, dangerButton, primaryButton, SectionHeader, secondaryButt
 const PLAN_CARD_ID: Record<string, 'free' | 'founder' | 'pro'> = { free: 'free', prep: 'founder', pro: 'pro' };
 
 export default function BillingSection() {
-  const { info, loaded, cancelSubscription } = useBilling();
+  const { info, loaded, cancelSubscription, buyCredits } = useBilling();
+  const [buying, setBuying] = useState<number | null>(null);
   const [confirming, setConfirming] = useState(false);
   const [cancelling, setCancelling] = useState(false);
   const [notice, setNotice] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null);
@@ -25,6 +26,18 @@ export default function BillingSection() {
     () => getPlans({ amount: null, currency: null, days: null }).find((p) => p.id === PLAN_CARD_ID[displayPlan])?.features ?? [],
     [displayPlan],
   );
+
+  // Pay as you go: minutes the founder has, and the packs on sale.
+  const credits = info.credits;
+  const packsOnSale = info.packs.filter((pack) => pack.purchasable);
+  const unlimited = paid && !info.expiresAt;
+  const showCredits = Boolean(credits && (credits.balance > 0 || credits.held > 0)) || (packsOnSale.length > 0 && !unlimited);
+  const buyPack = async (pack: CreditPack) => {
+    setBuying(pack.minutes);
+    // On success the browser leaves for Flutterwave, so only failure clears this.
+    const ok = await buyCredits({ minutes: pack.minutes, currency: pack.currency });
+    if (!ok) setBuying(null);
+  };
 
   const confirmCancel = async () => {
     setCancelling(true);
@@ -67,9 +80,12 @@ export default function BillingSection() {
     status = `Full Pro access during your free trial. ${info.trialDaysRemaining} day${info.trialDaysRemaining === 1 ? '' : 's'} left.`;
   } else if (freeSessions) {
     const left = Math.max(0, freeSessions.limit - freeSessions.used);
+    const minutes = info.credits?.balance ?? 0;
     status = left > 0
       ? `${left} of ${freeSessions.limit} free sessions left, 4 minutes each.`
-      : `You've used your ${freeSessions.limit} free sessions. Subscribe, or get a 1-week pass, to keep practising.`;
+      : minutes >= 5
+        ? `You've used your ${freeSessions.limit} free sessions. Your ${minutesLabel(minutes)} below pay for your next sessions.`
+        : `You've used your ${freeSessions.limit} free sessions. Subscribe, or get a 1-week pass, to keep practising.`;
   } else {
     status = '2 free sessions in total, 4 minutes each.';
   }
@@ -153,9 +169,50 @@ export default function BillingSection() {
         </div>
       </SettingsGroup>
 
+      {showCredits && (
+        <SettingsGroup title="Pay as you go">
+          <div className="p-5">
+            <h2 className="text-lg font-semibold text-slate-900 dark:text-zinc-100">{minutesLabel(credits?.balance ?? 0)} left</h2>
+            <p className="mt-1 text-sm text-slate-600 dark:text-zinc-400">
+              1 credit = 1 minute of pitching, with Pro Founder features for that session. Minutes you don't use come back.
+              {credits && credits.held > 0 ? ` ${minutesLabel(credits.held)} are held by a session in progress.` : ''}
+              {credits?.nextExpiryAt ? ` Your soonest minutes expire on ${formatDate(credits.nextExpiryAt)}.` : ''}
+            </p>
+            {paid && credits && credits.balance > 0 && (
+              <p className="mt-1 text-xs text-slate-400 dark:text-zinc-500">Your plan covers your sessions now; your minutes wait until you need them.</p>
+            )}
+            {credits && credits.lots.length > 0 && (
+              <ul className="mt-3 space-y-1 text-xs text-slate-500 dark:text-zinc-400">
+                {credits.lots.map((lot) => (
+                  <li key={lot.id}>
+                    {minutesLabel(lot.minutesLeft)} of {lot.minutesGranted} left · expires {formatDate(lot.expiresAt)}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {info.billingEnabled && !unlimited && packsOnSale.length > 0 && (
+              <div className="mt-4 flex flex-wrap gap-2">
+                {packsOnSale.map((pack) => (
+                  <button
+                    key={pack.minutes}
+                    type="button"
+                    disabled={buying !== null}
+                    onClick={() => void buyPack(pack)}
+                    className={`${secondaryButton} disabled:opacity-60`}
+                  >
+                    {buying === pack.minutes && <Loader2 size={14} className="animate-spin" />}
+                    Buy {minutesLabel(pack.minutes)} · {formatMoney(pack.amount, pack.currency)}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        </SettingsGroup>
+      )}
+
       <p className="px-1 text-xs leading-relaxed text-slate-400 dark:text-zinc-500">
-        Payments are handled by Flutterwave. Automatic plans renew by card until you cancel; manual plans and
-        1-week passes never charge again without your approval. Either way, you keep what you've paid for.
+        Payments are handled by Flutterwave. Automatic plans renew by card until you cancel; manual plans,
+        1-week passes and minutes never charge again without your approval. Either way, you keep what you've paid for.
       </p>
 
       {confirming && (

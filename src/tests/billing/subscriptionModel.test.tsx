@@ -71,6 +71,8 @@ function billingInfo(overrides: Record<string, unknown> = {}) {
     offer: { freeMonths: 0, eligible: false },
     discountCodes: false,
     freeSessions: { used: 1, limit: 2 },
+    packs: [],
+    credits: null,
     ...overrides,
   };
 }
@@ -87,6 +89,7 @@ beforeEach(() => {
     billingEnabled: true,
     freeMonths: 0,
     discountCodes: false,
+    packs: [],
     loaded: true,
   };
 });
