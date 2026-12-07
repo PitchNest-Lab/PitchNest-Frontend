@@ -118,11 +118,11 @@ export default function SettingsLayout() {
                   replace
                   className={({ isActive }) =>
                     cn(
-                      'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-all duration-200 lg:py-2',
-                      // Same active look as the app sidebar: indigo with the yellow edge.
+                      'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors duration-150 lg:py-2',
+                      // Same active look as the app sidebar.
                       isActive && isDesktop
-                        ? 'bg-brand-50 font-semibold text-brand-700 shadow-[inset_3px_0_0_var(--color-spot-400)] dark:bg-brand-950/40 dark:text-brand-200 dark:shadow-[inset_3px_0_0_var(--color-spot-300)]'
-                        : 'font-medium text-ink-600 hover:bg-ink-50 hover:text-ink-900 dark:text-ink-400 dark:hover:bg-ink-800/60 dark:hover:text-ink-100',
+                        ? 'bg-white font-semibold text-ink-950 shadow-xs ring-1 ring-ink-200/80 dark:bg-ink-900 dark:text-ink-50 dark:ring-ink-800'
+                        : 'font-medium text-ink-600 hover:bg-ink-100/70 hover:text-ink-950 dark:text-ink-400 dark:hover:bg-ink-900/70 dark:hover:text-ink-100',
                     )
                   }
                 >
@@ -168,7 +168,7 @@ export default function SettingsLayout() {
   return (
     <div className="min-h-screen bg-bg-main font-sans text-ink-900 dark:bg-ink-950 dark:text-ink-100">
       {/* Desktop: the section menu replaces the app sidebar. */}
-      <aside className="fixed inset-y-0 left-0 hidden w-64 flex-col border-r border-ink-200/80 bg-white px-3 py-4 dark:border-ink-800/80 dark:bg-ink-900 lg:flex">
+      <aside className="fixed inset-y-0 left-0 hidden w-64 flex-col border-r border-ink-200/80 bg-bg-main px-3 py-4 dark:border-ink-800 dark:bg-ink-950 lg:flex">
         {backButton}
         <div className="custom-scrollbar mt-4 flex-1 overflow-y-auto">{menu}</div>
       </aside>

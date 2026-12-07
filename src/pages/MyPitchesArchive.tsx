@@ -141,12 +141,12 @@ const PitchRow = ({
           {/* Each badge stays on one line; when space runs out a whole badge
               wraps to the next row instead of its text breaking inside it. */}
           <span className="flex flex-wrap items-center gap-1.5 mt-0.5">
-            <span className="inline-block whitespace-nowrap px-2 py-0.5 border border-dusk-500/20 rounded-full text-[10px] font-bold uppercase tracking-widest bg-dusk-500/10 text-dusk-600 dark:text-dusk-400">
+            <span className="inline-block whitespace-nowrap px-2 py-0.5 border border-ink-200 rounded-full text-[11px] font-semibold bg-white text-ink-600 dark:border-ink-700 dark:bg-ink-900 dark:text-ink-300">
               {assessmentVersion === "v2" ? "Evaluation V2" : assessmentVersion === "v1" ? "Evaluation V1" : "Unscored"}
             </span>
             <span
               className={cn(
-                "inline-block whitespace-nowrap px-2 py-0.5 border rounded-full text-[10px] font-bold uppercase tracking-widest",
+                "inline-block whitespace-nowrap px-2 py-0.5 border rounded-full text-[11px] font-semibold",
                 MODE_BADGE_CLASSES[mode],
               )}
             >
@@ -159,7 +159,7 @@ const PitchRow = ({
             */}
             <span
               className={cn(
-                "inline-block whitespace-nowrap px-2 py-0.5 border rounded-full text-[10px] font-bold uppercase tracking-widest tabular-nums",
+                "inline-block whitespace-nowrap px-2 py-0.5 border rounded-full text-[11px] font-semibold tabular-nums",
                 attemptsExhausted
                   ? "bg-clay-500/10 text-clay-600 border-clay-500/25 dark:text-clay-400 dark:border-clay-500/30"
                   : "bg-ink-500/10 text-ink-500 border-ink-500/20 dark:text-ink-400",
@@ -173,7 +173,7 @@ const PitchRow = ({
               is the standing answer to "which of these are public?".
             */}
             {shareEnabled && (
-              <span className="inline-flex items-center gap-1 whitespace-nowrap px-2 py-0.5 border border-brand-500/20 rounded-full text-[10px] font-bold uppercase tracking-widest bg-brand-500/10 text-brand-600 dark:text-brand-400">
+              <span className="inline-flex items-center gap-1 whitespace-nowrap px-2 py-0.5 border border-brand-500/20 rounded-full text-[11px] font-semibold bg-brand-500/10 text-brand-600 dark:text-brand-400">
                 <Globe size={10} /> Link shared
               </span>
             )}
@@ -597,11 +597,11 @@ export default function MyPitchesArchive() {
       />
       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-6">
         <div>
-          <h1 className="text-4xl font-bold text-ink-900 dark:text-ink-100 mb-2">
-            My Pitches
+          <h1 className="mb-2 font-display text-3xl font-semibold tracking-[-0.03em] text-ink-950 dark:text-ink-50 sm:text-4xl">
+            My pitches
           </h1>
-          <p className="text-ink-500 dark:text-ink-500">
-            Your complete history of AI-powered pitch sessions and analysis.
+          <p className="text-ink-600 dark:text-ink-400">
+            Every rehearsal you’ve run, with its feedback.
           </p>
         </div>
         <div className="flex gap-4 items-center">
@@ -768,40 +768,44 @@ export default function MyPitchesArchive() {
         </div>
 
         <div className="space-y-8">
-          <div className="card p-8 space-y-8 dark:bg-ink-900 dark:border-ink-800">
-            <h3 className="text-lg font-bold text-ink-900 dark:text-ink-100">
-              Archive Stats
+          <div className="card space-y-6 p-6">
+            <h3 className="text-base font-semibold text-ink-950 dark:text-ink-50">
+              At a glance
             </h3>
-            <div className="space-y-6">
-              <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-xl flex items-center justify-center text-brand-500 bg-brand-50 dark:bg-brand-900/20">
-                  <Clock size={20} />
+            <div className="space-y-5">
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-ink-100 text-ink-700 dark:bg-ink-800 dark:text-ink-300">
+                  <Clock size={18} aria-hidden="true" />
                 </div>
                 <div>
-                  <p className="text-[10px] font-bold text-ink-400 dark:text-ink-500 uppercase tracking-widest">
-                    Total Pitches
+                  <p className="text-xs font-medium text-ink-500">
+                    Total rehearsals
                   </p>
-                  <p className="text-lg font-bold text-ink-900 dark:text-ink-100">
+                  <p className="tabular font-display text-lg font-semibold text-ink-950 dark:text-ink-50">
                     {isLoading
                       ? "—"
-                      : `${sessions.length} Session${sessions.length !== 1 ? "s" : ""}`}
+                      : `${sessions.length} session${sessions.length !== 1 ? "s" : ""}`}
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-xl flex items-center justify-center text-positive-500 bg-positive-50 dark:bg-positive-900/20">
-                  <BarChart3 size={20} />
+              {/* Only when there are v1 scores to average: a 0/100 for
+                  "nothing to average" would read as a real result. */}
+              {!isLoading && sessionScores.length > 0 && (
+                <div className="flex items-center gap-3.5">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-ink-100 text-ink-700 dark:bg-ink-800 dark:text-ink-300">
+                    <BarChart3 size={18} aria-hidden="true" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-medium text-ink-500">
+                      Average score (Evaluation V1)
+                    </p>
+                    <p className="tabular font-display text-lg font-semibold text-ink-950 dark:text-ink-50">
+                      {avgScore}/100
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-[10px] font-bold text-ink-400 dark:text-ink-500 uppercase tracking-widest">
-                    Avg. Pitch Score (v1)
-                  </p>
-                  <p className="text-lg font-bold text-ink-900 dark:text-ink-100">
-                    {isLoading ? "—" : `${avgScore}/100`}
-                  </p>
-                </div>
-              </div>
+              )}
             </div>
           </div>
         </div>

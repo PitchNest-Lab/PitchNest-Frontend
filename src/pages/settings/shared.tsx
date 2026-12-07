@@ -133,16 +133,15 @@ export function Toggle({
   );
 }
 
-export const secondaryButton =
-  'inline-flex items-center justify-center gap-2 rounded-full border border-ink-200 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition-colors hover:bg-ink-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-ink-700 dark:bg-ink-900 dark:text-ink-200 dark:hover:bg-ink-800';
+// Settings buttons are the design system's buttons (src/index.css), sized for
+// forms. Kept as constants so every settings page reads the same.
+export const secondaryButton = 'btn-secondary px-4 py-2';
 
-/** The brand call to action: the indigo-to-sky gradient used by .btn-primary. */
-export const primaryButton =
-  'inline-flex items-center justify-center gap-2 rounded-full bg-linear-to-r from-brand-600 to-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-brand-600/20 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none';
+/** The main action of a settings section (pine, like .btn-primary everywhere). */
+export const primaryButton = 'btn-primary px-4 py-2';
 
-/** Offers only: the yellow accent. */
-export const accentButton =
-  'inline-flex items-center justify-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-bold text-accent-ink transition-colors hover:bg-spot-300';
+/** Offers only: the spotlight accent. */
+export const accentButton = 'btn-accent px-4 py-2';
 
 export const dangerButton =
-  'inline-flex items-center justify-center gap-2 rounded-full border border-clay-200 bg-white px-4 py-2 text-sm font-semibold text-clay-600 transition-colors hover:bg-clay-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-clay-900/60 dark:bg-ink-900 dark:text-clay-400 dark:hover:bg-clay-950/30';
+  'inline-flex items-center justify-center gap-2 rounded-xl border border-clay-200 bg-white px-4 py-2 text-sm font-semibold text-clay-700 transition-colors hover:bg-clay-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-clay-900/60 dark:bg-ink-900 dark:text-clay-300 dark:hover:bg-clay-950/30';

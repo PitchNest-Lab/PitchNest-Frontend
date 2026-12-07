@@ -5,6 +5,7 @@ import { previewDiscount, type DiscountQuote } from "../api/challenges";
 import { cn } from "../lib/utils";
 import { ThemeToggle } from "../components/ThemeToggle";
 import { LogoLink } from "../components/Logo";
+import { SiteHeader } from "../components/marketing/SiteChrome";
 import { getPlans, IN_DEVELOPMENT, type Plan } from "../lib/plans";
 import { usePublicPrice } from "../hooks/usePublicPrice";
 import { useAuth } from "../contexts/AuthContext";
@@ -183,7 +184,7 @@ export default function PricingPage() {
 
   const ctaFor = (plan: Plan) => {
     const buttonBase =
-      "flex w-full items-center justify-center gap-2 rounded-full py-2.5 text-sm font-semibold transition-colors";
+      "flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-semibold transition-colors";
     const quiet = cn(buttonBase, "border border-ink-200 text-ink-400 dark:border-ink-700 dark:text-ink-500 cursor-default");
 
     if (plan.id === "free") {
@@ -293,29 +294,28 @@ export default function PricingPage() {
 
   return (
     <div className="gradient-mesh min-h-screen font-sans text-ink-900 dark:text-ink-100">
-      <header className="border-b border-ink-100 dark:border-ink-800/60">
-        <nav className="mx-auto flex h-16 max-w-295 items-center justify-between px-5 sm:px-7">
-          <LogoLink showText size="md" />
-          <div className="flex items-center gap-3">
-            <ThemeToggle />
-            {signedIn ? (
+      {signedIn ? (
+        // Founders arrive here from inside the app (an upgrade prompt, the
+        // plan link), so they get a way straight back rather than site menus.
+        <header className="border-b border-ink-200/70 dark:border-ink-800">
+          <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+            <LogoLink showText size="sm" />
+            <div className="flex items-center gap-1.5">
+              <ThemeToggle />
               <button
                 type="button"
                 onClick={close}
                 aria-label="Close plans"
-                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-ink-500 transition-colors hover:bg-ink-100 hover:text-ink-900 dark:text-ink-400 dark:hover:bg-ink-800 dark:hover:text-ink-100"
+                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-ink-600 transition-colors hover:bg-ink-100 hover:text-ink-950 dark:text-ink-400 dark:hover:bg-ink-800 dark:hover:text-ink-50"
               >
                 <X size={20} />
               </button>
-            ) : (
-              <>
-                <Link to="/login" className="btn-ghost hidden sm:inline-flex">Log in</Link>
-                <Link to="/signup" className="btn-primary px-5 py-2.5 text-sm">Start free</Link>
-              </>
-            )}
-          </div>
-        </nav>
-      </header>
+            </div>
+          </nav>
+        </header>
+      ) : (
+        <SiteHeader />
+      )}
 
       <main className="mx-auto max-w-295 px-5 py-10 sm:px-7 sm:py-14">
         <div className="mb-8 text-center">
@@ -390,7 +390,7 @@ export default function PricingPage() {
 
         {/* Billing period and currency */}
         <div className="mb-10 flex flex-wrap items-center justify-center gap-3">
-          <div role="radiogroup" aria-label="Billing period" className="inline-flex rounded-full border border-ink-200 bg-white/70 p-1 dark:border-ink-800 dark:bg-ink-900/70">
+          <div role="radiogroup" aria-label="Billing period" className="inline-flex rounded-xl border border-ink-200 bg-white p-1 dark:border-ink-800 dark:bg-ink-900">
             {(["weekly", "monthly", "annual"] as const).map((option) => (
               <button
                 key={option}
@@ -399,7 +399,7 @@ export default function PricingPage() {
                 aria-checked={term === option}
                 onClick={() => setTerm(option)}
                 className={cn(
-                  "cursor-pointer rounded-full px-5 py-2 text-sm font-medium transition-colors",
+                  "cursor-pointer rounded-lg px-5 py-2 text-sm font-medium transition-colors",
                   term === option
                     ? "bg-brand-50 font-semibold text-brand-700 shadow-sm dark:bg-brand-500/20 dark:text-brand-100"
                     : "text-ink-500 hover:text-ink-800 dark:text-ink-400 dark:hover:text-ink-200",
@@ -418,7 +418,7 @@ export default function PricingPage() {
               <select
                 value={shownCurrency}
                 onChange={(event) => setPreferredCurrency(event.target.value)}
-                className="cursor-pointer rounded-full border border-ink-200 bg-white/70 px-3 py-2 text-sm font-medium text-ink-800 dark:border-ink-800 dark:bg-ink-900/70 dark:text-ink-100"
+                className="cursor-pointer rounded-xl border border-ink-200 bg-white px-3 py-2 text-sm font-medium text-ink-800 dark:border-ink-800 dark:bg-ink-900/70 dark:text-ink-100"
               >
                 {currencies.map((code) => (
                   <option key={code} value={code}>
@@ -429,7 +429,7 @@ export default function PricingPage() {
             </label>
           )}
           {billingModes.length > 1 && (
-            <div role="radiogroup" aria-label="Renewal option" className="inline-flex rounded-full border border-ink-200 bg-white/70 p-1 dark:border-ink-800 dark:bg-ink-900/70">
+            <div role="radiogroup" aria-label="Renewal option" className="inline-flex rounded-xl border border-ink-200 bg-white p-1 dark:border-ink-800 dark:bg-ink-900">
               {billingModes.map((mode) => (
                 <button
                   key={mode}
@@ -438,7 +438,7 @@ export default function PricingPage() {
                   aria-checked={billingMode === mode}
                   onClick={() => setChosenMode(mode)}
                   className={cn(
-                    "cursor-pointer rounded-full px-4 py-2 text-sm font-medium transition-colors",
+                    "cursor-pointer rounded-lg px-4 py-2 text-sm font-medium transition-colors",
                     billingMode === mode
                       ? "bg-brand-50 font-semibold text-brand-700 shadow-sm dark:bg-brand-500/20 dark:text-brand-100"
                       : "text-ink-500 hover:text-ink-800 dark:text-ink-400 dark:hover:text-ink-200",
