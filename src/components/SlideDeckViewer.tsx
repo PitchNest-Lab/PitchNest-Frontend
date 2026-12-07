@@ -301,17 +301,13 @@ export const SlideDeckViewer = React.memo(function SlideDeckViewer({
     return (
       <div
         className={cn(
-          "w-full h-full flex flex-col items-center justify-center bg-ink-100 dark:bg-ink-900",
+          "flex h-full w-full flex-col items-center justify-center gap-2 bg-ink-100 px-6 text-center dark:bg-ink-950",
           className,
         )}
       >
-        <MonitorOff
-          size={40}
-          className="text-ink-400 dark:text-ink-500 opacity-50 mb-2"
-        />
-        <p className="text-xs font-bold uppercase tracking-widest text-ink-400 opacity-50">
-          No deck selected
-        </p>
+        <MonitorOff size={28} className="text-ink-400 dark:text-ink-600" aria-hidden="true" />
+        <p className="text-sm font-medium text-ink-600 dark:text-ink-400">No deck for this session</p>
+        <p className="max-w-xs text-xs text-ink-500">Pitch without slides, or attach a deck in setup next time.</p>
       </div>
     );
   }

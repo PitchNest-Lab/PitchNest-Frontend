@@ -3,9 +3,10 @@ import { Link, useNavigate, useLocation, useSearchParams } from 'react-router-do
 import { FirstTimeTour } from '../components/FirstTimeTour';
 import {
   Users, Target, User, Upload, FileText, Camera, Mic, CheckCircle2,
-  PlayCircle, Clock, Loader2, Monitor, Briefcase, AlignLeft, X, Lock,
+  Clock, Loader2, Monitor, X, Lock, ArrowRight, RotateCcw,
   Building2, MessageSquareQuote, ShieldCheck
 } from 'lucide-react';
+import { InvestorAvatar } from '../components/brand/Investor';
 import { listBusinesses, type Business } from '../api/businesses';
 import { trackEvent } from '../lib/analytics';
 import {
@@ -87,19 +88,79 @@ const setupSchema = z.object({
 
 type SetupFormValues = z.infer<typeof setupSchema>;
 
-const ModeCard = ({ title, icon: Icon, active, onClick }: { title: string, icon: any, active: boolean, onClick: () => void }) => (
-  <button 
-    type="button" onClick={onClick}
+/** The ten simulated investor personas (values are what the server expects). */
+const PERSONA_OPTIONS = [
+  { value: 'Seed Stage - Venture Capital', label: 'Seed VC' },
+  { value: 'Angel Investor Group', label: 'Angel Group' },
+  { value: 'Growth Stage - Venture Capital', label: 'Growth Fund' },
+  { value: 'Shark Tank Judge', label: 'TV Deal Panel (simulated)' },
+  { value: 'Private Equity', label: 'Private Equity' },
+  { value: 'Strategic Corporate VC', label: 'Corporate VC' },
+  { value: 'Family Office', label: 'Family Office' },
+  { value: 'Y Combinator Partner', label: 'Top Accelerator Partner (simulated)' },
+  { value: 'ESG & Impact Investor', label: 'ESG & Impact Investor' },
+  { value: 'Demo Presentation', label: 'Demo Presentation' },
+];
+
+type ModeOption = { id: SetupFormValues['mode']; name: string; body: string; people: string[]; icon: typeof Users };
+
+const MODES: ModeOption[] = [
+  { id: 'panel', name: 'VC Panel', body: 'Three investors question you and follow up on each other.', people: ['Marcus', 'Sarah', 'Chen'], icon: Users },
+  { id: 'coach', name: 'Practice Coach', body: 'Riley works through your pitch with you, question by question.', people: ['Riley'], icon: Target },
+  { id: 'solo', name: 'Solo Practice', body: 'Deliver your pitch end to end with no interruptions.', people: [], icon: User },
+];
+
+const ModeCard = ({ mode, active, onClick }: { mode: ModeOption; active: boolean; onClick: () => void; key?: React.Key }) => (
+  <button
+    type="button"
+    role="radio"
+    aria-checked={active}
+    onClick={onClick}
     className={cn(
-      "flex-1 p-3 sm:p-4 rounded-2xl border-2 transition-all flex flex-col items-center justify-center gap-1.5 text-center group h-20 sm:h-24 relative",
-      active ? "border-brand-500 bg-brand-50 dark:bg-brand-500/10 shadow-sm" : "border-ink-100 dark:border-ink-800 hover:border-ink-200 dark:hover:border-ink-700 bg-white dark:bg-ink-900"
+      'relative flex h-full flex-col rounded-xl border p-4 text-left transition-[border-color,box-shadow,background-color] duration-200',
+      active
+        ? 'border-brand-500 bg-brand-50/60 ring-1 ring-brand-500 dark:bg-brand-500/10'
+        : 'border-ink-200 bg-white hover:border-ink-300 dark:border-ink-800 dark:bg-ink-900 dark:hover:border-ink-700',
     )}
   >
-    <Icon size={18} className={active ? "text-brand-500" : "text-ink-400 dark:text-ink-500"} />
-    <span className={cn("text-[10px] sm:text-[11px] font-bold uppercase tracking-wider", active ? "text-brand-900 dark:text-brand-400" : "text-ink-600 dark:text-ink-400")}>{title}</span>
-    {active && <CheckCircle2 size={12} className="absolute top-2 right-2 text-brand-500" />}
+    <span className="flex h-8 items-center">
+      {mode.people.length > 0 ? (
+        <span className="flex -space-x-2">
+          {mode.people.map((person) => <InvestorAvatar key={person} name={person} size="sm" className="ring-2 ring-white dark:ring-ink-900" />)}
+        </span>
+      ) : (
+        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-ink-100 text-ink-700 dark:bg-ink-800 dark:text-ink-300"><Mic size={15} aria-hidden="true" /></span>
+      )}
+    </span>
+    <span className="mt-3 text-sm font-semibold text-ink-950 dark:text-ink-50">{mode.name}</span>
+    <span className="mt-1 text-[13px] leading-relaxed text-ink-600 dark:text-ink-400">{mode.body}</span>
+    {active && <CheckCircle2 size={17} className="absolute right-3 top-3 text-brand-600 dark:text-brand-400" aria-hidden="true" />}
   </button>
 );
+
+/** A numbered setup step: one card, a title and an optional line under it. */
+function SetupSection({ step, icon: Icon, title, description, children }: {
+  step?: number;
+  icon?: typeof Users;
+  title: string;
+  description?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className="card p-5 sm:p-6">
+      <div className="mb-5 flex items-start gap-3">
+        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-ink-200 text-xs font-semibold text-ink-700 dark:border-ink-700 dark:text-ink-300" aria-hidden="true">
+          {Icon ? <Icon size={14} /> : step}
+        </span>
+        <div>
+          <h2 className="text-base font-semibold text-ink-950 dark:text-ink-50">{title}</h2>
+          {description && <p className="mt-0.5 text-sm text-ink-600 dark:text-ink-400">{description}</p>}
+        </div>
+      </div>
+      {children}
+    </section>
+  );
+}
 
 export default function PrePitchSetup() {
   const location = useLocation();
@@ -534,100 +595,113 @@ export default function PrePitchSetup() {
     });
   };
 
+  const personaLabel = PERSONA_OPTIONS.find((p) => p.value === watch('investorArchetype'))?.label ?? 'Investor panel';
+  const attemptsBlocked = attemptState !== null && !attemptState.canStartNewAttempt;
+  const fieldLabel = 'mb-1.5 flex items-center justify-between gap-2 text-sm font-medium text-ink-800 dark:text-ink-200';
+  const fieldError = 'text-xs font-medium text-clay-600 dark:text-clay-400';
+
   return (
-    <div className="max-w-6xl mx-auto min-h-[calc(100vh-80px)] lg:h-[calc(100vh-80px)] flex flex-col lg:overflow-hidden pb-6 md:pb-10 px-4 lg:px-0">
+    <div className="mx-auto max-w-6xl pb-16">
       <FirstTimeTour
         tourKey="setup"
         steps={[
-          { title: "Pick your mode", body: "Panel, Coach, or Solo. Below it you'll set industry, funding stage, and how tough the investors should be.", target: '[data-tour="setup-mode"]' },
+          { title: "Pick your mode", body: "Panel, Coach or Solo. Then set your business details and how tough the investors should be.", target: '[data-tour="setup-mode"]' },
           { title: "Attach a deck (optional)", body: "Select a pitch deck so the panel can reference your slides and ask sharper, more specific questions.", target: '[data-tour="setup-deck"]' },
-          { title: "Start when you're ready", body: "Hit Enter Live Room to begin. You can tweak any of these settings before every session.", target: '[data-tour="setup-start"]' },
+          { title: "Start when you're ready", body: "Enter the room to begin. You can change any of these settings before every session.", target: '[data-tour="setup-start"]' },
         ]}
       />
-      <div className="flex items-center justify-between shrink-0 mb-6 mt-2 lg:mt-0">
-        <div>
-          <h1 className="text-2xl md:text-3xl font-extrabold text-ink-900 dark:text-ink-100">Pre-Pitch Configuration</h1>
-        </div>
-        <div className="flex items-center gap-2 px-3 py-1.5 bg-ink-100 dark:bg-ink-800 rounded-lg text-xs font-bold text-ink-500">
-          <Clock size={14} /> {duration} Min Session
-        </div>
+
+      <header className="mb-8 max-w-2xl">
+        <p className="eyebrow">New rehearsal</p>
+        <h1 className="mt-3 font-display text-3xl font-semibold tracking-[-0.03em] text-ink-950 dark:text-ink-50 sm:text-4xl">Set up your room</h1>
+        <p className="mt-2 leading-relaxed text-ink-600 dark:text-ink-400">Choose how you want to practise and tell the investors what you’re building. Everything else is optional.</p>
+      </header>
+
+      <div className="mb-6 space-y-3 empty:hidden">
+        {repitch && (
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl border border-brand-200 bg-brand-50 px-4 py-3 text-sm text-ink-700 dark:border-brand-900/50 dark:bg-brand-950/30 dark:text-ink-300">
+            <RotateCcw size={15} className="shrink-0 text-brand-700 dark:text-brand-300" aria-hidden="true" />
+            <span className="font-semibold text-brand-800 dark:text-brand-200">Re-pitching {repitch.config?.businessName || 'your startup'}</span>
+            <span className="text-ink-400" aria-hidden="true">·</span>
+            {typeof repitch.previousSession?.overallScore === 'number'
+              ? <span>previous score {repitch.previousSession.overallScore}/100 (v1). The panel will remember your last attempt.</span>
+              : <span>same setup as your last attempt.</span>}
+          </div>
+        )}
+
+        {/* Free plan: 2 sessions in total, 4 minutes each (server count). */}
+        {freeSessions && freeLeft !== null && (
+          <div className={cn(
+            "flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border px-4 py-3 text-sm",
+            freeLeft > 0
+              ? "border-ink-200 bg-white text-ink-700 dark:border-ink-800 dark:bg-ink-900 dark:text-ink-300"
+              : "border-spot-200 bg-spot-50 text-spot-900 dark:border-spot-400/25 dark:bg-spot-400/10 dark:text-spot-200",
+          )}>
+            <Clock size={15} className="shrink-0" aria-hidden="true" />
+            <span className="min-w-48 flex-1">
+              {freeLeft > 0
+                ? <>Free plan: <strong className="font-semibold">{freeLeft} of {freeSessions.limit} sessions left</strong> · {FREE_SESSION_MINUTES} minutes each</>
+                : <>You've used your {freeSessions.limit} free sessions. Subscribe, or get a 1-week pass, to keep practising.</>}
+            </span>
+            <Link to="/pricing" className="font-semibold text-brand-700 underline-offset-4 hover:underline dark:text-brand-300">
+              {freeLeft > 0 ? 'See plans' : 'Choose a plan'}
+            </Link>
+          </div>
+        )}
+
+        {/* Req 14: a pitch that has used all its attempts is read/replay/report-only.
+            The server decides (canStartNewAttempt); this banner is its message. */}
+        {attemptsBlocked && (
+          <div role="status" className="flex items-center gap-2 rounded-xl border border-clay-200 bg-clay-50 px-4 py-3 text-sm text-clay-800 dark:border-clay-900/50 dark:bg-clay-950/30 dark:text-clay-300">
+            <Lock size={15} className="shrink-0" aria-hidden="true" />
+            <span>
+              This pitch has used all {attemptState!.maxAttempts} attempts. Its
+              report, transcript and audio replay stay available. Start a new
+              pitch to keep practising.
+            </span>
+          </div>
+        )}
       </div>
 
-      {repitch && (
-        <div className="shrink-0 mb-6 px-4 py-3 bg-brand-50 dark:bg-brand-900/10 border border-brand-200 dark:border-brand-900/40 rounded-xl text-sm font-medium text-ink-700 dark:text-ink-300 flex items-center gap-2 flex-wrap">
-          <span className="font-extrabold text-brand-600 dark:text-brand-400">Re-pitching {repitch.config?.businessName || 'your startup'}</span>
-          <span className="text-ink-400">·</span>
-          {typeof repitch.previousSession?.overallScore === 'number'
-            ? <span>previous score {repitch.previousSession.overallScore}/100 (v1) — the panel will remember your last attempt.</span>
-            : <span>same setup as your last attempt.</span>}
-        </div>
-      )}
-
-      {/* Free plan: 2 sessions in total, 4 minutes each (server count). */}
-      {freeSessions && freeLeft !== null && (
-        <div className={cn(
-          "shrink-0 mb-6 px-4 py-3 border rounded-xl text-sm font-medium flex items-center gap-x-3 gap-y-2 flex-wrap",
-          freeLeft > 0
-            ? "bg-brand-50 dark:bg-brand-900/10 border-brand-200 dark:border-brand-900/40 text-ink-700 dark:text-ink-300"
-            : "bg-spot-50 dark:bg-spot-900/10 border-spot-200 dark:border-spot-900/40 text-spot-800 dark:text-spot-200",
-        )}>
-          <Clock size={14} className="shrink-0" />
-          <span className="flex-1 min-w-48">
-            {freeLeft > 0
-              ? <>Free plan: <strong>{freeLeft} of {freeSessions.limit} sessions left</strong> · {FREE_SESSION_MINUTES} minutes each</>
-              : <>You've used your {freeSessions.limit} free sessions. Subscribe, or get a 1-week pass, to keep practising.</>}
-          </span>
-          <Link to="/pricing" className="font-bold text-brand-700 dark:text-brand-300 underline-offset-4 hover:underline">
-            {freeLeft > 0 ? 'See plans' : 'Choose a plan'}
-          </Link>
-        </div>
-      )}
-
-      {/* Req 14: a pitch that has used all its attempts is read/replay/report-only.
-          The server decides (canStartNewAttempt); this banner is its message. */}
-      {attemptState && !attemptState.canStartNewAttempt && (
-        <div className="shrink-0 mb-6 px-4 py-3 bg-clay-50 dark:bg-clay-900/10 border border-clay-200 dark:border-clay-900/40 rounded-xl text-sm font-medium text-clay-700 dark:text-clay-300 flex items-center gap-2">
-          <Lock size={14} className="shrink-0" />
-          <span>
-            This pitch has used all {attemptState.maxAttempts} attempts. Its
-            report, transcript and audio replay stay available — start a new
-            pitch to keep practising.
-          </span>
-        </div>
-      )}
-
-      <form onSubmit={handleSubmit(onSubmit)} className="flex-1 flex flex-col lg:grid lg:grid-cols-12 gap-6 min-h-0 pb-16 lg:pb-0">
-        
-        {/* LEFT COLUMN: Setup */}
-        <div className="lg:col-span-8 flex flex-col gap-6 lg:overflow-y-auto pr-0 lg:pr-2 custom-scrollbar">
-
-          {programsLoaded && programs.length > 0 && (
-            <div className="shrink-0 rounded-3xl border border-brand-200 bg-brand-50/60 p-4 dark:border-brand-900/60 dark:bg-brand-950/20 sm:p-5">
-              <label htmlFor="pitch-program" className="flex items-center gap-2 text-sm font-bold text-ink-800 dark:text-ink-100"><Building2 size={16} className="text-brand-600" />Assign this pitch session to a program</label>
-              <select id="pitch-program" value={selectedProgramId} onChange={(event) => { setSelectedProgramId(event.target.value); setShareProgramReplay(false); }} className="mt-3 w-full rounded-xl border border-ink-200 bg-white px-3 py-2.5 text-sm text-ink-800 dark:border-ink-700 dark:bg-ink-900 dark:text-white">
-                <option value="">Personal practice (private)</option>
-                {programs.map((program) => <option key={program.membershipId} value={program.organizationId}>{program.organizationName}{program.cohort ? ` · ${program.cohort}` : ''}</option>)}
-              </select>
-              <p className="mt-2 text-xs leading-relaxed text-ink-500 dark:text-ink-400">Choosing an organization shares this session’s scores, title, date, mode, industry and funding stage with its dashboard while you are a member. Your answers, the written AI feedback, transcripts and saved decks stay private. The recording is shared only if you also tick the box below. You can stop sharing later from the session’s report.</p>
-              <label className={`mt-3 flex items-start gap-2 text-xs leading-relaxed text-ink-600 dark:text-ink-300 ${selectedProgramId ? 'cursor-pointer' : 'opacity-60'}`}>
-                <input type="checkbox" checked={shareProgramReplay} disabled={!selectedProgramId} onChange={(event) => setShareProgramReplay(event.target.checked)} className="mt-0.5" />
-                <span>Share this recording with {programs.find((program) => String(program.organizationId) === selectedProgramId)?.organizationName || "the selected organization"}. This is optional and applies only to this session.</span>
-              </label>
+      <form onSubmit={handleSubmit(onSubmit)} className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="space-y-6">
+          {/* 1 · Mode */}
+          <SetupSection step={1} title="How do you want to practise?">
+            <div data-tour="setup-mode" role="radiogroup" aria-label="Practice mode" className="grid gap-3 sm:grid-cols-3">
+              {MODES.map((mode) => (
+                <ModeCard key={mode.id} mode={mode} active={currentMode === mode.id} onClick={() => setValue('mode', mode.id)} />
+              ))}
             </div>
-          )}
-          
-          {(businesses.length > 0 || selectedBusinessId || bridgeError) && (
-            <div className="bg-white dark:bg-ink-900 p-4 sm:p-5 rounded-3xl border border-ink-200 dark:border-ink-800 shadow-sm shrink-0 space-y-3">
+
+            {currentMode !== 'solo' && (
+              <div className="mt-5 flex items-center justify-between gap-4 border-t border-ink-100 pt-5 dark:border-ink-800">
+                <div>
+                  <p id="practice-hints-label" className="text-sm font-semibold text-ink-900 dark:text-ink-100">Practice hints</p>
+                  <p className="mt-0.5 max-w-xl text-sm leading-relaxed text-ink-600 dark:text-ink-400">Optional guidance between questions. Hints are recorded when shown and never change your score or provide a model answer.</p>
+                </div>
+                <Switch.Root
+                  checked={tipsEnabled}
+                  onCheckedChange={(checked) => setValue('tipsEnabled', checked, { shouldDirty: true })}
+                  aria-labelledby="practice-hints-label"
+                  className="h-6 w-11 shrink-0 cursor-pointer rounded-full bg-ink-300 transition-colors data-[state=checked]:bg-brand-600 dark:bg-ink-700 dark:data-[state=checked]:bg-brand-500"
+                >
+                  <Switch.Thumb className="block h-5 w-5 translate-x-0.5 rounded-full bg-white shadow-sm transition-transform data-[state=checked]:translate-x-5" />
+                </Switch.Root>
+              </div>
+            )}
+          </SetupSection>
+
+          {/* 2 · Business */}
+          <SetupSection step={2} title="What are you pitching?" description="The investors use this to shape their questions.">
+            <div className="grid gap-4 sm:grid-cols-2">
               {(businesses.length > 0 || selectedBusinessId) && (
-                <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
-                  <label htmlFor="practice-business" className="text-xs font-bold text-ink-700 dark:text-ink-300 flex items-center gap-1.5 shrink-0">
-                    <Building2 size={14} className="text-brand-500" /> Practise for
-                  </label>
+                <div className="sm:col-span-2">
+                  <label htmlFor="practice-business" className={fieldLabel}>Practise for a business</label>
                   <select
                     id="practice-business"
                     value={selectedBusinessId}
                     onChange={(event) => chooseBusiness(event.target.value)}
-                    className="w-full sm:flex-1 px-3 py-2 text-sm bg-ink-50 dark:bg-ink-800 border rounded-xl dark:border-ink-700 text-ink-700 dark:text-ink-300 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                    className="input-field"
                   >
                     <option value="">No business (quick practice)</option>
                     {businesses.map((business) => (
@@ -640,120 +714,253 @@ export default function PrePitchSetup() {
                 </div>
               )}
 
+              <div className="sm:col-span-2">
+                <label htmlFor="setup-business-name" className={fieldLabel}>
+                  Startup name
+                  {errors.businessName && <span className={fieldError}>{errors.businessName.message}</span>}
+                </label>
+                <input id="setup-business-name" {...register('businessName')} type="text" placeholder="e.g. Callbook" aria-invalid={Boolean(errors.businessName)} className="input-field" />
+              </div>
+
+              <div className="sm:col-span-2">
+                <label htmlFor="setup-description" className={fieldLabel}>
+                  Elevator pitch
+                  {errors.description && <span className={fieldError}>{errors.description.message}</span>}
+                </label>
+                <textarea id="setup-description" {...register('description')} placeholder="What do you do, for whom, and why now? (at least 10 characters)" rows={3} aria-invalid={Boolean(errors.description)} className="input-field resize-none leading-relaxed" />
+              </div>
+
+              <div>
+                <label htmlFor="setup-industry" className={fieldLabel}>Industry</label>
+                <select id="setup-industry" {...register('industry')} className="input-field">
+                  {withCurrent(INDUSTRY_OPTIONS, industryValue).map((option) => (
+                    <option key={option} value={option}>{option}</option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label htmlFor="setup-stage" className={fieldLabel}>Funding stage</label>
+                <select id="setup-stage" {...register('fundingStage')} className="input-field">
+                  {withCurrent(STAGE_OPTIONS, fundingStageValue).map((option) => (
+                    <option key={option} value={option}>{option}</option>
+                  ))}
+                </select>
+              </div>
+
               {selectedBusinessId && (
-                <>
-                  <div className="space-y-1.5">
-                    <label htmlFor="practice-question" className="text-xs font-bold text-ink-700 dark:text-ink-300 flex items-center gap-1.5">
-                      <MessageSquareQuote size={14} className="text-brand-500" /> Question to practise (optional)
-                    </label>
-                    <textarea
-                      id="practice-question"
-                      value={practiceQuestion}
-                      onChange={(event) => setPracticeQuestion(event.target.value)}
-                      maxLength={PRACTICE_QUESTION_MAX}
-                      rows={2}
-                      placeholder="e.g. How will you reach your next 100 customers?"
-                      className="w-full px-3 py-2 text-sm bg-ink-50 dark:bg-ink-800 border rounded-xl resize-none dark:border-ink-700 dark:text-ink-100"
-                    />
-                    {currentMode === 'solo' && practiceQuestion.trim() && (
-                      <p className="text-[11px] text-spot-600 dark:text-spot-400">
-                        Solo sessions have no live AI, so this question is only asked in Coach or Panel mode.
-                      </p>
-                    )}
-                  </div>
-                  <p className="flex items-start gap-2 text-[11px] leading-relaxed text-ink-500 dark:text-ink-400">
-                    <ShieldCheck size={13} className="mt-0.5 shrink-0 text-positive-500" />
+                <div className="sm:col-span-2">
+                  <label htmlFor="practice-question" className={fieldLabel}>
+                    <span className="flex items-center gap-1.5"><MessageSquareQuote size={15} className="text-ink-500" aria-hidden="true" /> Question to practise (optional)</span>
+                  </label>
+                  <textarea
+                    id="practice-question"
+                    value={practiceQuestion}
+                    onChange={(event) => setPracticeQuestion(event.target.value)}
+                    maxLength={PRACTICE_QUESTION_MAX}
+                    rows={2}
+                    placeholder="e.g. How will you reach your next 100 customers?"
+                    className="input-field resize-none"
+                  />
+                  {currentMode === 'solo' && practiceQuestion.trim() && (
+                    <p className="mt-1.5 text-xs text-spot-700 dark:text-spot-300">
+                      Solo sessions have no live AI, so this question is only asked in Coach or Panel mode.
+                    </p>
+                  )}
+                  <p className="mt-2 flex items-start gap-2 text-xs leading-relaxed text-ink-600 dark:text-ink-400">
+                    <ShieldCheck size={14} className="mt-0.5 shrink-0 text-positive-600" aria-hidden="true" />
                     Private personal session. Your report, transcript and recording stay private and never appear on your public profile.
                   </p>
-                </>
+                </div>
               )}
 
               {bridgeError && (
-                <p role="alert" className="text-xs font-medium text-clay-600 dark:text-clay-400">{bridgeError}</p>
+                <p role="alert" className="text-sm font-medium text-clay-700 dark:text-clay-400 sm:col-span-2">{bridgeError}</p>
               )}
             </div>
+          </SetupSection>
+
+          {/* 3 · Investors */}
+          <SetupSection step={3} title="Who’s in the room?" description="Different investors listen for different things.">
+            <div>
+              <label htmlFor="setup-persona" className={fieldLabel}>Investor persona</label>
+              <select id="setup-persona" {...register('investorArchetype')} className="input-field">
+                {PERSONA_OPTIONS.map((persona) => (
+                  <option key={persona.value} value={persona.value}>{persona.label}</option>
+                ))}
+              </select>
+              <p className="mt-2 text-xs leading-relaxed text-ink-500">
+                All panel personas are simulated practice styles and are not affiliated with or endorsed by any investor, fund, accelerator, program or show.
+              </p>
+            </div>
+
+            <div className="mt-6 grid gap-6 border-t border-ink-100 pt-6 dark:border-ink-800 sm:grid-cols-2 sm:gap-8">
+              <div>
+                <div className="mb-2 flex items-center justify-between text-sm">
+                  <label htmlFor="setup-aggressiveness" className="font-medium text-ink-800 dark:text-ink-200">How hard they push</label>
+                  <span className="tabular font-semibold text-ink-950 dark:text-ink-50">{aggressiveness}%</span>
+                </div>
+                <input id="setup-aggressiveness" type="range" {...register('aggressiveness', { valueAsNumber: true })} className="w-full cursor-pointer accent-brand-600" />
+                <div className="mt-1 flex justify-between text-[11px] text-ink-500"><span>Supportive</span><span>Tough</span></div>
+              </div>
+              <div>
+                <div className="mb-2 flex items-center justify-between text-sm">
+                  <label htmlFor="setup-risk" className="font-medium text-ink-800 dark:text-ink-200">Risk appetite</label>
+                  <span className="tabular font-semibold text-ink-950 dark:text-ink-50">{riskAppetite}%</span>
+                </div>
+                <input id="setup-risk" type="range" {...register('riskAppetite', { valueAsNumber: true })} className="w-full cursor-pointer accent-brand-600" />
+                <div className="mt-1 flex justify-between text-[11px] text-ink-500"><span>Cautious</span><span>Bold</span></div>
+              </div>
+            </div>
+          </SetupSection>
+
+          {/* Program sharing: only for founders in a program. */}
+          {programsLoaded && programs.length > 0 && (
+            <SetupSection icon={Building2} title="Share with a program?" description="Optional. Personal practice stays private.">
+              <label htmlFor="pitch-program" className="sr-only">Assign this pitch session to a program</label>
+              <select id="pitch-program" value={selectedProgramId} onChange={(event) => { setSelectedProgramId(event.target.value); setShareProgramReplay(false); }} className="input-field">
+                <option value="">Personal practice (private)</option>
+                {programs.map((program) => <option key={program.membershipId} value={program.organizationId}>{program.organizationName}{program.cohort ? ` · ${program.cohort}` : ''}</option>)}
+              </select>
+              <p className="mt-2 text-xs leading-relaxed text-ink-600 dark:text-ink-400">Choosing an organization shares this session’s scores, title, date, mode, industry and funding stage with its dashboard while you are a member. Your answers, the written AI feedback, transcripts and saved decks stay private. The recording is shared only if you also tick the box below. You can stop sharing later from the session’s report.</p>
+              <label className={cn('mt-3 flex items-start gap-2.5 text-sm leading-relaxed text-ink-700 dark:text-ink-300', selectedProgramId ? 'cursor-pointer' : 'opacity-60')}>
+                <input type="checkbox" checked={shareProgramReplay} disabled={!selectedProgramId} onChange={(event) => setShareProgramReplay(event.target.checked)} className="mt-1 h-4 w-4 accent-brand-600" />
+                <span>Share this recording with {programs.find((program) => String(program.organizationId) === selectedProgramId)?.organizationName || "the selected organization"}. This is optional and applies only to this session.</span>
+              </label>
+            </SetupSection>
           )}
 
-          <div data-tour="setup-mode" className="flex gap-2 sm:gap-4 shrink-0">
-            <ModeCard title="AI Panel" icon={Users} active={currentMode === 'panel'} onClick={() => setValue('mode', 'panel')} />
-            <ModeCard title="Coach" icon={Target} active={currentMode === 'coach'} onClick={() => setValue('mode', 'coach')} />
-            <ModeCard title="Solo" icon={User} active={currentMode === 'solo'} onClick={() => setValue('mode', 'solo')} />
+          {/* Devices */}
+          <div className="grid gap-3 sm:grid-cols-3">
+            {[
+              // Camera is intentionally disabled for now — we're avoiding heavy
+              // video storage. Only Microphone and Screen are functional.
+              { icon: Camera, label: 'Camera', state: false, disabled: true, set: (_c: boolean) => {} },
+              { icon: Mic, label: 'Microphone', state: micEnabled, disabled: false, set: (c: boolean) => setValue('micEnabled', c) },
+              ...(canScreenShare ? [{ icon: Monitor, label: 'Share screen', state: screenShareEnabled, disabled: false, set: toggleScreenShare }] : [])
+            ].map((hw) => (
+              <div key={hw.label} className={cn('flex items-center justify-between gap-3 rounded-xl border border-ink-200 bg-white px-4 py-3 dark:border-ink-800 dark:bg-ink-900', hw.disabled && 'opacity-70')}>
+                <span className="flex items-center gap-2.5 text-sm font-medium text-ink-800 dark:text-ink-200">
+                  <hw.icon size={17} className={hw.state ? 'text-positive-600 dark:text-positive-400' : 'text-ink-400'} aria-hidden="true" />
+                  {hw.label}
+                </span>
+                {hw.disabled ? (
+                  <span className="text-[11px] font-medium text-ink-500">Coming soon</span>
+                ) : (
+                  <Switch.Root
+                    checked={hw.state}
+                    onCheckedChange={(checked) => hw.set(checked)}
+                    aria-label={hw.label}
+                    className="h-5 w-9 shrink-0 cursor-pointer rounded-full bg-ink-300 transition-colors data-[state=checked]:bg-brand-600 dark:bg-ink-700 dark:data-[state=checked]:bg-brand-500"
+                  >
+                    <Switch.Thumb className="block h-4 w-4 translate-x-0.5 rounded-full bg-white shadow-sm transition-transform data-[state=checked]:translate-x-4.5" />
+                  </Switch.Root>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Summary, deck and start: sticky beside the form on wide screens. */}
+        <aside className="space-y-4 lg:sticky lg:top-20">
+          <div data-tour="setup-deck" className="card p-5">
+            <div className="flex items-center justify-between">
+              <h2 className="text-base font-semibold text-ink-950 dark:text-ink-50">Pitch deck</h2>
+              <span className="text-xs text-ink-500">Optional</span>
+            </div>
+            <p className="mt-1 text-sm text-ink-600 dark:text-ink-400">The panel asks about what’s on your slides.</p>
+
+            <div className="custom-scrollbar mt-4 max-h-56 space-y-2 overflow-y-auto">
+              {isLoading ? (
+                <><Skeleton className="h-14" /><Skeleton className="h-14" /></>
+              ) : availableDecks.length === 0 ? (
+                <p className="rounded-xl border border-dashed border-ink-300 px-4 py-5 text-center text-sm text-ink-500 dark:border-ink-700">No decks yet. Upload a PDF to use it here.</p>
+              ) : (
+                availableDecks.map((deck) => {
+                  const selected = selectedDeck?.id === deck.id;
+                  const uploading = deck.status === 'DRAFT';
+                  return (
+                    <button
+                      key={deck.id}
+                      type="button"
+                      onClick={() => !uploading && setSelectedDeck(deck)}
+                      disabled={uploading}
+                      aria-pressed={selected}
+                      className={cn(
+                        'flex w-full min-w-0 items-center gap-3 rounded-xl border p-3 text-left transition-colors',
+                        selected
+                          ? 'border-brand-500 bg-brand-50 ring-1 ring-brand-500 dark:bg-brand-500/10'
+                          : 'border-ink-200 hover:border-ink-300 hover:bg-ink-50 dark:border-ink-800 dark:hover:bg-ink-800/50',
+                        uploading && 'cursor-wait opacity-70',
+                      )}
+                    >
+                      <FileText size={17} className={selected ? 'shrink-0 text-brand-600 dark:text-brand-400' : 'shrink-0 text-ink-400'} aria-hidden="true" />
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-sm font-medium text-ink-900 dark:text-ink-100">{deck.name}</span>
+                        <span className="block text-xs text-ink-500">{uploading ? 'Uploading…' : `${deck.size || 0} MB`}</span>
+                      </span>
+                      {uploading ? (
+                        <Loader2 size={15} className="shrink-0 animate-spin text-brand-600" aria-hidden="true" />
+                      ) : selected ? (
+                        <CheckCircle2 size={16} className="shrink-0 text-brand-600 dark:text-brand-400" aria-hidden="true" />
+                      ) : null}
+                    </button>
+                  );
+                })
+              )}
+            </div>
+
+            <div className="mt-3 flex gap-2">
+              <button type="button" onClick={() => deckFileInputRef.current?.click()} className="btn-secondary flex-1 py-2">
+                <Upload size={15} aria-hidden="true" /> Upload PDF
+              </button>
+              {selectedDeck && (
+                <button type="button" onClick={() => setSelectedDeck(null)} className="btn-ghost px-3 py-2" aria-label="Clear selected deck">
+                  <X size={15} aria-hidden="true" /> Clear
+                </button>
+              )}
+            </div>
+            <input
+              type="file"
+              ref={deckFileInputRef}
+              onChange={handleUploadDeck}
+              // Only what the backend actually accepts — the deck pipeline
+              // (slide-per-page viewer, PDF text extraction, page counts) is
+              // built on PDF and plain text. PowerPoint needs conversion
+              // first; letting it be picked just ends in a 415.
+              accept=".pdf,.txt,.md"
+              className="hidden"
+            />
           </div>
 
-          {currentMode !== 'solo' && (
-            <div className="flex items-center justify-between gap-4 rounded-2xl border border-ink-200 bg-white p-4 shadow-sm dark:border-ink-800 dark:bg-ink-900">
-              <div>
-                <p id="practice-hints-label" className="font-semibold text-ink-800 dark:text-ink-100">Practice hints</p>
-                <p className="mt-1 max-w-xl text-xs leading-relaxed text-ink-500 dark:text-ink-400">Optional guidance between questions. Hints are recorded when shown and never change your score or provide a model answer.</p>
+          <div className="stage overflow-hidden rounded-2xl p-5">
+            <h2 className="text-sm font-semibold text-white">Your session</h2>
+            <dl className="mt-4 space-y-3 text-sm">
+              <div className="flex items-center justify-between gap-3">
+                <dt className="text-ink-400">Mode</dt>
+                <dd className="font-medium text-white">{MODES.find((m) => m.id === currentMode)?.name}</dd>
               </div>
-              <Switch.Root
-                checked={tipsEnabled}
-                onCheckedChange={(checked) => setValue('tipsEnabled', checked, { shouldDirty: true })}
-                aria-labelledby="practice-hints-label"
-                aria-label="Practice hints"
-                className="h-6 w-11 shrink-0 rounded-full bg-ink-300 transition-colors data-[state=checked]:bg-brand-600 dark:bg-ink-700"
-              >
-                <Switch.Thumb className="block h-5 w-5 translate-x-0.5 rounded-full bg-white shadow transition-transform data-[state=checked]:translate-x-5" />
-              </Switch.Root>
-            </div>
-          )}
-
-          <div className="bg-white dark:bg-ink-900 p-4 sm:p-6 rounded-3xl border border-ink-200 dark:border-ink-800 shadow-sm shrink-0">
-            {/* Two columns, each select stacked full-width inside its column:
-                the old three columns of side-by-side selects squeezed each one
-                to a few characters ("SaaS &", "Pre-S", "10 mi"). At lg the
-                sidebar and preview panel narrow this card, so it drops to one
-                column until xl. */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-4">
-              <div className="space-y-1.5 col-span-1 sm:col-span-2 lg:col-span-1 xl:col-span-2">
-                <div className="flex justify-between">
-                  <label className="text-xs font-bold text-ink-700 dark:text-ink-300 flex items-center gap-1.5"><Briefcase size={14} className="text-brand-500"/> Startup Name</label>
-                  {errors.businessName && <span className="text-[10px] text-clay-500 font-bold">{errors.businessName.message}</span>}
+              {currentMode !== 'solo' && (
+                <div className="flex items-center justify-between gap-3">
+                  <dt className="text-ink-400">Investors</dt>
+                  <dd className="truncate text-right font-medium text-white">{personaLabel}</dd>
                 </div>
-                <input {...register('businessName')} type="text" placeholder="e.g. PitchNest AI" className={cn("w-full px-3 py-2 text-sm bg-ink-50 dark:bg-ink-800 border rounded-xl focus:ring-2 focus:ring-brand-500/20 dark:border-ink-700 dark:text-ink-100", errors.businessName && "border-clay-300 focus:ring-clay-500/20")} />
+              )}
+              <div className="flex items-center justify-between gap-3">
+                <dt className="text-ink-400">Deck</dt>
+                <dd className="truncate text-right font-medium text-white">{selectedDeck?.name || 'None'}</dd>
               </div>
-              <div className="space-y-1.5 col-span-1">
-                <label className="text-xs font-bold text-ink-700 dark:text-ink-300 flex items-center gap-1.5"><AlignLeft size={14} className="text-brand-500"/> Industry & Persona</label>
-                <div className="flex flex-col gap-2">
-                  <select {...register('industry')} className="w-full px-3 py-2 text-sm bg-ink-50 dark:bg-ink-800 border rounded-xl dark:border-ink-700 text-ink-700 dark:text-ink-300 focus:outline-none focus:ring-2 focus:ring-brand-500/20">
-                    {withCurrent(INDUSTRY_OPTIONS, industryValue).map((option) => (
-                      <option key={option} value={option}>{option}</option>
-                    ))}
-                  </select>
-                  <select {...register('investorArchetype')} className="w-full px-3 py-2 text-sm bg-ink-50 dark:bg-ink-800 border rounded-xl dark:border-ink-700 text-ink-700 dark:text-ink-300 focus:outline-none focus:ring-2 focus:ring-brand-500/20">
-                    <option value="Seed Stage - Venture Capital">Seed VC</option>
-                    <option value="Angel Investor Group">Angel Group</option>
-                    <option value="Growth Stage - Venture Capital">Growth Fund</option>
-                    <option value="Shark Tank Judge">TV Deal Panel (simulated)</option>
-                    <option value="Private Equity">Private Equity</option>
-                    <option value="Strategic Corporate VC">Corporate VC</option>
-                    <option value="Family Office">Family Office</option>
-                    <option value="Y Combinator Partner">Top Accelerator Partner (simulated)</option>
-                    <option value="ESG & Impact Investor">ESG & Impact Investor</option>
-                    <option value="Demo Presentation">Demo Presentation</option>
-                  </select>
-                  <p className="text-[10px] leading-relaxed text-ink-500 dark:text-ink-500">
-                    All panel personas are simulated practice styles and are not affiliated with or endorsed by any investor, fund, accelerator, program or show.
-                  </p>
-                </div>
-              </div>
-              <div className="space-y-1.5 col-span-1">
-                <label className="text-xs font-bold text-ink-700 dark:text-ink-300 flex items-center gap-1.5"><Clock size={14} className="text-brand-500"/> Funding & Duration</label>
-                <div className="flex flex-col gap-2">
-                  <select {...register('fundingStage')} className="w-full px-3 py-2 text-sm bg-ink-50 dark:bg-ink-800 border rounded-xl dark:border-ink-700 text-ink-700 dark:text-ink-300 focus:outline-none focus:ring-2 focus:ring-brand-500/20">
-                    {withCurrent(STAGE_OPTIONS, fundingStageValue).map((option) => (
-                      <option key={option} value={option}>{option}</option>
-                    ))}
-                  </select>
+              <div className="flex items-center justify-between gap-3">
+                <dt><label htmlFor="setup-duration" className="text-ink-400">Length</label></dt>
+                <dd>
                   {/*
-                    A <select> to match every other field in this section. The
-                    paywall still holds: onChange intercepts a locked duration,
-                    reverts to the highest the plan allows, and raises the
-                    upgrade prompt — a native select CAN gate on change even
-                    though an <option> can't intercept a raw click. Locked
-                    options stay VISIBLE (labelled "· Founder" or "· Pro") to advertise them.
+                    The paywall still holds: onChange intercepts a locked
+                    duration, reverts to the highest the plan allows, and raises
+                    the upgrade prompt. Locked options stay VISIBLE (labelled
+                    "· Founder" or "· Pro") to advertise them.
                   */}
                   <select
+                    id="setup-duration"
                     aria-label="Session duration"
                     value={duration}
                     onChange={(e) => {
@@ -766,7 +973,7 @@ export default function PrePitchSetup() {
                       }
                       setValue('duration', mins, { shouldValidate: true });
                     }}
-                    className="w-full px-3 py-2 text-sm bg-ink-50 dark:bg-ink-800 border rounded-xl dark:border-ink-700 text-ink-700 dark:text-ink-300 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+                    className="cursor-pointer rounded-lg border border-white/15 bg-white/10 px-2.5 py-1.5 text-sm font-medium text-white outline-none focus-visible:ring-2 focus-visible:ring-spot-400 [&>option]:text-ink-900"
                   >
                     {durationOptions.map((mins) => {
                       const locked = !allowedDurations.includes(mins);
@@ -777,141 +984,26 @@ export default function PrePitchSetup() {
                       );
                     })}
                   </select>
-                </div>
+                </dd>
               </div>
-              <div className="space-y-1.5 col-span-1 sm:col-span-2 lg:col-span-1 xl:col-span-2">
-                <div className="flex justify-between">
-                  <label className="text-xs font-bold text-ink-700 dark:text-ink-300">Elevator Pitch</label>
-                  {errors.description && <span className="text-[10px] text-clay-500 font-bold">{errors.description.message}</span>}
-                </div>
-                <textarea {...register('description')} placeholder="What do you do? (Min 10 characters)" rows={2} className={cn("w-full px-3 py-2 text-sm bg-ink-50 dark:bg-ink-800 border rounded-xl resize-none dark:border-ink-700 dark:text-ink-100", errors.description && "border-clay-300 focus:ring-clay-500/20")} />
-              </div>
-            </div>
-          </div>
+            </dl>
 
-          <div className="bg-white dark:bg-ink-900 p-4 sm:p-6 rounded-3xl border border-ink-200 dark:border-ink-800 shadow-sm shrink-0 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
-            <div className="space-y-3">
-              <div className="flex justify-between text-xs font-bold text-ink-700 dark:text-ink-300"><span>Aggressiveness</span><span className="text-brand-500">{aggressiveness}%</span></div>
-              <input type="range" {...register('aggressiveness', { valueAsNumber: true })} className="w-full h-1.5 bg-ink-200 rounded-lg appearance-none cursor-pointer accent-brand-500" />
-            </div>
-            <div className="space-y-3">
-              <div className="flex justify-between text-xs font-bold text-ink-700 dark:text-ink-300"><span>Risk Appetite</span><span className="text-brand-500">{riskAppetite}%</span></div>
-              <input type="range" {...register('riskAppetite', { valueAsNumber: true })} className="w-full h-1.5 bg-ink-200 rounded-lg appearance-none cursor-pointer accent-brand-500" />
-            </div>
-          </div>
-
-          <div className="flex flex-col sm:flex-row gap-4 shrink-0 mt-2">
-            {[
-              // Camera is intentionally disabled for now — we're avoiding heavy
-              // video storage. Only Microphone and Screen are functional.
-              { icon: Camera, label: 'Camera', state: false, disabled: true, set: (_c:boolean) => {} },
-              { icon: Mic, label: 'Microphone', state: micEnabled, disabled: false, set: (c:boolean) => setValue('micEnabled', c) },
-              ...(canScreenShare ? [{ icon: Monitor, label: 'Screen', state: screenShareEnabled, disabled: false, set: toggleScreenShare }] : [])
-            ].map((hw, i) => (
-              <div key={i} className={cn("flex-1 bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-800 rounded-2xl p-3.5 sm:p-4 flex items-center justify-between", hw.disabled && "opacity-70")}>
-                <div className="flex items-center gap-3">
-                  <hw.icon size={18} className={hw.state ? "text-positive-500" : "text-ink-400"} />
-                  <span className="text-xs font-bold">{hw.label}</span>
-                </div>
-                {hw.disabled ? (
-                  <span className="text-[9px] font-bold uppercase tracking-wider text-ink-400 dark:text-ink-500 bg-ink-100 dark:bg-ink-800 px-2 py-1 rounded-full">Coming soon</span>
-                ) : (
-                  <Switch.Root checked={hw.state} onCheckedChange={(checked) => hw.set(checked)} className="w-8 h-4.5 bg-ink-200 dark:bg-ink-800 rounded-full relative data-[state=checked]:bg-positive-500 transition-colors cursor-pointer">
-                    <Switch.Thumb className="block w-3.5 h-3.5 mt-0.5 ml-0.5 bg-white rounded-full transition-transform data-[state=checked]:translate-x-3.5" />
-                  </Switch.Root>
-                )}
-              </div>
-            ))}
-          </div>
-
-        </div>
-
-        {/* RIGHT COLUMN: Deck & Submit */}
-        <div className="lg:col-span-4 flex flex-col gap-4 min-h-75 lg:min-h-0 min-w-0">
-          <div data-tour="setup-deck" className="flex-1 bg-ink-900 rounded-4xl p-5 md:p-6 flex flex-col text-white min-h-0 min-w-0 overflow-hidden">
-            <h3 className="text-sm font-bold uppercase tracking-widest text-white/50 mb-4 shrink-0">Select Deck</h3>
-            
-            <div className="flex-1 overflow-y-auto space-y-2 pr-1 custom-scrollbar min-h-35 lg:min-h-0 min-w-0">
-              {isLoading ? ( <><Skeleton className="h-14 bg-white/10" /><Skeleton className="h-14 bg-white/10" /></> ) : availableDecks.length === 0 ? (
-                <p className="text-xs text-white/40 text-center py-4">No decks found.</p>
+            <button
+              type="submit"
+              data-tour="setup-start"
+              disabled={isSubmitting || attemptsBlocked}
+              className="btn-accent mt-6 w-full py-3.5 text-base"
+            >
+              {isSubmitting ? (
+                <><Loader2 className="animate-spin" size={18} aria-hidden="true" /> Opening the room…</>
+              ) : attemptsBlocked ? (
+                <>No attempts left</>
               ) : (
-                availableDecks.map((deck) => (
-                  <div key={deck.id} onClick={() => deck.status !== 'DRAFT' && setSelectedDeck(deck)} className={cn("flex items-center gap-3 p-3 rounded-xl cursor-pointer transition-colors border min-w-0", selectedDeck?.id === deck.id ? "bg-brand-500/20 border-brand-500" : "border-white/10 hover:bg-white/5", deck.status === 'DRAFT' && "opacity-60 cursor-not-allowed")}>
-                    <FileText size={16} className={selectedDeck?.id === deck.id ? "text-brand-400" : "text-white/40"} />
-                    <div className="flex-1 overflow-hidden min-w-0">
-                      <p className="text-xs font-bold truncate">{deck.name}</p>
-                      <p className="text-[9px] text-white/40">
-                        {deck.status === 'DRAFT' ? 'Uploading...' : `${deck.size || 0} MB`}
-                      </p>
-                    </div>
-                    {deck.status === 'DRAFT' ? (
-                      <Loader2 size={14} className="animate-spin text-brand-500" />
-                    ) : selectedDeck?.id === deck.id ? (
-                      <CheckCircle2 size={14} className="text-brand-500" />
-                    ) : null}
-                  </div>
-                ))
+                <>Enter the room <ArrowRight size={18} aria-hidden="true" /></>
               )}
-            </div>
-
-            <div className="shrink-0 mt-4 space-y-3">
-              <div className="flex gap-2">
-                <button 
-                  type="button"
-                  onClick={() => deckFileInputRef.current?.click()}
-                  className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl border border-white/20 text-xs font-bold text-white/70 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
-                >
-                  <Upload size={14} /> Upload New
-                </button>
-                {selectedDeck && (
-                  <button
-                    type="button"
-                    onClick={() => setSelectedDeck(null)}
-                    className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-clay-500/30 text-xs font-bold text-clay-400/80 hover:bg-clay-500/10 hover:text-clay-400 transition-colors cursor-pointer"
-                  >
-                    <X size={14} /> Clear
-                  </button>
-                )}
-              </div>
-              <input
-                type="file"
-                ref={deckFileInputRef}
-                onChange={handleUploadDeck}
-                // Only what the backend actually accepts — the deck pipeline
-                // (slide-per-page viewer, PDF text extraction, page counts) is
-                // built on PDF and plain text. PowerPoint needs conversion
-                // first; letting it be picked just ends in a 415.
-                accept=".pdf,.txt,.md"
-                className="hidden"
-              />
-              
-              <button
-                type="submit"
-                data-tour="setup-start"
-                disabled={
-                  isSubmitting ||
-                  (attemptState !== null && !attemptState.canStartNewAttempt)
-                }
-                className="w-full py-4 bg-brand-500 text-white font-bold rounded-2xl hover:bg-brand-400 transition-all flex items-center justify-center gap-2 group disabled:opacity-50 cursor-pointer"
-              >
-                {isSubmitting ? (
-                  <Loader2 className="animate-spin" size={20} />
-                ) : attemptState !== null && !attemptState.canStartNewAttempt ? (
-                  <>No attempts left</>
-                ) : (
-                  <>
-                    Enter Live Room{" "}
-                    <PlayCircle
-                      size={20}
-                      className="group-hover:translate-x-1 transition-transform"
-                    />
-                  </>
-                )}
-              </button>
-            </div>
+            </button>
           </div>
-        </div>
-        
+        </aside>
       </form>
     </div>
   );
