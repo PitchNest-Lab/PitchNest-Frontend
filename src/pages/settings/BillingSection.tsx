@@ -20,6 +20,9 @@ export default function BillingSection() {
   const paid = hasPaidPlan(info);
   const sub = info.subscription;
   const renewing = paid && sub?.autoRenew === true;
+  // Cancelling stays available whenever Flutterwave may still charge, even if
+  // the paid period recorded here has ended (the two can disagree for a while).
+  const canCancel = sub?.autoRenew === true;
   const showOffer = !paid && info.offer.eligible && info.offer.freeMonths > 0;
   const displayPlan = paid ? info.plan : info.isTrial ? 'pro' : 'free';
   const features = useMemo(
@@ -76,6 +79,8 @@ export default function BillingSection() {
     status = `Auto-renew is off. You keep this plan until ${formatDate(info.expiresAt)}, then move to Free.`;
   } else if (paid) {
     status = info.expiresAt ? `Active until ${formatDate(info.expiresAt)}. This plan doesn't renew.` : "Your plan doesn't expire.";
+  } else if (canCancel) {
+    status = "Your paid period has ended, but your subscription is still set to renew. Cancel it below if you don't want to be charged again.";
   } else if (info.isTrial) {
     status = `Full Pro access during your free trial. ${info.trialDaysRemaining} day${info.trialDaysRemaining === 1 ? '' : 's'} left.`;
   } else if (freeSessions) {
@@ -155,7 +160,7 @@ export default function BillingSection() {
             ) : (
               <Link to={PRICING_PATH} className={primaryButton}>{showOffer ? 'Claim offer' : 'Upgrade'}</Link>
             )}
-            {renewing && info.billingEnabled && (
+            {canCancel && info.billingEnabled && (
               <button type="button" onClick={() => setConfirming(true)} className={dangerButton}>
                 Cancel subscription
               </button>

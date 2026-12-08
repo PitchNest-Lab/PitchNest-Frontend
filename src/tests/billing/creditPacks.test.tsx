@@ -177,6 +177,26 @@ describe('settings: billing', () => {
     render(<MemoryRouter><BillingSection /></MemoryRouter>);
     expect(screen.queryByText('Pay as you go')).toBeNull();
   });
+
+  it('still offers to cancel a renewal after the paid period recorded here has ended', () => {
+    // Local plan already back to Free while Flutterwave still holds an active,
+    // auto-renewing subscription (for example after a declined renewal).
+    billingState.current = billingInfo({
+      plan: 'free',
+      subscription: {
+        status: 'active', plan: 'pro', term: 'monthly', amount: 25, currency: 'USD', billingMode: 'auto_renew',
+        autoRenew: true, nextChargeAt: '2026-12-20T00:00:00.000Z', lastPaymentStatus: 'failed',
+      },
+    });
+    render(<MemoryRouter><BillingSection /></MemoryRouter>);
+    expect(screen.getByText(/still set to renew/)).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Cancel subscription' })).toBeTruthy();
+  });
+
+  it('offers no cancel button when nothing renews', () => {
+    render(<MemoryRouter><BillingSection /></MemoryRouter>);
+    expect(screen.queryByRole('button', { name: 'Cancel subscription' })).toBeNull();
+  });
 });
 
 describe('return from buying minutes', () => {
