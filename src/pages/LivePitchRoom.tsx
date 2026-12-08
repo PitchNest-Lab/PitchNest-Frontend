@@ -47,6 +47,16 @@ import { FirstTimeTour } from "../components/FirstTimeTour";
 import { API_BASE_URL } from "../lib/apiBase";
 import { getStoredUser } from "../lib/authStorage";
 import { PcmPrebuffer } from "../lib/pcmPrebuffer";
+import {
+  BargeInDetector,
+  DEFAULT_BARGE_IN,
+  PlaybackTracker,
+  TurnAudioGate,
+  VadReporter,
+  conversationStatus,
+  readConversationState,
+  type ConversationSnapshot,
+} from "../lib/voiceTurns";
 
 declare global {
   interface Window {
@@ -80,7 +90,7 @@ const VAD_CALIBRATION_FRAMES = 24; // ~1.5s of ambient audio to learn the noise 
 const VAD_THRESHOLD_MULTIPLIER = 2.5; // speech must exceed 2.5× the noise floor
 const VAD_MIN_THRESHOLD = 0.04; // absolute floor so a silent room can't make VAD hair-trigger
 const VAD_SUSTAIN_FRAMES = 3; // ~190ms of sustained loudness before counting as speech
-const VAD_BARGE_IN_MS = 600; // sustained speech duration that confirms an intentional interruption
+const VAD_BARGE_IN_MS = 700; // sustained, clearly-louder-than-echo speech that confirms an intentional interruption (see BargeInDetector)
 const VOICE_BARGE_IN_PREBUFFER_ENABLED =
   import.meta.env.VITE_VOICE_BARGE_IN_PREBUFFER === "true";
 const BARGE_IN_PREBUFFER_MAX_FRAMES = 24; // 24 × 64ms ≈ 1.5s; remains off until the device echo check passes
@@ -750,10 +760,22 @@ export default function LivePitchRoom() {
   const [isPitching, setIsPitching] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const isSpeakingRef = useRef(false);
-  // True from the moment a barge-in is detected until the next clean turn
-  // boundary (turn_complete / turn_aborted). While set, any late-arriving AI
-  // audio chunks are dropped so the interrupted sentence can't resume.
-  const bargedInRef = useRef(false);
+  // Which panel turns were cut (barge-in, End, a server stop): their late
+  // audio chunks are dropped, and ONLY theirs. Every audio chunk carries the
+  // server's turn id (lib/voiceTurns.ts). A single "barged in" flag used to
+  // stay set past the end of the interrupted turn and swallow the next
+  // question entirely when the founder spoke over the tail of the previous one.
+  const turnGateRef = useRef(new TurnAudioGate());
+  // Tells the server when a turn has finished PLAYING (playback_done), so the
+  // floor passes to the founder at the right moment.
+  const playbackRef = useRef(new PlaybackTracker());
+  // An interruption must be louder than the panel's own voice leaking back.
+  const bargeInDetectorRef = useRef(new BargeInDetector({ ...DEFAULT_BARGE_IN, minMs: VAD_BARGE_IN_MS }));
+  // Debounced "founder speaking / quiet" for the server's end-of-turn timing.
+  const vadReporterRef = useRef(new VadReporter());
+  // The server's view of the floor (its conversation orchestrator). Null on a
+  // server that does not send it; the room then infers from local signals.
+  const [conversation, setConversation] = useState<ConversationSnapshot | null>(null);
   // True for the WHOLE panelist turn — from the first audio chunk until the
   // turn's clean boundary (turn_complete / turn_aborted / error). A turn is
   // spoken as several back-to-back sentences, each its own TTS round-trip, so
@@ -987,6 +1009,14 @@ export default function LivePitchRoom() {
 
   // ── Verdict phase state ──────────────────────────────────────────────────
   const [verdictPhase, setVerdictPhase] = useState(false);
+  // Current values for the socket handler, which is not re-created on every
+  // state change (reading the state there saw an old value).
+  const verdictPhaseRef = useRef(false);
+  const isConcludingRef = useRef(false);
+  useEffect(() => {
+    verdictPhaseRef.current = verdictPhase;
+    isConcludingRef.current = isConcluding;
+  }, [verdictPhase, isConcluding]);
   const [verdictCountdown, setVerdictCountdown] = useState(120);
   const [verdictMessages, setVerdictMessages] = useState<
     { speaker: string; text: string; verdict: "invest" | "pass" | "maybe" }[]
@@ -1379,9 +1409,9 @@ export default function LivePitchRoom() {
       // the plans are offered on top of it.
       if (freeSessionEndRef.current) {
         if (isSpeakingRef.current || activeSourcesRef.current.length > 0) {
-          bargedInRef.current = true;
+          turnGateRef.current.cut();
           if (socket && socket.readyState === WebSocket.OPEN) {
-            socket.send(JSON.stringify({ type: "interrupt" }));
+            socket.send(JSON.stringify({ type: "interrupt", turnId: turnGateRef.current.heardTurn }));
           }
         }
         handleEndSession();
@@ -1421,10 +1451,10 @@ export default function LivePitchRoom() {
             isSpeakingRef.current ||
             activeSourcesRef.current.length > 0
           ) {
-            bargedInRef.current = true;
+            turnGateRef.current.cut();
             stopAiAudio();
             if (socket && socket.readyState === WebSocket.OPEN) {
-              socket.send(JSON.stringify({ type: "interrupt" }));
+              socket.send(JSON.stringify({ type: "interrupt", turnId: turnGateRef.current.heardTurn }));
             }
           }
           if (pitchConfig?.mode === "panel") {
@@ -1761,28 +1791,31 @@ export default function LivePitchRoom() {
           vadLoudFrameCountRef.current = 0;
         }
 
-        if (vadLoudFrameCountRef.current >= VAD_SUSTAIN_FRAMES) {
-          if (!userSpeakingStartRef.current) {
-            userSpeakingStartRef.current = Date.now();
-          }
-          const speakingDuration = Date.now() - userSpeakingStartRef.current;
-          if (
-            speakingDuration > VAD_BARGE_IN_MS &&
-            (isSpeakingRef.current || aiTurnActiveRef.current)
-          ) {
-            bargedInRef.current = true; // drop any late AI audio until next turn
-            aiTurnActiveRef.current = false; // founder took the floor
-            stopAiAudio();
-            socket.send(JSON.stringify({ type: "interrupt" }));
-            if (VOICE_BARGE_IN_PREBUFFER_ENABLED && !isMicMuted) {
-              for (const bufferedFrame of bargeInPrebuffer.drain()) {
-                socket.send(bufferedFrame);
-              }
-              confirmedBargeIn = true;
+        // ── Intentional interruption of panel audio ──────────────────────
+        // It must be louder than the speech threshold AND than the panel's
+        // own voice leaking back from the speakers (learned while it plays),
+        // for longer than a cough (BargeInDetector). Only the turn being heard
+        // is cut; the next one plays normally.
+        const panelAudible = isSpeakingRef.current || aiTurnActiveRef.current;
+        if (
+          !isMicMuted &&
+          bargeInDetectorRef.current.frame(rms, {
+            speechThreshold: vadThresholdRef.current,
+            panelAudible,
+            now: Date.now(),
+          })
+        ) {
+          const cutTurn = turnGateRef.current.heardTurn;
+          turnGateRef.current.cut(cutTurn);
+          aiTurnActiveRef.current = false; // founder took the floor
+          stopAiAudio();
+          socket.send(JSON.stringify({ type: "interrupt", turnId: cutTurn }));
+          if (VOICE_BARGE_IN_PREBUFFER_ENABLED && !isMicMuted) {
+            for (const bufferedFrame of bargeInPrebuffer.drain()) {
+              socket.send(bufferedFrame);
             }
+            confirmedBargeIn = true;
           }
-        } else {
-          userSpeakingStartRef.current = null;
         }
 
         // ── "Listening" glow ──────────────────────────────────────────────
@@ -1806,8 +1839,18 @@ export default function LivePitchRoom() {
         // aiTurnActiveRef stays true across the silent gaps BETWEEN a turn's
         // sentences, so the mic never reopens to the server mid-turn.
         if (echoGuarded) {
+          // The panel holds the floor: the founder is not "speaking" to the
+          // server now (a pending report of it is withdrawn).
+          const reset = vadReporterRef.current.reset();
+          if (reset === false) socket.send(JSON.stringify({ type: "vad", speaking: false }));
           return;
         }
+
+        // Founder speaking / quiet, debounced, for the server's end-of-turn
+        // timing (it only ever waits longer because of this, never ends an
+        // answer). Never sent while the panel's audio could be the sound.
+        const vadChange = vadReporterRef.current.frame(loud, Date.now());
+        if (vadChange !== null) socket.send(JSON.stringify({ type: "vad", speaking: vadChange }));
 
         if (VOICE_BARGE_IN_PREBUFFER_ENABLED) {
           if (confirmedBargeIn) {
@@ -1911,13 +1954,19 @@ export default function LivePitchRoom() {
           return;
         }
 
+        // The server's view of the floor (conversation orchestrator): drives
+        // the status the founder sees and the "Finish answer" control.
+        if (data.type === "conversation_state") {
+          const snapshot = readConversationState(data);
+          if (snapshot) setConversation(snapshot);
+          return;
+        }
         if (data.type === "stop_audio" || data.type === "interrupt") {
-          if (verdictPhase) return;
+          if (verdictPhaseRef.current) return;
           // Only honor a stop if the AI is actually mid-turn (speaking now or
           // with audio still queued). A stray stop while the panel is idle —
-          // e.g. a noise/echo-triggered STT partial between turns — must NOT
-          // latch bargedIn, or it would silently drop the NEXT turn's audio
-          // (panel text appears but no voice is heard).
+          // e.g. a noise/echo-triggered STT partial between turns — must not
+          // cut anything.
           if (
             !isSpeakingRef.current &&
             !aiTurnActiveRef.current &&
@@ -1925,22 +1974,27 @@ export default function LivePitchRoom() {
           ) {
             return;
           }
-          // Server-initiated stop: drop any further audio for this turn too.
-          bargedInRef.current = true;
+          // Server-initiated stop: drop the rest of THAT turn only.
+          turnGateRef.current.cut(data.turnId);
           aiTurnActiveRef.current = false;
           stopAiAudio();
           return;
         }
         if (data.type === "turn_aborted") {
-          // Clean boundary after a barge-in — safe to play the next turn.
-          bargedInRef.current = false;
+          // Clean boundary after a barge-in (or a reply withdrawn before it was
+          // heard) — safe to play the next turn.
+          turnGateRef.current.boundary();
+          if (data.withdrawn === true) return; // nothing of it reached the founder
           aiTurnActiveRef.current = false; // turn over — mic may reopen
           setIsTurnComplete(true);
           turnStartedRef.current = true;
           return;
         }
         if (data.type === "turn_complete") {
-          bargedInRef.current = false; // new turn boundary — resume accepting audio
+          turnGateRef.current.boundary(); // new turn boundary
+          // Tell the server once this turn has finished playing here.
+          const playedTurn = playbackRef.current.turnComplete(data.turnId);
+          if (playedTurn !== null) socket.send(JSON.stringify({ type: "playback_done", turnId: playedTurn }));
           const markTurnComplete = () => {
             aiTurnActiveRef.current = false; // turn fully spoken — mic may reopen
             setIsTurnComplete(true);
@@ -2230,8 +2284,9 @@ export default function LivePitchRoom() {
         }
 
         if (data.type === "audio") {
-          // Drop late-arriving chunks from a turn the user already interrupted.
-          if (bargedInRef.current) return;
+          // Drop late-arriving chunks from a turn that was cut — only that one.
+          if (!turnGateRef.current.accept(data)) return;
+          const sourceTurnId = typeof data.turnId === "number" ? data.turnId : null;
           // The panel now holds the floor for this turn. Keep it held across
           // the inter-sentence gaps (see aiTurnActiveRef) so the echo guard
           // stays closed until the turn's clean boundary.
@@ -2318,11 +2373,16 @@ export default function LivePitchRoom() {
             source.start(startTime);
             nextStartTimeRef.current = startTime + audioBuffer.duration;
             setSpeakingState(true);
+            playbackRef.current.sourceStarted(sourceTurnId);
 
             source.onended = () => {
               activeSourcesRef.current = activeSourcesRef.current.filter(
                 (s) => s !== source,
               );
+              const playedTurn = playbackRef.current.sourceEnded(sourceTurnId);
+              if (playedTurn !== null && socket.readyState === WebSocket.OPEN) {
+                socket.send(JSON.stringify({ type: "playback_done", turnId: playedTurn }));
+              }
               if (
                 activeSourcesRef.current.length === 0 ||
                 (audioContextRef.current &&
@@ -2415,8 +2475,8 @@ export default function LivePitchRoom() {
         // concluding, in the verdict phase, or after the session is locked.
         if (data.type === "voice_end_session") {
           if (
-            !isConcluding &&
-            !verdictPhase &&
+            !isConcludingRef.current &&
+            !verdictPhaseRef.current &&
             !sessionLockedRef.current &&
             pitchConfig?.mode !== "solo"
           ) {
@@ -2546,6 +2606,13 @@ export default function LivePitchRoom() {
 
     setIsTurnComplete(false);
     setAwaitingFounderTip(false); // founder is answering via chat — retire the tip
+    // Sending while the panel is speaking takes the floor (the server cuts
+    // that turn too); stop it here at once.
+    if (isSpeakingRef.current || activeSourcesRef.current.length > 0) {
+      turnGateRef.current.cut(turnGateRef.current.heardTurn);
+      aiTurnActiveRef.current = false;
+      stopAiAudio();
+    }
     pendingTimeoutsRef.current.forEach((t) => clearTimeout(t));
     pendingTimeoutsRef.current = [];
 
@@ -2565,9 +2632,18 @@ export default function LivePitchRoom() {
         text: chatInput,
         timeLeft,
         inputMethod: "chat",
+        // A resent frame with the same id is answered once.
+        clientMsgId: nextMessageId("chat"),
       }),
     );
     setChatInput("");
+  };
+
+  // "Finish answer": an optional fallback when speech detection keeps the
+  // answer open (a noisy room, a long pause). The server commits what was said.
+  const handleFinishAnswer = () => {
+    if (!socket || socket.readyState !== WebSocket.OPEN) return;
+    socket.send(JSON.stringify({ type: "finish_answer", clientMsgId: nextMessageId("finish") }));
   };
 
   // ── Verdict phase logic ──────────────────────────────────────────────────
@@ -2640,10 +2716,11 @@ export default function LivePitchRoom() {
     // bargedIn when actually speaking; the server's turn_aborted clears it again
     // before the verdict audio, and an idle conclusion must not drop that audio.)
     if (isSpeakingRef.current || activeSourcesRef.current.length > 0) {
-      bargedInRef.current = true;
+      const cutTurn = turnGateRef.current.heardTurn;
+      turnGateRef.current.cut(cutTurn);
       stopAiAudio();
       if (socket && socket.readyState === WebSocket.OPEN) {
-        socket.send(JSON.stringify({ type: "interrupt" }));
+        socket.send(JSON.stringify({ type: "interrupt", turnId: cutTurn }));
       }
     }
 
@@ -2894,14 +2971,26 @@ export default function LivePitchRoom() {
     ? verdictPreliminary ? "Final feedback in report" : "Getting views…"
     : isConcluding ? "Ending…" : endArmed ? "Tap again to end" : "End session";
 
+  // Who has the floor right now, from the server's conversation state (local
+  // playback and the microphone refine it; an older server falls back to them).
+  const floorStatus = conversationStatus({
+    server: conversation,
+    connected: isConnected,
+    mode: pitchConfig?.mode,
+    panelAudible: isSpeaking,
+    speakerName: activeSpeakerName,
+    founderSpeaking: isUserSpeaking,
+    micMuted: isMicMuted,
+  });
+  const showFinishAnswer = floorStatus.canFinish && isPitching && !verdictPhase && !isConcluding;
+  const floorTone = {
+    panel: "text-brand-300",
+    founder: "text-spot-300",
+    working: "text-ink-300",
+    idle: "text-ink-400",
+  }[floorStatus.tone];
   // One sentence for screen readers about who has the floor right now.
-  const voiceStatus = !isConnected
-    ? "Not connected to the panel."
-    : isSpeaking
-      ? `${activeSpeakerName || "The panel"} is speaking.`
-      : isUserSpeaking
-        ? "You are speaking."
-        : isMicMuted ? "Your microphone is muted." : "Listening.";
+  const voiceStatus = `${floorStatus.label}.`;
 
   if (!pitchConfig) {
     return (
@@ -3411,9 +3500,26 @@ export default function LivePitchRoom() {
             >
               <div className="mb-2 flex shrink-0 items-center gap-2 text-xs font-semibold text-ink-400">
                 <MessageSquare size={14} aria-hidden="true" /> Conversation
-                {isSpeaking && (
-                  <span className="ml-auto flex items-center gap-1.5 font-medium text-brand-300">
-                    <VoiceWaveform isActive /> {activeSpeakerName || "The panel"} is responding
+                {isPitching && !verdictPhase && (
+                  <span className={cn("ml-auto flex items-center gap-1.5 font-medium", floorTone)}>
+                    {isSpeaking ? (
+                      <VoiceWaveform isActive />
+                    ) : (
+                      <span
+                        className={cn("h-1.5 w-1.5 rounded-full bg-current", floorStatus.tone === "working" && "animate-pulse")}
+                        aria-hidden="true"
+                      />
+                    )}
+                    {floorStatus.label}
+                    {showFinishAnswer && (
+                      <button
+                        type="button"
+                        onClick={handleFinishAnswer}
+                        className="ml-1 cursor-pointer rounded-lg bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white transition-colors hover:bg-white/15"
+                      >
+                        Finish answer
+                      </button>
+                    )}
                   </span>
                 )}
               </div>
@@ -3843,9 +3949,26 @@ export default function LivePitchRoom() {
                   <Layers size={10} className="shrink-0 text-ink-400" aria-hidden="true" />
                   Attempt {liveAttemptNumber} of {liveAttemptMax}
                 </span>
-                {isSpeaking && (
-                  <span className="ml-auto flex items-center gap-1 text-[11px] font-medium text-brand-300">
-                    <VoiceWaveform isActive /> Responding
+                {isPitching && !verdictPhase && (
+                  <span className={cn("ml-auto flex items-center gap-1 text-[11px] font-medium", floorTone)}>
+                    {isSpeaking ? (
+                      <VoiceWaveform isActive />
+                    ) : (
+                      <span
+                        className={cn("h-1.5 w-1.5 rounded-full bg-current", floorStatus.tone === "working" && "animate-pulse")}
+                        aria-hidden="true"
+                      />
+                    )}
+                    {floorStatus.label}
+                    {showFinishAnswer && (
+                      <button
+                        type="button"
+                        onClick={handleFinishAnswer}
+                        className="ml-1 cursor-pointer rounded-lg bg-white/10 px-2 py-0.5 font-semibold text-white"
+                      >
+                        Finish
+                      </button>
+                    )}
                   </span>
                 )}
               </div>
